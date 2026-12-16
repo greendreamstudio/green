@@ -63343,9 +63343,10 @@ function boot(){
  liftControls();
  setTimeout(liftControls,500);
  setTimeout(liftControls,1400);
- setInterval(function(){try{liftControls();}catch(e){}},1600);
+ setInterval(function(){if(D.hidden)return;try{liftControls();}catch(e){}},1600);
  /* 창고 필터 칩에 색 구분용 표식 */
  setInterval(function(){
+  if(D.hidden)return;
   try{
    var box=Q('v62WhBody');if(!box||box.hidden)return;
    var g=box.querySelector('.v61wh-grid');
@@ -63411,6 +63412,7 @@ function scatterStrip(svg){
   var m=mstate();
   var groups=svg.querySelectorAll('g[data-v65go], g.wm-b');
   Array.prototype.forEach.call(groups,function(g){
+   if(drag&&drag.el===g)return;      /* 손가락으로 끌고 있는 건물은 건드리지 않아요 */
    var key=bkey(g);
    if(!key)return;
    var go=g.dataset.v65go||'';
@@ -63764,7 +63766,7 @@ function ensureBar(){
  }catch(e){}
 }
 
-/* ═══════════ ⑤ 주기 갱신 ═══════════ */
+/* ═══════════ ⑤ 주기 갱신 (지도가 보일 때만 · 중복 실행 방지) ═══════════ */
 function pass(){
  try{
   var svg=mapSvg();
@@ -63776,7 +63778,24 @@ function pass(){
   scatterStrip(svg);
   ensureBar();
   if(!svg.__v68bind)bindMap(svg);
-  if(!editOn())applyPan();
+  if(!editOn()&&!(drag&&drag.pan))applyPan();
+ }catch(e){}
+}
+/* 지도가 다시 그려지면(탭 이동·열기) 그때만 한 번 더 맞춰요 */
+var passTimer=null,mapObs=null;
+function passSoon(ms){
+ if(passTimer)return;
+ passTimer=setTimeout(function(){passTimer=null;pass();},ms||260);
+}
+function watchMap(){
+ try{
+  var m=Q('v51HomeMap');
+  if(!m||!W.MutationObserver)return;
+  if(mapObs&&mapObs.__host===m)return;
+  if(mapObs){try{mapObs.disconnect();}catch(e){}}
+  mapObs=new W.MutationObserver(function(){passSoon(240);});
+  mapObs.__host=m;
+  mapObs.observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
  }catch(e){}
 }
 
@@ -63800,9 +63819,18 @@ D.addEventListener('click',function(e){
 
 V.map={pass:pass,edit:setEdit,reset:resetPos,state:function(){return mstate();},pan:panBy};
 W.v68MapPass=pass;
-if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(pass,900);});
-else setTimeout(pass,900);
-setInterval(pass,1500);
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(function(){watchMap();pass();},900);});
+else setTimeout(function(){watchMap();pass();},900);
+/* 안전망 — 지도가 보일 때만, 3초에 한 번(숨겨져 있으면 바로 빠져나옴) */
+setInterval(function(){
+ if(D.hidden)return;
+ try{
+  var map=Q('v51HomeMap');
+  if(!map||map.hidden)return;
+  watchMap();
+  pass();
+ }catch(e){}
+},3000);
 })();
 
 /* ── v68_p3.js ── */
@@ -63973,8 +64001,8 @@ function applyHeader(){
   if(av.__v68sig!==JSON.stringify([a.bg,a.hair,a.outfit,a.crown,a.acc])){
    av.__v68sig=JSON.stringify([a.bg,a.hair,a.outfit,a.crown,a.acc]);
    av.innerHTML=avSvg(a,38);
+   try{av.style.setProperty('background','#eef7e8','important');}catch(e){}
   }
-  try{av.style.setProperty('background','#eef7e8','important');}catch(e){}
  }catch(e){}
 }
 try{
@@ -64127,7 +64155,8 @@ function hookHead(){
 V.profile={open:open,state:st,avSvg:avSvg,apply:applyHeader};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(function(){hookHead();applyHeader();},700);});
 else setTimeout(function(){hookHead();applyHeader();},700);
-setInterval(function(){try{hookHead();applyHeader();}catch(e){}},1800);
+/* 프사는 앱이 다시 그릴 때만 맞춰요(숨겨진 동안은 건너뜀) */
+setInterval(function(){if(D.hidden)return;try{hookHead();applyHeader();}catch(e){}},2500);
 })();
 
 /* ── v68_p4.js ── */
@@ -64146,10 +64175,13 @@ var PK='gdf_v68_potion', AK='gdf_v66_appl';
 var COOL=20000, COST=700;
 
 var POT={
- hw:{ic:'❤️',nm:'체력 물약',c1:'#ffd7d7',c2:'#e2556b',desc:'체력 +30% · 피로도 +25'},
- luck:{ic:'🍀',nm:'행운 물약',c1:'#d8f7d0',c2:'#3f9a52',desc:'🪙+2,000 · ⭐+40XP · 5분 행운'},
- gold:{ic:'🥇',nm:'황금 물약',c1:'#ffeeba',c2:'#c9992a',desc:'🪙+6,000 · 😊 행복 +6'}
+ hw:{ic:'❤️',nm:'체력 물약',desc:'체력 +30% · 피로도 +25 · 3분 회복 +50%'},
+ luck:{ic:'🍀',nm:'행운 물약',desc:'🪙+2,000 · ⭐+40XP · 5분 코인·XP +20%'},
+ gold:{ic:'🥇',nm:'황금 물약',desc:'🪙+6,000 · 😊 행복 +6 · 3분 코인 +30%'}
 };
+/* 버프 지속 시간 · 중복 복용 시 남은 시간에 이어 붙임(최대 3배까지) */
+var BUF_MS={hw:180000,luck:300000,gold:180000};
+var BUF_MAXMUL=3;
 var KEYS=['hw','luck','gold'];
 
 function pst(){
@@ -64178,14 +64210,56 @@ function potTotal(a){return KEYS.reduce(function(s,k){return s+(Number(a.fridge.
 function foodTotal(a){return (a.fridge.meat||0)+(a.fridge.fish||0)+(a.fridge.food||0);}
 function used(a){return foodTotal(a)+potTotal(a);}
 
-/* ── 버프 ── */
+/* ── 버프 ──
+   · 행운(luck) 5분 : 코인·경험치 보상 +20%
+   · 황금(gold) 3분 : 코인 보상 +30%
+   · 체력(hw)   3분 : 피로도·체력 회복량 +50%
+   표시되는 남은 시간과 실제 효과 종료 시각은 같은 시각(p.buff[kind])을 써요. */
+function activeBuff(k){try{return (pst().buff[k]||0)>Date.now();}catch(e){return false;}}
 function buffMul(){
- var p=pst(),now=Date.now(),m=1;
- if(p.buff.luck>now)m+=0.2;
- return m;
+ var m=1;
+ try{
+  if(activeBuff('luck'))m+=0.2;
+  if(activeBuff('gold'))m+=0.3;
+ }catch(e){}
+ return Math.round(m*100)/100;
 }
-V.buffMul=buffMul;
-V.potion={state:pst,stir:stir,drink:drink,counts:function(){var a=ast();return a.fridge.potion;}};
+function buffXpMul(){return activeBuff('luck')?1.2:1;}
+function buffHealMul(){return activeBuff('hw')?1.5:1;}
+V.buffMul=buffMul;V.buffXp=buffXpMul;V.buffHeal=buffHealMul;V.buffOn=activeBuff;
+
+/* ── 실제 게임 시스템에 버프 연결 (한 번만 감싸요) ──
+   · 코인 지급(V66.addCoins) — 코인 보상 +20%/+30%
+   · 경험치 지급(V68.xp → V66.xp) — 경험치 보상 +20%
+   · 주민 돌봄(W66.careAdd) — 잠자기·식사·휴식의 피로도·체력 회복 +50% */
+function installBuffs(){
+ if(V.__v68buff)return;V.__v68buff=1;
+ var _add=V.addCoins,_xp=V.xp,_careAdd=V.careAdd;
+ var _v6care=(W.V66&&typeof W.V66.careAdd==='function')?W.V66.careAdd:null;
+ V.addCoins=function(n){
+  n=Math.round(Number(n)||0);
+  if(!n)return 0;
+  var m=buffMul(),want=(m===1?n:Math.round(n*m));
+  var r=_add(want);
+  return (typeof r==='number'&&isFinite(r)&&r>0)?r:want;
+ };
+ V.xp=function(n){
+  n=Math.round(Number(n)||0);
+  if(!n)return 0;
+  var m=buffXpMul(),want=(m===1?n:Math.round(n*m));
+  var r=_xp(want);
+  return (typeof r==='number'&&isFinite(r)&&r>0)?r:want;
+ };
+ if(_v6care){
+  W.V66.careAdd=function(h,e){
+   var m=buffHealMul();
+   return _v6care(h||0,(Number(e)||0)?Math.round((Number(e)||0)*m):0);
+  };
+ }
+ V.careAdd=function(h,e){return _careAdd(h,e);};
+}
+installBuffs();
+V.potion={state:pst,stir:stir,drink:drink,counts:function(){var a=ast();return a.fridge.potion;},buffActive:activeBuff};
 
 /* ── 오두막 그림 ── */
 function cabinSvg(){
@@ -64274,8 +64348,6 @@ function cabinSvg(){
 /* ── 오두막 모달 ── */
 function potsHtml(){
  var a=ast(),p=pst(),now=Date.now(),po=a.fridge.potion;
- var cool=Math.max(0,COOL-(now-p.last));
- var full=used(a)>cap(a);
  return '<div class="v68-potrow">'+KEYS.map(function(k){
   var o=POT[k],n=Number(po[k])||0;
   var b=p.buff[k]>now?(' · ⏳'+Math.ceil((p.buff[k]-now)/60000)+'분'):'';
@@ -64294,14 +64366,14 @@ function cabinBody(msg){
  return '<div class="v65-card">'+
   '<div class="v65-head"><h3>🧚 초리의 포근한 오두막 방</h3><button type="button" class="v65-x" data-v68close="1" aria-label="닫기">✕</button></div>'+
   '<div class="v68-cabin">'+cabinSvg()+
-   '<div class="v68-buff">'+
+   '<div class="v68-buff" id="v68BuffLine">'+
     '<span>🪄 국자 휘젓기 '+fmt(p.made)+'번</span>'+
     '<span>🧊 냉장고 물약 '+fmt(tot)+'개</span>'+
     (buffs||'<span>✨ 버프 없음</span>')+'</div>'+
    '<div class="v68-stir"><button type="button" data-v68stir="1"'+(cool>0?' disabled':'')+'>'+
     (cool>0?('⏳ 솥이 끓는 중… '+Math.ceil(cool/1000)+'초'):'🥄 국자로 휘젓기! (재료비 🪙'+fmt(COST)+')')+'</button>'+
     '<button type="button" data-v68close="1">닫기</button></div>'+
-   '<div class="v68-note">🪄 솥에 재료를 넣고 국자로 휘저으면 <b>행운·체력·황금 물약</b> 중 하나가 만들어져요. 만든 물약은 <b>내 방 🧊 냉장고</b>에 차곡차곡 보관되고, 꺼내 마시면 체력·피로도가 회복되고 잠시 버프가 붙어요!</div>'+
+   '<div class="v68-note">🪄 솥에 재료를 넣고 국자로 휘저으면 <b>행운·체력·황금 물약</b> 중 하나가 만들어져요. 만든 물약은 <b>내 방 🧊 냉장고</b>에 차곡차곡 보관되고, 꺼내 마시면 즉시 회복 + <b>실제 버프</b>가 붙어요.<br>💡 버프는 마신 순간부터 <b>5분(행운)·3분(체력·황금)</b>이고, 같은 물약을 또 마시면 남은 시간에 이어 붙어 <b>최대 3배(행운 15분·체력·황금 9분)</b>까지 늘어나요. 버프가 끝나면 효과도 같은 시각에 멈춰요.</div>'+
   '</div>'+
   '<div class="v68-fridgecard"><h4>🧊 내 방 냉장고 · 마법 물약 칸</h4>'+
    '<div class="v68-gchips"><span>🍀 행운 <b>'+fmt(po.luck)+'</b></span><span>❤️ 체력 <b>'+fmt(po.hw)+'</b></span><span>🥇 황금 <b>'+fmt(po.gold)+'</b></span><span>냉장고 <b>'+fmt(used(a))+'/'+cap(a)+'</b>칸</span></div>'+
@@ -64337,6 +64409,16 @@ function stir(){
  return kind;
 }
 
+/* ── 버프 시간(중복 복용은 이어 붙이기, 최대 3배) ── */
+function setBuff(p,kind,now){
+ now=now||Date.now();
+ var dur=BUF_MS[kind]||180000,capEnd=now+dur*BUF_MAXMUL;
+ var cur=Number(p.buff[kind])||0;
+ var base=cur>now?cur:now;
+ p.buff[kind]=Math.min(capEnd,base+dur);
+ return p.buff[kind]-now;
+}
+
 /* ── 마시기 ── */
 function drink(kind){
  var a=ast(),p=pst(),now=Date.now();
@@ -64347,18 +64429,16 @@ function drink(kind){
  if(kind==='hw'){
   var hp=V.hp(),heal=Math.max(8,Math.round(hp.max*0.3));
   V.healHp(heal);V.careAdd(5,25);V.satAdd(1);
-  p.buff.hw=now+180000;
   msg='❤️ 체력 물약을 마셨어요! ❤️ 체력 <b>+'+heal+'</b>(+30%) · 😴 피로도 <b>+25</b> · 😊 행복 +5';
  }else if(kind==='luck'){
-  var c=Math.round(2000*buffMul());
-  V.addCoins(c);V.xp(40);
-  p.buff.luck=now+300000;
-  msg='🍀 행운 물약을 마셨어요! 🪙 +'+fmt(c)+' · ⭐ +40XP · <b>5분 행운 버프</b>(보상 +20%)';
+  var c=V.addCoins(2000);V.xp(40);
+  msg='🍀 행운 물약을 마셨어요! 🪙 +'+fmt(c)+' · ⭐ +40XP';
  }else{
-  V.addCoins(6000);V.satAdd(4);V.careAdd(6,10);
-  p.buff.gold=now+180000;
-  msg='🥇 황금 물약을 마셨어요! 🪙 +6,000 · 😊 행복 +6 · <b>3분 황금 버프</b>';
+  var g=V.addCoins(6000);V.satAdd(4);V.careAdd(6,10);
+  msg='🥇 황금 물약을 마셨어요! 🪙 +'+fmt(g)+' · 😊 행복 +6';
  }
+ var left=setBuff(p,kind,now);
+ msg+=' · <b>'+Math.ceil(left/60000)+'분 버프</b>('+(kind==='luck'?'코인·XP +20%':(kind==='gold'?'코인 +30%':'피로·체력 회복 +50%'))+')';
  psave(p);
  toast(msg.replace(/<[^>]+>/g,''),3400);
  refreshCabin(msg);refreshFridge();
@@ -64425,13 +64505,25 @@ function fridgeChipPatch(){
  try{
   var b=Q('v66ApplBody');if(!b)return;
   var chip=b.querySelector('.v65-chip.gold');if(!chip)return;
-  if(String(chip.textContent).indexOf('🧪')>=0)return;
-  var a=ast();chip.textContent=chip.textContent+' · 🧪물약 '+potTotal(a)+'개';
+  var n=potTotal(ast());
+  var want=String(chip.textContent).replace(/\s*·\s*🧪\s*물약\s*[\d,]+\s*개/,'').trim()+' · 🧪물약 '+fmt(n)+'개';
+  if(String(chip.textContent)!==want)chip.textContent=want;
  }catch(e){}
 }
 function tick(){
+ if(D.hidden)return;
  try{ensureFridge();}catch(e){}
  try{fridgeChipPatch();}catch(e){}
+ try{/* 버프 남은 시간 표시 갱신(효과 종료 시각과 같은 값) */
+  var line=Q('v68BuffLine');
+  if(line){var p0=pst(),n0=Date.now(),a0=ast();
+   var bs=KEYS.filter(function(k){return p0.buff[k]>n0;}).map(function(k){
+    return '<span class="gold">'+POT[k].ic+' '+POT[k].nm+' '+Math.ceil((p0.buff[k]-n0)/60000)+'분</span>';
+   }).join('');
+   var want='<span>🪄 국자 휘젓기 '+fmt(p0.made)+'번</span><span>🧊 냉장고 물약 '+fmt(potTotal(a0))+'개</span>'+(bs||'<span>✨ 버프 없음</span>');
+   if(line.innerHTML!==want)line.innerHTML=want;
+  }
+ }catch(e){}
  try{var s=Q('v68Cabin');if(s&&!s.hidden){/* 쿨타임 표시 갱신 */
    var b=s.querySelector('[data-v68stir]');
    var p=pst(),cool=Math.max(0,COOL-(Date.now()-p.last));
@@ -64548,10 +64640,14 @@ function st(){
  s.lastDay=String(s.lastDay||'');
  if(!s.seatDay||typeof s.seatDay!=='object')s.seatDay={};
  if(!s.sold||typeof s.sold!=='object')s.sold={vip:0,r:0,s:0};
+ if(!s.encore||typeof s.encore!=='object')s.encore={day:'',n:0};
+ s.encore.day=String(s.encore.day||'');
+ s.encore.n=Math.max(0,Math.floor(Number(s.encore.n)||0));
  return s;
 }
 function save(s){V.setJ(TK,s);}
 
+var ENC_MAX=3;   /* 앙코르는 하루 3번까지 — 그 뒤로는 보상 없이 박수만 */
 var SEATS=[
  {id:'vip',ic:'👑',nm:'VIP 로열 박스',seats:8,price:1800},
  {id:'r',ic:'🎟️',nm:'R 로열석',seats:40,price:700},
@@ -64617,13 +64713,14 @@ function bodyHtml(){
    '<div class="foot"><span class="chip">🎭 공연 <b>'+fmt(s.shows)+'회</b></span>'+
     '<span class="chip">🎟️ 누적 티켓 <b>'+fmt(total)+'장</b></span>'+
     '<span class="chip">🪙 티켓 수입 <b>'+fmt(s.coins)+'</b></span>'+
-    (openToday?'<span class="chip">✅ 오늘 공연 완료</span>':'<span class="chip">🎬 오늘 공연 준비됨</span>')+'</div>'+
+    (openToday?'<span class="chip">✅ 오늘 공연 완료</span>':'<span class="chip">🎬 오늘 공연 준비됨</span>')+
+    (openToday?'<span class="chip">👏 오늘 앙코르 <b>'+(s.encore.day===today?s.encore.n:0)+'/'+ENC_MAX+'</b></span>':'')+'</div>'+
   '</div>'+
   '<div class="v68-gbar">'+
    '<button type="button" class="pri" data-v68show="1">'+(openToday?'🎭 앙코르 커튼콜':'🎭 커튼콜 · 오늘의 공연 열기')+'</button>'+
    '<button type="button" data-v68show="close">⏹️ 막 내리기</button>'+
   '</div>'+
-  '<div class="v68-note">🎭 왕립 뮤지컬 극장에서는 <b>왕국 뮤지컬 넘버</b>를 듣고, <b>티켓을 팔아 수입</b>을 올리고 <b>주민 행복도</b>를 높여요. 좌석 등급마다 하루 1번 판매할 수 있어요.</div>'+
+  '<div class="v68-note">🎭 왕립 뮤지컬 극장에서는 <b>왕국 뮤지컬 넘버</b>를 듣고, <b>티켓을 팔아 수입</b>을 올리고 <b>주민 행복도</b>를 높여요. 좌석 등급마다 하루 1번 판매할 수 있어요.<br>👏 <b>오늘의 공연(하루 1회)</b>은 😊 행복도 +6 · ⭐ +60XP, <b>앙코르</b>는 하루 '+ENC_MAX+'번까지 😊 행복도 +1씩이에요. 좌석 판매 상태는 날짜가 바뀌면 자동으로 다시 열려요.</div>'+
   '<div class="v68-seat">'+SEATS.map(function(x){
    var done=!!soldDay[x.id];
    return '<button type="button" data-v68seat="'+x.id+'"'+(done?' disabled':'')+'>'+
@@ -64648,8 +64745,9 @@ function sectionEnsure(){
 function render(force){
  var sec=sectionEnsure();if(!sec||sec.hidden)return;
  var host=Q('v68TheaterBody');if(!host)return;
- var s=st();
- var sig=JSON.stringify(s)+'|'+audioId;
+ var s=st(),today=V.todayKey();
+ /* 오늘 날짜와 오늘의 좌석 판매 상태까지 비교값에 넣어 날짜가 바뀌면 즉시 다시 그려요 */
+ var sig=JSON.stringify(s)+'|'+audioId+'|'+today+'|'+JSON.stringify(s.seatDay[today]||{});
  if(host.__v68sig===sig&&!force)return;
  host.__v68sig=sig;
  host.innerHTML=bodyHtml();
@@ -64662,15 +64760,33 @@ function openCurtain(){
  var s=st(),today=V.todayKey();
  var stage=Q('v68Stage');
  if(stage)stage.classList.add('open');
- var first=s.lastDay!==today;
- s.lastDay=today;s.shows=(Number(s.shows)||0)+1;
- save(s);
- V.satAdd(first?6:3);V.careAdd(3,0);
- if(first)V.xp(60);
+ if(s.encore.day!==today)s.encore={day:today,n:0};
+ var first=(s.lastDay!==today);
  var line=PH.THEATER[Math.floor(Math.random()*PH.THEATER.length)];
- toast('🎭 커튼콜! '+fill(line).replace(/\{\{호칭\}\}/g,honor()),3600);
  var msg=Q('v68TicketMsg');
- if(msg)msg.innerHTML='🎉 <b>커튼콜!</b> 객석이 박수로 가득해요. 😊 주민 행복도 +'+(first?6:3)+(first?' · ⭐ +60XP':'')+'<br>'+esc(fill(line));
+ var extra='';
+ if(first){
+  /* 오늘의 첫 공연 — 하루 1회 보상 */
+  s.lastDay=today;s.shows=(Number(s.shows)||0)+1;
+  s.encore={day:today,n:0};
+  save(s);
+  V.satAdd(6);V.careAdd(3,0);V.xp(60);
+  extra=' · ⭐ +60XP';
+  toast('🎭 커튼콜! '+fill(line).replace(/\{\{호칭\}\}/g,honor()),3600);
+  if(msg)msg.innerHTML='🎉 <b>커튼콜!</b> 객석이 박수로 가득해요. 😊 주민 행복도 +6'+extra+'<br>'+esc(fill(line));
+ }else if(s.encore.n<ENC_MAX){
+  /* 앙코르 — 하루 3번까지, 보상은 조금씩 */
+  s.encore.n++;s.shows=(Number(s.shows)||0)+1;
+  save(s);
+  V.satAdd(1);V.careAdd(1,0);
+  toast('👏 앙코르 '+s.encore.n+'/'+ENC_MAX+'회 — 😊 행복도 +1',2800);
+  if(msg)msg.innerHTML='👏 <b>앙코르 '+s.encore.n+'/'+ENC_MAX+'회!</b> 다시 한 번 박수! 😊 주민 행복도 +1<br>'+esc(fill(line));
+ }else{
+  /* 오늘 앙코르를 다 채웠어요 — 보상은 더 없음 */
+  save(s);
+  toast('👏 오늘 앙코르는 '+ENC_MAX+'번까지예요 — 박수만 보내고 내일 다시 만나요!',3200);
+  if(msg)msg.innerHTML='👏 <b>앙코르 '+ENC_MAX+'/'+ENC_MAX+'회</b> — 오늘은 여기까지! 내일 다시 공연을 열어요.<br>'+esc(fill(line));
+ }
  render(true);
 }
 function closeCurtain(){
@@ -64684,14 +64800,16 @@ function sellSeat(id){
  if(!s.seatDay[today])s.seatDay[today]={};
  if(s.seatDay[today][id]){toast('🎟️ 오늘은 이 좌석을 이미 다 팔았어요',2400);return;}
  var gain=sellPrice(seat);
- V.addCoins(gain);V.xp(20);
+ var got=V.addCoins(gain);
+ if(typeof got!=='number'||!isFinite(got)||got<=0)got=gain;
+ V.xp(20);
  s.seatDay[today][id]=1;
- s.coins=(Number(s.coins)||0)+gain;
+ s.coins=(Number(s.coins)||0)+got;
  s.sold[id]=(Number(s.sold[id])||0)+seat.seats;
  save(s);
- toast('🎟️ '+seat.nm+' '+seat.seats+'석 판매! 🪙 +'+fmt(gain),3200);
+ toast('🎟️ '+seat.nm+' '+seat.seats+'석 판매! 🪙 +'+fmt(got),3200);
  var msg=Q('v68TicketMsg');
- if(msg)msg.innerHTML='🎟️ <b>'+esc(seat.nm)+' '+seat.seats+'석</b> 판매 완료! 🪙 +'+fmt(gain)+' · ⭐ +20XP';
+ if(msg)msg.innerHTML='🎟️ <b>'+esc(seat.nm)+' '+seat.seats+'석</b> 판매 완료! 🪙 +'+fmt(got)+' · ⭐ +20XP';
  render(true);
 }
 
@@ -64735,7 +64853,7 @@ function tick(){
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{sectionEnsure();}catch(e){}setTimeout(render,600);},700);});
 else{try{sectionEnsure();}catch(e){}setTimeout(render,900);}
-setInterval(tick,2200);
+setInterval(function(){if(D.hidden)return;tick();},2200);
 
 /* ── 문화 메뉴 곳곳에 입구 카드 ── */
 function cards(){
@@ -64756,7 +64874,7 @@ D.addEventListener('click',function(e){
  var t=e.target;if(!t||!t.closest)return;
  if(t.closest('[data-v68gotab]')){V.goTab('v68theater','legend');}
 },false);
-setInterval(function(){try{cards();}catch(e){}},3000);
+setInterval(function(){if(D.hidden)return;try{cards();}catch(e){}},3000);
 
 V.theater={open:function(){V.goTab('v68theater','legend');},render:render,state:st,play:playAudio,stop:stopAudio};
 })();
@@ -64778,7 +64896,7 @@ var GK='gdf_v68_games';
    ① 💎 보석 퍼즐 (3매치)
    ══════════════════════════════════════════════════════════════════════ */
 var N=7, GEMS=['💎','💚','🍓','🌼','🔷'];
-var PB={cells:[],sel:-1,score:0,moves:15,active:false,auto:false,paid:true,combo:0,run:false,over:true,busy:false,timer:null,msg:''};
+var PB={cells:[],sel:-1,score:0,moves:15,active:false,auto:false,paid:true,combo:0,run:false,over:true,busy:false,timer:null,msg:'',shuf:0};
 function pst(){var g=V.getJ(GK,{});if(!g||typeof g!=='object')g={};if(!g.puzzle||typeof g.puzzle!=='object')g.puzzle={plays:0,best:0,coin:0};if(!g.kart||typeof g.kart!=='object')g.kart={plays:0,best:0,wins:0,coin:0};return g;}
 function psave(g){V.setJ(GK,g);}
 
@@ -64823,12 +64941,14 @@ function pMatchSet(b){
  return mark;
 }
 function pCollapse(){
- var b=PB.cells,gained=0,guard=0;
+ var b=PB.cells,total=0,guard=0;
  while(guard++<30){
   var m=pMatchSet(b),keys=Object.keys(m);
   if(!keys.length)break;
   PB.combo=Math.min(6,guard);
-  keys.forEach(function(kk){b[Number(kk)]=null;gained+=10;});
+  /* 이번 연쇄에서 새로 사라진 보석만큼만 점수를 계산해 콤보 배율을 적용해요 */
+  var step=0;
+  keys.forEach(function(kk){b[Number(kk)]=null;step+=10;});
   /* 아래로 떨어뜨리기 */
   for(var c=0;c<N;c++){
    var write=N-1;
@@ -64838,9 +64958,10 @@ function pCollapse(){
    }
    for(var r2=write;r2>=0;r2--)b[idx(r2,c)]=Math.floor(Math.random()*GEMS.length);
   }
-  PB.score+=gained*(1+(PB.combo-1)*0.5);
+  PB.score+=step*(1+(PB.combo-1)*0.5);
+  total+=step;
  }
- return gained;
+ return total;
 }
 function pDraw(){
  var host=Q('v68Puzzle');if(!host)return;
@@ -64872,7 +64993,7 @@ function pHud(){
 }
 function pStart(){
  PB.cells=[];pNewBoard();pCollapse();
- PB.sel=-1;PB.score=0;PB.moves=15;PB.combo=0;PB.active=true;PB.over=false;PB.paid=false;PB.busy=false;PB.msg='💎 시작! 인접한 두 보석을 눌러 3개 이상 맞추면 사라져요.';
+ PB.sel=-1;PB.score=0;PB.moves=15;PB.combo=0;PB.active=true;PB.over=false;PB.paid=false;PB.busy=false;PB.shuf=0;PB.msg='💎 시작! 인접한 두 보석을 눌러 3개 이상 맞추면 사라져요.';
  pDraw();
  var g=pst();g.puzzle.plays=(Number(g.puzzle.plays)||0)+1;psave(g);
 }
@@ -64886,14 +65007,20 @@ function pEnd(){
  if(PB.over)return;
  PB.over=true;PB.active=false;PB.auto=false;
  if(PB.timer){clearInterval(PB.timer);PB.timer=null;}
+ if(PB.moves<0)PB.moves=0;
  var sc=Math.round(PB.score);
- var coins=Math.round((200+sc*2.2)*(V.buffMul?V.buffMul():1));
+ var base=200+sc*2.2;
  var xp=Math.min(400,Math.round(20+sc/40));
- if(!PB.paid){PB.paid=true;V.addCoins(coins);V.xp(xp);}
- var g=pst();
- if(sc>(Number(g.puzzle.best)||0))g.puzzle.best=sc;
- g.puzzle.coin=(Number(g.puzzle.coin)||0)+coins;psave(g);
- PB.msg='🏁 퍼즐 종료! 점수 '+fmt(sc)+'점 · 🪙 +'+fmt(coins)+' · ⭐ +'+xp+'XP (판당 1회 보상)';
+ var coins=0,xpg=0;
+ if(!PB.paid){
+  PB.paid=true;                       /* 한 판에 보상은 딱 1번(자동·직접 동일 규칙) */
+  coins=V.addCoins(base);if(typeof coins!=='number'||!isFinite(coins)||coins<=0)coins=Math.round(base);
+  xpg=V.xp(xp);if(typeof xpg!=='number'||!isFinite(xpg)||xpg<=0)xpg=xp;
+  var g=pst();
+  if(sc>(Number(g.puzzle.best)||0))g.puzzle.best=sc;
+  g.puzzle.coin=(Number(g.puzzle.coin)||0)+coins;psave(g);
+ }
+ PB.msg='🏁 퍼즐 종료! 점수 '+fmt(sc)+'점 · 🪙 +'+fmt(coins)+' · ⭐ +'+fmt(xpg)+'XP (판당 1회 보상)';
  toast('💎 보석 퍼즐 — '+fmt(sc)+'점 · 🪙 +'+fmt(coins),3600);
  pDraw();paintBtns();
 }
@@ -64905,6 +65032,7 @@ function pTrySwap(a,b){
  /* 인접 확인 */
  var ra=Math.floor(a/N),ca=a%N,rb=Math.floor(b/N),cb=b%N;
  if(Math.abs(ra-rb)+Math.abs(ca-cb)!==1)return;
+ if(PB.moves<=0){pEnd();return;}
  PB.busy=true;
  pSwap(a,b);
  var m=pMatchSet(PB.cells);
@@ -64914,11 +65042,12 @@ function pTrySwap(a,b){
   PB.busy=false;pDraw();
   return;
  }
- PB.moves--;
+ PB.moves=Math.max(0,PB.moves-1);
+ PB.shuf=0;
  pCollapse();
  PB.busy=false;
  pDraw();
- if(PB.score>0&&PB.moves<=0){pEnd();}
+ if(PB.moves<=0){pEnd();}
 }
 function pClickCell(i){
  if(!PB.active){toast('💎 «시작!»을 먼저 눌러 주세요',2200);return;}
@@ -64943,7 +65072,13 @@ function pAutoStep(){
    if(ok){hint={a:i,b:j};break;}
   }
  }
- if(!hint){pNewBoard();pCollapse();pDraw();return;}
+ if(!hint){
+  /* 둘 수 있는 곳이 없으면 판을 새로 섞어요(점수·수가 새지 않게) — 두 번 계속 막히면 한 수 사용 */
+  PB.shuf=(Number(PB.shuf)||0)+1;
+  pNewBoard();pDraw();
+  if(PB.shuf>=3){PB.shuf=0;PB.moves=Math.max(0,PB.moves-1);pHud();if(PB.moves<=0){pEnd();return;}}
+  return;
+ }
  pTrySwap(hint.a,hint.b);
 }
 function pToggleAuto(){
@@ -64990,11 +65125,14 @@ function kStart(){
  var g=pst();g.kart.plays=(Number(g.kart.plays)||0)+1;psave(g);
  kMsg('🏎️ 출발! ◀ ▶ 버튼이나 화면을 끌어서 카트를 몰아요. 콘은 피하고 🪙 코인은 먹고!');
  kHud();paintBtns();
- if(!KG.raf)KG.raf=setInterval(kStep,40);
+ /* 타이머는 항상 하나만 */
+ if(KG.raf){clearInterval(KG.raf);KG.raf=null;}
+ KG.raf=setInterval(kStep,40);
 }
 function kStop(msg){
  KG.run=false;KG.active=false;KG.auto=false;
  if(KG.raf){clearInterval(KG.raf);KG.raf=null;}
+ if(KG.objs)KG.objs.length=0;
  if(msg)kMsg(msg);
  paintBtns();
 }
@@ -65002,14 +65140,19 @@ function kEnd(win){
  if(KG.over)return;
  KG.over=true;KG.run=false;KG.active=false;KG.auto=false;
  if(KG.raf){clearInterval(KG.raf);KG.raf=null;}
- var coins=Math.round((300+KG.coins*40+Math.round(KG.dist)*8)*(V.buffMul?V.buffMul():1));
+ var base=300+KG.coins*40+Math.round(KG.dist)*8;
  var xp=win?70:26;
- if(!KG.paid){KG.paid=true;V.addCoins(coins);V.xp(xp);}
- var g=pst();
- if(win)g.kart.wins=(Number(g.kart.wins)||0)+1;
- var best=Math.round(Math.min(100,KG.dist));if(best>(Number(g.kart.best)||0))g.kart.best=best;
- g.kart.coin=(Number(g.kart.coin)||0)+coins;psave(g);
- var t=(win?'🏆 결승선 통과! ':'💥 레이스 종료! ')+'주행 '+Math.round(Math.min(100,KG.dist))+'% · 코인 '+KG.coins+'개 · 🪙 +'+fmt(coins)+' · ⭐ +'+xp+'XP (판당 1회 보상)';
+ var coins=0,xpg=0;
+ if(!KG.paid){
+  KG.paid=true;                       /* 한 판에 보상은 딱 1번 */
+  coins=V.addCoins(base);if(typeof coins!=='number'||!isFinite(coins)||coins<=0)coins=Math.round(base);
+  xpg=V.xp(xp);if(typeof xpg!=='number'||!isFinite(xpg)||xpg<=0)xpg=xp;
+  var g=pst();
+  if(win)g.kart.wins=(Number(g.kart.wins)||0)+1;
+  var best=Math.round(Math.min(100,KG.dist));if(best>(Number(g.kart.best)||0))g.kart.best=best;
+  g.kart.coin=(Number(g.kart.coin)||0)+coins;psave(g);
+ }
+ var t=(win?'🏆 결승선 통과! ':'💥 레이스 종료! ')+'주행 '+Math.round(Math.min(100,KG.dist))+'% · 코인 '+KG.coins+'개 · 🪙 +'+fmt(coins)+' · ⭐ +'+fmt(xpg)+'XP (판당 1회 보상)';
  kMsg(t);toast('🏎️ 카트레이싱 — '+t,3600);
  kDraw();kHud();paintBtns();
 }
@@ -65019,8 +65162,11 @@ function kSpawn(){
  KG.objs.push({x:lane,y:-22,type:type});
 }
 function kStep(){
- if(!KG.run)return;
- var cv=kCv();if(!cv){KG.run=false;return;}
+ if(!KG.run){if(KG.raf){clearInterval(KG.raf);KG.raf=null;}return;}
+ var cv=kCv();
+ if(!cv){/* 캔버스를 찾지 못하면 타이머까지 함께 정리 */kStop('⏸ 화면을 찾지 못해 멈췄어요 — «🏎️ 출발!»로 다시!');return;}
+ var sec=Q('v68kart');
+ if(sec&&sec.hidden){kStop('⏸ 화면을 나갔어요 — «🏎️ 출발!»로 다시!');return;}
  var now=Date.now(),dt=Math.min(0.1,(now-KG.last)/1000);KG.last=now;if(dt<=0)dt=0.04;
  KG.t+=dt;
  /* 난이도: 쉬움 — 최고 속도 낮게, 콘 간격 넉넉하게 */
@@ -65251,6 +65397,11 @@ function tick(){
  try{renderGem();}catch(e){}
  try{renderKart();}catch(e){}
  try{arcadeCard();}catch(e){}
+ if(D.hidden){/* 화면이 가려지면 미니게임 루프를 쉬어요 */
+  try{if(PB.timer){clearInterval(PB.timer);PB.timer=null;}if(PB.active)pStop('⏸ 화면을 나갔어요 — «💎 시작!»으로 다시!');}catch(e){}
+  try{if(KG.run)kStop('⏸ 화면을 나갔어요 — «🏎️ 출발!»로 다시!');}catch(e){}
+  return;
+ }
  /* 화면 이탈 시 루프 정지 */
  try{
   var gs=Q('v68gem');
@@ -65266,7 +65417,17 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){set
 else{try{secGem();secKart();}catch(e){}setTimeout(function(){renderGem();renderKart();},1000);}
 setInterval(tick,1300);
 
-V.games={puzzle:{start:pStart,stop:pStop,auto:pToggleAuto,state:PB},kart:{start:kStart,stop:kStop,state:KG,auto:function(){KG.auto=!KG.auto;if(KG.auto&&!KG.run)kStart();}}};
+V.games={puzzle:{start:pStart,stop:pStop,auto:pToggleAuto,state:PB,collapse:pCollapse,trySwap:pTrySwap,end:pEnd,draw:pDraw,hud:pHud},kart:{start:kStart,stop:kStop,state:KG,auto:function(){KG.auto=!KG.auto;if(KG.auto&&!KG.run)kStart();}}};
+
+/* 탭을 닫거나 다른 앱으로 갈 때도 타이머를 반드시 정리 */
+function stopAll(){
+ try{if(PB.timer){clearInterval(PB.timer);PB.timer=null;}}catch(e){}
+ try{if(KG.raf){clearInterval(KG.raf);KG.raf=null;}}catch(e){}
+ KG.run=false;KG.active=false;KG.auto=false;
+}
+try{D.addEventListener('visibilitychange',function(){if(D.hidden)stopAll();});}catch(e){}
+try{W.addEventListener('pagehide',stopAll);}catch(e){}
+V.games.stopAll=stopAll;
 })();
 
 </script>

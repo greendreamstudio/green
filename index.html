@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#e9f2e5">
 <meta name="supported-color-schemes" content="light">
-<title>초록꿈 왕국 v63</title>
+<title>초록꿈 왕국 v64</title>
 <style>
 :root{color-scheme:light;--green:#397b45;--light:#eef8e9;--gold:#f2c14e;--ink:#26352a}
 *{box-sizing:border-box} body{margin:0;background:#e9f2e5;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -2636,6 +2636,147 @@ body.v51-map .gdf-menu{display:none!important}
 
 </style>
 </head>
+<style id="v64css">
+/* ══════════════════════════════════════════════════════════════
+   v64 · 통일 팝업 크롬(← 뒤로 · ✕) · 4종 지도 풀사이즈 · 12지지 사주
+        · 그린스 신작 2종 · 창고 상세 팝업 · 통합 메뉴 탭
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 🧭 모든 팝업/모달 공통 상단 오른쪽 [← 뒤로] [✕] ── */
+#v64Xbar{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:6px;z-index:2147483000;
+ display:none;gap:5px;align-items:center}
+#v64Xbar.on{display:flex}
+#v64Xbar button{min-height:38px;min-width:38px;padding:0 11px;border-radius:12px;border:1.6px solid #d7e6cd;
+ background:#fffdf4;color:#2f5c39;font-size:13px;font-weight:900;font-family:inherit;
+ box-shadow:0 3px 10px #14251a33;letter-spacing:-.3px;cursor:pointer}
+#v64Xbar button:active{transform:translateY(1px)}
+#v64Xbar #v64Xclose{background:#397b45;border-color:#2d6436;color:#fff;font-size:15px;padding:0 12px}
+#v64Xbar #v64Xback[disabled]{opacity:.35}
+
+/* ── 🗺️ 4종 지도 공통 풀사이즈 프레임 ── */
+#v64MapFull{position:fixed;inset:0;z-index:9600;background:#f3f8ec;display:none;flex-direction:column}
+#v64MapFull.on{display:flex}
+#v64MapHead{flex:0 0 auto;display:flex;flex-direction:column;gap:5px;padding:calc(6px + env(safe-area-inset-top,0px)) 8px 6px;background:#fffdf4;border-bottom:2px solid #dbe8d3}
+#v64MapHead .top{display:flex;align-items:center;gap:6px}
+#v64MapHead .ttl{flex:1 1 auto;font-size:14px;font-weight:900;color:#2b4a2f;letter-spacing:-.4px}
+#v64MapHead .kb{margin-left:auto;display:flex;gap:5px}
+#v64MapHead .kb button{min-height:34px;padding:0 10px;border-radius:11px;border:1.6px solid #d7e6cd;background:#fff;color:#2f5c39;font-size:12px;font-weight:900;font-family:inherit}
+#v64MapTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#eff6e8;border:2px solid #dbe8d3;border-radius:14px;padding:3px}
+#v64MapTabs button{min-height:38px;border:0;border-radius:11px;background:transparent;color:#3d5a41;font-size:11.5px;font-weight:900;font-family:inherit;letter-spacing:-.5px;white-space:nowrap;padding:0 2px}
+#v64MapTabs button.on{background:linear-gradient(135deg,#2f7a43,#5fae62);color:#fff;box-shadow:0 2px 0 #1d4d2a55}
+#v64MapStage{flex:1 1 auto;position:relative;min-height:0;overflow:hidden;background:linear-gradient(180deg,#fffdf4,#eef7e6);display:flex;flex-direction:column}
+#v64MapStage>#v51HomeMap{position:relative;flex:1 1 auto;min-height:0;height:auto!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;display:block!important;overflow:hidden}
+#v64MapStage>#v58Atlas,#v64MapStage>.v63nb-map-box{flex:1 1 auto;min-height:0;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:auto;display:block!important}
+#v64MapStage #v51HomeMap .wm-top,#v64MapStage #v51HomeMap .wm-desc,#v64MapStage #v51HomeMap .wm-hint,#v64MapStage #v51HomeMap .wm-steps{display:none!important}
+#v64MapStage #v51HomeMap .wm-stage{position:absolute;inset:0;padding:0!important;margin:0!important;background:transparent!important;box-shadow:none!important;border:0!important;overflow:hidden}
+#v64MapStage #v51HomeMap .wm-stage svg{position:absolute;inset:0;height:100%!important;min-height:0!important;max-height:none!important;width:100%!important;display:block}
+#v64MapStage #v58Atlas{overflow:auto}
+#v64MapStage #v58Atlas svg{width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;display:block;margin:0 auto}
+#v64MapStage .v63nb-map{width:100%!important;margin:0!important;max-width:none!important;border:0!important;border-radius:0!important}
+#v64MapStage .v63nb-map svg{width:100%!important;height:100%!important;display:block}
+#v64MapStage .v64map-pad{padding:0;height:100%;display:flex;flex-direction:column}
+#v64MapFoot{flex:0 0 auto;display:flex;gap:5px;align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:#fffdf4;border-top:1px solid #e2ebd8}
+#v64MapFoot .hint{flex:1 1 auto;font-size:10.5px;font-weight:800;color:#6b7f6c;line-height:1.35}
+#v64MapFoot button{min-height:34px;padding:0 11px;border-radius:11px;border:1.6px solid #d7e6cd;background:#fff;color:#2f5c39;font-size:11.5px;font-weight:900;font-family:inherit}
+
+/* ── 🔮 사주 12지지 · 야자시 ── */
+#foHour,#foHour2{min-height:38px}
+.v64jb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 2px}
+.v64jb button{min-height:40px;border:1.6px solid #dbe8d3;border-radius:11px;background:#fff;color:#33593c;
+ font-size:11px;font-weight:900;font-family:inherit;line-height:1.2;padding:4px 2px;letter-spacing:-.5px}
+.v64jb button small{display:block;font-size:9px;font-weight:800;color:#82917f;letter-spacing:-.3px}
+.v64jb button.on{background:linear-gradient(135deg,#2f7a43,#5fae62);border-color:#245f33;color:#fff}
+.v64jb button.on small{color:#e6f5df}
+.v64jb-note{font-size:10.5px;font-weight:800;color:#7b8a7d;line-height:1.45;margin:2px 0 0}
+.v64yaja{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 2px;padding:7px 9px;border-radius:11px;
+ background:#fff7dd;border:1.4px dashed #e3cd93}
+.v64yaja b{font-size:11px;font-weight:900;color:#7d5a14}
+.v64yaja button{min-height:34px;padding:0 10px;border-radius:9px;border:1.5px solid #e3cd93;background:#fffdf4;
+ color:#7d5a14;font-size:11px;font-weight:900;font-family:inherit}
+.v64yaja button.on{background:#b98c48;border-color:#8a6a30;color:#fff}
+
+/* ── 🕹️ 그린스 신작 2종 ── */
+#v64watch,#v64maple{padding-bottom:8px}
+.v64g-wrap{position:relative;margin:6px 0 0;border-radius:16px;overflow:hidden;border:2px solid #cfe0ef;
+ background:linear-gradient(180deg,#e9f5ff,#dff0e4);touch-action:none}
+.v64g-wrap canvas{display:block;width:100%;height:auto;touch-action:none}
+.v64g-hud{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 0;font-size:11px;font-weight:900;color:#2f5c39}
+.v64g-hud .chip{background:#fffdf4;border:1.4px solid #dbe8d3;border-radius:999px;padding:4px 9px}
+.v64g-hud .chip.hot{background:#fff1e2;border-color:#eab887;color:#7a3b12}
+.v64g-pad{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin:7px 0 0}
+.v64g-pad button{min-height:52px;border-radius:14px;border:2px solid #d7e6cd;background:#fffdf4;color:#2f5c39;
+ font-size:16px;font-weight:900;font-family:inherit;touch-action:none;user-select:none;-webkit-user-select:none}
+.v64g-pad button:active{background:#dff0cf;transform:translateY(1px)}
+.v64g-pad button.wide{grid-column:span 2}
+.v64g-pad button.atk{background:#ffecef;border-color:#f9ccd3;color:#b02a3d}
+.v64g-btns{display:flex;gap:6px;margin:7px 0 0}
+.v64g-btns button{flex:1 1 0;min-height:44px;border-radius:12px;border:1.8px solid #d7e6cd;background:#fff;color:#33593c;font-size:13px;font-weight:900;font-family:inherit}
+.v64g-btns button.pri{background:linear-gradient(135deg,#2f7a43,#5fae62);border-color:#245f33;color:#fff}
+.v64g-msg{margin:6px 0 0;font-size:11.5px;font-weight:800;color:#4a5b4f;line-height:1.5;min-height:18px}
+.v64vb{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#eef6e6;border:1px solid #cfe0c2;
+ color:#4a6b4e;font-size:9.5px;font-weight:900;vertical-align:2px;letter-spacing:0}
+#subTabs button .v64vb{background:#e8f2ff;border-color:#c9dcf2;color:#3c5f86}
+
+/* ── 🎒 창고 아이템 상세 팝업 ── */
+#v62WhBody .v61wh-cell{cursor:pointer}
+#v62WhBody .v61wh-cell:active{background:#e8f2dd}
+#v64ItemSheet{position:fixed;inset:0;z-index:9700;display:flex;align-items:flex-end;justify-content:center;background:#0c1e1255}
+#v64ItemSheet[hidden]{display:none!important}
+#v64ItemSheet .card{width:100%;max-width:430px;max-height:88dvh;overflow:auto;background:#fffdf5;border:2px solid #e6d9b4;
+ border-radius:20px 20px 0 0;padding:12px 13px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px #14251a33}
+#v64ItemSheet h3{margin:0 0 4px;font-size:15px;color:#2b4a2f;letter-spacing:-.4px}
+.v64it-hero{display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:14px;background:#f2f9ea;border:1.5px solid #d5e8c9;margin:0 0 8px}
+.v64it-hero .em{font-size:30px;line-height:1}
+.v64it-hero .nm{font-size:14px;font-weight:900;color:#1f4d2b}
+.v64it-hero .qty{font-size:19px;font-weight:900;color:#2f7a43;letter-spacing:-.5px}
+.v64it-kv{display:grid;grid-template-columns:1fr;gap:5px;margin:0 0 8px}
+.v64it-kv .row{display:flex;gap:7px;align-items:flex-start;background:#fff;border:1.3px solid #ece2c8;border-radius:11px;padding:7px 9px}
+.v64it-kv .row .k{flex:0 0 62px;font-size:10.5px;font-weight:900;color:#8a7a4f;line-height:1.5}
+.v64it-kv .row .v{flex:1 1 auto;font-size:11.5px;font-weight:800;color:#3f5344;line-height:1.55}
+.v64it-kv .row .v b{color:#1f4d2b}
+.v64it-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 6px}
+.v64it-btns button{min-height:44px;border-radius:12px;border:1.8px solid #d7e6cd;background:#fff;color:#33593c;font-size:12.5px;font-weight:900;font-family:inherit}
+.v64it-btns button.pri{background:linear-gradient(135deg,#2f7a43,#5fae62);border-color:#245f33;color:#fff}
+.v64it-btns button.gold{background:#fff7dd;border-color:#e3cd93;color:#7d5a14}
+.v64it-note{font-size:10.5px;font-weight:800;color:#82917f;line-height:1.5;margin:2px 0 0}
+
+/* ── 🗂️ 통합 메뉴 탭(수동/자동 · 운영/경영 · 세계/월드) ── */
+.v64seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eff6e8;border:2px solid #dbe8d3;border-radius:13px;padding:3px;margin:2px 0 8px}
+.v64seg button{min-height:40px;border:0;border-radius:10px;background:transparent;color:#3d5a41;font-size:12px;font-weight:900;font-family:inherit;letter-spacing:-.4px}
+.v64seg button.on{background:linear-gradient(135deg,#2f7a43,#5fae62);color:#fff;box-shadow:0 2px 0 #1d4d2a55}
+#subTabs button[data-tab="factory"],#subTabs button[data-tab="management"],#subTabs button[data-tab="worldmap"]{display:none!important}
+
+/* ── 🔒 미해금 지도 건물 ── */
+#v51HomeMap g.v64lock{opacity:.45;filter:grayscale(1)}
+
+/* ── 🧞 지니 말풍선 ── */
+#v64Genie{position:fixed;right:10px;bottom:calc(var(--v61-dock,58px) + 56px + env(safe-area-inset-bottom,0px));
+ z-index:9570;width:min(268px,calc(100vw - 24px));display:none}
+#v64Genie.on{display:block}
+#v64Genie .gd{position:relative;background:linear-gradient(160deg,#fffdf4,#f2f9ea);border:2px solid #bcd9a8;
+ border-radius:16px;padding:9px 10px 10px;box-shadow:0 10px 24px #14251a2e;animation:v64gpop .28s ease-out}
+@keyframes v64gpop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+#v64Genie .x{position:absolute;top:4px;right:5px;width:26px;height:26px;border-radius:8px;border:0;background:#eef6e6;color:#5f7b60;font-size:13px;font-weight:900;line-height:1}
+#v64Genie .hd{display:flex;align-items:center;gap:5px;font-size:12.5px;color:#2b4a2f}
+#v64Genie .hd .av{font-size:16px}
+#v64Genie .tx{font-size:12.5px;font-weight:900;color:#1f4d2b;margin:5px 0 2px;line-height:1.4;letter-spacing:-.3px}
+#v64Genie .sub{font-size:10.5px;font-weight:800;color:#6b7f6c;line-height:1.5;margin:0}
+#v64Genie .bt{display:flex;gap:5px;margin-top:7px}
+#v64Genie .bt button{flex:1 1 0;min-height:34px;border-radius:10px;border:1.5px solid #d7e6cd;background:#fff;color:#2f5c39;font-size:11px;font-weight:900;font-family:inherit;padding:0 6px}
+#v64Genie .bt button.pri{background:linear-gradient(135deg,#2f7a43,#5fae62);border-color:#245f33;color:#fff}
+
+/* ── 전용 창(#gdfPanelSheet) — 자체 뒤로/닫기 숨기고 [←][✕]로 통일 ── */
+body.v64-panel #gdfSheetClose,body.v64-panel #gdfSheetBack{display:none!important}
+body.v64-panel .gdf-sheet-bar-in{padding-right:104px}
+
+/* ── 🗺️ 4종 지도 진입 바(홈) ── */
+#v61MapSwitch,body.v58-lv1 #v61MapSwitch,#v62MapSteps{display:none!important}
+#v64MapBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:2px 0 6px;background:#fff;border:2px solid #dbe8d3;border-radius:14px;padding:3px}
+#v64MapBar button{min-height:38px;border:0;border-radius:11px;background:transparent;color:#3d5a41;font-size:10.5px;font-weight:900;font-family:inherit;letter-spacing:-.6px;padding:0 1px;white-space:nowrap}
+#v64MapBar button:active{background:#dff0cf}
+body.v58-lv1 #v64MapBar{display:grid!important}
+
+</style>
 <style id="v63css">
 /* ══════════════════════════════════════════════════════════════
    v63 CSS — 지도 규격 통일 · 프로필/이웃/명함 · 교통국 · 오락실
@@ -4180,7 +4321,7 @@ button.v56-full:active{transform:none}
 <body>
 <svg id="v50elSprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="v50elSym" viewBox="0 0 32 32"><defs><linearGradient id="v50elG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2dc9f"/><stop offset=".45" stop-color="#d9b45f"/><stop offset="1" stop-color="#b9862f"/></linearGradient></defs><path fill="url(#v50elG)" fill-rule="evenodd" stroke="#8a6520" stroke-width="1.2" stroke-linejoin="round" d="M16 1a15 15 0 1 0 0 30 15 15 0 0 0 0-30ZM11.4 11.4h9.2v9.2h-9.2Z"/><circle cx="16" cy="16" r="13.35" fill="none" stroke="#fff6d4" stroke-width="1" opacity=".5"/><rect x="10.1" y="10.1" width="11.8" height="11.8" rx="1" fill="none" stroke="#a4762a" stroke-width="1" opacity=".8"/><rect x="10.1" y="10.1" width="11.8" height="11.8" rx="1" fill="none" stroke="#fffbe8" stroke-width=".5" opacity=".35" transform="translate(.5 .5)"/><path d="M5.6 19.6a11.7 11.7 0 0 1 8-13.6" fill="none" stroke="#fffdee" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><path d="M26.4 12.4a11.7 11.7 0 0 1-8 13.6" fill="none" stroke="#7a5817" stroke-width="1.4" stroke-linecap="round" opacity=".28"/><g fill="#8a6520" opacity=".62"><path d="M14.2 5.1h3.4v1.05h-2.35v1.2h-1.05z"/><path d="M14.2 25.3h1.05v1.2h2.35v1.05h-3.4z"/><path d="M5.2 14.2h1.05v2.35h1.2v1.05h-2.25z"/><path d="M25.75 14.2h1.05v3.4h-1.05z"/></g></symbol></svg>
 <div class="wrap">
-<header id="v61Head"><div class="v50-head-top"><h1>👑 초록꿈 왕국 <span class="ver-badge">v63</span></h1><button type="button" id="v50HeadProfile" aria-label="내 신분증 · 꾸미기 · 명예 뱃지 · 왕실 방명록" title="내 신분증"></button></div><div class="sub v61en">Green Dream Kingdom</div><div id="kingdomRankBadge" data-rank="0"><span class="rk-ic">🌱</span><span class="rk-name">새싹 촌락</span><span class="rk-ach">업적 0/20</span></div><div class="top-actions"><button type="button" id="v53MapBtn" aria-label="왕국 지도 바로 열기" title="왕국 지도로 이동"><span class="mb-ic">🗺️</span> 지도</button><button type="button" id="v56GuideBtn" aria-label="초록꿈 왕국 공식 공략집 열기" title="공략집 바로 열기"><span class="mb-ic">📘</span> 공략집</button><button id="soundToggle" class="v17-btn sound-btn" aria-pressed="true" title="효과음 켜기/끄기">🔊 효과음</button><button id="updateCheck">🔄 업데이트 확인</button><button id="saveNow">💾 저장하기</button><button id="backupNow" class="v17-btn">💾 백업</button><button id="restoreNow" class="v17-btn">📂 복원</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div></header>
+<header id="v61Head"><div class="v50-head-top"><h1>👑 초록꿈 왕국 <span class="ver-badge">v64</span></h1><button type="button" id="v50HeadProfile" aria-label="내 신분증 · 꾸미기 · 명예 뱃지 · 왕실 방명록" title="내 신분증"></button></div><div class="sub v61en">Green Dream Kingdom</div><div id="kingdomRankBadge" data-rank="0"><span class="rk-ic">🌱</span><span class="rk-name">새싹 촌락</span><span class="rk-ach">업적 0/20</span></div><div class="top-actions"><button type="button" id="v53MapBtn" aria-label="왕국 지도 바로 열기" title="왕국 지도로 이동"><span class="mb-ic">🗺️</span> 지도</button><button type="button" id="v56GuideBtn" aria-label="초록꿈 왕국 공식 공략집 열기" title="공략집 바로 열기"><span class="mb-ic">📘</span> 공략집</button><button id="soundToggle" class="v17-btn sound-btn" aria-pressed="true" title="효과음 켜기/끄기">🔊 효과음</button><button id="updateCheck">🔄 업데이트 확인</button><button id="saveNow">💾 저장하기</button><button id="backupNow" class="v17-btn">💾 백업</button><button id="restoreNow" class="v17-btn">📂 복원</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div></header>
 <div id="v56Breaker" class="v56-breaker" role="region" aria-label="왕국 전기 배전반 (분전함)"></div>
 <div class="stats v61hud" id="v61Hud">
  <span class="v61chip v61chip-lv">🏅 <b>Lv.<span id="level">1</span></b></span>
@@ -4220,7 +4361,7 @@ button.v56-full:active{transform:none}
  <div class="ev-main">
   <span class="ev-ic" id="evIcon">✨</span>
   <div class="ev-body"><span class="ev-tag">왕국 돌발 소식</span><span class="ev-title" id="evTitle"></span><span class="ev-desc" id="evDesc"></span></div>
-  <span class="ev-left"><b id="evLeft">0</b><small>초 남음</small></span>
+  <span class="ev-left"><b id="evLeft">—</b><small>대기 중</small></span>
  </div>
  <div class="ev-acts"><button type="button" class="ev-go" id="evGo">👉 바로 가기</button><button type="button" class="ev-claim" id="evClaim">🎁 보너스 받기</button></div>
  <div class="v55-evauto"><button type="button" class="v55-toggle on" id="v55EvAutoBtn" data-v54="v55evAuto">🤖 돌발 소식 자동 수령 ON</button></div>
@@ -4298,6 +4439,8 @@ button.v56-full:active{transform:none}
   <button hidden data-tab="catch" data-cat="arcade" data-name="🧺 보물 받기" data-lock="21" aria-pressed="false">🧺 보물 받기</button>
   <button hidden data-tab="dice" data-cat="arcade" data-name="🎲 주사위 보드" data-lock="24" aria-pressed="false">🎲 주사위 보드</button>
   <button hidden data-tab="race" data-cat="arcade" data-name="🏇 왕실 경마" data-lock="27" aria-pressed="false">🏇 왕실 경마</button>
+  <button hidden data-tab="v64watch" data-cat="arcade" data-name="🎯 초록워치 v1" aria-pressed="false">🎯 초록워치 v1</button>
+  <button hidden data-tab="v64maple" data-cat="arcade" data-name="🍄 초록메이플 v1" aria-pressed="false">🍄 초록메이플 v1</button>
   <button hidden data-tab="garage" data-cat="industry" aria-pressed="false">🏎️ 왕실 차고·정비소</button>
   <button hidden data-tab="fitness" data-cat="kingdom" aria-pressed="false">🏋️ 왕국 피트니스</button>
   <button hidden data-tab="racegame" data-cat="arcade" data-name="🏎️ GRS 그린 로드 스트리트" data-lock="30" aria-pressed="false">🏎️ GRS 그린 로드 스트리트</button>
@@ -7459,7 +7602,7 @@ button.v56-full:active{transform:none}
  <div class="v49-msg" id="v60FarmMsg">💩 생똥을 그대로 뿌리면 냄새와 🪰 똥파리가 생겨요 — 낙엽·볏단과 함께 숙성해 🌱 고급 천연 거름으로 만들어야 대풍년이에요.</div>
 </section>
 
-<footer><details class="ver-history"><summary><span class="vh-now">초록꿈 왕국 v63</span><span class="vh-toggle"><span class="vh-open">📜 버전 이력 펼치기</span><span class="vh-close">📜 버전 이력 접기</span></span></summary><div class="vh-body">초록꿈 왕국 v63 · 🏡 대륙·이웃 대확장 — ① 🪙 v62 신기능 코인 잔액(coins) 버그 일괄 수정 — 헬스장·제약회사·우체국·초록팡·«지금 왕국»이 실제 잔액을 읽고, 정산 팝업은 중복 «총 코인» 줄 제거·레벨 표기 통일·«확인» 위 여백 확보 · ② 🗺️ 지도 규격 통일 — 내 왕국·바다·대륙·왕국 이웃 모두 좌우 여백 0의 꽉 찬 지도, 🏰 왕궁 도감은 👤 프사(프로필) 안으로, 지도 탭은 🏘️ 내 왕국 | 🌌 세계·태양계 | 🏡 왕국 이웃 3개만 · ③ 🌊 바다·대륙에서는 💊🏋️📮📦 띠를 숨기고 🐟 바다 횟집(모둠회·물회·해물탕)·👙 해변 수영복 숍(수영복·래시가드·서핑) 신설 · ④ 🎒 통합 대창고 «기타»에 남은 물고기를 모두 🥩 축산·수산으로 일원화 · ⑤ 💳 초록팡·상점 화면에 🪙 코인 | 💳 카드 결제 스위치 상시 노출, 카드 정산 주기 «현실 7일 ↔ 게임 한 달(30분)» 선택, 📦 배송비 일반 20%·드론 50%(우체부·택배원 할인 유지) · ⑥ 🔮 철학관 «진짜 사주팔자» — 4주 8자 표·오행 개수와 용신·월지 계절 기운·십성 흐름·10천간 물상·오늘 일진 합충과 택일까지 · ⑦ 🚄 왕국 교통·물류국(시내버스·철도·택시 + 버스기사·기관사·승무원·운전기사) & 📊 왕국 인프라 지수(도로·전력·대중교통·통신 → 전 산업 수익 +최대 20%) · ⑧ 🏡 왕국 이웃 — 💛 내 가족 배지·이웃 지도(성 클릭 방문/물 주기/하트/방명록)·📞 초록공주 대리 안부 전화(+실제 전화 부탁 버튼)·🎀 손님용 왕국 명함(테두리·배경·자랑거리, 코인·대출 비공개) · ⑨ 🕹️ 오락실 전체화면 ◀ 이전/다음 ▶ 넘기기·🛋️ 자동 관전(귀차니즘) 모드·신작 3종(🥢 왕실 윷놀이·🎯 핀볼 행운판·🏇 왕실 달리기)·🐎 경마는 왼쪽 출발 → 오른쪽 결승선으로 달리는 정방향 말 · ⑩ 📚 왕실 도서관 신간 9권(마법학교 후속 2권·신비한 천문학 3권·힐링 동화·에세이 4권) · 백업/복원 v63<br>초록꿈 왕국 v62 · 🏤 일괄 업그레이드 — ① 🗺️ 지도 «왕국 동네 ↔ 바다·대륙» 슬림 전환 버튼 복구 + 기본 왕국 동네(왕실 성·내 밭 바로) + 지도 확대 · ② 🧹 지도 아래 가로 버튼 줄(v61mapextra) 제거 → «📋 전체 메뉴 퀵 모음»으로 통합 · ③ ⚡ 메인 차단기 레버 위·아래 반전 수정(⬆️올림=ON 빨강 위 / ⬇️내림=OFF 아래) · ④ 📘 제어판의 불량 공략집 버튼 제거·정상 #v56GuideBtn 하나만(누르면 제어판 자동 닫힘) · ⑤ 💰 통합 금고 일원화 — 제어판 옛 금고 + 제국 금고를 지구(코인·엽전·토큰)·달(달빛·월광·월희)·화성·태양… 행성·화폐별로 한눈에 · ⑥ 🎒 통합 대창고 2줄 6분류(🌾작물 · 🥩축산·수산 · ⛏️광석·자원 / 📦물품·가공 · 🧪물약·비약·퇴비 · 🧺기타) — 가로 스크롤 없음 · 우유🥛·양털🧶·고기🥩·물고기🐟 아이콘 일괄 교체 · ⑦ 🌌 «세계·태양계» 몽환 파스텔 은하수 리디자인 + 행성 클릭 연동(해금=이동, 미해금=조건·시그니처 산업 안내) · ⑧ 🔒 달은 Lv.100 + 🚀 우주센터 건설 완료 전까지 어디서도 잠금 — 제국 해금 공식도 «달은 지구 1회 + 우주센터», 직전 행성 미해금이면 «🔒 ○○ 해금 먼저» · ⑨ 📐 제국 행성 해금 공식·정수 배분표는 기본 접힘(«보기 ▼» 토글) · ⑩ 🐠 아쿠아리움 대형 수조 — 화면 가득 300px 수조 1개 + ◀▶ 넘기기, 기본 5마리→최대 30마리 떼 헤엄, 🧑‍🔬 아쿠아리스트 자동 먹이·청소, 알→치어 부화·번식(정원 초과 자동 분양), 서로 다른 종 교배 돌연변이(별빛·크리스탈·황금), 📖 물고기 도감·수집 보상 · ⑪ 💊 초록제약회사 — 감기약·비타민·연고·응급약 생산 → 약국·의료원·편의점 납품 순환 · ⑫ 🏋️‍♀️ 왕실 헬스장 — 런닝머신·사이클·벤치프레스·아령 + 트레이너 회원권 수익, 최대 체력 100→120→150→200 영구 성장 · ⑬ 📮 왕실 우체국(Lv.5) 첫 통장·우체국 체크카드 + 🚴 우체부 고용(무료 택배 단축·자동 수령) · ⑭ 📬 빨간 우체통 — 초록공주 손편지·왕국민 감사 편지·달 엽서·초록팡 택배·보너스 쿠폰·친구 선물 수령 · ⑮ 📦 초록팡 — 코인/카드 주문, 📮 일반(무료·우체통) 또는 🚀 드론 로켓배송(즉시 대창고) + 🚚 택배원 고용(캐시백·드론비 할인) · ⑯ 🏡 왕국 이웃 추가 & 우체통 선물(떡·씨앗·하트) · ⑰ 🔤 왕국 초성 퀴즈 — 출석 도장 누르면 오늘의 초성 퀴즈가 짠! 정답이면 그 아이템이 창고로, 오락실·메뉴에서 상시 플레이<br>초록꿈 왕국 v61 · 🗺️ 원스크린 대개편 — ① 🗺️ 휴대폰(360px) 원스크린 지도 중심 UI — 위에는 레벨·다음 레벨까지 남은 XP·코인·«🗺️ 지도» 1개만, 지도가 첫 화면을 가득 채움 · ② 🧹 중복 통합 — 겹치던 지도 3개+🌌 세계지도 → 단일 «🗺️ 지도»(내 왕국 ↔ 세계·태양계 ↔ 왕궁 도감), «📋 메뉴 / 메뉴로 보기» → «📋 메뉴» 하나, «🏠 왕국» → 상단 홈 하나 · ③ 🏰 왕궁 뽑기를 «지도 → 왕궁 도감»으로 옮기고 미해금 왕궁은 도감에서도 숨김 · ④ 👑 프사 팝업에 🐾 동행·왕실 만족도·💳 신용도·보유 카드·왕국 등급 통합 · ⑤ 🎛️ 왕실 제어판(구 배전반) 아래 버튼 팝업 — 위아래로 딸깍 움직이는 차단기 + 🌾 일괄 수확 + 🔧 일괄 수리 + 💾 저장·📂 복원·백업·소리·📢 게시판·해금표 · ⑥ 🚛 청소차·💳 초록신용카드 본사 지도 건물 추가 · ⑦ 📋 전체 메뉴 접기/펼치기(평소엔 핵심 4버튼만) · ⑧ 🎒 왕실 통합 대창고(가방형) — 주제 탭 5개·5열 그리드·개수 배지·보유/최대 칸·창고 확장, 같은 아이템은 99개가 넘어도 1칸 · ⑨ 🔓 해금 전수 교정 — 재료·선행 건물이 열린 뒤에만 해금, Lv.2 최대 2개부터 레벨만큼만 · ⑩ 💬 왕국 상담자 세라 — 승급·지식을 1줄 슬림 바로, 화면엔 질문 1개+답변 1개 · 상담료·👍 좋아요(친밀도+랜덤 답례)·👎 싫어요(질문·오답 분석 로그) · ⑪ 💳 초록신용카드 회사 — 신용 500/700/900 심사로 그린·골드·VIP 블랙 발급, 🪙/💳 결제 선택, 포인트·캐시백, 정산일 자동 출금 · ⑫ 🎮 GRS(그린 로드 스트리트) 개명·정방향 레이스카 SVG, 게임모드 버튼 상단, 오락실 꽉 찬 팝업 · ⑬ 🪐 행성 해금 공식(직전 100% + 지구 50% + 나머지 10% 정수 배분) · 행성 시그니처 산업·🌍 미래사업 4종·💆 K-뷰티·웨딩 3종·⚡ 바이오가스·📚 천문학 시리즈 · ⑭ 📢 왕실 업데이트 게시판 통합·구버전 딱지 정리 · ⑮ 👑 오프라인 정산 팝업 보강 — 총 코인·남은 XP·왕국 한 줄 소식·💡 꿀팁·✅ 지금 해야 할 일·📅 일주일 출석 도장판<br>초록꿈 왕국 v60 · 🌠 제국의 대장정 — ① 🐢 피보나치 × 10레벨 계단 경험치(Lv.1~10 100·200·300·500·800·1,300·2,100·3,400·5,600·9,000 → Lv.11+ 구간마다 +1,000→+2,000→+3,000→+5,000→+8,000→+13,000→+21,000→+34,000→+55,000→+89,000→+144,000…) · 기존 레벨 하한선 유지 · ② 🌠 행성별 무제한 레벨 & 경험치 분리(지구 XP→지구, 달 활동 XP→달) · 제국 총합 레벨 해금(100 달 / 200 화성 / 300 수성 / 400 목성 / 500 금성 / 600 토성 / 700 천왕성 / 800 해왕성 / 900 명왕성 / 1000 천년 은하) · 🚀 Lv.90 우주센터 선행 · ③ ⭐ 전역 경험치 10% 상한(레벨 건너뛰기 원천 차단) · 💎 경험치 물약 창고(💚1%·💙3%·💜5%·💛10%·🌙달 은빛 유리병 SVG · 같은 종류 스택 · 코인으로 창고 등업) · ④ 🌍→🌕 3단 화폐 «달빛·월광·월희»(만월→월희) · ☀️ Lv.50 태양광·에너지 시대 · 🚀 Lv.90 우주센터 · 태양계 «일·월·화·수·목·금·토» 정렬 · ⑤ 💳 신용도·마이너스 통장(출석·제때 상환 → 저금리·고한도 · 입금 시 자동 상환) · 📈 주식시장(초록전자·왕실우주항공·달빛토끼제과·GBS·한산모시 · 배당) · ⑥ 🏢 부동산 경매·꼬마빌딩 리모델링 · 🏺 골동품·명화 블라인드 경매 · 🎟️ 로또·즉석 긁기 복권 · 🎰 VIP 카지노(블랙잭·룰렛·하이로우) · 하루 1~10회 등급제 · ⑦ ✈️ 달나라 여행사 · 💱 우주 환전소(수수료 2%) · 🫧 달빛 투명 돔 아파트·프라이빗 펜션(저중력 둥둥 SVG) · ⑧ 💩 천연 응가·🍂 낙엽·🌾 겨울 볏단 → ♻️ 왕실 퇴비장 숙성 → 🌱 고급 천연 거름(생똥은 🪰 똥파리 페널티) · 🌾 왕실 방앗간 선행(떡집 가루) · ⑨ 🧪 왕실 실험실(가마솥 + 🔮 마법 다트 · 💥꽝·💩앗 똥!·🌿전설 약재·💎보석·🌱비밀 씨앗·📜레시피 · 👨‍🔬화학자·⚗️연금술사 정원제 · 대발견 도감) · ⑩ 🎃 흥부 박씨 4등급(일반·은·황금·달빛 전설) · 🎯 다트 칸 그림/아이콘 & 🎡 레벨업 대왕 룰렛 보상 스케일업(+🌙달빛 칸) · 📋 홈 «제국 한눈에 요약줄» · 🎀 시녀 FAQ 16문항 · 백업/복원 v60<br>초록꿈 왕국 v59 · 🌕 달 식민지(제2왕국) — ① 🌍 지구는 영원한 본국(수도) · 달은 지구의 식민지(모든 위성·행성이 식민지) · Lv.100+ 본국 동반 업그레이드(🛫 우주공항 확장 · 🏙️ 헬륨-3 청정 스마트 시티 · 🏛️ 초현대식 왕실 건물) · ② 🌙 3단 화폐(🌙 달빛 1,000코인 → ✨ 월광 1만 → 🌕 월희 10만) + 환전소 · 수동 플레이는 무료, 자동만 🌙 비용 · ③ 🚀 지구 로켓 발사대 ↔ 🛸 달 우주정거장 보급(쌀·팥·쑥·밤·참깨) · 🤖 달 로봇 공장(채굴 로봇·탐사 로버) · 💎 달 광산(헬륨-3·티타늄철석·남극 얼음·문스톤) · ④ 🍡 달빛 토끼 떡집 — 절구통 20종(송편·인절미·꿀떡·무지개떡·백설기·가래떡·찹쌀떡·시루떡·약식·경단·두텁떡·오메기떡·쑥개떡·호박떡·감떡·대추단자·초록마녀 떡·달빛 우주떡·토끼 절구떡·만월 보름떡) + 떡 장인·토끼 판매원 · ⑤ 🧳 관광 풀코스 4종(🛬 터미널·우주복 대여 · 🚙 문 로버 투어·지구돋이 전망대·6배 점프 · 🛍️ 면세점·달 우체국 엽서 · 🏥 저중력 의무실) + 🏨 Lv.140 저중력 달빛 호텔 · ⑥ 🛸 달빛 우주 오락실 9종 · 🎤 달빛 노래방(보름달 토끼·산토끼·달빛 떡방아·왕국 주제가) · 📚 달빛 도서관 4권 · ⑦ 👑 월희 플렉스(🛸 별장·우주요트 · 🛡️ 운석 방어막 · 🚝 자기부상 열차 · 👑 보석 경매장) · 🏁 Lv.120~180 마일스톤(천문대·호텔·헬륨-3 발전소·심우주 기지) · ⑧ 🔧 왕궁 다트를 «× 닫기»만 눌러도 클래식 성으로 정착 — 다시는 접속 때 자동 팝업 없음 · Lv.1~99는 🌍 지구 왕궁 10종만, Lv.100 미만엔 우주 왕궁·제2~10왕국 목록/도감 숨김 · ⑨ 🧹 매의 눈 정리 — ☁️ 목화밭 별도 구역 제거(내 밭·자동농장 작물로 통합) · 구형 지도 3·4단계(태양·지구·달·화성/은하) 제거하고 «🌌 왕국 세계지도»로 일원화 · 금성 아이콘 🟡(토성 🪐 중복 해소) · 상단 «Lv.100 만렙» → «Lv.1000» · 부자재 구입 버튼을 옷 만들기 화면으로 이동 · 백업/복원 v59<br>초록꿈 왕국 v58 · 🎯 왕궁 다트 &amp; 🎡 레벨업 대왕 룰렛 &amp; 🌌 10왕국 대장정 — ① 🎯 Lv.1 첫 화면 «왕궁 다트»로 20종 왕궁 중 내 첫 왕궁 뽑기 + 정착 선물 · ② 🏰 왕궁 20종(지구 10 + 태양계 10) + 뽑은 왕궁에 맞춰 지도 테마 자동 변경 · ③ 🎡 매 레벨업 «대왕 룰렛»(코인·경험치·티켓·만족도·씨앗 + 😅꽝 → 무이자 대출/코인 구매/재도전) · ④ 🗺️ Lv.1~5 메뉴 없이 지도로만 시작 · «🌾 첫 밭 만들기» · 레벨마다 지도가 넓어지는 성장 줌 · ⑤ 👑 Lv.100·200~900 매 100레벨 «새 왕국 건국 다트» + 🌌 세계지도 대륙 해금 · 🏆 Lv.1000 천년 대제국 대관식 · ⑥ 🌡️ 마음 온도 테스트 점수 반전(따뜻한 답 = 100점) + 🌿 스트레스 % · 🐢 초반 레벨업 완만하게 · 백업/복원 v58<br>초록꿈 왕국 v56 · ⚡ 분전함·뽀빠이 — ① ⚡ 홈 «왕국 전기 배전반(분전함)» — 메인 차단기 한 번 올리면 조건 충족 자동화(자동 농장·어업·목화·광산·제작소·마트·사기꾼 자동 출동·찜질방 매점) 일괄 ON/OFF · 개별 차단기 🟢가동/🟡직원 필요/⚪잠김 · ② 💪 오락실 «뽀빠이의 시금치 대작전»(Lv.45 · Canvas · 하트·올리브 줍기 · 🥬 시금치 무적 → 브루터스 KO +100 · 점수→코인·XP·티켓) · ③ 🎯 행운의 룰렛 다트 개편 — 🆓 «계속 무료!» 배지(1단계 0원) · 💣 -15점 칸 추가(꽝 유지) · Lv.10~100 마다 상위 다트 해금(참가비 코인 · 보상 ×2~×15 VIP) · ④ 🛋️ 내 방 리얼 인테리어 — 85인치 OLED 벽걸이 TV·무풍 갤러리 에어컨·타워 서큘레이터·월넛 식탁+꽃병 등 10종 최신형 SVG · 우드 마루·햇살 창문·벽지·러그 무대에 제자리 배치 · ✨ 왕실 펜트하우스 완성 훈장(매분 만족도·체력 보너스) · ⑤ 📡 «방송·현실» → «📡 방송·미디어» · 🛋️ 내 방을 💠 힐링·명예로 옮겨 방송국 TV와 정리 · ⑥ 📘 《초록꿈 왕국 공식 공략집》(초록마녀 신간 · Lv.1 무료 · 8쪽) + 홈 «📘 공략집» 바로가기 + 👑 왕국 상식 퀴즈 · ⑦ 🎀 시녀·시종 도우미 왕국 백과 8문항 · ⑧ ♨️ 찜질방 매점 직원이 🍚 쌀·🥚 달걀로 식혜·맥반석 계란 자동 제조·판매(분전함 연동) · ⑨ ✅ 정원제 직원 버튼 «정원 가득»을 회색이 아닌 연한 연두색으로 · ⑩ 🤖 집사 로봇 아이콘 나비넥타이 AI 로봇 SVG · ⑪ 🐚 바다 안내창을 세그먼트 밖으로 옮겨 전복 요리·장비·정원 탭에서도 항상 보이게 + 토스트 · 백업/복원 v56<br>초록꿈 왕국 v55 · 👑 대제국 완성 — ① 🎨 대분류 «K-먹거리·전설·도시·힐링·방송» 파스텔 버튼(눌러도 하얗게 날아가지 않음) · ② 🏺 장독대 김치·피클·젓갈·장 **전용 SVG 일러스트 45종**(깍두기·동치미·오이소박이·명란젓·모둠 피클…) + 🥥 두리안 전용 아이콘 · ③ 🔮 천기 도사 45가지 키워드 답변 + 40가지 살아있는 조언(오늘 날짜·요일·일진·기운·레벨 반영·직전 답변 회피) · ☯️ 도사 상담 천기괘 24종 · ④ 📚 도서관 «↩️ 반납함»(남은 기한·연체료·개별 반납·한 번에 모두 반납·자동 반납) · ⑤ 🏛️ 왕실 박물관(발굴 → 유물·명화·유적 SVG 전시 · 🧑‍🏫 학예사 정원제 · 관람 수익·품격) · 🌊 왕실 아쿠아리움(백상아리·대왕고래·바다거북·황금잉어 대형 수조 유영 · 🧜 아쿠아리스트 · 희귀 어획 보너스) · ⑥ 🤝 외교 & 👔 왕실 내각(동맹·무역협정·불가침·사절 파견 / 재무·농업·산업·국방 장관 정책) · 🚢 국제 무역 항만(부두·컨테이너선·수출입) · 🚩 영토 자치(자치 도시·산업·농업) · ⑦ 🔁 자원 대순환(식량→도시락→전투력 · 광물→무기·성벽 · 영토→세수) · 백업/복원 v55<br>초록꿈 왕국 v54 · 🌐 현실 연동 — 📡 왕국 방송국 GBS(아나운서·PD·애니메이터·성우/배우 정원제 · 🎬 왕실 연속극 1·2·3화 움직이는 SVG 연기 · 🇰🇷한/🇺🇸영/한·영 동시 자막 토글 · 단편 애니 · 9시 뉴스 · 👩‍🍳 K-밥상 요리쇼(재료·계량·1~4단계) · 날씨 예보 · 🧸 Ch.5 키즈·어린이 채널(전래동화·이솝우화·동요 SVG 애니 · 아이 행복도) · 시청률·광고 수익 · 🎵 작사·작곡 스튜디오 + 오리지널 왕국 주제가 MP3 실제 재생) · 🛋️ 왕실 가구·가전 10종 & 내 방 배치(체력·행복도↑) · 📺 왕실 텔레비전 전체화면 + 리모컨(Ch.1~5) · 🎮 그린스테이션 CD 4종(🚀 슈팅·🏃 점프·🧩 퍼즐·🧱 벽돌깨기 직접 조작) · 🎖️ 군인 계급 19단계 진급(훈련병→…→대장·참모총장) & 💰 군인연금 · 🧥 야구점퍼(야잠)·군복(전투복·장교 정복) · 💇‍♀️ 가발 5종(단발·긴머리·웨이브·은발·땋은머리) · 🤿 잠수부·🧜‍♀️ 해녀 & 전복·소라·해삼·미역·진주(백/흑) → 전복죽·전복버터구이·전복미역국·진주 장신구 · 📚 도서관 고전·명작 26권 확충(안데르센·그림형제·한국 전래·논어·맹자·사서삼경·명심보감·손자병법·도덕경·춘향전·심청전·홍길동전·탈무드·셰익스피어·어린 왕자 외) · 🖋️ 초록공주 작가 집 아틀리에(미출간 원고·초고 미리보기 → 출간 시 도서관 이동) · 📱 왕실 스마트폰(💬 시녀·상담사·도사 메신저 · 🎬 그린톡 숏폼 · ☎️ tel: 실제 전화·초록마녀 직통 · 🌤️ 현실 날씨 · 🚶 만보기 · 📸 사진 갤러리 · 🎵 음악) · 💰 왕실 가계부·자산 플래너 · ⚡ 매일 두뇌 5문제 · ☯️ 타로 일기장 · 🏫 학교·대학 «국가자격 고사장» + 합격증 전시 · 🗺️ 구역별 상세 지도 4단계(우리 동네→대도시→대륙·우주→은하 너머) + 전체화면 · 🔧 버그 수정 3종(신규 직종 정원 0명 · 도서관 1쪽 맛보기 · 🎭 사기꾼 명칭) · 백업/복원 v54<br>초록꿈 왕국 v53 · 📚 생활 확장 — 📚 왕실 도서관·초록마녀의 아늑한 서재(원목 책장·독서등·찻잔·화분 · 🧙‍♀️ 초록마녀 SVG · 신간 추천 · 하루 한 줄 명언) · 📖 무료 대출 & 실제 읽기(1~2쪽 · 완독 시 지력+코인+XP · 기한 내 반납 보너스/연체료) · 📅 365일 독서 스탬프 · 🗺️ Lv.1~100 100권 서가 로드맵(완성작 즉시 읽기 · 📝 집필 중 표시) · ⚔️ 컬러 컷 만화 1·2화 · 🪑 독서실(집중 공부 · 시험 합격선 5%p) · 📕 초록문고 · ✏️ 문구점 · 👩‍💼 사서·점원 정원제 · 🔧 큐넷(Q-Net) 자격증 27종 체계(제과·제빵 기능사→기능장 / 조리 기능사→산업기사→기능장 / 전기·위험물·정보처리 기능사→산업기사→기사 / 유기농업·미용사 3종) · 📜 전용 시험 팝업(문제·보기 넓게 · ✅❌ 후 자동 다음 문제 · 기능사 5 / 산업기사 10 / 기사·기능장 20문제) · 하루 첫 응시 무료 & 재응시 인상(자정 초기화) · 🔄 복습 재응시 · 😈 야매 합격(10회 불합격 후 · 등급별 ×10배) · 🌿 모시풀 → 한산모시 원단 → 여름 모시 한복 · 🥤 음료 4종(생수·녹차·보리차·코코아) · 🐚 갈치속젓·골뱅이무침 · ♨️ 왕실 찜질방(황토·맥반석·소금·얼음방 · 식혜·맥반석 계란 · 매점 직원·관리사·세신사) · 🕵️ 왕실 탐정사무소(사건 의뢰·🎭 사기꾼 추적) · 🚛 도시 청소차·🧹 환경미화원(환경 점수·재활용 수익) · 🗺️ 홈 상단 지도 버튼 · 🎀 시녀·시종 똑똑한 안내(94개 화면 색인·조사 무시·관련 화면 3개) · ⬅️➡️🏠✕ 상단 바(앞으로 스택) · ⚫ 진짜 바둑판 오목 · 백업/복원 v53<br>초록꿈 왕국 v52 · 🏙️ 100레벨 톱니바퀴 대도시 — 🐢 Lv.1~100 분산 해금(1년 페이스 경험치) · 🏘️ 왕국 대도시(단독·빌라·아파트·타워 주택 → 인구 → 세수 → 고용 정원 순환 · 조경·♻️ 친환경 발전소(태양광·풍력·수력) · 🚒 소방서·안전센터 화재/정전 진압 · 🕊️ 하늘공원·수목장·봉안당·장례지도사) · 🏫 왕국 교육청(🐥유치원→🎒초등→📘중등→📕고등→🎓종합대·🔬과기대·📚사범대·🐥교대·🏫교원대·💻방통대 · 교사·교수·조교 정원제 · ⚡ 전기안전관리자 선임) · 🤖 AI 로봇 연구소(스마트팜·물류·집사·경비 로봇 · 월급 0원 · 전기세+수리비) · 🌱 LED 스마트팜 온실 · 🚆 철도·지하철(KTX·역 · 기관사1·승무원2·역무원2) · 🔋 전기차·충전소·⛺글램핑 · 🚕 콜택시 · 🛥️ 요트 항구(선장 1:1) · 🏬 백화점 4층·24시 편의점·미용실 · 📺 홈쇼핑 생방송 완판 · 🐾 펫샵·수제 사료·애견미용·동물병원(수의사) · 🎨 심리·미술치유센터(전용 SVG 상담사 · 마음 한 줄 · 마음 온도 · 컬러 테라피 · 상담료 코인+토큰+카드) · 🃏 왕실 타로 22장 정/역방향 · ☯️ 명리 도사 4인 · 🏆 왕국 기네스북 · 💰 신도시·보석·명품·🎆불꽃 대축제(수익 ×2) · 🏦 건국 창업 대출(무이자 0% · 👑 무빚 독립 왕국) · ⚖️ 전체 직종 정원제 · 💳 카드 결제 전수 지원 · 🔨 두더지 🎟️ 게임 티켓 · 🎃 흥부 박 대박 연출 · 백업/복원 v52<br>초록꿈 왕국 v51 · 🌌 은하계 대제국 · 🗺️ 인터랙티브 월드맵(➕/➖ 3단 줌 · 왕국 동네 → 바다·대륙·4군 부대 → 태양계·은하계 · 건물별 커스텀 SVG · 홈 «지도로 보기/메뉴로 보기» 토글) · ⚔️ 4군 사령부(🪖육군·⚓해군·🛩️공군·🦅해병대 · 시대 발전 8단계 · 병종 8종 상성 · 성벽 3단·방어탑·투석기/대포/포대 · 명장 4인 임명·승진 · 선제공격·영토 쟁탈·대박 드롭) · 🐉 속성 드래곤 4총사(부화·육성·교배 → ✨황금 드래곤) · 🚀 화성 식민지 테라포밍 6단계·🌌 은하 함대 전쟁 · 🏮 왕실 야시장(💡 전기 시퀀스 스위치 퍼즐 · 호떡·군고구마+동치미 세트·붕어빵·어묵·달고나) · 🌿 한옥마을·사군자 정원 · 🏄 수상레저 리조트 · 🎮 왕실 프로게임단(롤드컵·스폰서) · 🎭 사기꾼 검거(👮경찰·🕶️보디가드 · 원금+위약금 회수) · 🍚 현미밥·발아현미밥 아이콘 다듬기 · ⚡ 전기기능사·전기기사 기출문제 대폭 확장(시퀀스·실기) · 🎣 대물 낚시 연못(물고기 헤엄·대물 점프·이름/크기 표시)·게이지 36px·초록 구간 40%→최소 22%·바늘 1.7 · 🍔 음식 쌓기 층마다 다른 재료(🍞→👑) · 백업/복원 v51<br>초록꿈 왕국 v50 · 👑 골든 에디션 · 🏇 왕실 경마(적토마·백마·흑마·🦄유니콘 · 베팅 100~10,000코인 · 배당 ×2·×3·×5·×8 + 토큰·엽전·금 특전 · 잔디 트랙·관중석·중계) · 🪙 놋쇠 엽전(상평통보) 인라인 SVG · 🐇🐢 토끼와 거북이 경주(도깨비 장터 · 토끼 낮잠 역전) · 👹 도깨비 장터·한국 전래동화(🎃 흥부의 박씨·🔨 방망이·🫥 감투·🐚 우렁각시·🐯 떡 호랑이) · 🏺 K-발효 장독대·김치 장인(김치 3·장 5·젓갈 10) · 🍲 K-밥상(국·죽·구이·디저트 20종) · 🧊 제빙소·빙수·주스·🐐 흑염소즙(최대 HP) · 🐎 마구간·말 등급·왕실 경마 · 🏟️ K-스포츠 국대·왕실 올림픽·중계 수익 · 🛣️ 고속도로 휴게소 · 🗺️ 명소·세계 유적 스탬프 투어 · 📰 오늘의 왕국 신문 · 🧬 펫·대물 진화 연구소 · 🎨 미술관·오케스트라 · 📺 왕실튜브(실버/골드/다이아) · 🤖 원클릭 왕실 일괄 관리 · 🎂 생일(12/22)·기념일 파티 폭죽 · 🎁 Lv.1~50 매 레벨 해금 · 👑 상단 헤더 미니 프사 · 🍽️ K-먹거리·축산(🥒 수제 피클 8종) · 📚 세종학당(한국어·K-컬처·글로벌 한류 지수) · ☯️ 왕실 철학관(만세력 사주팔자·💕 궁합·📅 날짜별 일진·🗓️ 길일 택일·개운 부적) · 🪙 엽전(10토큰=1엽전) · 🏦 왕실 은행(신용등급·마이너스 통장·정기 예금·📒 통장) · 🥷 대도 침입·🏦 금고 · 🛡️ 왕실 경비병·🕶️ 보디가드 · 💰 급여일 인건비 · 🎨 문화·예술관(✍️ 문학관·🎹 피아노) · 🏋️ 운동 루틴 6종(러닝·푸시업·스쿼트·풀업·복싱·요가) · 💳 체크·신용카드(결제 ON·할부 3/6/12회) · 📈 신용등급 1~10 · 💥 시설 파손·복구 · 백업/복원 v50<br>초록꿈 왕국 v49 · ⚒️ 왕실 대장간(무기 +1~+10강 · 파괴 없음·내구도 수리 · 분해 환원) · ⚔️ 새 무기 4종+🛡️ 방패 · 🛡️ 국방 중화기 4종 · 🚨 외적 침입 방어전(도적단→철갑→기갑→공중 함대) · 🏨 호텔·온천 · 🎤 K-POP 엔터 · 🔮 마법 연구소·연금술 · 🏘️ 부동산·신도시 · 🏆 라이벌 랭킹전·명예 뱃지 12종·왕실 방명록 · 👑 홈 신분증(레벨·호칭·뱃지) · ⚖️ 10코인=1토큰 환전소 · 🕹️ 오락실 4종(Lv.33·36·39·42 · 토큰/타임캡슐 드롭) · 🎨 발아현미밥 전용 그림 · ✨ 돌발 소식 «보상 받고 닫기»+«🏠 홈» · 백업/복원 v49<br>초록꿈 왕국 v48 · 👑 왕실 아바타(폐하/여왕님 호칭 연동 · 헤어 6·표정 6·왕관·의상·배경·펫 · 인라인 SVG · 옷가게 옷 착용) · 🧝‍♀️ 왕국 상담자 세라·나비 / 🤵 시종 알프레드·리처드 선택 도우미(카테고리 FAQ · 키워드 검색 · 👉 바로 가기 · 💬 우하단 버튼) · 🚀 왕국 우주센터(우주선 4단계 · 행성 4곳 · 👨‍🚀 우주비행사 자동 탐사 · 월석/별빛 결정/우주 합금) · 🥐 왕국 제과점(5메뉴 · 🍰 제과제빵사 자동 굽기·판매) · 🎬 왕국 영화관(상영 3종 · 🍿 팝콘·🥤 세트 · 🧑‍💼 알바생 자동) · ✈️ 국제공항·여행사(항공기 3종 · 4개국 노선 · 🍱 기내식 · 기념품 · 기장/스튜어디스/안내원) · 🚢 왕실 크루즈(2척 · 3노선 · ⚓ 선장 자동 항해) · 🏇 동물 달리기 왼쪽 결승선 연출 · 🏎️ GRS 차량 위를 보는 SVG·출전 차량 선택 · 한 화면 구역 탭 · 백업/복원 v48<br>초록꿈 왕국 v47 · ✨ 돌발 왕국 소식 즉시 수령 팝업(홈에 가지 않고 어느 화면에서든 «🎁 확인 (보너스 받기)») · 🎁 미니 알림 버튼(닫아도 다시 열기) · 홈 #eventBanner와 같은 상태로 즉시 동기화(받았어요 ✔) · 백업/복원 v47<br>초록꿈 왕국 v46 · 🥬 K-김치 풀세트(김치 5종) · 🌾 새 작물 4종 · 🏋️ 왕국 피트니스(근력·지구력·민첩 · 헬스 트레이너) · 🏎️ 왕실 차고·정비소(차량 9종 조립 · 부품·엔진오일 · 운전사·정비사) · 🚀 로켓배송·🛵 음식배달 · 👨‍🍳 요리사 직종(등급 승급 · 한식·일식·양식·중식·제과제빵 배치) · 🍜 맛집 25메뉴(짜장면·짬뽕·파스타·초밥·케이크·크루아상) · 🏁 GRS 그린 로드 스트리트(Lv.30 · 11번째 메뉴) · 백업/복원 v46<br>초록꿈 왕국 v45 · 🌳 과일나무 12종(가격순 · 10~30분 수확 · 🥥 코코넛 · 🥑 아보카도 · 🥭 망고 · 👑 두리안 신규) · 🌾 내 밭 작물 22종(🟡 참외 · 🍉 수박 · 🍈 멜론 · 🥝 키위 · 🍍 파인애플 · 🫐 블루베리 신규) · 백업/복원 v45<br>초록꿈 왕국 v44 · ⏳ 특급 보물나무 5종(1시간 ✨ 황금 사과나무 · 3시간 🌿 천년 산삼 · 6시간 💎 보석 꽃나무 · 12시간 🐉 전설의 용과나무 · 24시간 👑 태초의 세계수) · ⏳ 타임캡슐 즉완(1개로 남은 시간 상관없이 즉시 수확 완료) · 백업/복원 v44<br>초록꿈 왕국 v43 · 🏠 전용 창 상단 «🏠 홈»(1단계는 홈 하나 · 깊은 창은 ⬅️ 뒤로 + 🏠 홈) · ✨ 돌발 소식 5종 «👉 바로 가기»(🛠️ 제작소 · 🌾 내 밭 · 🎡 테마파크 · ⛏️ 광산 · 🏰 왕실 성) · 👑 여왕님 오셨어요! 아담한 팝업 카드(확인으로 닫기) · 백업/복원 v43<br>초록꿈 왕국 v42 · 🗂️ 큰 분류를 누르면 세부 메뉴 목록만 펼쳐짐(창은 안 열림) · 세부 메뉴를 눌렀을 때만 전용 창 오픈 · 큰 분류/세부 메뉴 2단 구분 강화(📂 선택한 분류의 메뉴 · 눌러서 열기 · 개수 표시) · 360px 2열 칩 그리드 · 백업/복원 v42<br>초록꿈 왕국 v41 · 🌾 내 밭 첫 화면 정리 — 🌱 심을 작물 · 모두 심기/모두 수확 · 밭 칸이 스크롤 없이 바로! · 🌱 작물 도감·해금 보기(16종)는 접어 두고 궁금할 때만 펼침 · 백업/복원 v41<br>초록꿈 왕국 v40 · 📱 탭·배지를 누르면 전용 화면 창(#gdfPanelSheet)으로 열림 · 상단 고정 ⬅️ 뒤로(방문 기록 한 단계) / ✕ 닫기(홈으로) · 메인 화면은 짧고 깔끔, 스크롤 피로 0 · 백업/복원 v40<br>초록꿈 왕국 v39 · 🌿 Lv.1~2 깔끔한 첫 화면(헤더 환영 1줄) · 📅 일일 미션 Lv.3 해금 · 🎪 축제·✨ 돌발 배너는 입문 졸업 후 · 📜 버전 이력은 이렇게 접어 두었어요 · 백업/복원 v39<br>v38 · 🧭 입문 가이드 👉 바로 가기(내 밭·제작소·미션) 자동 스크롤 · 백업/복원 v38<br>v37 · 🍌 한류 인기 K-푸드 6종(🍌 바나나우유 · 🧊 아아 · 🍢 떡볶이 · 🍙 김밥 · 🍗 양념치킨 · 🧇 붕어빵) · ☕ 커피숍 🧊 아아·🍓 딸기라떼·🍌 바나나우유 3종 · 🔒 메뉴별 해금 Lv.(4·8·12·16) · 맛집·찻집 18메뉴 · 백업/복원 v37<br>v36 · 🏰 나만의 왕실 성 꾸미기 · ✨ 왕국 돌발 이벤트 · ⏳ 특급 보물나무 & 타임캡슐 · 백업/복원 v36<br>v35 · ⛏️ 광산 자동 채굴 해금 조건 수정(🏗️ 광산 건설 <b>AND</b> 👷 광부 1명 이상) · ⛵ 자동 조업도 🎣 어부 1명 이상일 때만 · 백업/복원 v35<br>v34 · 🎮 3·6·9 미니게임 10종(🎯 다트·🎟️ 경품 교환소 Lv.3 → 🎡 황금 룰렛 Lv.6 → 🎰 3×3 슬롯 Lv.9 → 🎁 보물상자 Lv.12 → 🔨 두더지 Lv.15 → 🃏 카드 짝맞추기 Lv.18 → 🧺 보물 받기 Lv.21 → 🎲 주사위 보드 Lv.24 → 🏇 동물 달리기 Lv.27) · 🔨 두더지 리액션(💥 +5 · ✨ +15 · 🪨 함정 -10 · 1.0~1.4초 머무름) · 🏆 업적 20종(🥬 배추김치 · 🍋 레몬 생강차 · 🍢 맛집 첫 요리 · 🍚 발아현미밥) · 🔊 효과음 ON/OFF<br>v33 · 🌱 K-농사 순서·작물 해금(🥬 상추 Lv.1 → 🌾 벼 Lv.2 → 🌶️ 고추·🥬 배추 Lv.3 → 🌾 밀 Lv.4 → 🫚 생강 Lv.5 → ☕ 커피원두 Lv.6 · 1초 = 1일) · 🍜 맛집·찻집(☕ 커피숍 · 🍵 전통찻집 · 🍢 맛집 거리 14메뉴 · 🤖 자동 조리 · 🛒 판매원 자동 판매) · 🥬 배추김치(Lv.3) → 🥞 김치전(Lv.4)<br>v32 · 🎪 사계절 왕국 축제(🌸 봄 꽃축제 · 🌊 여름 바다축제 · 🌾 가을 수확제 · ❄️ 겨울 눈꽃축제) · 🤖 자동 출정(12초 · 전장 선택) · ⚖️ 법원 자동 재판(4초 · 법원 +50%) · 🎡 테마파크 자동 수금(1분) · 🏠 가전 공장 3종(🍚 전기밥솥 · 🌀 의류 건조기 · ♻️ 음식물처리기) · 🍽️ 🍚 발아현미밥<br>v31 · 🧭 Lv.1~3 왕국 입문 가이드(3단계 · 졸업 보너스 🎟️ 2장 · 29개 전체 메뉴 해금) · ⏩ 초반 메뉴 다이어트/건너뛰기 · 🏥 왕국 의료 4구역(🏥 종합병원 · 💊 약국 · 🌿 한의원 · 🏡 요양원) · 🌿 한의사(17번째 직종) · ⚔️ 국방·치안(🏴‍☠️ 해적 선착장 · 🥷 산적 요새 · 🏰 암흑 성채 · 🎖️ 포로 설득 → 🪖 군인 · 🚓 치안 순찰 → 검거 · ⚖️ 왕국 법원 → 벌금/교화) · ❤️ 사냥 체력(HP)·부상 · 🗡️ 사냥 무기(칼·창·활·마취총) · 🎡 왕국 테마파크 · 🏹 왕국 사냥터(Lv1~12) · 🐾 동반 펫 4종 · 📱 2단 카테고리 메뉴(29개 탭) · 🕹️ 오락실 3종 · 🎟️ 게임 티켓 · 🎰 3×3 슬롯 · 전 탭 자동화 · 왕국 경제 통합 · JSON 백업/복원<br>v30 · 👑 왕국 등급(0~2 🌱 새싹 촌락 → 3~5 🏡 활기찬 마을 → 6~9 🏙️ 번영한 도시 → 10~13 👑 황금 왕국 → 14+ 🌟 초록꿈 대제국) · 📅 날짜 연동 자동 갱신 일일 미션 · 🌟 올클리어 보너스(+300코인 · 🎟️ 티켓 3장 · +50 XP) · 🏆 업적 16종 · 📱 피클 미니앱 모달 · 🍎 iOS 안전 영역<br>v29 · 🏥 의료 4구역 · 🌿 한의사(보약 -10%/명 최대 -40% · 최대 HP +2/명 최대 +8 · 자연 회복 +0.5/명 최대 +2) · 🏡 요양원 3단계(+4 HP/5초 · 만족도 +3/단계) · ⚔️ 전쟁터 3전장 · 🎖️ 포로 설득(100코인) · 🚓 치안 순찰·자동 순찰 · ⚖️ 법원(4,000코인 · 만족도 +5 · 벌금 +50%) · 🪙 벌금 몰수 / 👮 교화 영입(120코인)<br>v28 · ❤️ 사냥 체력·부상(위험도 12~30%) · 😵 부상 탈진 · 🏥 병원 즉시 진료(80→30코인) · 💊 응급약 4종 · 🌿 한의원 보약 3종(최대 체력 +5/+8/+15 · 상한 500)<br>v27 · 🎉 레벨업 축하 카드 · 🔓 다음 레벨 해금 미리보기 · 🎁 마일스톤 선물(Lv.3·6·10·14)<br>v26 · 👑 개국 공신 스타터 세트 · 🌲 조경수·목재 · 🌳 과수원 관리자 · 💊 왕국 약국·약사 · 🏆 업적 10종 · 📋 일일 미션</div></details></footer>
+<footer><details class="ver-history"><summary><span class="vh-now">초록꿈 왕국 v64</span><span class="vh-toggle"><span class="vh-open">📜 버전 이력 펼치기</span><span class="vh-close">📜 버전 이력 접기</span></span></summary><div class="vh-body">초록꿈 왕국 v64 · 👑 통합 대개편 — ① 🧭 모든 팝업·모달 오른쪽 위 «← 뒤로 | ✕» 통일 (스크롤 없이 바로 닫기, 이전 화면으로 한 걸음) · ② 🗺️ 내 왕국 동네·바다·대륙·세계·태양계·왕국 이웃 4종 지도가 같은 풀사이즈 틀(화면 꽉 차게) — 위쪽 지도 이동 버튼과 ✕ 닫기 · ③ 🔮 철학관 시주 «조자시·축시·인시…해시·야자시·모름» 13지지 선택 + 야자시법(당일 일주 유지)/다음 날 일주 스위치 · ④ 🕹️ 그린스 신작 🎯 초록워치 v1(드론 사격·궁극기) & 🍄 초록메이플 v1(횡스크롤 점프·사냥) — 코인·티켓·🛋️ 자동 관전, 모든 미니게임에 v1·v2·v3 버전 배지 · ⑤ 🎒 통합 대창고 아이템 상세 팝업 — 정확한 개수(쉼표)·획득처·사용처·시세·총액·바로 팔기/제작·🔄 새로고침 · ⑥ 🌱 초반 밸런스 — Lv.1~9 다트 경험치 0(왕궁·코인·씨앗만)·Lv.10부터 해금, 모든 경험치 1회 최대 10% 상한, 레벨별 해금 수 제한(Lv.1~5 → 1~5개, Lv.6+ 5개), 미해금 지도 건물 🔒 · ⑦ 🗂️ 겹친 메뉴 3쌍 통합 — 🛠️ 제작소(수동 | 자동)·👑 왕국 운영실(운영 | 경영)·🌌 세계지도(세계·태양계 | 월드맵) · ⑧ 🔧 표시 불일치 수정 — 슬롯 화면 코인 잔액, 돌발 소식 타이머 «대기 중», 메뉴 개수, 세계지도+월드맵 중복 · ⑨ 🧞 지니 — 우측 하단 도우미 «🧞 지니»가 Lv.1에 지도→내 밭→씨앗 심기→수확→창 닫기(✕)를 한 단계씩 안내 · ⑩ 📋 사주 복사·공유는 안드로이드에서도 길게 눌러 복사되는 선택 상자 · 백업/복원 v64<br>초록꿈 왕국 v63 · 🏡 대륙·이웃 대확장 — ① 🪙 v62 신기능 코인 잔액(coins) 버그 일괄 수정 — 헬스장·제약회사·우체국·초록팡·«지금 왕국»이 실제 잔액을 읽고, 정산 팝업은 중복 «총 코인» 줄 제거·레벨 표기 통일·«확인» 위 여백 확보 · ② 🗺️ 지도 규격 통일 — 내 왕국·바다·대륙·왕국 이웃 모두 좌우 여백 0의 꽉 찬 지도, 🏰 왕궁 도감은 👤 프사(프로필) 안으로, 지도 탭은 🏘️ 내 왕국 | 🌌 세계·태양계 | 🏡 왕국 이웃 3개만 · ③ 🌊 바다·대륙에서는 💊🏋️📮📦 띠를 숨기고 🐟 바다 횟집(모둠회·물회·해물탕)·👙 해변 수영복 숍(수영복·래시가드·서핑) 신설 · ④ 🎒 통합 대창고 «기타»에 남은 물고기를 모두 🥩 축산·수산으로 일원화 · ⑤ 💳 초록팡·상점 화면에 🪙 코인 | 💳 카드 결제 스위치 상시 노출, 카드 정산 주기 «현실 7일 ↔ 게임 한 달(30분)» 선택, 📦 배송비 일반 20%·드론 50%(우체부·택배원 할인 유지) · ⑥ 🔮 철학관 «진짜 사주팔자» — 4주 8자 표·오행 개수와 용신·월지 계절 기운·십성 흐름·10천간 물상·오늘 일진 합충과 택일까지 · ⑦ 🚄 왕국 교통·물류국(시내버스·철도·택시 + 버스기사·기관사·승무원·운전기사) & 📊 왕국 인프라 지수(도로·전력·대중교통·통신 → 전 산업 수익 +최대 20%) · ⑧ 🏡 왕국 이웃 — 💛 내 가족 배지·이웃 지도(성 클릭 방문/물 주기/하트/방명록)·📞 초록공주 대리 안부 전화(+실제 전화 부탁 버튼)·🎀 손님용 왕국 명함(테두리·배경·자랑거리, 코인·대출 비공개) · ⑨ 🕹️ 오락실 전체화면 ◀ 이전/다음 ▶ 넘기기·🛋️ 자동 관전(귀차니즘) 모드·신작 3종(🥢 왕실 윷놀이·🎯 핀볼 행운판·🏇 왕실 달리기)·🐎 경마는 왼쪽 출발 → 오른쪽 결승선으로 달리는 정방향 말 · ⑩ 📚 왕실 도서관 신간 9권(마법학교 후속 2권·신비한 천문학 3권·힐링 동화·에세이 4권) · 백업/복원 v63<br>초록꿈 왕국 v62 · 🏤 일괄 업그레이드 — ① 🗺️ 지도 «왕국 동네 ↔ 바다·대륙» 슬림 전환 버튼 복구 + 기본 왕국 동네(왕실 성·내 밭 바로) + 지도 확대 · ② 🧹 지도 아래 가로 버튼 줄(v61mapextra) 제거 → «📋 전체 메뉴 퀵 모음»으로 통합 · ③ ⚡ 메인 차단기 레버 위·아래 반전 수정(⬆️올림=ON 빨강 위 / ⬇️내림=OFF 아래) · ④ 📘 제어판의 불량 공략집 버튼 제거·정상 #v56GuideBtn 하나만(누르면 제어판 자동 닫힘) · ⑤ 💰 통합 금고 일원화 — 제어판 옛 금고 + 제국 금고를 지구(코인·엽전·토큰)·달(달빛·월광·월희)·화성·태양… 행성·화폐별로 한눈에 · ⑥ 🎒 통합 대창고 2줄 6분류(🌾작물 · 🥩축산·수산 · ⛏️광석·자원 / 📦물품·가공 · 🧪물약·비약·퇴비 · 🧺기타) — 가로 스크롤 없음 · 우유🥛·양털🧶·고기🥩·물고기🐟 아이콘 일괄 교체 · ⑦ 🌌 «세계·태양계» 몽환 파스텔 은하수 리디자인 + 행성 클릭 연동(해금=이동, 미해금=조건·시그니처 산업 안내) · ⑧ 🔒 달은 Lv.100 + 🚀 우주센터 건설 완료 전까지 어디서도 잠금 — 제국 해금 공식도 «달은 지구 1회 + 우주센터», 직전 행성 미해금이면 «🔒 ○○ 해금 먼저» · ⑨ 📐 제국 행성 해금 공식·정수 배분표는 기본 접힘(«보기 ▼» 토글) · ⑩ 🐠 아쿠아리움 대형 수조 — 화면 가득 300px 수조 1개 + ◀▶ 넘기기, 기본 5마리→최대 30마리 떼 헤엄, 🧑‍🔬 아쿠아리스트 자동 먹이·청소, 알→치어 부화·번식(정원 초과 자동 분양), 서로 다른 종 교배 돌연변이(별빛·크리스탈·황금), 📖 물고기 도감·수집 보상 · ⑪ 💊 초록제약회사 — 감기약·비타민·연고·응급약 생산 → 약국·의료원·편의점 납품 순환 · ⑫ 🏋️‍♀️ 왕실 헬스장 — 런닝머신·사이클·벤치프레스·아령 + 트레이너 회원권 수익, 최대 체력 100→120→150→200 영구 성장 · ⑬ 📮 왕실 우체국(Lv.5) 첫 통장·우체국 체크카드 + 🚴 우체부 고용(무료 택배 단축·자동 수령) · ⑭ 📬 빨간 우체통 — 초록공주 손편지·왕국민 감사 편지·달 엽서·초록팡 택배·보너스 쿠폰·친구 선물 수령 · ⑮ 📦 초록팡 — 코인/카드 주문, 📮 일반(무료·우체통) 또는 🚀 드론 로켓배송(즉시 대창고) + 🚚 택배원 고용(캐시백·드론비 할인) · ⑯ 🏡 왕국 이웃 추가 & 우체통 선물(떡·씨앗·하트) · ⑰ 🔤 왕국 초성 퀴즈 — 출석 도장 누르면 오늘의 초성 퀴즈가 짠! 정답이면 그 아이템이 창고로, 오락실·메뉴에서 상시 플레이<br>초록꿈 왕국 v61 · 🗺️ 원스크린 대개편 — ① 🗺️ 휴대폰(360px) 원스크린 지도 중심 UI — 위에는 레벨·다음 레벨까지 남은 XP·코인·«🗺️ 지도» 1개만, 지도가 첫 화면을 가득 채움 · ② 🧹 중복 통합 — 겹치던 지도 3개+🌌 세계지도 → 단일 «🗺️ 지도»(내 왕국 ↔ 세계·태양계 ↔ 왕궁 도감), «📋 메뉴 / 메뉴로 보기» → «📋 메뉴» 하나, «🏠 왕국» → 상단 홈 하나 · ③ 🏰 왕궁 뽑기를 «지도 → 왕궁 도감»으로 옮기고 미해금 왕궁은 도감에서도 숨김 · ④ 👑 프사 팝업에 🐾 동행·왕실 만족도·💳 신용도·보유 카드·왕국 등급 통합 · ⑤ 🎛️ 왕실 제어판(구 배전반) 아래 버튼 팝업 — 위아래로 딸깍 움직이는 차단기 + 🌾 일괄 수확 + 🔧 일괄 수리 + 💾 저장·📂 복원·백업·소리·📢 게시판·해금표 · ⑥ 🚛 청소차·💳 초록신용카드 본사 지도 건물 추가 · ⑦ 📋 전체 메뉴 접기/펼치기(평소엔 핵심 4버튼만) · ⑧ 🎒 왕실 통합 대창고(가방형) — 주제 탭 5개·5열 그리드·개수 배지·보유/최대 칸·창고 확장, 같은 아이템은 99개가 넘어도 1칸 · ⑨ 🔓 해금 전수 교정 — 재료·선행 건물이 열린 뒤에만 해금, Lv.2 최대 2개부터 레벨만큼만 · ⑩ 💬 왕국 상담자 세라 — 승급·지식을 1줄 슬림 바로, 화면엔 질문 1개+답변 1개 · 상담료·👍 좋아요(친밀도+랜덤 답례)·👎 싫어요(질문·오답 분석 로그) · ⑪ 💳 초록신용카드 회사 — 신용 500/700/900 심사로 그린·골드·VIP 블랙 발급, 🪙/💳 결제 선택, 포인트·캐시백, 정산일 자동 출금 · ⑫ 🎮 GRS(그린 로드 스트리트) 개명·정방향 레이스카 SVG, 게임모드 버튼 상단, 오락실 꽉 찬 팝업 · ⑬ 🪐 행성 해금 공식(직전 100% + 지구 50% + 나머지 10% 정수 배분) · 행성 시그니처 산업·🌍 미래사업 4종·💆 K-뷰티·웨딩 3종·⚡ 바이오가스·📚 천문학 시리즈 · ⑭ 📢 왕실 업데이트 게시판 통합·구버전 딱지 정리 · ⑮ 👑 오프라인 정산 팝업 보강 — 총 코인·남은 XP·왕국 한 줄 소식·💡 꿀팁·✅ 지금 해야 할 일·📅 일주일 출석 도장판<br>초록꿈 왕국 v60 · 🌠 제국의 대장정 — ① 🐢 피보나치 × 10레벨 계단 경험치(Lv.1~10 100·200·300·500·800·1,300·2,100·3,400·5,600·9,000 → Lv.11+ 구간마다 +1,000→+2,000→+3,000→+5,000→+8,000→+13,000→+21,000→+34,000→+55,000→+89,000→+144,000…) · 기존 레벨 하한선 유지 · ② 🌠 행성별 무제한 레벨 & 경험치 분리(지구 XP→지구, 달 활동 XP→달) · 제국 총합 레벨 해금(100 달 / 200 화성 / 300 수성 / 400 목성 / 500 금성 / 600 토성 / 700 천왕성 / 800 해왕성 / 900 명왕성 / 1000 천년 은하) · 🚀 Lv.90 우주센터 선행 · ③ ⭐ 전역 경험치 10% 상한(레벨 건너뛰기 원천 차단) · 💎 경험치 물약 창고(💚1%·💙3%·💜5%·💛10%·🌙달 은빛 유리병 SVG · 같은 종류 스택 · 코인으로 창고 등업) · ④ 🌍→🌕 3단 화폐 «달빛·월광·월희»(만월→월희) · ☀️ Lv.50 태양광·에너지 시대 · 🚀 Lv.90 우주센터 · 태양계 «일·월·화·수·목·금·토» 정렬 · ⑤ 💳 신용도·마이너스 통장(출석·제때 상환 → 저금리·고한도 · 입금 시 자동 상환) · 📈 주식시장(초록전자·왕실우주항공·달빛토끼제과·GBS·한산모시 · 배당) · ⑥ 🏢 부동산 경매·꼬마빌딩 리모델링 · 🏺 골동품·명화 블라인드 경매 · 🎟️ 로또·즉석 긁기 복권 · 🎰 VIP 카지노(블랙잭·룰렛·하이로우) · 하루 1~10회 등급제 · ⑦ ✈️ 달나라 여행사 · 💱 우주 환전소(수수료 2%) · 🫧 달빛 투명 돔 아파트·프라이빗 펜션(저중력 둥둥 SVG) · ⑧ 💩 천연 응가·🍂 낙엽·🌾 겨울 볏단 → ♻️ 왕실 퇴비장 숙성 → 🌱 고급 천연 거름(생똥은 🪰 똥파리 페널티) · 🌾 왕실 방앗간 선행(떡집 가루) · ⑨ 🧪 왕실 실험실(가마솥 + 🔮 마법 다트 · 💥꽝·💩앗 똥!·🌿전설 약재·💎보석·🌱비밀 씨앗·📜레시피 · 👨‍🔬화학자·⚗️연금술사 정원제 · 대발견 도감) · ⑩ 🎃 흥부 박씨 4등급(일반·은·황금·달빛 전설) · 🎯 다트 칸 그림/아이콘 & 🎡 레벨업 대왕 룰렛 보상 스케일업(+🌙달빛 칸) · 📋 홈 «제국 한눈에 요약줄» · 🎀 시녀 FAQ 16문항 · 백업/복원 v60<br>초록꿈 왕국 v59 · 🌕 달 식민지(제2왕국) — ① 🌍 지구는 영원한 본국(수도) · 달은 지구의 식민지(모든 위성·행성이 식민지) · Lv.100+ 본국 동반 업그레이드(🛫 우주공항 확장 · 🏙️ 헬륨-3 청정 스마트 시티 · 🏛️ 초현대식 왕실 건물) · ② 🌙 3단 화폐(🌙 달빛 1,000코인 → ✨ 월광 1만 → 🌕 월희 10만) + 환전소 · 수동 플레이는 무료, 자동만 🌙 비용 · ③ 🚀 지구 로켓 발사대 ↔ 🛸 달 우주정거장 보급(쌀·팥·쑥·밤·참깨) · 🤖 달 로봇 공장(채굴 로봇·탐사 로버) · 💎 달 광산(헬륨-3·티타늄철석·남극 얼음·문스톤) · ④ 🍡 달빛 토끼 떡집 — 절구통 20종(송편·인절미·꿀떡·무지개떡·백설기·가래떡·찹쌀떡·시루떡·약식·경단·두텁떡·오메기떡·쑥개떡·호박떡·감떡·대추단자·초록마녀 떡·달빛 우주떡·토끼 절구떡·만월 보름떡) + 떡 장인·토끼 판매원 · ⑤ 🧳 관광 풀코스 4종(🛬 터미널·우주복 대여 · 🚙 문 로버 투어·지구돋이 전망대·6배 점프 · 🛍️ 면세점·달 우체국 엽서 · 🏥 저중력 의무실) + 🏨 Lv.140 저중력 달빛 호텔 · ⑥ 🛸 달빛 우주 오락실 9종 · 🎤 달빛 노래방(보름달 토끼·산토끼·달빛 떡방아·왕국 주제가) · 📚 달빛 도서관 4권 · ⑦ 👑 월희 플렉스(🛸 별장·우주요트 · 🛡️ 운석 방어막 · 🚝 자기부상 열차 · 👑 보석 경매장) · 🏁 Lv.120~180 마일스톤(천문대·호텔·헬륨-3 발전소·심우주 기지) · ⑧ 🔧 왕궁 다트를 «× 닫기»만 눌러도 클래식 성으로 정착 — 다시는 접속 때 자동 팝업 없음 · Lv.1~99는 🌍 지구 왕궁 10종만, Lv.100 미만엔 우주 왕궁·제2~10왕국 목록/도감 숨김 · ⑨ 🧹 매의 눈 정리 — ☁️ 목화밭 별도 구역 제거(내 밭·자동농장 작물로 통합) · 구형 지도 3·4단계(태양·지구·달·화성/은하) 제거하고 «🌌 왕국 세계지도»로 일원화 · 금성 아이콘 🟡(토성 🪐 중복 해소) · 상단 «Lv.100 만렙» → «Lv.1000» · 부자재 구입 버튼을 옷 만들기 화면으로 이동 · 백업/복원 v59<br>초록꿈 왕국 v58 · 🎯 왕궁 다트 &amp; 🎡 레벨업 대왕 룰렛 &amp; 🌌 10왕국 대장정 — ① 🎯 Lv.1 첫 화면 «왕궁 다트»로 20종 왕궁 중 내 첫 왕궁 뽑기 + 정착 선물 · ② 🏰 왕궁 20종(지구 10 + 태양계 10) + 뽑은 왕궁에 맞춰 지도 테마 자동 변경 · ③ 🎡 매 레벨업 «대왕 룰렛»(코인·경험치·티켓·만족도·씨앗 + 😅꽝 → 무이자 대출/코인 구매/재도전) · ④ 🗺️ Lv.1~5 메뉴 없이 지도로만 시작 · «🌾 첫 밭 만들기» · 레벨마다 지도가 넓어지는 성장 줌 · ⑤ 👑 Lv.100·200~900 매 100레벨 «새 왕국 건국 다트» + 🌌 세계지도 대륙 해금 · 🏆 Lv.1000 천년 대제국 대관식 · ⑥ 🌡️ 마음 온도 테스트 점수 반전(따뜻한 답 = 100점) + 🌿 스트레스 % · 🐢 초반 레벨업 완만하게 · 백업/복원 v58<br>초록꿈 왕국 v56 · ⚡ 분전함·뽀빠이 — ① ⚡ 홈 «왕국 전기 배전반(분전함)» — 메인 차단기 한 번 올리면 조건 충족 자동화(자동 농장·어업·목화·광산·제작소·마트·사기꾼 자동 출동·찜질방 매점) 일괄 ON/OFF · 개별 차단기 🟢가동/🟡직원 필요/⚪잠김 · ② 💪 오락실 «뽀빠이의 시금치 대작전»(Lv.45 · Canvas · 하트·올리브 줍기 · 🥬 시금치 무적 → 브루터스 KO +100 · 점수→코인·XP·티켓) · ③ 🎯 행운의 룰렛 다트 개편 — 🆓 «계속 무료!» 배지(1단계 0원) · 💣 -15점 칸 추가(꽝 유지) · Lv.10~100 마다 상위 다트 해금(참가비 코인 · 보상 ×2~×15 VIP) · ④ 🛋️ 내 방 리얼 인테리어 — 85인치 OLED 벽걸이 TV·무풍 갤러리 에어컨·타워 서큘레이터·월넛 식탁+꽃병 등 10종 최신형 SVG · 우드 마루·햇살 창문·벽지·러그 무대에 제자리 배치 · ✨ 왕실 펜트하우스 완성 훈장(매분 만족도·체력 보너스) · ⑤ 📡 «방송·현실» → «📡 방송·미디어» · 🛋️ 내 방을 💠 힐링·명예로 옮겨 방송국 TV와 정리 · ⑥ 📘 《초록꿈 왕국 공식 공략집》(초록마녀 신간 · Lv.1 무료 · 8쪽) + 홈 «📘 공략집» 바로가기 + 👑 왕국 상식 퀴즈 · ⑦ 🎀 시녀·시종 도우미 왕국 백과 8문항 · ⑧ ♨️ 찜질방 매점 직원이 🍚 쌀·🥚 달걀로 식혜·맥반석 계란 자동 제조·판매(분전함 연동) · ⑨ ✅ 정원제 직원 버튼 «정원 가득»을 회색이 아닌 연한 연두색으로 · ⑩ 🤖 집사 로봇 아이콘 나비넥타이 AI 로봇 SVG · ⑪ 🐚 바다 안내창을 세그먼트 밖으로 옮겨 전복 요리·장비·정원 탭에서도 항상 보이게 + 토스트 · 백업/복원 v56<br>초록꿈 왕국 v55 · 👑 대제국 완성 — ① 🎨 대분류 «K-먹거리·전설·도시·힐링·방송» 파스텔 버튼(눌러도 하얗게 날아가지 않음) · ② 🏺 장독대 김치·피클·젓갈·장 **전용 SVG 일러스트 45종**(깍두기·동치미·오이소박이·명란젓·모둠 피클…) + 🥥 두리안 전용 아이콘 · ③ 🔮 천기 도사 45가지 키워드 답변 + 40가지 살아있는 조언(오늘 날짜·요일·일진·기운·레벨 반영·직전 답변 회피) · ☯️ 도사 상담 천기괘 24종 · ④ 📚 도서관 «↩️ 반납함»(남은 기한·연체료·개별 반납·한 번에 모두 반납·자동 반납) · ⑤ 🏛️ 왕실 박물관(발굴 → 유물·명화·유적 SVG 전시 · 🧑‍🏫 학예사 정원제 · 관람 수익·품격) · 🌊 왕실 아쿠아리움(백상아리·대왕고래·바다거북·황금잉어 대형 수조 유영 · 🧜 아쿠아리스트 · 희귀 어획 보너스) · ⑥ 🤝 외교 & 👔 왕실 내각(동맹·무역협정·불가침·사절 파견 / 재무·농업·산업·국방 장관 정책) · 🚢 국제 무역 항만(부두·컨테이너선·수출입) · 🚩 영토 자치(자치 도시·산업·농업) · ⑦ 🔁 자원 대순환(식량→도시락→전투력 · 광물→무기·성벽 · 영토→세수) · 백업/복원 v55<br>초록꿈 왕국 v54 · 🌐 현실 연동 — 📡 왕국 방송국 GBS(아나운서·PD·애니메이터·성우/배우 정원제 · 🎬 왕실 연속극 1·2·3화 움직이는 SVG 연기 · 🇰🇷한/🇺🇸영/한·영 동시 자막 토글 · 단편 애니 · 9시 뉴스 · 👩‍🍳 K-밥상 요리쇼(재료·계량·1~4단계) · 날씨 예보 · 🧸 Ch.5 키즈·어린이 채널(전래동화·이솝우화·동요 SVG 애니 · 아이 행복도) · 시청률·광고 수익 · 🎵 작사·작곡 스튜디오 + 오리지널 왕국 주제가 MP3 실제 재생) · 🛋️ 왕실 가구·가전 10종 & 내 방 배치(체력·행복도↑) · 📺 왕실 텔레비전 전체화면 + 리모컨(Ch.1~5) · 🎮 그린스테이션 CD 4종(🚀 슈팅·🏃 점프·🧩 퍼즐·🧱 벽돌깨기 직접 조작) · 🎖️ 군인 계급 19단계 진급(훈련병→…→대장·참모총장) & 💰 군인연금 · 🧥 야구점퍼(야잠)·군복(전투복·장교 정복) · 💇‍♀️ 가발 5종(단발·긴머리·웨이브·은발·땋은머리) · 🤿 잠수부·🧜‍♀️ 해녀 & 전복·소라·해삼·미역·진주(백/흑) → 전복죽·전복버터구이·전복미역국·진주 장신구 · 📚 도서관 고전·명작 26권 확충(안데르센·그림형제·한국 전래·논어·맹자·사서삼경·명심보감·손자병법·도덕경·춘향전·심청전·홍길동전·탈무드·셰익스피어·어린 왕자 외) · 🖋️ 초록공주 작가 집 아틀리에(미출간 원고·초고 미리보기 → 출간 시 도서관 이동) · 📱 왕실 스마트폰(💬 시녀·상담사·도사 메신저 · 🎬 그린톡 숏폼 · ☎️ tel: 실제 전화·초록마녀 직통 · 🌤️ 현실 날씨 · 🚶 만보기 · 📸 사진 갤러리 · 🎵 음악) · 💰 왕실 가계부·자산 플래너 · ⚡ 매일 두뇌 5문제 · ☯️ 타로 일기장 · 🏫 학교·대학 «국가자격 고사장» + 합격증 전시 · 🗺️ 구역별 상세 지도 4단계(우리 동네→대도시→대륙·우주→은하 너머) + 전체화면 · 🔧 버그 수정 3종(신규 직종 정원 0명 · 도서관 1쪽 맛보기 · 🎭 사기꾼 명칭) · 백업/복원 v54<br>초록꿈 왕국 v53 · 📚 생활 확장 — 📚 왕실 도서관·초록마녀의 아늑한 서재(원목 책장·독서등·찻잔·화분 · 🧙‍♀️ 초록마녀 SVG · 신간 추천 · 하루 한 줄 명언) · 📖 무료 대출 & 실제 읽기(1~2쪽 · 완독 시 지력+코인+XP · 기한 내 반납 보너스/연체료) · 📅 365일 독서 스탬프 · 🗺️ Lv.1~100 100권 서가 로드맵(완성작 즉시 읽기 · 📝 집필 중 표시) · ⚔️ 컬러 컷 만화 1·2화 · 🪑 독서실(집중 공부 · 시험 합격선 5%p) · 📕 초록문고 · ✏️ 문구점 · 👩‍💼 사서·점원 정원제 · 🔧 큐넷(Q-Net) 자격증 27종 체계(제과·제빵 기능사→기능장 / 조리 기능사→산업기사→기능장 / 전기·위험물·정보처리 기능사→산업기사→기사 / 유기농업·미용사 3종) · 📜 전용 시험 팝업(문제·보기 넓게 · ✅❌ 후 자동 다음 문제 · 기능사 5 / 산업기사 10 / 기사·기능장 20문제) · 하루 첫 응시 무료 & 재응시 인상(자정 초기화) · 🔄 복습 재응시 · 😈 야매 합격(10회 불합격 후 · 등급별 ×10배) · 🌿 모시풀 → 한산모시 원단 → 여름 모시 한복 · 🥤 음료 4종(생수·녹차·보리차·코코아) · 🐚 갈치속젓·골뱅이무침 · ♨️ 왕실 찜질방(황토·맥반석·소금·얼음방 · 식혜·맥반석 계란 · 매점 직원·관리사·세신사) · 🕵️ 왕실 탐정사무소(사건 의뢰·🎭 사기꾼 추적) · 🚛 도시 청소차·🧹 환경미화원(환경 점수·재활용 수익) · 🗺️ 홈 상단 지도 버튼 · 🎀 시녀·시종 똑똑한 안내(94개 화면 색인·조사 무시·관련 화면 3개) · ⬅️➡️🏠✕ 상단 바(앞으로 스택) · ⚫ 진짜 바둑판 오목 · 백업/복원 v53<br>초록꿈 왕국 v52 · 🏙️ 100레벨 톱니바퀴 대도시 — 🐢 Lv.1~100 분산 해금(1년 페이스 경험치) · 🏘️ 왕국 대도시(단독·빌라·아파트·타워 주택 → 인구 → 세수 → 고용 정원 순환 · 조경·♻️ 친환경 발전소(태양광·풍력·수력) · 🚒 소방서·안전센터 화재/정전 진압 · 🕊️ 하늘공원·수목장·봉안당·장례지도사) · 🏫 왕국 교육청(🐥유치원→🎒초등→📘중등→📕고등→🎓종합대·🔬과기대·📚사범대·🐥교대·🏫교원대·💻방통대 · 교사·교수·조교 정원제 · ⚡ 전기안전관리자 선임) · 🤖 AI 로봇 연구소(스마트팜·물류·집사·경비 로봇 · 월급 0원 · 전기세+수리비) · 🌱 LED 스마트팜 온실 · 🚆 철도·지하철(KTX·역 · 기관사1·승무원2·역무원2) · 🔋 전기차·충전소·⛺글램핑 · 🚕 콜택시 · 🛥️ 요트 항구(선장 1:1) · 🏬 백화점 4층·24시 편의점·미용실 · 📺 홈쇼핑 생방송 완판 · 🐾 펫샵·수제 사료·애견미용·동물병원(수의사) · 🎨 심리·미술치유센터(전용 SVG 상담사 · 마음 한 줄 · 마음 온도 · 컬러 테라피 · 상담료 코인+토큰+카드) · 🃏 왕실 타로 22장 정/역방향 · ☯️ 명리 도사 4인 · 🏆 왕국 기네스북 · 💰 신도시·보석·명품·🎆불꽃 대축제(수익 ×2) · 🏦 건국 창업 대출(무이자 0% · 👑 무빚 독립 왕국) · ⚖️ 전체 직종 정원제 · 💳 카드 결제 전수 지원 · 🔨 두더지 🎟️ 게임 티켓 · 🎃 흥부 박 대박 연출 · 백업/복원 v52<br>초록꿈 왕국 v51 · 🌌 은하계 대제국 · 🗺️ 인터랙티브 월드맵(➕/➖ 3단 줌 · 왕국 동네 → 바다·대륙·4군 부대 → 태양계·은하계 · 건물별 커스텀 SVG · 홈 «지도로 보기/메뉴로 보기» 토글) · ⚔️ 4군 사령부(🪖육군·⚓해군·🛩️공군·🦅해병대 · 시대 발전 8단계 · 병종 8종 상성 · 성벽 3단·방어탑·투석기/대포/포대 · 명장 4인 임명·승진 · 선제공격·영토 쟁탈·대박 드롭) · 🐉 속성 드래곤 4총사(부화·육성·교배 → ✨황금 드래곤) · 🚀 화성 식민지 테라포밍 6단계·🌌 은하 함대 전쟁 · 🏮 왕실 야시장(💡 전기 시퀀스 스위치 퍼즐 · 호떡·군고구마+동치미 세트·붕어빵·어묵·달고나) · 🌿 한옥마을·사군자 정원 · 🏄 수상레저 리조트 · 🎮 왕실 프로게임단(롤드컵·스폰서) · 🎭 사기꾼 검거(👮경찰·🕶️보디가드 · 원금+위약금 회수) · 🍚 현미밥·발아현미밥 아이콘 다듬기 · ⚡ 전기기능사·전기기사 기출문제 대폭 확장(시퀀스·실기) · 🎣 대물 낚시 연못(물고기 헤엄·대물 점프·이름/크기 표시)·게이지 36px·초록 구간 40%→최소 22%·바늘 1.7 · 🍔 음식 쌓기 층마다 다른 재료(🍞→👑) · 백업/복원 v51<br>초록꿈 왕국 v50 · 👑 골든 에디션 · 🏇 왕실 경마(적토마·백마·흑마·🦄유니콘 · 베팅 100~10,000코인 · 배당 ×2·×3·×5·×8 + 토큰·엽전·금 특전 · 잔디 트랙·관중석·중계) · 🪙 놋쇠 엽전(상평통보) 인라인 SVG · 🐇🐢 토끼와 거북이 경주(도깨비 장터 · 토끼 낮잠 역전) · 👹 도깨비 장터·한국 전래동화(🎃 흥부의 박씨·🔨 방망이·🫥 감투·🐚 우렁각시·🐯 떡 호랑이) · 🏺 K-발효 장독대·김치 장인(김치 3·장 5·젓갈 10) · 🍲 K-밥상(국·죽·구이·디저트 20종) · 🧊 제빙소·빙수·주스·🐐 흑염소즙(최대 HP) · 🐎 마구간·말 등급·왕실 경마 · 🏟️ K-스포츠 국대·왕실 올림픽·중계 수익 · 🛣️ 고속도로 휴게소 · 🗺️ 명소·세계 유적 스탬프 투어 · 📰 오늘의 왕국 신문 · 🧬 펫·대물 진화 연구소 · 🎨 미술관·오케스트라 · 📺 왕실튜브(실버/골드/다이아) · 🤖 원클릭 왕실 일괄 관리 · 🎂 생일(12/22)·기념일 파티 폭죽 · 🎁 Lv.1~50 매 레벨 해금 · 👑 상단 헤더 미니 프사 · 🍽️ K-먹거리·축산(🥒 수제 피클 8종) · 📚 세종학당(한국어·K-컬처·글로벌 한류 지수) · ☯️ 왕실 철학관(만세력 사주팔자·💕 궁합·📅 날짜별 일진·🗓️ 길일 택일·개운 부적) · 🪙 엽전(10토큰=1엽전) · 🏦 왕실 은행(신용등급·마이너스 통장·정기 예금·📒 통장) · 🥷 대도 침입·🏦 금고 · 🛡️ 왕실 경비병·🕶️ 보디가드 · 💰 급여일 인건비 · 🎨 문화·예술관(✍️ 문학관·🎹 피아노) · 🏋️ 운동 루틴 6종(러닝·푸시업·스쿼트·풀업·복싱·요가) · 💳 체크·신용카드(결제 ON·할부 3/6/12회) · 📈 신용등급 1~10 · 💥 시설 파손·복구 · 백업/복원 v50<br>초록꿈 왕국 v49 · ⚒️ 왕실 대장간(무기 +1~+10강 · 파괴 없음·내구도 수리 · 분해 환원) · ⚔️ 새 무기 4종+🛡️ 방패 · 🛡️ 국방 중화기 4종 · 🚨 외적 침입 방어전(도적단→철갑→기갑→공중 함대) · 🏨 호텔·온천 · 🎤 K-POP 엔터 · 🔮 마법 연구소·연금술 · 🏘️ 부동산·신도시 · 🏆 라이벌 랭킹전·명예 뱃지 12종·왕실 방명록 · 👑 홈 신분증(레벨·호칭·뱃지) · ⚖️ 10코인=1토큰 환전소 · 🕹️ 오락실 4종(Lv.33·36·39·42 · 토큰/타임캡슐 드롭) · 🎨 발아현미밥 전용 그림 · ✨ 돌발 소식 «보상 받고 닫기»+«🏠 홈» · 백업/복원 v49<br>초록꿈 왕국 v48 · 👑 왕실 아바타(폐하/여왕님 호칭 연동 · 헤어 6·표정 6·왕관·의상·배경·펫 · 인라인 SVG · 옷가게 옷 착용) · 🧝‍♀️ 왕국 상담자 세라·나비 / 🤵 시종 알프레드·리처드 선택 도우미(카테고리 FAQ · 키워드 검색 · 👉 바로 가기 · 💬 우하단 버튼) · 🚀 왕국 우주센터(우주선 4단계 · 행성 4곳 · 👨‍🚀 우주비행사 자동 탐사 · 월석/별빛 결정/우주 합금) · 🥐 왕국 제과점(5메뉴 · 🍰 제과제빵사 자동 굽기·판매) · 🎬 왕국 영화관(상영 3종 · 🍿 팝콘·🥤 세트 · 🧑‍💼 알바생 자동) · ✈️ 국제공항·여행사(항공기 3종 · 4개국 노선 · 🍱 기내식 · 기념품 · 기장/스튜어디스/안내원) · 🚢 왕실 크루즈(2척 · 3노선 · ⚓ 선장 자동 항해) · 🏇 동물 달리기 왼쪽 결승선 연출 · 🏎️ GRS 차량 위를 보는 SVG·출전 차량 선택 · 한 화면 구역 탭 · 백업/복원 v48<br>초록꿈 왕국 v47 · ✨ 돌발 왕국 소식 즉시 수령 팝업(홈에 가지 않고 어느 화면에서든 «🎁 확인 (보너스 받기)») · 🎁 미니 알림 버튼(닫아도 다시 열기) · 홈 #eventBanner와 같은 상태로 즉시 동기화(받았어요 ✔) · 백업/복원 v47<br>초록꿈 왕국 v46 · 🥬 K-김치 풀세트(김치 5종) · 🌾 새 작물 4종 · 🏋️ 왕국 피트니스(근력·지구력·민첩 · 헬스 트레이너) · 🏎️ 왕실 차고·정비소(차량 9종 조립 · 부품·엔진오일 · 운전사·정비사) · 🚀 로켓배송·🛵 음식배달 · 👨‍🍳 요리사 직종(등급 승급 · 한식·일식·양식·중식·제과제빵 배치) · 🍜 맛집 25메뉴(짜장면·짬뽕·파스타·초밥·케이크·크루아상) · 🏁 GRS 그린 로드 스트리트(Lv.30 · 11번째 메뉴) · 백업/복원 v46<br>초록꿈 왕국 v45 · 🌳 과일나무 12종(가격순 · 10~30분 수확 · 🥥 코코넛 · 🥑 아보카도 · 🥭 망고 · 👑 두리안 신규) · 🌾 내 밭 작물 22종(🟡 참외 · 🍉 수박 · 🍈 멜론 · 🥝 키위 · 🍍 파인애플 · 🫐 블루베리 신규) · 백업/복원 v45<br>초록꿈 왕국 v44 · ⏳ 특급 보물나무 5종(1시간 ✨ 황금 사과나무 · 3시간 🌿 천년 산삼 · 6시간 💎 보석 꽃나무 · 12시간 🐉 전설의 용과나무 · 24시간 👑 태초의 세계수) · ⏳ 타임캡슐 즉완(1개로 남은 시간 상관없이 즉시 수확 완료) · 백업/복원 v44<br>초록꿈 왕국 v43 · 🏠 전용 창 상단 «🏠 홈»(1단계는 홈 하나 · 깊은 창은 ⬅️ 뒤로 + 🏠 홈) · ✨ 돌발 소식 5종 «👉 바로 가기»(🛠️ 제작소 · 🌾 내 밭 · 🎡 테마파크 · ⛏️ 광산 · 🏰 왕실 성) · 👑 여왕님 오셨어요! 아담한 팝업 카드(확인으로 닫기) · 백업/복원 v43<br>초록꿈 왕국 v42 · 🗂️ 큰 분류를 누르면 세부 메뉴 목록만 펼쳐짐(창은 안 열림) · 세부 메뉴를 눌렀을 때만 전용 창 오픈 · 큰 분류/세부 메뉴 2단 구분 강화(📂 선택한 분류의 메뉴 · 눌러서 열기 · 개수 표시) · 360px 2열 칩 그리드 · 백업/복원 v42<br>초록꿈 왕국 v41 · 🌾 내 밭 첫 화면 정리 — 🌱 심을 작물 · 모두 심기/모두 수확 · 밭 칸이 스크롤 없이 바로! · 🌱 작물 도감·해금 보기(16종)는 접어 두고 궁금할 때만 펼침 · 백업/복원 v41<br>초록꿈 왕국 v40 · 📱 탭·배지를 누르면 전용 화면 창(#gdfPanelSheet)으로 열림 · 상단 고정 ⬅️ 뒤로(방문 기록 한 단계) / ✕ 닫기(홈으로) · 메인 화면은 짧고 깔끔, 스크롤 피로 0 · 백업/복원 v40<br>초록꿈 왕국 v39 · 🌿 Lv.1~2 깔끔한 첫 화면(헤더 환영 1줄) · 📅 일일 미션 Lv.3 해금 · 🎪 축제·✨ 돌발 배너는 입문 졸업 후 · 📜 버전 이력은 이렇게 접어 두었어요 · 백업/복원 v39<br>v38 · 🧭 입문 가이드 👉 바로 가기(내 밭·제작소·미션) 자동 스크롤 · 백업/복원 v38<br>v37 · 🍌 한류 인기 K-푸드 6종(🍌 바나나우유 · 🧊 아아 · 🍢 떡볶이 · 🍙 김밥 · 🍗 양념치킨 · 🧇 붕어빵) · ☕ 커피숍 🧊 아아·🍓 딸기라떼·🍌 바나나우유 3종 · 🔒 메뉴별 해금 Lv.(4·8·12·16) · 맛집·찻집 18메뉴 · 백업/복원 v37<br>v36 · 🏰 나만의 왕실 성 꾸미기 · ✨ 왕국 돌발 이벤트 · ⏳ 특급 보물나무 & 타임캡슐 · 백업/복원 v36<br>v35 · ⛏️ 광산 자동 채굴 해금 조건 수정(🏗️ 광산 건설 <b>AND</b> 👷 광부 1명 이상) · ⛵ 자동 조업도 🎣 어부 1명 이상일 때만 · 백업/복원 v35<br>v34 · 🎮 3·6·9 미니게임 10종(🎯 다트·🎟️ 경품 교환소 Lv.3 → 🎡 황금 룰렛 Lv.6 → 🎰 3×3 슬롯 Lv.9 → 🎁 보물상자 Lv.12 → 🔨 두더지 Lv.15 → 🃏 카드 짝맞추기 Lv.18 → 🧺 보물 받기 Lv.21 → 🎲 주사위 보드 Lv.24 → 🏇 동물 달리기 Lv.27) · 🔨 두더지 리액션(💥 +5 · ✨ +15 · 🪨 함정 -10 · 1.0~1.4초 머무름) · 🏆 업적 20종(🥬 배추김치 · 🍋 레몬 생강차 · 🍢 맛집 첫 요리 · 🍚 발아현미밥) · 🔊 효과음 ON/OFF<br>v33 · 🌱 K-농사 순서·작물 해금(🥬 상추 Lv.1 → 🌾 벼 Lv.2 → 🌶️ 고추·🥬 배추 Lv.3 → 🌾 밀 Lv.4 → 🫚 생강 Lv.5 → ☕ 커피원두 Lv.6 · 1초 = 1일) · 🍜 맛집·찻집(☕ 커피숍 · 🍵 전통찻집 · 🍢 맛집 거리 14메뉴 · 🤖 자동 조리 · 🛒 판매원 자동 판매) · 🥬 배추김치(Lv.3) → 🥞 김치전(Lv.4)<br>v32 · 🎪 사계절 왕국 축제(🌸 봄 꽃축제 · 🌊 여름 바다축제 · 🌾 가을 수확제 · ❄️ 겨울 눈꽃축제) · 🤖 자동 출정(12초 · 전장 선택) · ⚖️ 법원 자동 재판(4초 · 법원 +50%) · 🎡 테마파크 자동 수금(1분) · 🏠 가전 공장 3종(🍚 전기밥솥 · 🌀 의류 건조기 · ♻️ 음식물처리기) · 🍽️ 🍚 발아현미밥<br>v31 · 🧭 Lv.1~3 왕국 입문 가이드(3단계 · 졸업 보너스 🎟️ 2장 · 29개 전체 메뉴 해금) · ⏩ 초반 메뉴 다이어트/건너뛰기 · 🏥 왕국 의료 4구역(🏥 종합병원 · 💊 약국 · 🌿 한의원 · 🏡 요양원) · 🌿 한의사(17번째 직종) · ⚔️ 국방·치안(🏴‍☠️ 해적 선착장 · 🥷 산적 요새 · 🏰 암흑 성채 · 🎖️ 포로 설득 → 🪖 군인 · 🚓 치안 순찰 → 검거 · ⚖️ 왕국 법원 → 벌금/교화) · ❤️ 사냥 체력(HP)·부상 · 🗡️ 사냥 무기(칼·창·활·마취총) · 🎡 왕국 테마파크 · 🏹 왕국 사냥터(Lv1~12) · 🐾 동반 펫 4종 · 📱 2단 카테고리 메뉴(29개 탭) · 🕹️ 오락실 3종 · 🎟️ 게임 티켓 · 🎰 3×3 슬롯 · 전 탭 자동화 · 왕국 경제 통합 · JSON 백업/복원<br>v30 · 👑 왕국 등급(0~2 🌱 새싹 촌락 → 3~5 🏡 활기찬 마을 → 6~9 🏙️ 번영한 도시 → 10~13 👑 황금 왕국 → 14+ 🌟 초록꿈 대제국) · 📅 날짜 연동 자동 갱신 일일 미션 · 🌟 올클리어 보너스(+300코인 · 🎟️ 티켓 3장 · +50 XP) · 🏆 업적 16종 · 📱 피클 미니앱 모달 · 🍎 iOS 안전 영역<br>v29 · 🏥 의료 4구역 · 🌿 한의사(보약 -10%/명 최대 -40% · 최대 HP +2/명 최대 +8 · 자연 회복 +0.5/명 최대 +2) · 🏡 요양원 3단계(+4 HP/5초 · 만족도 +3/단계) · ⚔️ 전쟁터 3전장 · 🎖️ 포로 설득(100코인) · 🚓 치안 순찰·자동 순찰 · ⚖️ 법원(4,000코인 · 만족도 +5 · 벌금 +50%) · 🪙 벌금 몰수 / 👮 교화 영입(120코인)<br>v28 · ❤️ 사냥 체력·부상(위험도 12~30%) · 😵 부상 탈진 · 🏥 병원 즉시 진료(80→30코인) · 💊 응급약 4종 · 🌿 한의원 보약 3종(최대 체력 +5/+8/+15 · 상한 500)<br>v27 · 🎉 레벨업 축하 카드 · 🔓 다음 레벨 해금 미리보기 · 🎁 마일스톤 선물(Lv.3·6·10·14)<br>v26 · 👑 개국 공신 스타터 세트 · 🌲 조경수·목재 · 🌳 과수원 관리자 · 💊 왕국 약국·약사 · 🏆 업적 10종 · 📋 일일 미션</div></details></footer>
 </div>
 <div id="v27LevelUp" class="lvup-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="v27LevelUpTitle">
  <div class="lvup-card">
@@ -8470,7 +8613,7 @@ function productionTick(){
     for(let i=0;i<active*boat.yield*fishingSteps;i++)fishCatch(fishRoll(boat.tier));
    }
    parkQuiet=false;parkSave();
-   if(rate>0)xp+=Math.max(1,Math.floor(rate*fishingSteps/5));
+   if(rate>0)xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(rate*fishingSteps/5))):(Math.max(1,Math.floor(rate*fishingSteps/5)));
    fishingFleet.lastTick+=fishingSteps*60000;
   }
  localStorage.setItem('gdf_livestock',JSON.stringify(livestock));localStorage.setItem('gdf_orchard',JSON.stringify(orchard));localStorage.setItem('gdf_factory_stock',JSON.stringify(factoryStock));localStorage.setItem('gdf_foodstreet',JSON.stringify(foodstreet));localStorage.setItem('gdf_fishing_fleet',JSON.stringify(fishingFleet));localStorage.setItem('gdf_fashion',JSON.stringify(fashion));saveKingdom();
@@ -8597,7 +8740,7 @@ function renderFactory(){
  renderFactoryQueue();
 }
 document.querySelectorAll('#factoryCategories button').forEach(b=>b.onclick=()=>{factoryCategory=b.dataset.cat;document.querySelectorAll('#factoryCategories button').forEach(x=>x.classList.toggle('active',x===b));renderFactory()});
-$('sellFactoryBtn').onclick=()=>{let total=0,count=0;factoryRecipes.forEach(r=>{let n=factoryStock[r.id]||0;total+=n*r.price;count+=n;factoryStock[r.id]=0});if(!count)return;coins+=total;econBook('craft','rev',total);xp+=Math.max(1,Math.floor(total/500));$('factoryMsg').textContent=`완성 상품 ${count}개 판매! ${total.toLocaleString()}코인을 벌었어요.`;update()};
+$('sellFactoryBtn').onclick=()=>{let total=0,count=0;factoryRecipes.forEach(r=>{let n=factoryStock[r.id]||0;total+=n*r.price;count+=n;factoryStock[r.id]=0});if(!count)return;coins+=total;econBook('craft','rev',total);xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(total/500))):(Math.max(1,Math.floor(total/500)));$('factoryMsg').textContent=`완성 상품 ${count}개 판매! ${total.toLocaleString()}코인을 벌었어요.`;update()};
 
 
 function inventoryTile(icon,name,count,unit='개'){
@@ -8664,12 +8807,12 @@ function marketItems(){
 }
 function renderMarket(){
  const items=marketItems();$('marketInventory').innerHTML=items.length?items.map((x,i)=>`<div class="market-row"><span>${x.icon} <b>${x.name}</b><br><small>보유 ${x.count}개 · 개당 ${x.price}코인</small></span><button class="primary" data-market="${i}">모두 판매</button></div>`).join(''):'판매할 상품이 없어요. 먼저 생산하거나 제작해 보세요.';
- $('marketInventory').querySelectorAll('[data-market]').forEach(b=>b.onclick=()=>{const x=marketItems()[Number(b.dataset.market)];if(!x)return;x.consume(x.count);const earned=x.count*x.price;coins+=earned;econBook('market','rev',earned);xp+=Math.max(1,Math.floor(earned/100));$('marketMsg').textContent=`${x.icon} ${x.name} ${x.count}개 납품 완료! ${earned.toLocaleString()}코인을 벌었어요.`;update();});
+ $('marketInventory').querySelectorAll('[data-market]').forEach(b=>b.onclick=()=>{const x=marketItems()[Number(b.dataset.market)];if(!x)return;x.consume(x.count);const earned=x.count*x.price;coins+=earned;econBook('market','rev',earned);xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(earned/100))):(Math.max(1,Math.floor(earned/100)));$('marketMsg').textContent=`${x.icon} ${x.name} ${x.count}개 납품 완료! ${earned.toLocaleString()}코인을 벌었어요.`;update();});
  $('sellMarketAll').disabled=!items.length;
  const mc=$('marketCapsuleInfo');if(mc)mc.textContent='⏳ 보유 타임캡슐 '+tcCapsuleCount()+'개 · 🌳 특급 보물나무를 1개로 즉시 수확 완료해요.';
 }
 [['buySolar','solar',1500],['buyWind','wind',2500],['buyHydro','hydro',4000],['buyBattery','battery',2000],['buyHeat','heat',1800]].forEach(([id,k,base])=>{const el=$(id);el.onclick=()=>{const cost=base*(energy[k]+1);if(!v52CanPay(cost)||energy[k]>=20)return;v52PayDo(cost);energy[k]++;energy.lastTick=Date.now();$('powerStatus').textContent=`${k==='solar'?'태양광':k==='wind'?'풍력':k==='hydro'?'수력':k==='battery'?'배터리':'히트펌프'} 시설을 업그레이드했어요!`;update();};});
-$('sellMarketAll').onclick=()=>{const items=marketItems();let total=0,count=0;items.forEach(x=>{x.consume(x.count);total+=x.count*x.price;count+=x.count;});if(!count)return;coins+=total;econBook('market','rev',total);xp+=Math.max(1,Math.floor(total/100));$('marketMsg').textContent=`마트 납품 완료! ${count}개 상품을 판매해 ${total.toLocaleString()}코인을 벌었어요.`;update();};
+$('sellMarketAll').onclick=()=>{const items=marketItems();let total=0,count=0;items.forEach(x=>{x.consume(x.count);total+=x.count*x.price;count+=x.count;});if(!count)return;coins+=total;econBook('market','rev',total);xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(total/100))):(Math.max(1,Math.floor(total/100)));$('marketMsg').textContent=`마트 납품 완료! ${count}개 상품을 판매해 ${total.toLocaleString()}코인을 벌었어요.`;update();};
 $('updateCheck').onclick=()=>gdfAlert('🔄 업데이트 확인 · 초록꿈 왕국 v49',
 '[v49 새 기능]\n'+
 '👑 v49 · ⚒️ 무기 강화·분해 · 🛡️ 국방 중화기 · 🚨 외적 침입 방어전 · 🏨 호텔·온천 · 🎤 K-POP · 🔮 마법 연구소 · 🏘️ 부동산 · 🏆 라이벌 랭킹전 · ⚖️ 토큰 환전소 · 🕹️ 오락실 4종 · 백업 v49\n\n'+
@@ -8926,7 +9069,7 @@ $('mgCityCards').addEventListener('click',e=>{const b=e.target.closest('[data-mg
 $('mgTourCards').addEventListener('click',e=>{const b=e.target.closest('[data-mg-action]');if(!b)return;const id=b.dataset.mgAction.split(':')[1],f=mgmtTourTypes.find(x=>x.id===id);if(!f||!v52CanPay(f.cost))return;v52PayDo(f.cost);econBook('market','exp',f.cost);mgmt.tourism[id]=(mgmt.tourism[id]||0)+1;mgmtSave();update();});
 $('mgTradeCards').addEventListener('click',e=>{const b=e.target.closest('[data-mg-action]');if(!b)return;const id=b.dataset.mgAction;if(id==='truck'||id==='ship'||id==='warehouse'){const cost=id==='truck'?3000:id==='ship'?8000:5000;if(!v52CanPay(cost))return;v52PayDo(cost);econBook('trade','exp',cost);mgmt.logistics[id]++;mgmtSave();update();}});
 $('mgStaffCards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.mgHire||b.dataset.mgFire,j=mgmtStaffTypes.find(x=>x.id===id);if(!j)return;if(b.dataset.mgHire){if(!v52CanPay(j.hire))return;v52PayDo(j.hire);setStaff(id,staffOf(id)+1);}else{if(staffOf(id)<=0)return;setStaff(id,staffOf(id)-1);}mgmtSave();update();});
-$('mgExportList').addEventListener('click',e=>{const b=e.target.closest('[data-mg-export]');if(!b)return;const p=mgmtProductTypes.find(x=>x.id===b.dataset.mgExport),n=mgmt.goods[p.id]||0;if(!p||!n)return;const capacity=20+mgmt.logistics.truck*25+mgmt.logistics.ship*100+mgmt.logistics.warehouse*30+econLogi()*20;const qty=Math.min(n,capacity),price=Math.floor(p.price*(1+mgmt.logistics.ship*.12+mgmt.logistics.truck*.04)*econExportPriceMul());mgmt.goods[p.id]-=qty;mgmtRevenue(qty*price);econBook('trade','rev',qty*price);economy.tradeRevenue=(Number(economy.tradeRevenue)||0)+qty*price;economy.exported=(Number(economy.exported)||0)+qty;xp+=Math.max(1,Math.floor(qty/2));$('mgmtMsg').textContent=`${p.name} ${qty}개 수출 완료 · ${ (qty*price).toLocaleString()}코인 수입`;mgmtSave();update();});
+$('mgExportList').addEventListener('click',e=>{const b=e.target.closest('[data-mg-export]');if(!b)return;const p=mgmtProductTypes.find(x=>x.id===b.dataset.mgExport),n=mgmt.goods[p.id]||0;if(!p||!n)return;const capacity=20+mgmt.logistics.truck*25+mgmt.logistics.ship*100+mgmt.logistics.warehouse*30+econLogi()*20;const qty=Math.min(n,capacity),price=Math.floor(p.price*(1+mgmt.logistics.ship*.12+mgmt.logistics.truck*.04)*econExportPriceMul());mgmt.goods[p.id]-=qty;mgmtRevenue(qty*price);econBook('trade','rev',qty*price);economy.tradeRevenue=(Number(economy.tradeRevenue)||0)+qty*price;economy.exported=(Number(economy.exported)||0)+qty;xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(qty/2))):(Math.max(1,Math.floor(qty/2)));$('mgmtMsg').textContent=`${p.name} ${qty}개 수출 완료 · ${ (qty*price).toLocaleString()}코인 수입`;mgmtSave();update();});
 $('mgImport').onclick=()=>{const id=$('mgImportItem').value,items={coal:{n:10,c:220},copper:{n:10,c:350},silver:{n:5,c:450},gold:{n:3,c:900},wheat:{n:20,c:260},milk:{n:10,c:300},wood:{n:10,c:400},steel:{n:5,c:750}},x=items[id];if(!x)return;const cost=Math.max(1,Math.round(x.c*econImportDiscount()));if(!v52CanPay(cost))return;v52PayDo(cost);econBook('trade','exp',cost);economy.tradeExpense=(Number(economy.tradeExpense)||0)+cost;economy.imported=(Number(economy.imported)||0)+x.n;if(id==='wheat')wheat+=x.n;else if(id==='milk')livestock.stock['우유']=(livestock.stock['우유']||0)+x.n;else if(['coal','copper','silver','gold'].includes(id)){const nm={coal:'석탄',copper:'구리',silver:'은',gold:'금'}[id];for(let i=0;i<x.n;i++)oreBag.push({name:nm,icon:({coal:'⚫',copper:'🟠',silver:'🥈',gold:'🥇'}[id]),value:({coal:8,copper:14,silver:24,gold:45}[id])});}else mgmt.goods[id]=(mgmt.goods[id]||0)+x.n;mgmtSave();update();$('mgmtMsg').textContent=`수입 완료: ${id} ${x.n}개`;};
 function renderManagement(){mgmtTick();if($('management')&&!$('management').hidden)mgmtRender();}
 setInterval(()=>{mgmtTick();if($('management')&&!$('management').hidden)mgmtRender();},5000);
@@ -9280,12 +9423,12 @@ function huntDo(manual){
  const parts=[];
  if(captured){
   const capCoin=Math.max(1,Math.round(coinGain*0.4));
-  coins+=capCoin;xp+=xpGain;hunt.kills+=1;hunt.captures+=1;hunt.coinsEarned+=capCoin;hunt.xpEarned+=xpGain;
+  coins+=capCoin;xp+=window.V64XPCAP?window.V64XPCAP(xpGain):(xpGain);hunt.kills+=1;hunt.captures+=1;hunt.coinsEarned+=capCoin;hunt.xpEarned+=xpGain;
   if(typeof econBook==='function')econBook('trade','rev',capCoin);
   parkCapture(m.name);
   parts.push('🪙 +'+capCoin,'⭐ +'+xpGain,'💉 '+m.name+' 생포 → 🦁 동물원 입식');
  }else{
-  coins+=coinGain;xp+=xpGain;hunt.pelts+=peltGain;hunt.kills+=1;hunt.coinsEarned+=coinGain;hunt.xpEarned+=xpGain;
+  coins+=coinGain;xp+=window.V64XPCAP?window.V64XPCAP(xpGain):(xpGain);hunt.pelts+=peltGain;hunt.kills+=1;hunt.coinsEarned+=coinGain;hunt.xpEarned+=xpGain;
   if(typeof econBook==='function')econBook('trade','rev',coinGain);
   parts.push('🪙 +'+coinGain,'⭐ +'+xpGain,'🦁 가죽 +'+peltGain);
   if(!injured&&z.ore.length&&Math.random()<.55){
@@ -9339,7 +9482,7 @@ function huntFeed(id){
  if(!meat){huntPetSay('🍖 먹일 고기가 없어요. 사냥으로 돼지고기·닭고기를 모아 주세요.');return;}
  livestock.stock[meat]=huntMeatStock(meat)-1;
  const gain=HUNT_MEAT_XP[meat]||12;
- st.exp+=gain;st.aff=Math.min(100,(Number(st.aff)||0)+4);
+ st.exp+=window.V64XPCAP?window.V64XPCAP(gain):(gain);st.aff=Math.min(100,(Number(st.aff)||0)+4);
  let ups=0;
  while(st.lvl<30&&st.exp>=huntPetNeed(st.lvl)){st.exp-=huntPetNeed(st.lvl);st.lvl+=1;ups+=1;}
  huntAddLog('🍖 '+def.icon+' '+def.name+'에게 '+meat+' 먹이 · 경험치 +'+gain+(ups?' · Lv.'+st.lvl+' 달성!':''));
@@ -9850,7 +9993,7 @@ document.addEventListener('click',function(e){
 // ─────────────────────────────────────────────────────────────
 // v17 안정화 ③ JSON 백업 · 복원 (모든 gdf_* 저장 키 대상)
 // ─────────────────────────────────────────────────────────────
-const GDF_BACKUP_VERSION=63;
+const GDF_BACKUP_VERSION=64;
 const GDF_BACKUP_EXCLUDE=['gdf_v17_prev','gdf_v17_restore_done','gdf_v18_prev','gdf_v18_restore_done','gdf_v18_sync','gdf_v19_prev','gdf_v19_restore_done','gdf_v19_sync','gdf_v20_prev','gdf_v20_restore_done','gdf_v20_sync','gdf_v21_prev','gdf_v21_restore_done','gdf_v21_sync','gdf_v22_prev','gdf_v22_restore_done','gdf_v22_sync','gdf_v23_prev','gdf_v23_restore_done','gdf_v23_sync','gdf_v24_prev','gdf_v24_restore_done','gdf_v24_sync','gdf_v25_prev','gdf_v25_restore_done','gdf_v25_sync','gdf_v26_prev','gdf_v26_restore_done','gdf_v26_sync','gdf_v27_prev','gdf_v27_restore_done','gdf_v27_sync','gdf_v28_prev','gdf_v28_restore_done','gdf_v28_sync','gdf_v29_prev','gdf_v29_restore_done','gdf_v29_sync','gdf_v30_prev','gdf_v30_restore_done','gdf_v30_sync','gdf_v31_prev','gdf_v31_restore_done','gdf_v31_sync','gdf_v32_prev','gdf_v32_restore_done','gdf_v32_sync','gdf_v33_prev','gdf_v33_restore_done','gdf_v33_sync','gdf_v34_prev','gdf_v34_restore_done','gdf_v34_sync','gdf_v35_prev','gdf_v35_restore_done','gdf_v35_sync','gdf_v36_prev','gdf_v36_restore_done','gdf_v36_sync','gdf_v37_prev','gdf_v37_restore_done','gdf_v37_sync','gdf_v38_prev','gdf_v38_restore_done','gdf_v38_sync','gdf_v39_prev','gdf_v39_restore_done','gdf_v39_sync','gdf_v40_prev','gdf_v40_restore_done','gdf_v40_sync','gdf_v41_prev','gdf_v41_restore_done','gdf_v41_sync','gdf_v42_prev','gdf_v42_restore_done','gdf_v42_sync','gdf_v43_prev','gdf_v43_restore_done','gdf_v43_sync','gdf_v44_prev','gdf_v44_restore_done','gdf_v44_sync','gdf_v45_prev','gdf_v45_restore_done','gdf_v45_sync','gdf_v46_prev','gdf_v46_restore_done','gdf_v46_sync','gdf_v47_prev','gdf_v47_restore_done','gdf_v47_sync','gdf_v48_prev','gdf_v48_restore_done','gdf_v48_sync','gdf_v49_prev','gdf_v49_restore_done','gdf_v49_sync','gdf_v50_prev','gdf_v50_restore_done','gdf_v50_sync','gdf_v51_prev','gdf_v51_restore_done','gdf_v51_sync','gdf_v52_prev','gdf_v52_restore_done','gdf_v52_sync','gdf_v52_lvfloor','gdf_v53_sync','gdf_v54_sync','gdf_last_seen','gdf_last_seen_coins','gdf_last_seen_xp'];
 function gdfBackupKeys(){
  const keys={};
@@ -9866,7 +10009,7 @@ function gdfBackupObject(){
 }
 function gdfBackupFileName(){
  const d=new Date(),p=n=>String(n).padStart(2,'0');
- return `green_dream_kingdom_v63_backup_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.json`;
+ return `green_dream_kingdom_v64_backup_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.json`;
 }
 function gdfExportBackup(){
  const data=gdfBackupObject();
@@ -10114,15 +10257,15 @@ function renderPlots(){
 }
 $('autoFarmPause').onclick=()=>{if(!autoFarmUnlocked())return;climate.auto=false;update();};$('autoFarmResume').onclick=()=>{if(!autoFarmUnlocked()){showToast('🔒 레벨 3에 자동농장이 열려요! 그때까지 👑 내 밭에서 직접 수확해 주세요.');return;}if(staffOf('farmer')<=0){showToast('👩‍🌾 농부를 1명 이상 고용해야 자동농장이 해금돼요!');return;}climate.auto=true;update();};
 
-function harvest(i){if(plots[i]!==2)return;const crop=cropTypes.find(x=>x.id===plotCrops[i])||cropTypes[0];plots[i]=0;plotReadyAt[i]=0;plotCrops[i]='wheat';const gain=Math.round(cropHarvestGain(crop)*eventMul('farm'));if(crop.id==='wheat')wheat++;else cropStock[crop.id]=(cropStock[crop.id]||0)+1;coins+=gain;econBook('farm','rev',gain);const xpGain=Math.round(10*festivalFarmMul());xp+=xpGain;gdfTutEvent('harvest',1);climate.dailyHarvest=(climate.dailyHarvest||0)+1;qCount('harvest',1);climate.dailyIncome=(climate.dailyIncome||0)+gain;$('farmMsg').textContent=`${v50IconTx(crop.icon)} ${crop.name} 수확! ${gain}코인과 ${crop.name} 1개, 경험치 ${xpGain}을 얻었어요.${festivalFarmMul()>1?' (🌾 가을 수확제 +25%)':''}`;update()}
+function harvest(i){if(plots[i]!==2)return;const crop=cropTypes.find(x=>x.id===plotCrops[i])||cropTypes[0];plots[i]=0;plotReadyAt[i]=0;plotCrops[i]='wheat';const gain=Math.round(cropHarvestGain(crop)*eventMul('farm'));if(crop.id==='wheat')wheat++;else cropStock[crop.id]=(cropStock[crop.id]||0)+1;coins+=gain;econBook('farm','rev',gain);const xpGain=Math.round(10*festivalFarmMul());xp+=window.V64XPCAP?window.V64XPCAP(xpGain):(xpGain);gdfTutEvent('harvest',1);climate.dailyHarvest=(climate.dailyHarvest||0)+1;qCount('harvest',1);climate.dailyIncome=(climate.dailyIncome||0)+gain;$('farmMsg').textContent=`${v50IconTx(crop.icon)} ${crop.name} 수확! ${gain}코인과 ${crop.name} 1개, 경험치 ${xpGain}을 얻었어요.${festivalFarmMul()>1?' (🌾 가을 수확제 +25%)':''}`;update()}
 $('plantAll').onclick=()=>{const empty=plots.filter((x,i)=>i%2===1&&x===0).length;const n=Math.min(empty,Math.floor(coins/5));let planted=0;for(let i=0;i<plots.length&&planted<n;i++)if(i%2===1&&plots[i]===0){plots[i]=1;plotCrops[i]=selectedCropId();const c=cropTypes.find(x=>x.id===plotCrops[i])||cropTypes[0];plotReadyAt[i]=Date.now()+plotReadyMs(c);planted++;}coins-=planted*5;econBook('farm','exp',planted*5);if(planted)gdfTutEvent('plant',planted);update();$('farmMsg').textContent=`직접 ${planted}개 밭에 ${cropTypes.find(x=>x.id===selectedCropId()).name} 씨앗을 심었어요.`};
-$('harvestAll').onclick=()=>{let n=0,total=0;plots.forEach((v,i)=>{if(i%2===1&&v===2){const c=cropTypes.find(x=>x.id===plotCrops[i])||cropTypes[0];const gain=Math.round(cropHarvestGain(c)*eventMul('farm'));if(c.id==='wheat')wheat++;else cropStock[c.id]=(cropStock[c.id]||0)+1;total+=gain;plots[i]=0;plotReadyAt[i]=0;plotCrops[i]='wheat';n++;}});coins+=total;econBook('farm','rev',total);xp+=n*Math.round(10*festivalFarmMul());climate.dailyHarvest=(climate.dailyHarvest||0)+n;if(n)qCount('harvest',n);if(n)gdfTutEvent('harvest',n);climate.dailyIncome=(climate.dailyIncome||0)+total;$('farmMsg').textContent=n?`${n}개 작물 수확! ${total}코인과 작물 ${n}개를 창고에 넣었어요.`:'아직 수확할 작물이 없어요.';update()};
+$('harvestAll').onclick=()=>{let n=0,total=0;plots.forEach((v,i)=>{if(i%2===1&&v===2){const c=cropTypes.find(x=>x.id===plotCrops[i])||cropTypes[0];const gain=Math.round(cropHarvestGain(c)*eventMul('farm'));if(c.id==='wheat')wheat++;else cropStock[c.id]=(cropStock[c.id]||0)+1;total+=gain;plots[i]=0;plotReadyAt[i]=0;plotCrops[i]='wheat';n++;}});coins+=total;econBook('farm','rev',total);xp+=window.V64XPCAP?window.V64XPCAP(n*Math.round(10*festivalFarmMul())):(n*Math.round(10*festivalFarmMul()));climate.dailyHarvest=(climate.dailyHarvest||0)+n;if(n)qCount('harvest',n);if(n)gdfTutEvent('harvest',n);climate.dailyIncome=(climate.dailyIncome||0)+total;$('farmMsg').textContent=n?`${n}개 작물 수확! ${total}코인과 작물 ${n}개를 창고에 넣었어요.`:'아직 수확할 작물이 없어요.';update()};
 // ── v23: 2단 카테고리 메뉴 (대분류 4개) → v24 25개 → v26 27개 → v29 29개(🏥 의료 라벨 · ⚔️ 국방·치안 추가) → v32 29개 유지(자동 출정·재판·수금·사계절 축제·가전 3종) ──
 const GDF_CATEGORIES=[
  {id:'farm',label:'🌾 농업·자연',tabs:['farm','autoFarm','animals','orchard','develop','climate']},
  {id:'industry',label:'🏭 산업·의류',tabs:['mine','fish','sea','craft','factory','fashion','warehouse','energy','garage','space','bakery','forge']},
  {id:'kingdom',label:'👑 왕국·경제',tabs:['worldatlas','moon','market','foodstreet','kingdom','palace','management','economy','bank','worldmap','military','army','hunt','leisure','themePark','pharmacy','defense','quests','fitness','avatar','cinema','airport','cruise','hotel','kpop','magic','realestate','social','exchange','diplomacy']},
- {id:'arcade',label:'🕹️ 오락실',tabs:['arcadeHome','dart','arcadeShop','luck','slot','chest','mole','memory','catch','dice','race','racegame','bomb','fishtime','stack','highlow','esports','popeye','pacman','bubble','snake','g2048','mines','balloon','claw','taiyaki','alkkagi','matgo']},
+ {id:'arcade',label:'🕹️ 오락실',tabs:['arcadeHome','dart','v64watch','v64maple','arcadeShop','luck','slot','chest','mole','memory','catch','dice','race','racegame','bomb','fishtime','stack','highlow','esports','popeye','pacman','bubble','snake','g2048','mines','balloon','claw','taiyaki','alkkagi','matgo']},
  {id:'kfood',label:'🍽️ K-먹거리·축산',tabs:['jangdok','royalTable','icehouse','nightmarket','reststop','stable','evolution']},
  {id:'legend',label:'🏮 전설·문화·스포츠',tabs:['dokkaebi','dragon','hanok','fortune','brain','ksports','tour','newspaper','sejong','museum','royaltube','museum2','artgallery']},
  {id:'city',label:'🏙️ 도시·교통',tabs:['city','school','robot','transit','harbor','mall','homeshop','cleaning','aquarium','cvs','karaoke','cafe','laundry']},
@@ -10138,7 +10281,7 @@ const GDF_ALL_TABS=GDF_CATEGORIES.reduce((a,c)=>a.concat(c.tabs),[]);
    ═════════════════════════════════════════════════════════════ */
 const GDF_MG_UNLOCK={arcadeHome:3,dart:3,arcadeShop:3,pacman:4,luck:6,bubble:7,slot:9,snake:10,chest:12,g2048:13,mole:15,mines:16,memory:18,balloon:19,catch:21,claw:22,dice:24,taiyaki:25,race:27,alkkagi:28,racegame:30,matgo:31,bomb:33,fishtime:36,stack:39,highlow:42,popeye:45};
 const GDF_MG_ALIAS={roulette:'luck'}; // 황금 룰렛은 기존 #luck 탭을 그대로 씁니다
-const GDF_MG_NAMES={arcadeHome:'🕹️ 추억의 오락실',pacman:'🟡 미로 보석 먹기',bubble:'🫧 버블 슈터',snake:'🐍 스네이크',g2048:'🔢 2048',mines:'💣 지뢰찾기',balloon:'🎈 풍선 팡!',claw:'🧸 왕실 인형뽑기',taiyaki:'🐟 붕어빵 타이쿤',alkkagi:'⚫ 바둑알 알까기',matgo:'🎴 왕실 맞고',popeye:'💪 뽀빠이의 시금치 대작전',dart:'🎯 다트',arcadeShop:'🎟️ 경품 교환소',luck:'🎡 황금 룰렛',slot:'🎰 3×3 슬롯',chest:'🎁 보물상자',mole:'🔨 두더지 잡기',memory:'🃏 카드 짝맞추기',catch:'🧺 보물 받기',dice:'🎲 주사위 보드',race:'🏇 왕실 경마',racegame:'🏎️ GRS 그린 로드 스트리트',bomb:'💣 보물 지뢰찾기',fishtime:'🎣 대물 낚시',stack:'🍔 음식 쌓기',highlow:'🃏 하이·로우'};
+const GDF_MG_NAMES={v64watch:'🎯 초록워치 v1',v64maple:'🍄 초록메이플 v1',arcadeHome:'🕹️ 추억의 오락실',pacman:'🟡 미로 보석 먹기',bubble:'🫧 버블 슈터',snake:'🐍 스네이크',g2048:'🔢 2048',mines:'💣 지뢰찾기',balloon:'🎈 풍선 팡!',claw:'🧸 왕실 인형뽑기',taiyaki:'🐟 붕어빵 타이쿤',alkkagi:'⚫ 바둑알 알까기',matgo:'🎴 왕실 맞고',popeye:'💪 뽀빠이의 시금치 대작전',dart:'🎯 다트',arcadeShop:'🎟️ 경품 교환소',luck:'🎡 황금 룰렛',slot:'🎰 3×3 슬롯',chest:'🎁 보물상자',mole:'🔨 두더지 잡기',memory:'🃏 카드 짝맞추기',catch:'🧺 보물 받기',dice:'🎲 주사위 보드',race:'🏇 왕실 경마',racegame:'🏎️ GRS 그린 로드 스트리트',bomb:'💣 보물 지뢰찾기',fishtime:'🎣 대물 낚시',stack:'🍔 음식 쌓기',highlow:'🃏 하이·로우'};
 function gdfMgTabId(id){const k=String(id||'');return GDF_MG_ALIAS[k]||k;}
 function gdfMgNeed(id){return Number(GDF_MG_UNLOCK[gdfMgTabId(id)])||0;}
 function gdfMgLocked(id){const n=gdfMgNeed(id);return n>0&&level()<n;}
@@ -10252,12 +10395,12 @@ function slotCalcReward(ev,mult){
  lines.forEach(function(w){
   const info=slotSymbolInfo(w.symbol);
   coin+=info.coin*m;
-  xp+=3*m+(Number(info.xp)||0)*m;
+  xp+=window.V64XPCAP?window.V64XPCAP(3*m+(Number(info.xp)||0)*m):(3*m+(Number(info.xp)||0)*m);
   addGift(info.gift||[]);
  });
  let grand=null;
  if(ev&&ev.grand){
-  coin+=SLOT_GRAND.coin*m;xp+=SLOT_GRAND.xp*m;addGift(SLOT_GRAND.gift);
+  coin+=SLOT_GRAND.coin*m;xp+=window.V64XPCAP?window.V64XPCAP(SLOT_GRAND.xp*m):(SLOT_GRAND.xp*m);addGift(SLOT_GRAND.gift);
   grand={coin:SLOT_GRAND.coin*m,xp:SLOT_GRAND.xp*m};
  }
  const items=[];
@@ -10317,7 +10460,7 @@ function renderSlot(){
  });
  const spinBtn=$('spin');
  if(spinBtn){spinBtn.disabled=slotSpinning||!v52CanPay(slotBet);spinBtn.textContent=slotSpinning?'🎰 릴이 돌아가는 중...':`🎰 ${slotBet}코인으로 돌리기`;}
- if($('slotCoins'))$('slotCoins').textContent=Number(coins).toLocaleString();
+ if($('slotCoins'))$('slotCoins').textContent=Number((window.v63Coins?window.v63Coins():coins)).toLocaleString();
  if($('slotBetChip'))$('slotBetChip').textContent=`${slotBet}코인 · ${mult}배`;
  if($('slotHitChip'))$('slotHitChip').textContent=`${slotLastLines}줄`;
 }
@@ -10331,7 +10474,7 @@ function slotFinish(grid){
  slotBuildBoard();slotPaint();
  const board=$('slotBoard');
  if(board)board.querySelectorAll('.slot-cell').forEach((c,i)=>{const isWin=ev.cells.indexOf(i)>=0;c.classList.toggle('win',isWin);c.classList.toggle('dim',ev.cells.length>0&&!isWin);});
- coins+=reward.coin;xp+=reward.xp;
+ coins+=reward.coin;xp+=window.V64XPCAP?window.V64XPCAP(reward.xp):(reward.xp);
  slotGrantItems(reward.items);
  slotPersist();
  const giftChips=reward.items.map(function(it){return `<span>${SLOT_GIFT_ICON[it.kind]||'🎁'} ${it.label} +${it.amount.toLocaleString()}</span>`;}).join('');
@@ -10351,7 +10494,7 @@ function slotFinish(grid){
 }
 function slotSpin(){
  if(slotSpinning)return;
- if(!v52CanPay(slotBet)){slotSay(`<b>코인이 부족해요.</b><span class="win-line">베팅 ${slotBet}코인보다 보유 코인(${Number(coins).toLocaleString()})이 적어요. 베팅을 낮추거나 코인을 더 모아 주세요.</span>`,false);return;}
+ if(!v52CanPay(slotBet)){slotSay(`<b>코인이 부족해요.</b><span class="win-line">베팅 ${slotBet}코인보다 보유 코인(${Number((window.v63Coins?window.v63Coins():coins)).toLocaleString()})이 적어요. 베팅을 낮추거나 코인을 더 모아 주세요.</span>`,false);return;}
  v52PayDo(slotBet);slotSpinning=true;slotSpins++;slotLastLines=0;
  const board=$('slotBoard');
  if(!board)return;
@@ -10385,7 +10528,7 @@ document.querySelectorAll('#slotBets [data-bet]').forEach(function(b){
   if(slotSpinning)return;
   const v=Number(b.dataset.bet);
   if(SLOT_BETS.indexOf(v)<0)return;
-  if(!v52CanPay(v)){slotSay(`<b>코인이 부족해요.</b><span class="win-line">${v}코인 베팅에는 코인이 더 필요해요. (보유 ${Number(coins).toLocaleString()}코인)</span>`,false);return;}
+  if(!v52CanPay(v)){slotSay(`<b>코인이 부족해요.</b><span class="win-line">${v}코인 베팅에는 코인이 더 필요해요. (보유 ${Number((window.v63Coins?window.v63Coins():coins)).toLocaleString()}코인)</span>`,false);return;}
   slotBet=v;localStorage.setItem('gdf_slot_bet',slotBet);renderSlot();
   slotSay(`베팅을 <b>${v}코인 · ${slotMultOf(v)}배</b>로 바꿨어요. 당첨되면 코인과 왕국 특전이 ${slotMultOf(v)}배로 들어옵니다.`,false);
  };
@@ -10406,7 +10549,7 @@ function automaticFarmTick(){
  for(let i=0;i<plots.length;i++)if(plots[i]===1&&plotReadyAt[i]&&now>=plotReadyAt[i]){plots[i]=2;plotReadyAt[i]=0;changed=true;}
  if(climate.auto&&autoFarmUnlocked()&&staffOf('farmer')>0){ /* v41: 농부 0명이면 자동농장 정지 */
   // 자동 농부: 수확 가능한 작물을 창고에 넣고, 부족한 작물을 우선 골라 다시 심습니다. (Lv.3 해금)
-  for(let i=0;i<plots.length;i++)if(i%2===0&&plots[i]===2){const c=cropTypes.find(x=>x.id===plotCrops[i])||cropTypes[0];const gain=cropHarvestGain(c);if(c.id==='wheat')wheat++;else cropStock[c.id]=(cropStock[c.id]||0)+1;coins+=gain;econBook('farm','rev',gain);xp+=10;climate.dailyHarvest=(climate.dailyHarvest||0)+1;qCount('harvest',1);climate.dailyIncome=(climate.dailyIncome||0)+gain;plots[i]=0;plotReadyAt[i]=0;plotCrops[i]='wheat';changed=true;}
+  for(let i=0;i<plots.length;i++)if(i%2===0&&plots[i]===2){const c=cropTypes.find(x=>x.id===plotCrops[i])||cropTypes[0];const gain=cropHarvestGain(c);if(c.id==='wheat')wheat++;else cropStock[c.id]=(cropStock[c.id]||0)+1;coins+=gain;econBook('farm','rev',gain);xp+=window.V64XPCAP?window.V64XPCAP(10):(10);climate.dailyHarvest=(climate.dailyHarvest||0)+1;qCount('harvest',1);climate.dailyIncome=(climate.dailyIncome||0)+gain;plots[i]=0;plotReadyAt[i]=0;plotCrops[i]='wheat';changed=true;}
   const focus=$('autoCropSelect')?.value||'mixed';
   if(plots.some((x,i)=>i%2===0&&x===0)&&coins>=5){let candidates=focus==='mixed'?unlockedCrops():cropTypes.filter(c=>c.id===focus&&cropUnlocked(c.id));if(!candidates.length)candidates=unlockedCrops();if(!candidates.length)candidates=[cropTypes[0]];
    const target=focus==='mixed'?8:Math.max(20,climate.wheatTarget||20);
@@ -10447,14 +10590,14 @@ function renderMine(){
 }
 $('buildMine').onclick=()=>{if(mineOps.built||!v52CanPay(2500))return;v52PayDo(2500);econBook('mining','exp',2500);mineOps.built=true;mineOps.lastTick=Date.now();$('minerMsg').textContent='광산이 완공됐어요! 이제 광부를 고용할 수 있어요. 기본 곡괭이가 지급됐습니다.';update();};
 $('upgradePick').onclick=()=>{const cost=1500*mineOps.tools;if(!mineOps.built||!v52CanPay(cost)||mineOps.tools>=10)return;v52PayDo(cost);econBook('mining','exp',cost);mineOps.tools++;$('minerMsg').textContent=`곡괭이·장비 ${mineOps.tools}단계! 광부 생산성이 향상됐어요.`;update();};
-function minerTick(){const crew=staffOf('miner');mineOps.miners=crew;if(!mineOps.built||crew<=0)return;const now=Date.now();if(!mineOps.lastTick)mineOps.lastTick=now;if(mineOps.auto===undefined)mineOps.auto=true;if(mineOps.auto===false){mineOps.lastTick=now;return;}const elapsed=Math.min(now-mineOps.lastTick,8*60*60*1000);const interval=10000/(mineOps.tools);const batches=Math.floor(elapsed/interval)*crew;if(batches>0){for(let i=0;i<Math.min(batches,500);i++){const found=ores[Math.random()<.45?0:Math.random()<.72?1:Math.random()<.88?2:Math.random()<.97?3:4];oreBag.push({...found});xp+=Math.max(1,Math.floor(found.xp/2));}mineOps.lastTick+=Math.floor(elapsed/interval)*interval;localStorage.setItem('gdf_mine_ops',JSON.stringify(mineOps));update();}else if(!mineOps.lastTick)mineOps.lastTick=now;}
+function minerTick(){const crew=staffOf('miner');mineOps.miners=crew;if(!mineOps.built||crew<=0)return;const now=Date.now();if(!mineOps.lastTick)mineOps.lastTick=now;if(mineOps.auto===undefined)mineOps.auto=true;if(mineOps.auto===false){mineOps.lastTick=now;return;}const elapsed=Math.min(now-mineOps.lastTick,8*60*60*1000);const interval=10000/(mineOps.tools);const batches=Math.floor(elapsed/interval)*crew;if(batches>0){for(let i=0;i<Math.min(batches,500);i++){const found=ores[Math.random()<.45?0:Math.random()<.72?1:Math.random()<.88?2:Math.random()<.97?3:4];oreBag.push({...found});xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(found.xp/2))):(Math.max(1,Math.floor(found.xp/2)));}mineOps.lastTick+=Math.floor(elapsed/interval)*interval;localStorage.setItem('gdf_mine_ops',JSON.stringify(mineOps));update();}else if(!mineOps.lastTick)mineOps.lastTick=now;}
 setInterval(minerTick,5000);
 
 $('mineBtn').onclick=()=>{
  if(!v52CanPay(5))return;
  v52PayDo(5);econBook('mining','exp',5);
  const found=ores[Math.floor(Math.random()*ores.length)];
- oreBag.push(found);localStorage.setItem('gdf_ore_bag',gdfOreSave());xp+=found.xp;
+ oreBag.push(found);localStorage.setItem('gdf_ore_bag',gdfOreSave());xp+=window.V64XPCAP?window.V64XPCAP(found.xp):(found.xp);
  $('mineMsg').textContent=`${found.icon} ${found.name}을(를) 발견했어요! 경험치 ${found.xp} 획득!`;
  update();
 };
@@ -10502,7 +10645,7 @@ $('fishBtn').onclick=()=>{
  v52PayDo(3);econBook('farm','exp',3);
  const found=fishRoll('small');
  const res=fishCatch(found);
- xp+=found.xp;
+ xp+=window.V64XPCAP?window.V64XPCAP(found.xp):(found.xp);
  $('fishMsg').textContent=res.registered
   ?`${found.icon} ${found.name} 첫 포획! 🐠 왕국 수족관에 1마리 자동 입식했어요. 경험치 ${found.xp} 획득!`
   :`${found.icon} ${found.name}을(를) 잡았어요! 이미 수족관에 있는 어종이라 바구니에 담았어요. 경험치 ${found.xp} 획득!`;
@@ -10585,7 +10728,7 @@ function craftProduce(id){
   else if(cropTypes.some(c=>c.id===k))cropStock[k]=Math.max(0,(Number(cropStock[k])||0)-n);
   else {const names={coal:'석탄',copper:'구리',silver:'은',gold:'금',diamond:'다이아몬드'};let left=n;for(let i=oreBag.length-1;i>=0&&left>0;i--)if(oreBag[i].name===names[k]){oreBag.splice(i,1);left--;}}
  }
- crafted[id]=(crafted[id]||0)+1;xp+=r.xp;gdfTutEvent('craft',1);if(id==='baechukimchi')qCount('kimchi',1);
+ crafted[id]=(crafted[id]||0)+1;xp+=window.V64XPCAP?window.V64XPCAP(r.xp):(r.xp);gdfTutEvent('craft',1);if(id==='baechukimchi')qCount('kimchi',1);
  return true;
 }
 function craftItem(id){
@@ -10712,7 +10855,7 @@ function fashionMake(id){
   const s=fashion.stock[id]||(fashion.stock[id]={n:0,q:0});
   s.n=(Number(s.n)||0)+1;s.q=(Number(s.q)||0)+q;
  }
- xp+=Math.max(1,Math.round((Number(p.base)||50)/20));
+ xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.round((Number(p.base)||50)/20))):(Math.max(1,Math.round((Number(p.base)||50)/20)));
  return true;
 }
 function fashionSay(msg){const el=$('fashionMsg');if(el)el.textContent=msg;}
@@ -10728,7 +10871,7 @@ function fashionSellOne(id){
  coins+=price;econBook('fashion','rev',price);
  fashion.revenue=(Number(fashion.revenue)||0)+price;
  fashion.sold=(Number(fashion.sold)||0)+1;
- xp+=Math.max(1,Math.floor(price/120));
+ xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(price/120))):(Math.max(1,Math.floor(price/120)));
  return price;
 }
 function fashionSellAll(id){
@@ -10739,7 +10882,7 @@ function fashionSellAll(id){
  coins+=total;econBook('fashion','rev',total);
  fashion.revenue=(Number(fashion.revenue)||0)+total;
  fashion.sold=(Number(fashion.sold)||0)+n;
- xp+=Math.max(1,Math.floor(total/500));
+ xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(total/500))):(Math.max(1,Math.floor(total/500)));
  const g=fashionGarments.find(x=>x.id===id)||{icon:'👗',name:id};
  fashionSay(`🏬 ${g.icon} ${g.name} ${n}벌을 ${price.toLocaleString()}코인씩 팔아 ${total.toLocaleString()}코인을 벌었어요.`);
  return total;
@@ -10750,7 +10893,7 @@ function cottonTickLive(now){
  const plots=fashion.cottonPlots;
  plots.forEach(p=>{
   if(p.state===1&&p.readyAt&&now>=p.readyAt){p.state=2;p.readyAt=0;}
-  if(fashion.autoCotton&&staffOf('farmer')>0&&p.state===2){addCotton(2);xp+=3;p.state=0;} /* v41: 농부 0명이면 자동 재배 정지 */
+  if(fashion.autoCotton&&staffOf('farmer')>0&&p.state===2){addCotton(2);xp+=window.V64XPCAP?window.V64XPCAP(3):(3);p.state=0;} /* v41: 농부 0명이면 자동 재배 정지 */
   if(fashion.autoCotton&&staffOf('farmer')>0&&p.state===0&&coins>=FASHION_PLANT_COST&&cottonStock()<FASHION_COTTON_CAP){
    v52PayDo(FASHION_PLANT_COST);econBook('fashion','exp',FASHION_PLANT_COST);p.state=1;p.readyAt=now+cottonGrowMs();
   }
@@ -10760,7 +10903,7 @@ function cottonPlotAction(i){
  const p=fashion.cottonPlots[i];
  if(!p)return;
  if(p.state===2){
-  p.state=0;p.readyAt=0;addCotton(2);xp+=3;
+  p.state=0;p.readyAt=0;addCotton(2);xp+=window.V64XPCAP?window.V64XPCAP(3):(3);
   fashionSay('☁️ 목화를 수확했어요. 목화 2개가 창고에 들어갔어요.');
  }else if(p.state===0){
   if(!v52CanPay(FASHION_PLANT_COST)){fashionSay(`코인이 부족해요. 목화 한 칸을 심는 데 ${FASHION_PLANT_COST}코인이 필요해요.`);return;}
@@ -10972,7 +11115,7 @@ $('cottonPlantAll').onclick=()=>{
 };
 $('cottonHarvestAll').onclick=()=>{
  let n=0;
- fashion.cottonPlots.forEach(p=>{if(p.state===2){p.state=0;p.readyAt=0;addCotton(2);xp+=3;n++;}});
+ fashion.cottonPlots.forEach(p=>{if(p.state===2){p.state=0;p.readyAt=0;addCotton(2);xp+=window.V64XPCAP?window.V64XPCAP(3):(3);n++;}});
  fashionSay(n?`☁️ 목화 ${n}칸을 수확해 목화 ${n*2}개를 창고에 넣었어요.`:'아직 수확할 목화가 없어요.');
  update();
 };
@@ -11168,7 +11311,7 @@ function econBook(sector,kind,amount){
  if(kind==='rev'){
   b.rev+=n;b.recentRev+=n;
   if(sector==='market'||sector==='fashion'||sector==='trade')economy.taxableSales=(Number(economy.taxableSales)||0)+n;
- }else{b.exp+=n;b.recentExp+=n;}
+ }else{b.exp+=window.V64XPCAP?window.V64XPCAP(n):(n);b.recentExp+=window.V64XPCAP?window.V64XPCAP(n):(n);}
 }
 // 직원 고용·급여는 그 일이 속한 부문에 넣습니다.
 function econHireSector(role){
@@ -11375,7 +11518,7 @@ function renderEconomy(){
  var tRev=0,tExp=0;
  var rows=ECON_SECTORS.map(function(s){
   var b=economy.book[s.id],profit=b.rev-b.exp,rp=b.recentRev-b.recentExp;
-  tRev+=b.rev;tExp+=b.exp;
+  tRev+=b.rev;tExp+=window.V64XPCAP?window.V64XPCAP(b.exp):(b.exp);
   return '<tr><td>'+s.icon+' '+s.name+'<span class="econ-recent">최근 '+(rp>=0?'+':'')+econFmt(rp)+'</span></td>'+
    '<td>'+econFmt(b.rev)+'</td><td>'+econFmt(b.exp)+'</td><td class="'+(profit>=0?'econ-plus':'econ-minus')+'">'+(profit>=0?'+':'')+econFmt(profit)+'</td></tr>';
  }).join('');
@@ -11443,7 +11586,7 @@ $('econExportBtn').onclick=function(){
  economy.exported=(Number(economy.exported)||0)+qty;
  economy.tradeRevenue=(Number(economy.tradeRevenue)||0)+total;
  econBook('trade','rev',total);
- xp+=Math.max(1,Math.floor(total/300));
+ xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(total/300))):(Math.max(1,Math.floor(total/300)));
  econSay('econTradeMsg','🚢 '+item.icon+' '+item.name+' '+econFmt(qty)+'개를 수출해 '+econFmt(total)+'코인을 받았어요. (개당 '+econFmt(unit)+'코인 · 시세 x'+(Number(economy.marketIndex)||1).toFixed(2)+' · 물류 지원 x'+econExportPriceMul().toFixed(2)+')');
  update();
 };
@@ -11646,7 +11789,7 @@ function factoryNeedText(r){
 function factoryProduce(r){
  if(!r||level()<r.lv||!factoryHas(r))return false;
  Object.entries(r.needs).forEach(function(kv){factoryConsume(kv[0],kv[1]);});
- factoryStock[r.id]=(factoryStock[r.id]||0)+1;xp+=r.xp+(factoryToolReady(r)?5:0);if(r.id==='germrice')qCount('germrice',1);
+ factoryStock[r.id]=(factoryStock[r.id]||0)+1;xp+=window.V64XPCAP?window.V64XPCAP(r.xp+(factoryToolReady(r)?5:0)):(r.xp+(factoryToolReady(r)?5:0));if(r.id==='germrice')qCount('germrice',1);
  return true;
 }
 
@@ -11780,7 +11923,7 @@ function autoSellCycle(minutes){
    if(n<=0)return;
    it.take(n);total+=n*it.price;count+=n;quota-=n;
   });
-  if(count){coins+=total;econBook('market','rev',total);xp+=Math.max(1,Math.floor(total/100));const el=$('marketMsg');if(el)el.textContent='🛒 자동 납품: 완성품 '+count+'개를 팔아 '+total.toLocaleString()+'코인을 벌었어요.';}
+  if(count){coins+=total;econBook('market','rev',total);xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(total/100))):(Math.max(1,Math.floor(total/100)));const el=$('marketMsg');if(el)el.textContent='🛒 자동 납품: 완성품 '+count+'개를 팔아 '+total.toLocaleString()+'코인을 벌었어요.';}
  }
  if(livestock.autoSell){
   let quota=minutes*sellers*3,total=0,count=0;
@@ -11790,7 +11933,7 @@ function autoSellCycle(minutes){
    if(n<=0)return;
    livestock.stock[name]-=n;total+=n*animalSellPrice(name);count+=n;quota-=n;
   });
-  if(count){coins+=total;econBook('farm','rev',total);xp+=Math.max(1,Math.floor(total/200));const el=$('animalMsg');if(el)el.textContent='🛒 판매원이 축산물 '+count+'개를 자동 판매해 '+total.toLocaleString()+'코인을 벌었어요. (재료용 20개는 남겼어요)';}
+  if(count){coins+=total;econBook('farm','rev',total);xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(total/200))):(Math.max(1,Math.floor(total/200)));const el=$('animalMsg');if(el)el.textContent='🛒 판매원이 축산물 '+count+'개를 자동 판매해 '+total.toLocaleString()+'코인을 벌었어요. (재료용 20개는 남겼어요)';}
  }
  if(orchard.autoSell){
   const prices={};fruitTypes.forEach(function(f){prices[f.fruit]=f.value;});
@@ -11801,7 +11944,7 @@ function autoSellCycle(minutes){
    if(n<=0)return;
    orchard.stock[name]-=n;total+=n*prices[name];count+=n;quota-=n;
   });
-  if(count){coins+=total;econBook('farm','rev',total);xp+=Math.max(1,Math.floor(total/200));const el=$('orchardMsg');if(el)el.textContent='🛒 판매원이 과일 '+count+'개를 자동 판매해 '+total.toLocaleString()+'코인을 벌었어요. (재료용 20개는 남겼어요)';}
+  if(count){coins+=total;econBook('farm','rev',total);xp+=window.V64XPCAP?window.V64XPCAP(Math.max(1,Math.floor(total/200))):(Math.max(1,Math.floor(total/200)));const el=$('orchardMsg');if(el)el.textContent='🛒 판매원이 과일 '+count+'개를 자동 판매해 '+total.toLocaleString()+'코인을 벌었어요. (재료용 20개는 남겼어요)';}
  }
 }
 
@@ -11963,7 +12106,7 @@ function arcadeGrantItem(type,key,n){
  if(type==='trim'){fashion.trim=(Number(fashion.trim)||0)+k;return `🧵 부자재 +${k}`;}
  if(type==='token'){luckTokens=(Number(luckTokens)||0)+k;return `🎡 룰렛 토큰 +${k}`;}
  if(type==='tickets'){arcadeAddTickets(k);return `🎟️ 게임 티켓 +${k}장`;}
- if(type==='xp'){xp+=k;return `⭐ 경험치 +${k}`;}
+ if(type==='xp'){xp+=window.V64XPCAP?window.V64XPCAP(k):(k);return `⭐ 경험치 +${k}`;}
  return '🎁 보상';
 }
 
@@ -11986,7 +12129,7 @@ function memRender(){const b=$('memBoard');if(!b)return;b.innerHTML=memDeck.map(
 function memMessage(t){if($('memMsg'))$('memMsg').textContent=t;}
 function memNew(){if(memBusy)return;if(!v52CanPay(MEM_COST)){memMessage('코인이 부족해요. 한 판에 10코인이 필요해요.');return;}v52PayDo(MEM_COST);memOpen=[];memMatched=0;memMoves=0;memBusy=false;memRunning=true;memBuild();memRender();if($('memStart'))$('memStart').textContent='🔄 10코인으로 새 판';memMessage('카드를 두 장씩 뒤집어 8쌍을 맞혀 보세요!');update();}
 function memFlip(i){if(!memRunning||memBusy)return;const c=memDeck[i];if(!c||c.matched||memOpen.indexOf(i)>=0)return;memOpen.push(i);memRender();if(memOpen.length<2)return;memMoves++;memBusy=true;const a=memOpen[0],b=memOpen[1];setTimeout(()=>{const ca=memDeck[a],cb=memDeck[b];if(ca&&cb&&ca.pair===cb.pair){ca.matched=true;cb.matched=true;memMatched++;memOpen=[];memBusy=false;const gain=arcadeGrantItem(ca.type,ca.key,ca.n);memRender();memMessage(`✅ ${ca.icon} ${ca.name} 짝! ${gain} · 남은 짝 ${MEM_PAIRS.length-memMatched}쌍`);update();if(memMatched>=MEM_PAIRS.length)memFinish();}else{memOpen=[];memBusy=false;memRender();memMessage(`아쉬워요! 다른 카드예요. (시도 ${memMoves}번)`);}},680);}
-function memFinish(){memRunning=false;let coinGain=60,xpGain=25,ticketGain=2,bonus='';if(memMoves<=10){coinGain+=40;ticketGain+=1;bonus=' 🏅 10번 이내 완주 보너스!';}coins+=coinGain;xp+=xpGain;arcadeAddTickets(ticketGain);if(!memBest||memMoves<memBest){memBest=memMoves;localStorage.setItem('gdf_mem_best',String(memBest));}memMessage(`🎉 8쌍 완주! ${coinGain}코인 + 경험치 ${xpGain} + 🎟️ 게임 티켓 ${ticketGain}장${bonus} (시도 ${memMoves}번)`);if($('memStart'))$('memStart').textContent='🃏 10코인으로 새 판';update();}
+function memFinish(){memRunning=false;let coinGain=60,xpGain=25,ticketGain=2,bonus='';if(memMoves<=10){coinGain+=40;ticketGain+=1;bonus=' 🏅 10번 이내 완주 보너스!';}coins+=coinGain;xp+=window.V64XPCAP?window.V64XPCAP(xpGain):(xpGain);arcadeAddTickets(ticketGain);if(!memBest||memMoves<memBest){memBest=memMoves;localStorage.setItem('gdf_mem_best',String(memBest));}memMessage(`🎉 8쌍 완주! ${coinGain}코인 + 경험치 ${xpGain} + 🎟️ 게임 티켓 ${ticketGain}장${bonus} (시도 ${memMoves}번)`);if($('memStart'))$('memStart').textContent='🃏 10코인으로 새 판';update();}
 if($('memBoard'))$('memBoard').onclick=e=>{const btn=e.target.closest('[data-mem]');if(!btn)return;memFlip(Number(btn.dataset.mem));};
 if($('memStart'))$('memStart').onclick=memNew;
 
@@ -12056,7 +12199,7 @@ function moleFinish(){
  const carrotGain=Math.min(3,Math.floor(moleHits/5));
  const ticketGain=moleHits>0?(1+(moleHits>=8?1:0)):0;
  const xpGain=moleHits*2+moleGolden*4;
- coins+=coinGain;xp+=xpGain;
+ coins+=coinGain;xp+=window.V64XPCAP?window.V64XPCAP(xpGain):(xpGain);
  if(wheatGain)wheat+=wheatGain;
  if(carrotGain)cropStock['carrot']=(Number(cropStock['carrot'])||0)+carrotGain;
  arcadeAddTickets(ticketGain);
@@ -12118,7 +12261,7 @@ function chestMessage(t){if($('chestMsg'))$('chestMsg').textContent=t;}
 function chestLootRoll(){const r=Math.random();if(r<.20)return {type:'coins',n:[120,180,260][Math.floor(Math.random()*3)],icon:'🪙',name:'코인 주머니'};if(r<.34)return {type:'trim',n:[5,10][Math.floor(Math.random()*2)],icon:'🧵',name:'의류 부자재'};if(r<.46)return {type:'bread',n:[2,3][Math.floor(Math.random()*2)],icon:'🍞',name:'갓 구운 빵'};if(r<.56)return {type:'cake',n:1,icon:'🎂',name:'왕실 케이크'};if(r<.68)return {type:'token',n:[10,20][Math.floor(Math.random()*2)],icon:'🎡',name:'룰렛 토큰'};if(r<.78)return {type:'tickets',n:[3,5][Math.floor(Math.random()*2)],icon:'🎟️',name:'티켓 다발'};if(r<.86)return {type:'fabric',n:3,icon:'🧶',name:'의류 원단'};return {type:'empty',n:0,xp:10,icon:'🕸️',name:'빈 상자'};}
 function chestRender(){const b=$('chestBoard');if(!b)return;const done=!chestActive&&chestPicked.length>=3;b.innerHTML=chestBoxes.map((loot,i)=>{const picked=chestPicked.indexOf(i)>=0;const reveal=picked||done;const label=picked?loot.name:(reveal?'공개 '+loot.name:'보물상자');const cls=picked?'opened':(reveal?'miss':'');return `<button type="button" class="chest-box ${cls}" data-chest="${i}" ${picked?'disabled':''} aria-label="${label}">${reveal?loot.icon:'🎁'}<small>${label}</small></button>`;}).join('');if($('chestLeft'))$('chestLeft').textContent=String(Math.max(0,3-chestPicked.length));if($('chestCoins'))$('chestCoins').textContent=String(coins);}
 function chestNew(){if(chestActive){chestMessage('지금 상자를 고르는 중이에요. 3개를 다 연 뒤 새 판을 시작할 수 있어요.');return;}if(!v52CanPay(CHEST_COST)){chestMessage('코인이 부족해요. 한 판에 20코인이 필요해요.');return;}v52PayDo(CHEST_COST);chestBoxes=Array.from({length:9},chestLootRoll);chestPicked=[];chestLog=[];chestActive=true;chestRender();if($('chestStart'))$('chestStart').disabled=true;chestMessage('🎁 상자 3개를 골라 열어보세요!');update();}
-function chestOpen(i){if(!chestActive||chestPicked.length>=3||chestPicked.indexOf(i)>=0)return;const loot=chestBoxes[i];if(!loot)return;chestPicked.push(i);let gain='';if(loot.type==='empty'){const x=loot.xp||10;xp+=x;gain=`위로 경험치 +${x}`;}else gain=arcadeGrantItem(loot.type,null,loot.n);chestLog.push(`${loot.icon} ${loot.name} ${gain}`);if(chestPicked.length>=3){chestActive=false;if($('chestStart'))$('chestStart').disabled=false;chestRender();chestMessage(`🎉 3개 모두 열었어요! ${chestLog.join(' · ')} · 남은 상자 내용도 공개합니다. (다음 판 20코인)`);}else{chestRender();chestMessage(`${loot.icon} ${loot.name}! ${gain} · ${3-chestPicked.length}개 더 고르세요.`);}update();}
+function chestOpen(i){if(!chestActive||chestPicked.length>=3||chestPicked.indexOf(i)>=0)return;const loot=chestBoxes[i];if(!loot)return;chestPicked.push(i);let gain='';if(loot.type==='empty'){const x=loot.xp||10;xp+=window.V64XPCAP?window.V64XPCAP(x):(x);gain=`위로 경험치 +${x}`;}else gain=arcadeGrantItem(loot.type,null,loot.n);chestLog.push(`${loot.icon} ${loot.name} ${gain}`);if(chestPicked.length>=3){chestActive=false;if($('chestStart'))$('chestStart').disabled=false;chestRender();chestMessage(`🎉 3개 모두 열었어요! ${chestLog.join(' · ')} · 남은 상자 내용도 공개합니다. (다음 판 20코인)`);}else{chestRender();chestMessage(`${loot.icon} ${loot.name}! ${gain} · ${3-chestPicked.length}개 더 고르세요.`);}update();}
 if($('chestBoard'))$('chestBoard').onclick=e=>{const btn=e.target.closest('[data-chest]');if(!btn)return;chestOpen(Number(btn.dataset.chest));};
 if($('chestStart'))$('chestStart').onclick=chestNew;
 
@@ -12212,7 +12355,7 @@ function catchFinish(){
  const coinGain=Math.max(0,catchScore);
  const ticketGain=Math.min(6,catchTickets+(catchScore>=80?1:0));
  const xpGain=catchCaught*2;
- coins+=coinGain;xp+=xpGain;if(ticketGain)arcadeAddTickets(ticketGain);
+ coins+=coinGain;xp+=window.V64XPCAP?window.V64XPCAP(xpGain):(xpGain);if(ticketGain)arcadeAddTickets(ticketGain);
  if(catchScore>catchBest){catchBest=catchScore;try{localStorage.setItem('gdf_catch_best',String(catchBest));}catch(e){}}
  catchClearSky();
  catchItems=[];
@@ -12513,7 +12656,7 @@ function raceFinish(w){
  let msg='🏁 우승은 '+raceArt(a)+' <b>'+a.name+'</b>! (배당 ×'+a.odds+')';
  if(picked){
   const gain=stake*a.odds;
-  coins+=gain;xp+=10;raceWinCount++;
+  coins+=gain;xp+=window.V64XPCAP?window.V64XPCAP(10):(10);raceWinCount++;
   try{econBook('arcade','rev',gain);}catch(e){}
   try{localStorage.setItem('gdf_race_wins',String(raceWinCount));}catch(e){}
   const extra=[];
@@ -12660,7 +12803,7 @@ function hareFinish(w){
  let msg='🏁 우승은 '+r.icon+' <b>'+r.name+'</b>! (배당 ×'+r.odds+')';
  if(picked){
   const gain=Math.round(stake*r.odds);
-  coins+=gain;xp+=8;hareWinCount++;
+  coins+=gain;xp+=window.V64XPCAP?window.V64XPCAP(8):(8);hareWinCount++;
   try{econBook('arcade','rev',gain);}catch(e){}
   try{localStorage.setItem('gdf_hare_wins',String(hareWinCount));}catch(e){}
   const extra=[];
@@ -12945,7 +13088,7 @@ function pharmSell(id,quiet){
  pharmacy.sold+=n;
  pharmacy.revenue+=total;
  pharmacy.sat=Math.min(10,pharmacySatBonus()+r.sat);
- coins+=total;xp+=n*2;
+ coins+=total;xp+=window.V64XPCAP?window.V64XPCAP(n*2):(n*2);
  econBook('market','rev',total);
  pharmacySave();
  if(!quiet)pharmSay(r.icon+' '+r.name+' '+n+'개 판매! +'+total.toLocaleString()+'코인 · 약국 만족도 +'+r.sat+' (단가 '+unit.toLocaleString()+'코인)');
@@ -13168,7 +13311,7 @@ function defenseRaid(fid){
  if(Math.random()<defenseWinChance(f)){
   const coin=Math.round(huntRand(f.coin[0],f.coin[1])*(1+defenseSoldiers()*0.02));
   const xpGain=huntRand(f.xp[0],f.xp[1]);
-  coins+=coin;xp+=xpGain;defense.wins+=1;
+  coins+=coin;xp+=window.V64XPCAP?window.V64XPCAP(xpGain):(xpGain);defense.wins+=1;
   econBook('trade','rev',coin);
   const parts=['🪙 +'+coin.toLocaleString(),'⭐ +'+xpGain];
   if(Math.random()<.55){
@@ -13182,7 +13325,7 @@ function defenseRaid(fid){
   huntAddLog('⚔️ '+f.name+' 출정 승리 · 🪙 +'+coin+' · ⭐ +'+xpGain);
  }else{
   const xpGain=Math.max(1,Math.round(huntRand(f.xp[0],f.xp[1])*0.3));
-  xp+=xpGain;defense.losses+=1;
+  xp+=window.V64XPCAP?window.V64XPCAP(xpGain):(xpGain);defense.losses+=1;
   const dmg=Math.round(huntRand(f.hp[0],f.hp[1]));
   hunt.hp=Math.max(0,Math.round((Number(hunt.hp)||0)-dmg));
   huntAddLog('⚔️ '+f.name+' 출정 패배 · HP -'+dmg);
@@ -13500,7 +13643,7 @@ function dailyClaim(idx){
  if(it.claimed){questSay('이미 보상을 받은 미션이에요 · '+it.name);return;}
  if(dailyProgress(it)<it.target){questSay('아직 진행 중이에요 · '+it.name+' ('+dailyProgress(it)+'/'+it.target+')');return;}
  it.claimed=true;
- coins+=it.coins;xp+=it.xp;
+ coins+=it.coins;xp+=window.V64XPCAP?window.V64XPCAP(it.xp):(it.xp);
  if(it.tickets)arcadeAddTickets(it.tickets);
  questsSave();
  questSay('🎁 '+it.icon+' '+it.name+' 완료! +'+it.coins+'코인 · 경험치 +'+it.xp+(it.tickets?' · 🎟️ 티켓 +'+it.tickets+'장':''));
@@ -13515,7 +13658,7 @@ function dailyAllClaim(){
  if(items.length<3||!items.every(function(it){return !!it.claimed;})){questSay('오늘의 일일 미션 3개를 모두 완료하고 각 보상을 받으면 올클리어 보너스가 열려요.');return;}
  if(quests.dailyAllClaimed===todayStr()){questSay('🌟 오늘의 올클리어 보너스는 이미 받았어요. 내일 새 미션으로 다시 도전해 주세요.');return;}
  quests.dailyAllClaimed=todayStr();
- coins+=300;xp+=50;arcadeAddTickets(3);
+ coins+=300;xp+=window.V64XPCAP?window.V64XPCAP(50):(50);arcadeAddTickets(3);
  questsSave();
  questSay('🌟 올클리어 보너스 수령 완료! +300코인 · 🎟️ 티켓 3장 · +50 XP');
  gdfAlert('🌟 올클리어 보너스!','오늘의 일일 미션 3개를 모두 완료했어요!\n\n🪙 +300코인 · 🎟️ 게임 티켓 3장 · ⭐ +50 XP\n\n내일 새 미션이 도착하면 또 도전할 수 있어요.');
@@ -13530,7 +13673,7 @@ function achClaim(id){
  if(!ok){try{ok=!!a.cond();}catch(e){ok=false;}}
  if(!ok){questSay('아직 조건을 채우지 못했어요 · '+a.desc);return;}
  quests.ach[id]={done:1,claimed:1,at:Date.now()};
- coins+=a.coins;xp+=a.xp;
+ coins+=a.coins;xp+=window.V64XPCAP?window.V64XPCAP(a.xp):(a.xp);
  gdfSound('win');
  if(a.tickets)arcadeAddTickets(a.tickets);
  questsSave();
@@ -13931,7 +14074,7 @@ function fsMake(id){
  foodstreet.stock[id]=Math.floor(Number(foodstreet.stock[id])||0)+1;
  if(id==='baechukimchi')qCount('kimchi',1);
  qCount('foodcook',1);
- xp+=m.xp;foodSave();
+ xp+=window.V64XPCAP?window.V64XPCAP(m.xp):(m.xp);foodSave();
  return true;
 }
 function fsSellAll(id){
@@ -14399,7 +14542,7 @@ function palaceTick(){
  if(per<=0)return 0;
  const gain=per*mins;
  coins+=gain;econBook('market','rev',gain);
- xp+=palaceXpPerMin()*mins;
+ xp+=window.V64XPCAP?window.V64XPCAP(palaceXpPerMin()*mins):(palaceXpPerMin()*mins);
  gdfPalace.earned=(Number(gdfPalace.earned)||0)+gain;
  palaceSave();
  return gain;
@@ -14554,7 +14697,7 @@ function gdfEventClaim(){
  coins+=coin;econBook('market','rev',coin);
  let extra='';
  if(a.def.id==='gift'||Math.random()<0.5){const gem=a.def.id==='gift'?2:1;for(let i=0;i<gem;i++)oreBag.push({...ores[4]});extra+=' · 💎 다이아몬드 +'+gem;}
- if(a.def.id==='gift'){xp+=30;extra+=' · ⭐ 경험치 +30';}
+ if(a.def.id==='gift'){xp+=window.V64XPCAP?window.V64XPCAP(30):(30);extra+=' · ⭐ 경험치 +30';}
  gdfEventsSave();
  showToast('🎁 '+a.def.title+' 보너스! 🪙 '+coin.toLocaleString()+'코인'+extra,4200);
  if(typeof gdfSound==='function')gdfSound('coin');
@@ -14674,7 +14817,7 @@ function tcHarvest(id){
  delete gdfCapsule.trees[id];gdfCapsule.harvested=(Number(gdfCapsule.harvested)||0)+1;
  const coin=Math.round(Number(t.coin)*(1+palaceSplendor()*0.002));
  coins+=coin;econBook('farm','rev',coin);
- xp+=Number(t.xp)||0;
+ xp+=window.V64XPCAP?window.V64XPCAP(Number(t.xp)||0):(Number(t.xp)||0);
  const parts=['🪙 '+coin.toLocaleString()+'코인','⭐ 경험치 +'+(Number(t.xp)||0)];
  if(t.gem){for(let i=0;i<t.gem;i++)oreBag.push({...ores[4]});parts.push('💎 다이아몬드 +'+t.gem);}
  if(t.gold){for(let i=0;i<t.gold;i++)oreBag.push({...ores[3]});parts.push('🥇 금 +'+t.gold);}
@@ -15106,7 +15249,7 @@ function fitTrain(k){
  if(!v52CanPay(cost)){fitSay('🪙 코인이 부족해요 · '+FIT_DEFS.filter(function(d){return d.id===k;})[0].name+' 훈련 '+cost.toLocaleString()+'코인 필요');return;}
  v52PayDo(cost);try{econBook('tax','exp',cost);}catch(e){}
  fitness[k]=fitScore(k)+8;fitness.sessions++;fitness.totalPaid+=cost;
- xp+=3;
+ xp+=window.V64XPCAP?window.V64XPCAP(3):(3);
  var hp=fitApplyHp();
  fitSave();update();
  var d=FIT_DEFS.filter(function(x){return x.id===k;})[0];
@@ -15276,7 +15419,7 @@ function grBuild(id){
  Object.keys(c.ores||{}).forEach(function(k){grOreTake(k,c.ores[k]);});
  garage.parts-=Number(c.parts||0);garage.oil-=Number(c.oil||0);
  garage.owned[id]=true;garage.durability[id]=100;if(!garage.active)garage.active=id;
- xp+=Math.round(20+c.tier*10);
+ xp+=window.V64XPCAP?window.V64XPCAP(Math.round(20+c.tier*10)):(Math.round(20+c.tier*10));
  grSave();update();
  grSay('🎉 '+c.icon+' '+c.name+' 조립 완료! ('+GR_GRADE_NAME[c.tier]+' 차량) · 주력 차량으로 출전·배달에 쓸 수 있어요.');
 }
@@ -15415,7 +15558,7 @@ function grDeliver(cargoKey,mode){
  garage.oil-=1;
  garage.durability[car.id]=Math.max(0,(garage.durability[car.id]||100)-4);
  garage.deliveries+=1;garage.earnings+=total;
- coins+=total;xp+=3;
+ coins+=total;xp+=window.V64XPCAP?window.V64XPCAP(3):(3);
  try{econBook('trade','rev',total);}catch(e){}
  grSave();
  if(typeof foodSave==='function')try{foodSave();}catch(e){}
@@ -15666,7 +15809,7 @@ function rcFinish(complete){
  var partReward=1+Math.floor(dist/120)+Math.floor(tier/3)+rcState.items.part;
  var oilReward=1+Math.floor(dist/180)+Math.floor(tier/4)+rcState.items.oil;
  var ticketReward=1+Math.floor(dist/300)+rcState.items.ticket;
- coins+=coinReward;xp+=Math.round(20+dist*0.08);
+ coins+=coinReward;xp+=window.V64XPCAP?window.V64XPCAP(Math.round(20+dist*0.08)):(Math.round(20+dist*0.08));
  garage.parts+=partReward;garage.oil+=oilReward;
  try{arcadeTickets+=ticketReward;}catch(e){}
  garage.races=(Number(garage.races)||0)+1;
@@ -16522,7 +16665,7 @@ function spBuild(id){
  if(missing.length){say('spMsg','🪨 광물이 부족해요 · 필요 '+spCostText(sh));return;}
  v52PayDo(sh.coins);try{econBook('trade','exp',sh.coins);}catch(e){}
  Object.keys(sh.ores).forEach(function(k){oreTake(k,sh.ores[k]);});
- space.ships[id]=true;xp+=Math.round(40+sh.tier*25);
+ space.ships[id]=true;xp+=window.V64XPCAP?window.V64XPCAP(Math.round(40+sh.tier*25)):(Math.round(40+sh.tier*25));
  spLog('🛠️ '+sh.icon+' '+sh.name+' 건조 완료');
  spSave();try{update();}catch(e){}
  say('spMsg','🎉 '+sh.icon+' '+sh.name+' 건조 완료! 이제 '+(SP_PLANETS.filter(function(p){return p.tier<=sh.tier;}).map(function(p){return p.icon+' '+p.name;}).join(' · '))+' 탐사가 가능해요.');
@@ -16567,7 +16710,7 @@ function spReward(p){
  else {goods.moon=1;goods.star=1;goods.alloy=1;}
  var dia=0;
  if(Math.random()<0.16+p.tier*0.12)dia=1;
- coins+=coin;xp+=xp2;
+ coins+=coin;xp+=window.V64XPCAP?window.V64XPCAP(xp2):(xp2);
  space.moon+=goods.moon||0;space.star+=goods.star||0;space.alloy+=goods.alloy||0;space.dia+=dia;
  space.trips++;space.earned+=coin;space.lastDone=Date.now();
  try{econBook('trade','rev',coin);}catch(e){}
@@ -16720,7 +16863,7 @@ function bkBake(id,quiet){
  if(!bkCanMake(it)){if(!quiet)say('bkMsg','🥣 재료가 부족해요 · '+it.icon+' '+it.name+'에 '+bkNeedText(it)+' 필요');return false;}
  Object.keys(it.needs).forEach(function(k){bkTake(k,it.needs[k]);});
  bakery.stock[id]=int(bakery.stock[id],0)+1;
- bakery.baked++;xp+=it.xp;
+ bakery.baked++;xp+=window.V64XPCAP?window.V64XPCAP(it.xp):(it.xp);
  bkSave();
  if(!quiet){say('bkMsg','🔥 '+it.icon+' '+it.name+' 완성! (재고 '+bakery.stock[id]+'개)');try{update();}catch(e){}}
  return true;
@@ -16844,7 +16987,7 @@ function cnFinish(silent){
  cinema.showing=false;cinema.endsAt=0;
  cinema.shows++;cinema.tickets+=rev;cinema.revenue+=rev;
  cinema.sat=Math.min(8,cinema.sat+m.sat);
- coins+=rev;xp+=10+m.seats;
+ coins+=rev;xp+=window.V64XPCAP?window.V64XPCAP(10+m.seats):(10+m.seats);
  try{econBook('trade','rev',rev);}catch(e){}
  cnSave();
  if(cinema.autoShow&&cnAlba()>0)setTimeout(function(){try{cnStart();}catch(e){}},600);
@@ -17030,7 +17173,7 @@ function trBuyPlane(id){
  v52PayDo(p.coins);
  Object.keys(p.ores).forEach(function(k){oreTake(k,p.ores[k]);});
  try{econBook('trade','exp',p.coins);}catch(e){}
- travel.planes[id]=true;xp+=60;
+ travel.planes[id]=true;xp+=window.V64XPCAP?window.V64XPCAP(60):(60);
  trSave();try{update();}catch(e){}
  say('apMsg','🎉 '+p.icon+' '+p.name+' 도입 완료! 이제 노선을 골라 출항할 수 있어요.');
  try{gdfSound('levelup');}catch(e){}
@@ -17045,7 +17188,7 @@ function crBuyShip(id){
  v52PayDo(s.coins);
  Object.keys(s.ores).forEach(function(k){oreTake(k,s.ores[k]);});
  try{econBook('trade','exp',s.coins);}catch(e){}
- travel.ships[id]=true;xp+=80;
+ travel.ships[id]=true;xp+=window.V64XPCAP?window.V64XPCAP(80):(80);
  trSave();try{update();}catch(e){}
  say('crMsg','🎉 '+s.icon+' '+s.name+' 취항 준비 완료!');
  try{gdfSound('levelup');}catch(e){}
@@ -17101,7 +17244,7 @@ function trComplete(silent){
  var rev=trRouteReward(r);
  travel.flying=false;travel.endsAt=0;
  travel.trips++;travel.earnings+=rev;travel.souvenirs[r.souv]=int(travel.souvenirs[r.souv],0)+1;
- coins+=rev;xp+=20+r.base/20;
+ coins+=rev;xp+=window.V64XPCAP?window.V64XPCAP(20+r.base/20):(20+r.base/20);
  try{econBook('trade','rev',rev);}catch(e){}
  var mealsUsed=travel.meals;travel.meals=0;
  trSave();
@@ -17144,7 +17287,7 @@ function crComplete(silent){
  var rev=Math.round(r.base*mul);
  travel.sailing=false;travel.cruiseEndsAt=0;
  travel.cruiseTrips++;travel.cruiseEarnings+=rev;travel.passengers+=60+10*cap;
- coins+=rev;xp+=25;cinema.sat=Math.min(8,cinema.sat+1);
+ coins+=rev;xp+=window.V64XPCAP?window.V64XPCAP(25):(25);cinema.sat=Math.min(8,cinema.sat+1);
  try{econBook('trade','rev',rev);}catch(e){}
  trSave();
  if(travel.autoSail&&trCrew('shipCaptain')>0)setTimeout(function(){try{crStart();}catch(e){}},700);
@@ -18043,7 +18186,7 @@ function v49Defend(auto){
   var coin=Math.round((w.enemyPower*4.5+level()*260)*(0.9+Math.random()*0.3));
   coins+=coin;try{econBook('trade','rev',coin);}catch(err){}
   var xpGain=Math.round(60+level()*14);
-  try{xp+=xpGain;}catch(err){}
+  try{xp+=window.V64XPCAP?window.V64XPCAP(xpGain):(xpGain);}catch(err){}
   var prisoners=Math.max(1,Math.round((e?e.tier:1)*2));
   try{defense.prisoners=int(defense.prisoners,0)+prisoners;}catch(err){}
   var tickets=Math.max(1,Math.round((e?e.tier:1)));
@@ -18204,7 +18347,7 @@ function v49Debut(kind){
   v49Btns('kpMsg','🎬 배우 데뷔! 왕국 배우 '+V49.kpop.actors+'명');
  }else{
   V49.kpop.singers++;V49.kpop.ready--;V49.kpop.trainees=Math.max(0,V49.kpop.trainees-1);
-  try{xp+=60;}catch(e){}
+  try{xp+=window.V64XPCAP?window.V64XPCAP(60):(60);}catch(e){}
   v49Btns('kpMsg','🎤 가수 데뷔! 왕국 가수 '+V49.kpop.singers+'명 · ⭐ +60 XP');
   try{gdfSound('levelup');}catch(e){}
  }
@@ -18216,7 +18359,7 @@ function v49Album(){
  v52PayDo(1200);try{econBook('craft','exp',1200);}catch(e){}
  var rev=Math.round((3600+V49.kpop.singers*900+Math.random()*1200)*v49KpopMul());
  coins+=rev;try{econBook('trade','rev',rev);}catch(e){}
- V49.kpop.albums++;V49.kpop.earned+=rev;try{xp+=45;}catch(e){}
+ V49.kpop.albums++;V49.kpop.earned+=rev;try{xp+=window.V64XPCAP?window.V64XPCAP(45):(45);}catch(e){}
  v49Btns('kpMsg','💿 앨범 발매! 🪙 +'+fmt(rev)+' · 만족도 보너스 +'+v49KpopSat());
  v49Save();v49Render();update();
 }
@@ -18226,7 +18369,7 @@ function v49Drama(){
  v52PayDo(3500);try{econBook('craft','exp',3500);}catch(e){}
  var rev=Math.round((10500+V49.kpop.actors*2400+Math.random()*3000)*v49KpopMul());
  coins+=rev;try{econBook('trade','rev',rev);}catch(e){}
- V49.kpop.dramas++;V49.kpop.earned+=rev;try{xp+=90;}catch(e){}
+ V49.kpop.dramas++;V49.kpop.earned+=rev;try{xp+=window.V64XPCAP?window.V64XPCAP(90):(90);}catch(e){}
  v49Btns('kpMsg','📺 드라마 방영! 🪙 +'+fmt(rev));
  v49Save();v49Render();update();
 }
@@ -18244,7 +18387,7 @@ function v49Tour(){
 function v49TourDone(){
  var rev=Math.round((26000+V49.kpop.singers*4500)*v49KpopMul());
  coins+=rev;try{econBook('trade','rev',rev);}catch(e){}
- V49.kpop.earned+=rev;V49.kpop.tourEnd=0;try{xp+=150;}catch(e){}
+ V49.kpop.earned+=rev;V49.kpop.tourEnd=0;try{xp+=window.V64XPCAP?window.V64XPCAP(150):(150);}catch(e){}
  v49Btns('kpTourMsg','🌍 월드투어 대성공! 🪙 +'+fmt(rev)+' · 만족도 +'+v49KpopSat());
  v49Save();v49Render();update();
 }
@@ -18654,7 +18797,7 @@ function v49MgReward(pot,label,capsuleChance){
  pot=Math.max(0,Math.round(pot));
  if(pot<=0)return '';
  coins+=pot;try{econBook('trade','rev',pot);}catch(e){}
- try{xp+=Math.max(6,Math.round(pot/40));}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(Math.max(6,Math.round(pot/40))):(Math.max(6,Math.round(pot/40)));}catch(e){}
  var parts=['🪙 +'+fmt(pot)];
  if(Math.random()<0.10){luckTokens=v49Tok()+1;V49.mg.tokensDropped++;parts.push('🎫 토큰 +1');}
  if(Math.random()<0.42){
@@ -19833,7 +19976,7 @@ function v50GourdSaw(){
  var r=Math.random();
  if(r<0.42){
   var gain=Math.round(3000+level()*220+Math.random()*2500);
-  v50Coin(gain);V50.dok.jackpots++;v50ElAdd(Math.random()<0.35?1:0);try{xp+=40;}catch(e){}
+  v50Coin(gain);V50.dok.jackpots++;v50ElAdd(Math.random()<0.35?1:0);try{xp+=window.V64XPCAP?window.V64XPCAP(40):(40);}catch(e){}
   try{if(typeof window.v52Jackpot==='function')window.v52Jackpot('🎉 대박!! 🎉');}catch(e){}
   if(Math.random()<0.35){v50Tokens(1);v50Say('dkGourdMsg','🎃 대박! 박 속에서 금은보화가 쏟아졌어요 · 🪙 +'+fmt(gain)+' · 🎫 토큰 +1');}
   else v50Say('dkGourdMsg','🎃 대박! 박 속에서 금은보화가 쏟아졌어요 · 🪙 +'+fmt(gain));
@@ -19841,7 +19984,7 @@ function v50GourdSaw(){
   try{gdfSound('levelup');}catch(e){}
  }else if(r<0.72){
   var g2=Math.round(900+level()*60);
-  v50Coin(g2);try{xp+=15;}catch(e){}
+  v50Coin(g2);try{xp+=window.V64XPCAP?window.V64XPCAP(15):(15);}catch(e){}
   v50Say('dkGourdMsg','🪚 박이 탁 열렸어요 · 씨앗과 곡식이 나왔습니다 · 🪙 +'+fmt(g2));
  }else{
   V50.dok.misses++;v50Coin(150);
@@ -19864,7 +20007,7 @@ function v50Wrestle(){
  var chance=clamp(0.42+level()*0.012,0.42,0.82);
  if(Math.random()<chance){
   var gain=Math.round(2000+level()*160+Math.random()*1800);
-  v50Coin(gain);V50.dok.batWins++;v50ElAdd(Math.random()<0.25?1:0);try{xp+=30;}catch(e){}
+  v50Coin(gain);V50.dok.batWins++;v50ElAdd(Math.random()<0.25?1:0);try{xp+=window.V64XPCAP?window.V64XPCAP(30):(30);}catch(e){}
   if(Math.random()<0.25){v50Tokens(1);v50Say('dkBatMsg','🔨 금 나와라 뚝딱! 도깨비 방망이 승리 · 🪙 +'+fmt(gain)+' · 🎫 토큰 +1');}
   else v50Say('dkBatMsg','🔨 금 나와라 뚝딱! 씨름 승리 · 🪙 +'+fmt(gain));
   v50News('🔨','도깨비 씨름 승리! 방망이에서 🪙 '+fmt(gain)+'코인');
@@ -20223,7 +20366,7 @@ function v50Cook(id){
  V50.table.cooked[id]=int(V50.table.cooked[id],0)+1;
  V50.table.served++;V50.table.earned+=gain;
  if(V50.table.served%5===0)v50SatAdd(1);
- try{xp+=12;}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(12):(12);}catch(e){}
  v50News('🍲','수라간에서 «'+it.name+'» 완성 · 🪙 '+fmt(gain)+'코인');
  v50Save();v50RenderTable();update();
  v50Say('rtMsg',it.icon+' '+it.name+' 완성! 🪙 +'+fmt(gain)+' · 오늘 한 상 '+V50.table.served+'번');
@@ -20303,7 +20446,7 @@ function v50MakeIce(id){
  v50Coin(gain);
  V50.ice.bingsu++;V50.ice.earned+=gain;
  if(V50.ice.bingsu%3===0)V50.ice.sat=clamp(int(V50.ice.sat,0)+1,0,4);
- try{xp+=14;}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(14):(14);}catch(e){}
  v50Save();v50RenderIce();update();
  v50Say('icMsg',it.icon+' '+it.name+' 완성! 신선 보너스 포함 🪙 +'+fmt(gain));
 }
@@ -20318,7 +20461,7 @@ function v50MakeJuice(id){
  var gain=Math.round(it.value*(1+int(V50.ice.machine,0)*0.02));
  v50Coin(gain);
  V50.ice.juice++;V50.ice.earned+=gain;
- try{xp+=10;}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(10):(10);}catch(e){}
  v50Save();v50RenderIce();update();
  v50Say('icMsg',it.icon+' '+it.name+' 완성! 🪙 +'+fmt(gain)+' · 건강 한 잔');
 }
@@ -20487,7 +20630,7 @@ function v50Race(){
    payout=Math.round(bet*(1.9+lanes.length*0.12));
    v50Coin(payout,'trade');
    V50.stable.wins++;V50.stable.earned+=payout;v50SatAdd(1);
-   try{xp+=35;}catch(e){}
+   try{xp+=window.V64XPCAP?window.V64XPCAP(35):(35);}catch(e){}
    v50News('🏇','왕실 경마 우승! 🪙 '+fmt(payout)+'코인 상금');
    v50Say('stMsg','🥇 우승! '+v50GradeIcon(mine.grade)+' '+v50GradeName(mine.grade)+'가 1등 · 🪙 +'+fmt(payout)+' (배팅 '+fmt(bet)+')');
    try{gdfSound('levelup');}catch(e){}
@@ -20552,7 +20695,7 @@ function v50TrainSport(id){
  if(!v50PayCoins(c,'craft')){v50Say('ksTrainMsg','🪙 코인이 부족해요 · 훈련비 '+fmt(c)+'코인');return;}
  t.train=tr+1;
  V50.sports.lastTrain=Date.now();
- try{xp+=20;}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(20):(20);}catch(e){}
  v50Save();v50RenderSports();update();
  v50Say('ksTrainMsg','🏋️ '+s.name+' 훈련 완료 · 기량 '+t.train+'/10 (선수 레벨 '+v50SportLvl(id)+')');
 }
@@ -20605,7 +20748,7 @@ function v50Olympic(kind){
  V50.sports.earned+=total;
  V50.sports.last=Date.now()+60000;
  if(gold+silver+bronze>0)v50SatAdd(kind==='league'?1:2);
- try{xp+=60+gold*30;}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(60+gold*30):(60+gold*30);}catch(e){}
  v50News('🏟️',(kind==='league'?'국대 리그전':'왕실 올림픽')+' 메달 🥇'+gold+' 🥈'+silver+' 🥉'+bronze+' · 🪙 '+fmt(total));
  v50Save();v50RenderSports();update();
  if(Q('ksOlympicList')){
@@ -21166,7 +21309,7 @@ function v50SjClass(auto){
   v50Coin(grads*1500);
   v50News('🎓','세종학당 졸업생 '+grads+'명 배출 · 글로벌 한류 +');
  }
- try{xp+=grads?40:10;}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(grads?40:10):(grads?40:10);}catch(e){}
  v50Save();
  if(!auto)v50RenderSejong();
  update();
@@ -21338,7 +21481,7 @@ function v50FortuneDraw(kind){
  f.lastDraw=Date.now();
  var rewards=grade.t==='대박'?Math.round(3000+luck*40):(grade.t==='좋음'?1200:300);
  v50Coin(rewards);
- try{xp+=20;}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(20):(20);}catch(e){}
  v50News('☯️',cfg.label+' · '+grade.icon+' '+grade.t+' (행운 '+luck+') · '+V50_BUFFS[cfg.buff].name+' 버프');
  v50Save();v50RenderFortune();update();
  v50Say('foMsg','☯️ '+cfg.label+' — '+grade.icon+' <b>'+grade.t+'</b> · 행운 지수 <b>'+luck+'</b><br>'
@@ -21610,6 +21753,7 @@ function v50RenderSaju(){
  if(Q('foCal'))Q('foCal').value=(f.birth&&(f.birth.cal==='lunar'||f.birth.cal==='leap'))?f.birth.cal:'solar';
  if(Q('foBirth')&&!Q('foBirth').value&&f.birth){
   if(f.birth.cal&&f.birth.cal!=='solar'&&f.birth.iy)Q('foBirth').value=v50YmdText(f.birth.iy,f.birth.im,f.birth.id);
+  else if(f.birth.by)Q('foBirth').value=v50YmdText(f.birth.by,f.birth.bm,f.birth.bd);
   else Q('foBirth').value=v50YmdText(f.birth.y,f.birth.m,f.birth.d);
  }
  try{v50CalPreview('saju');}catch(e){}
@@ -21636,7 +21780,7 @@ function v50RenderSaju(){
   return '<div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#4a5b4f"><span style="flex:0 0 34px">'+k+' '+sj.oh[k]+'</span><span style="flex:1 1 auto;height:9px;background:#eef1e8;border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.round(sj.oh[k]/max*100)+'%;background:'+col+'"></i></span></div>';
  }).join('')+'</div>';
  v50Set('foSaju',
-  '<div class="v50-card"><h4><span class="ic">🀄</span>사주팔자 · '+f.birth.y+'.'+f.birth.m+'.'+f.birth.d+(f.birth.h===null?' (시 모름)':(' '+f.birth.h+'시'))+'</h4>'+calNote
+  '<div class="v50-card"><h4><span class="ic">🀄</span>사주팔자 · '+(window.V64&&V64.birthText?V64.birthText(f.birth):(f.birth.y+'.'+f.birth.m+'.'+f.birth.d))+'</h4>'+calNote
   +pilHtml+'<p style="margin-top:6px">'+sj.tti+'띠 · 일간 <b>'+sj.ilgan+'('+sj.ilganOh+')</b> · 오행 '+(sj.lack==='균형'?'균형':sj.lack+' 부족')+'</p></div>'
   +'<div class="v50-card"><h4><span class="ic">🌈</span>오행 분포</h4>'+bars+'<p style="margin-top:5px;font-size:11px">'+(sj.lack==='균형'?'오행이 고르게 균형을 이루고 있어요.':V50_OH_TIP[sj.lack.split('·')[0]])+'</p></div>'
   +'<div class="v50-card gold"><h4><span class="ic">'+v50FortuneGrade(tl.score).icon+'</span>오늘의 일진 · '+tl.gan+tl.ji+'일</h4>'
@@ -22279,8 +22423,8 @@ function v50ShareText(text,title){
 }
 function v50Clipboard(text,title,finish){
  try{
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-   navigator.clipboard.writeText(text).then(function(){finish('📋 복사했어요 · 카톡에 붙여넣기 하세요');},function(){v50TextBox(title,text);});
+  if(false){ /* v64: 앱 화면에는 클립보드가 없어 늘 선택 상자로 */
+   v50TextBox(title,text); /* v64: 길게 눌러 선택·복사하는 상자 */
    return;
   }
  }catch(e){}
@@ -22999,7 +23143,7 @@ function v50FitTrain(id){
  if(d.hp){
   try{var room=Math.max(0,HUNT_MAX_HP_CAP-Math.round(hunt.maxHp||0));hp=Math.min(d.hp,room);if(hp>0){hunt.maxHp=Math.round(hunt.maxHp)+hp;hunt.hp=Math.min(hunt.maxHp,Math.round(hunt.hp)+hp);huntSave();}}catch(e){}
  }
- try{xp+=6;}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(6):(6);}catch(e){}
  v50Save();v50RenderFit();update();
  v50Say('fitMsg',d.icon+' '+d.name+' 완료! '+d.desc+(hp?' · 최대 HP +'+hp:'')+' · 오늘 누적 '+v50FitN(id)+'회');
 }
@@ -23098,7 +23242,7 @@ function v50QuizAnswer(i){
   b.iq=v50Iq()+iq;
   var gain=Math.round((600+level()*40)*(1+v50Iq()*0.01)*(b.streak>=3?1.3:1));
   v50Coin(gain);
-  try{xp+=12;}catch(e){}
+  try{xp+=window.V64XPCAP?window.V64XPCAP(12):(12);}catch(e){}
   var tok=0;
   if(b.streak%3===0){tok=1;v50Tokens(1);}
   v50News('🧠','두뇌 퀴즈 정답 · 연속 '+b.streak+' · 🪙 '+fmt(gain)+(tok?' · 🎫 +1':''));
@@ -23120,7 +23264,7 @@ function v50ReadBook(id){
  b.books[id]=0;
  b.iq=v50Iq()+d.iq;
  b.read=int(b.read,0)+1;
- try{xp+=8;}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(8):(8);}catch(e){}
  v50News('📚','독서 «'+d.name+'» 완독 · 🧠 지력 +'+d.iq);
  v50Save();v50RenderBrain();update();
  v50Say('brMsg','📚 «'+d.name+'» 완독! 🧠 지력 +'+d.iq+' · 총 지력 '+v50Iq());
@@ -24288,7 +24432,7 @@ function tokAdd(n){try{return v51Tok(n);}catch(e){return 0;}}
 function v51Tok(n){n=Math.max(0,Math.floor(Number(n)||0));if(!n)return 0;try{luckTokens=luckTokens+n;localStorage.setItem('gdf_luck_tokens',luckTokens);}catch(e){}return n;}
 function v51El(n){try{if(typeof window.gdfV50ElAdd==='function')return window.gdfV50ElAdd(n);}catch(e){}return 0;}
 function v51Coin(n,sector){n=Math.round(Number(n)||0);if(!n)return 0;coins+=n;try{econBook(sector||'trade','rev',n);}catch(e){}return n;}
-function v51Xp(n){n=Math.max(0,Math.round(Number(n)||0));if(!n)return 0;xp+=n;return n;}
+function v51Xp(n){n=Math.max(0,Math.round(Number(n)||0));if(!n)return 0;xp+=window.V64XPCAP?window.V64XPCAP(n):(n);return n;}
 function v51Pay(n,sector){
  n=Math.round(Number(n)||0);
  if(n<=0)return true;
@@ -26332,7 +26476,7 @@ function store(k,v){try{localStorage.setItem(k,typeof v==='string'?v:JSON.string
 
 /* ─────────────── 돈·보상 ─────────────── */
 function v52Coin(n,sector){n=Math.round(Number(n)||0);if(!n)return 0;coins+=n;try{econBook(sector||'trade','rev',Math.abs(n));}catch(e){}return n;}
-function v52Xp(n){n=Math.max(0,Math.round(Number(n)||0));if(!n)return 0;xp+=n;return n;}
+function v52Xp(n){n=Math.max(0,Math.round(Number(n)||0));if(!n)return 0;xp+=window.V64XPCAP?window.V64XPCAP(n):(n);return n;}
 /* 결제: 코인 → (모자라면) 체크카드 예금 → 신용카드(할부) 순서. v50 은행의 카드 결제를 그대로 씁니다. */
 function v52Pay(n,sector){
  n=Math.round(Number(n)||0);
@@ -28821,7 +28965,7 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function roles(){try{return typeof staffOf==='function'?staffOf:function(){return 0;};}catch(e){return function(){return 0;};}}
 function staff(role){try{return int(staffOf(role),0);}catch(e){return 0;}}
 function coin(n,sector){n=Math.round(Number(n)||0);if(!n)return 0;try{coins+=n;econBook(sector||'trade','rev',Math.abs(n));}catch(e){}return n;}
-function xpAdd(n){n=Math.max(0,Math.round(Number(n)||0));if(!n)return 0;try{xp+=n;}catch(e){}return n;}
+function xpAdd(n){n=Math.max(0,Math.round(Number(n)||0));if(!n)return 0;try{xp+=window.V64XPCAP?window.V64XPCAP(n):(n);}catch(e){}return n;}
 function pay(n,sector){
  n=Math.round(Number(n)||0);if(n<=0)return true;
  try{if(coins>=n){coins-=n;try{econBook(sector||'build','exp',n);}catch(e){}return true;}}catch(e){}
@@ -31802,7 +31946,7 @@ function staff(role){try{return int(staffOf(role),0);}catch(e){return 0;}}
 function levelNow(){try{return int(level(),1);}catch(e){return 1;}}
 function coinsNow(){try{return Math.round(Number(coins)||0);}catch(e){return 0;}}
 function coin(n,sector){n=Math.round(Number(n)||0);if(!n)return 0;try{coins+=n;econBook(sector||'trade','rev',Math.abs(n));}catch(e){}return n;}
-function xpAdd(n){n=Math.max(0,Math.round(Number(n)||0));if(!n)return 0;try{xp+=n;}catch(e){}return n;}
+function xpAdd(n){n=Math.max(0,Math.round(Number(n)||0));if(!n)return 0;try{xp+=window.V64XPCAP?window.V64XPCAP(n):(n);}catch(e){}return n;}
 function pay(n,sector){
  n=Math.round(Number(n)||0);if(n<=0)return true;
  try{if(coins>=n){coins-=n;try{econBook(sector||'build','exp',n);}catch(e){}return true;}}catch(e){}
@@ -37890,7 +38034,7 @@ function snd(n){try{if(typeof window.v56Snd==='function')window.v56Snd(n);}catch
 function coin(n,sec){try{
   if(window.V54MOD&&typeof window.V54MOD.coin==='function'){window.V54MOD.coin(Math.round(n),sec||'market');return;}
   coins=Number(coins||0)+Math.round(n);}catch(e){}}
-function addXp(n){try{xp=Number(xp||0)+Math.max(0,Math.round(n));}catch(e){}}
+function addXp(n){try{xp=Number(xp||0)+Math.max(0,Math.round(window.V64XPCAP?window.V64XPCAP(n):n));}catch(e){}}
 function ticket(n){try{if(typeof arcadeAddTickets==='function')arcadeAddTickets(Math.max(0,Math.round(n)));}catch(e){}}
 function satAdd(n){try{if(window.V54MOD&&typeof window.V54MOD.satAdd==='function')window.V54MOD.satAdd(n);}catch(e){}}
 function dayKey(){try{if(window.V54MOD&&typeof window.V54MOD.dayKey==='function')return window.V54MOD.dayKey();}catch(e){}
@@ -38373,7 +38517,7 @@ function V(){try{return window.V56&&window.V56.state?window.V56.state():null;}ca
 function sv(){try{if(window.V56&&window.V56.save)window.V56.save();}catch(e){}}
 function staff(r){try{return int(typeof staffOf==='function'?staffOf(r):0,0);}catch(e){return 0;}}
 function coin(n){try{if(window.V54MOD&&window.V54MOD.coin)window.V54MOD.coin(Math.round(n),'culture');else coins=Number(coins||0)+Math.round(n);}catch(e){}}
-function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(n));}catch(e){}}
+function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(window.V64XPCAP?window.V64XPCAP(n):n));}catch(e){}}
 function satAdd(n){try{if(window.V54MOD&&window.V54MOD.satAdd)window.V54MOD.satAdd(n);}catch(e){}}
 function ticket(n){try{if(typeof arcadeAddTickets==='function')arcadeAddTickets(Math.max(0,Math.round(n)));}catch(e){}}
 
@@ -38486,7 +38630,7 @@ function lv(){try{return typeof level==='function'?int(level(),1):1;}catch(e){re
 function V(){try{return window.V56&&window.V56.state?window.V56.state():null;}catch(e){return null;}}
 function sv(){try{if(window.V56&&window.V56.save)window.V56.save();}catch(e){}}
 function coin(n){try{if(window.V54MOD&&window.V54MOD.coin)window.V54MOD.coin(Math.round(n),'arcade');else coins=Number(coins||0)+Math.round(n);}catch(e){}}
-function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(n));}catch(e){}}
+function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(window.V64XPCAP?window.V64XPCAP(n):n));}catch(e){}}
 function ticket(n){try{if(typeof arcadeAddTickets==='function')arcadeAddTickets(Math.max(0,Math.round(n)));}catch(e){}}
 function canPay(n){
  try{if(n<=0)return true;if(typeof v52CanPay==='function')return !!v52CanPay(n);}catch(e){}
@@ -38619,7 +38763,7 @@ function settle(){
  var reward=Math.round(base*t.mul);
  var gainedXp=Math.max(3,Math.floor(sc/5))*(t.mul>1?2:1);
  var tk=1+(sc>=80?1:0)+(t.mul>=4?1:0);
- coin(reward);xpAdd(gainedXp);ticket(tk);
+ coin(reward);xpAdd(window.V64DARTXP?window.V64DARTXP(gainedXp):0);ticket(tk);
  var v=V();
  if(v&&v.dart){
   v.dart.plays=int(v.dart.plays,0)+1;
@@ -38677,7 +38821,7 @@ function snd(n){try{if(typeof window.v56Snd==='function')window.v56Snd(n);else i
 function V(){try{return window.V56&&window.V56.state?window.V56.state():null;}catch(e){return null;}}
 function sv(){try{if(window.V56&&window.V56.save)window.V56.save();}catch(e){}}
 function coin(n){try{if(window.V54MOD&&window.V54MOD.coin)window.V54MOD.coin(Math.round(n),'arcade');else coins=Number(coins||0)+Math.round(n);}catch(e){}}
-function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(n));}catch(e){}}
+function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(window.V64XPCAP?window.V64XPCAP(n):n));}catch(e){}}
 function ticket(n){try{if(typeof arcadeAddTickets==='function')arcadeAddTickets(Math.max(0,Math.round(n)));}catch(e){}}
 
 var W=320,H=400;
@@ -39080,7 +39224,7 @@ function snd(n){try{if(typeof window.v56Snd==='function')window.v56Snd(n);else i
 function V(){try{return window.V56&&window.V56.state?window.V56.state():null;}catch(e){return null;}}
 function sv(){try{if(window.V56&&window.V56.save)window.V56.save();}catch(e){}}
 function coin(n){try{if(window.V54MOD&&window.V54MOD.coin)window.V54MOD.coin(Math.round(n),'culture');else coins=Number(coins||0)+Math.round(n);}catch(e){}}
-function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(n));}catch(e){}}
+function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(window.V64XPCAP?window.V64XPCAP(n):n));}catch(e){}}
 function ticket(n){try{if(typeof arcadeAddTickets==='function')arcadeAddTickets(Math.max(0,Math.round(n)));}catch(e){}}
 function dayKey(){try{if(window.V54MOD&&window.V54MOD.dayKey)return window.V54MOD.dayKey();}catch(e){}
  var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -39355,7 +39499,7 @@ function staff(r){try{return int(typeof staffOf==='function'?staffOf(r):0,0);}ca
 function coin(n,tag){try{
  if(window.V54MOD&&typeof window.V54MOD.coin==='function'){window.V54MOD.coin(Math.round(n),tag||'market');return;}
  coins=Number(coins||0)+Math.round(n);}catch(e){}}
-function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(n));}catch(e){}}
+function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(window.V64XPCAP?window.V64XPCAP(n):n));}catch(e){}}
 function ticket(n){try{if(typeof arcadeAddTickets==='function')arcadeAddTickets(Math.max(1,Math.round(n)));}catch(e){}}
 function satAdd(n){try{if(window.V54MOD&&typeof window.V54MOD.satAdd==='function')window.V54MOD.satAdd(n);}catch(e){}}
 function dayKey(){try{if(window.V54MOD&&typeof window.V54MOD.dayKey==='function')return window.V54MOD.dayKey();}catch(e){}
@@ -41872,7 +42016,7 @@ function lv(){try{return typeof level==='function'?int(level(),1):1;}catch(e){re
 function say(m,ms){try{if(typeof showToast==='function')showToast(m,ms||4400);}catch(e){}}
 function snd(n){try{if(typeof gdfSound==='function')gdfSound(n);}catch(e){}}
 function coinsAdd(n){try{if(window.V54MOD&&typeof window.V54MOD.coin==='function'){window.V54MOD.coin(Math.round(n),'roulette');return;}coins=Number(coins||0)+Math.round(n);}catch(e){}}
-function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(n));}catch(e){}}
+function xpAdd(n){try{xp=Number(xp||0)+Math.max(0,Math.round(window.V64XPCAP?window.V64XPCAP(n):n));}catch(e){}}
 function ticketAdd(n){try{if(typeof arcadeAddTickets==='function')arcadeAddTickets(Math.max(1,Math.round(n)));}catch(e){}}
 function satAdd(n){try{if(window.V54MOD&&typeof window.V54MOD.satAdd==='function')window.V54MOD.satAdd(n);}catch(e){}}
 function reUp(){try{if(typeof update==='function')update();}catch(e){}}
@@ -42596,7 +42740,7 @@ function takeDart(){
  var p=Dart.pick,no=V.king.list.length+1;
  if(Dart.mode==='founding'){
   C.setPalace(p.id,{newKingdom:true});
-  C.coinsAdd(3000+no*1200);C.ticketAdd(3);C.xpAdd(400+no*120);
+  C.coinsAdd(3000+no*1200);C.ticketAdd(3);C.xpAdd(window.V64DARTXP?window.V64DARTXP(400+no*120):0);
   say('👑 제'+no+'왕국 「'+p.nm+'」 건국! 🌌 세계지도에 새 대륙이 열렸어요 · 🏦 왕실 통합 금고 🪙'+fmt(coinsNow())+'를 그대로 써서 개척하세요!',6800);
   closeAll();Dart.open=0;C.refresh();
   setTimeout(function(){try{gdfShowTab('worldatlas','kingdom');}catch(e){}},400);
@@ -42605,7 +42749,7 @@ function takeDart(){
  if(Dart.mode==='start'){
   V.king.owned=[p.id];
   C.setPalace(p.id,{newKingdom:true});
-  C.coinsAdd(800);C.ticketAdd(2);C.xpAdd(50);
+  C.coinsAdd(800);C.ticketAdd(2);C.xpAdd(window.V64DARTXP?window.V64DARTXP(50):0);
   V.ui.dartDone=1;V.ui.firstField=0;C.save();
   say('👑 「'+p.nm+'」 이 세워졌어요! 이제 🌾 첫 밭을 만들어 볼까요?',6000);
  }else{
@@ -47888,7 +48032,17 @@ function openBoard(){
  }
  s.innerHTML='<div class="v61sheet-card"><div class="v61sh-head"><h3>📢 왕실 업데이트 게시판</h3><button type="button" class="x" data-v61close="v61BoardSheet">✕</button></div>'+
   '<p class="v61sh-sub">구버전 «v49 신규» 딱지는 모두 정리했어요. 새 소식은 여기서만 확인해요.</p>'+
-  '<div class="v61sec v61board"><h4>👑 v63 · 2026-12-16 — 대륙·이웃 대확장</h4><ul>'+'<li><b>🪙 코인 잔액 버그 수정</b> — 헬스장·제약회사·우체국·초록팡·«지금 왕국»이 실제 잔액을 읽어요. 정산 팝업 중복 «총 코인» 줄도 정리.</li>'+'<li><b>🗺️ 지도 규격 통일</b> — 네 지도 모두 좌우 여백 0, 🏰 왕궁 도감은 프사 안으로, 지도 탭은 내 왕국·세계·태양계·왕국 이웃.</li>'+'<li><b>🌊 바다·대륙</b> — 상단 건물 띠 숨김 + 🐟 바다 횟집 · 👙 수영복 숍 신설.</li>'+'<li><b>🎒 창고</b> — «기타»의 물고기를 모두 🥩 축산·수산으로.</li>'+'<li><b>💳 결제</b> — 초록팡·상점에 코인/카드 스위치, 정산 주기 현실 7일 ↔ 게임 한 달(30분), 배송비 일반 20%·드론 50%.</li>'+'<li><b>🔮 사주팔자</b> — 4주 8자·오행·월지·십성·천간 물상·일진 합충·택일까지 상세 풀이.</li>'+'<li><b>🚄 교통·물류국</b> — 버스·철도·택시와 기사 고용, 📊 인프라 지수가 전 산업 수익을 올려요.</li>'+'<li><b>🏡 왕국 이웃</b> — 💛 내 가족 배지·이웃 지도·📞 초록공주 대리 안부 전화·🎀 손님용 명함.</li>'+'<li><b>🕹️ 오락실</b> — ◀▶ 게임 넘기기, 🛋️ 자동 관전, 신작 윷놀이·핀볼·왕실 달리기, 🐎 경마 정방향.</li>'+'<li><b>📚 도서관 신간 9권</b> — 마법학교 후속·신비한 천문학·힐링 동화·에세이.</li>'+'</ul></div>'+'<div class="v61sec v61board"><h4>👑 v61 · 2026-12-15 — 원스크린 대개편</h4><ul>'+
+  '<div class="v61sec v61board"><h4>👑 v64 · 2026-12-16 — 통합 대개편</h4><ul>'+
+'<li><b>🧭 모든 팝업 «← 뒤로 | ✕»</b> — 오른쪽 위 같은 자리에 늘 있어요.</li>'+
+'<li><b>🗺️ 4종 지도 통일</b> — 내 왕국 동네·바다·대륙·세계·태양계·왕국 이웃이 같은 풀사이즈.</li>'+
+'<li><b>🔮 사주 13지지</b> — 조자시·축시…해시·야자시·모름 + 야자시법 스위치.</li>'+
+'<li><b>🕹️ 그린스 신작</b> — 🎯 초록워치 v1 · 🍄 초록메이플 v1 (+ 모든 게임 버전 배지).</li>'+
+'<li><b>🎒 창고 상세</b> — 개수·획득처·사용처·시세·바로 팔기·🔄 새로고침.</li>'+
+'<li><b>🌱 밸런스</b> — Lv.1~9 다트 XP 0 · 전역 10% 상한 · 레벨별 해금 수 제한.</li>'+
+'<li><b>🗂️ 메뉴 통합 3쌍</b> — 제작소(수동·자동) · 왕국 운영실(운영·경영) · 세계지도(세계·월드맵).</li>'+
+'<li><b>🧞 지니</b> — Lv.1 첫 안내 도우미(지도→내 밭→심기→수확→✕ 닫기).</li>'+
+'</ul></div>'+
+'<div class="v61sec v61board"><h4>👑 v63 · 2026-12-16 — 대륙·이웃 대확장</h4><ul>'+'<li><b>🪙 코인 잔액 버그 수정</b> — 헬스장·제약회사·우체국·초록팡·«지금 왕국»이 실제 잔액을 읽어요. 정산 팝업 중복 «총 코인» 줄도 정리.</li>'+'<li><b>🗺️ 지도 규격 통일</b> — 네 지도 모두 좌우 여백 0, 🏰 왕궁 도감은 프사 안으로, 지도 탭은 내 왕국·세계·태양계·왕국 이웃.</li>'+'<li><b>🌊 바다·대륙</b> — 상단 건물 띠 숨김 + 🐟 바다 횟집 · 👙 수영복 숍 신설.</li>'+'<li><b>🎒 창고</b> — «기타»의 물고기를 모두 🥩 축산·수산으로.</li>'+'<li><b>💳 결제</b> — 초록팡·상점에 코인/카드 스위치, 정산 주기 현실 7일 ↔ 게임 한 달(30분), 배송비 일반 20%·드론 50%.</li>'+'<li><b>🔮 사주팔자</b> — 4주 8자·오행·월지·십성·천간 물상·일진 합충·택일까지 상세 풀이.</li>'+'<li><b>🚄 교통·물류국</b> — 버스·철도·택시와 기사 고용, 📊 인프라 지수가 전 산업 수익을 올려요.</li>'+'<li><b>🏡 왕국 이웃</b> — 💛 내 가족 배지·이웃 지도·📞 초록공주 대리 안부 전화·🎀 손님용 명함.</li>'+'<li><b>🕹️ 오락실</b> — ◀▶ 게임 넘기기, 🛋️ 자동 관전, 신작 윷놀이·핀볼·왕실 달리기, 🐎 경마 정방향.</li>'+'<li><b>📚 도서관 신간 9권</b> — 마법학교 후속·신비한 천문학·힐링 동화·에세이.</li>'+'</ul></div>'+'<div class="v61sec v61board"><h4>👑 v61 · 2026-12-15 — 원스크린 대개편</h4><ul>'+
   '<li><b>🗺️ 휴대폰 원스크린 지도</b> — 위에는 레벨·남은 XP·코인·지도 1개만. 지도가 첫 화면을 가득 채워요.</li>'+
   '<li><b>🧹 중복 정리</b> — 지도 3개+세계지도 → «🗺️ 지도» 하나, 메뉴 2개 → «📋 메뉴» 하나, 왕국 버튼 → 상단 홈 하나.</li>'+
   '<li><b>🏰 왕궁 뽑기</b>는 «지도 → 왕궁 도감» 안으로. 미해금 왕궁은 도감에서도 숨김.</li>'+
@@ -53576,6 +53730,1472 @@ function boot(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 V.newBooks=NEWBOOKS;V.libraryAdd=addBooks;
+})();
+
+</script>
+<script>
+/* ── v64_p1.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v64 · p1 — 🗺️ 4종 지도 공통 풀사이즈 프레임(닫기·이동)
+             · 🧭 모든 팝업 [← 뒤로] [✕] 통일
+             · 🗂️ 겹치는 메뉴 3쌍 통합(수동/자동 · 운영/경영 · 세계/월드)
+             · 🔧 표시 불일치 수정(코인·돌발 타이머·메뉴 개수)
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document,W=window;
+var V=W.V64=W.V64||{};
+function Q(id){return D.getElementById(id);}
+function C(){return W.V58CORE||{};}
+function fmt(n){try{return (C().fmt||function(x){return Number(x).toLocaleString('ko-KR');})(n);}catch(e){return String(n);}}
+function lv(){try{return C().lv?C().lv():1;}catch(e){return 1;}}
+function toast(m,ms){try{W.showToast(m,ms||3600);}catch(e){}}
+
+/* ═════════════ 1) 🗺️ 4종 지도 공통 풀사이즈 프레임 ═════════════ */
+var MAPTAB=[
+ {id:'mine',lb:'🏘️ 내 왕국 동네',ttl:'🏘️ 내 왕국 동네'},
+ {id:'sea',lb:'🌊 바다·대륙',ttl:'🌊 바다·대륙'},
+ {id:'world',lb:'🌌 세계·태양계',ttl:'🌌 세계·태양계'},
+ {id:'neighbor',lb:'🏡 왕국 이웃',ttl:'🏡 왕국 이웃'}
+];
+var mcur='mine';
+var moved={};   /* id -> {el, parent, next} */
+function remember(el,key){
+ if(!el||moved[key])return;
+ moved[key]={el:el,parent:el.parentNode,next:el.nextSibling||null};
+}
+function restore(key){
+ var m=moved[key];if(!m)return;
+ try{
+  if(m.parent){ if(m.next&&m.next.parentNode===m.parent)m.parent.insertBefore(m.el,m.next); else m.parent.appendChild(m.el); }
+ }catch(e){}
+ delete moved[key];
+}
+function ensureMap(){
+ var s=Q('v64MapFull');
+ if(s)return s;
+ s=D.createElement('div');s.id='v64MapFull';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','왕국 지도');
+ s.innerHTML='<div id="v64MapHead"><div class="top"><span class="ttl" id="v64MapTtl">🗺️ 왕국 지도</span></div>'+
+  '<div id="v64MapTabs" role="tablist" aria-label="지도 이동">'+MAPTAB.map(function(t){
+    return '<button type="button" role="tab" data-v64map="'+t.id+'" aria-selected="false">'+t.lb+'</button>';}).join('')+'</div></div>'+
+  '<div id="v64MapStage"></div>'+
+  '<div id="v64MapFoot"><span class="hint" id="v64MapHint">건물을 누르면 그 화면으로 이동해요</span>'+
+   '<button type="button" data-v64mapgo="prev">◀ 이전 지도</button>'+
+   '<button type="button" data-v64mapgo="next">다음 지도 ▶</button>'+
+   '<button type="button" data-v64mapgo="close">✕ 닫기</button></div>';
+ D.body.appendChild(s);
+ s.addEventListener('click',function(e){
+  var b=e.target.closest('[data-v64map]');
+  if(b){e.preventDefault();setMapTab(b.dataset.v64map);return;}
+  var g=e.target.closest('[data-v64mapgo]');
+  if(g){
+   e.preventDefault();
+   var k=g.dataset.v64mapgo;
+   if(k==='close'){closeMap();return;}
+   var i=0;MAPTAB.forEach(function(t,n){if(t.id===mcur)i=n;});
+   i=(i+(k==='next'?1:-1)+MAPTAB.length)%MAPTAB.length;
+   setMapTab(MAPTAB[i].id);return;
+  }
+ });
+ return s;
+}
+function paintMapTabs(){
+ var bar=Q('v64MapTabs');if(!bar)return;
+ Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){
+  var on=b.dataset.v64map===mcur;
+  b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');
+ });
+ var t=Q('v64MapTtl');
+ if(t){MAPTAB.forEach(function(x){if(x.id===mcur)t.textContent=x.ttl;});}
+ var hint=Q('v64MapHint');
+ if(hint)hint.textContent=(mcur==='neighbor'?'성을 누르면 그 이웃 왕국으로 방문해요':'건물을 누르면 그 화면으로 이동해요');
+}
+function stage(){return Q('v64MapStage');}
+function clearStage(){
+ var st=stage();if(!st)return;
+ while(st.firstChild){try{st.removeChild(st.firstChild);}catch(e){break;}}
+}
+function homeZoom(z){
+ var btn=D.querySelector('#v62MapSteps button[data-v62z="'+z+'"]');
+ if(btn){try{btn.click();}catch(e){}}
+}
+function openHomeMap(zoom){
+ var map=Q('v51HomeMap');if(!map)return false;
+ var st=stage();if(!st)return false;
+ map.hidden=false;
+ if(map.parentNode!==st){remember(map,'home');st.appendChild(map);}
+ try{map.style.display='block';}catch(e){}
+ homeZoom(zoom||1);
+ try{if(W.renderHomeMap)W.renderHomeMap(true);}catch(e){}
+ try{W.wmLastSig='';}catch(e){}
+ return true;
+}
+function openWorldAtlas(){
+ var st=stage();if(!st)return false;
+ var el=Q('v58Atlas');
+ if(!el){
+  /* 아틀라스가 아직 안 만들어졌으면 세계지도 탭을 한 번 열어 생성 */
+  try{W.gdfShowTab('worldatlas','kingdom');}catch(e){}
+  el=Q('v58Atlas');
+ }
+ if(!el){
+  st.innerHTML='<div style="padding:14px;font-size:12px;font-weight:800;color:#6b7f6c">🌌 세계·태양계 지도를 준비하고 있어요…</div>';
+  return true;
+ }
+ try{if(W.V58ATLAS&&W.V58ATLAS.render)W.V58ATLAS.render();else if(W.v58RenderAtlas)W.v58RenderAtlas();}catch(e){}
+ if(el.parentNode!==st){remember(el,'atlas');st.appendChild(el);}
+ try{el.style.display='block';}catch(e){}
+ return true;
+}
+function openNeighborMap(){
+ var st=stage();if(!st)return false;
+ var box=Q('v63NbBody');
+ if(!box||!box.querySelector('.v63nb-map')){
+  try{W.V63&&W.V63.openNeighbor&&W.V63.openNeighbor();}catch(e){}
+  box=Q('v63NbBody');
+ }
+ var mp=box?box.querySelector('.v63nb-map'):null;
+ var sheet=Q('v63NbSheet');
+ if(sheet)sheet.hidden=true;
+ if(!mp){
+  st.innerHTML='<div id="v64NbWait" style="padding:14px;font-size:12px;font-weight:800;color:#6b7f6c;line-height:1.6">🏡 왕국 이웃 지도를 불러오는 중이에요…</div>';
+  setTimeout(function(){
+   if(mcur!=='neighbor')return;
+   var b2=Q('v63NbBody');var m2=b2?b2.querySelector('.v63nb-map'):null;
+   var s2=Q('v63NbSheet');if(s2)s2.hidden=true;
+   var st2=stage();if(!st2)return;
+   if(m2){
+    var w2=D.createElement('div');w2.className='v63nb-map-box';w2.appendChild(m2);
+    st2.innerHTML='';st2.appendChild(w2);
+   }else{
+    st2.innerHTML=emptyNeighbor();
+   }
+  },350);
+  return true;
+ }
+ var wrap=D.createElement('div');wrap.className='v63nb-map-box';
+ wrap.appendChild(mp);
+ st.appendChild(wrap);
+ return true;
+}
+function emptyNeighbor(){
+ return '<div class="v63nb-map-box" style="position:relative">'+
+  '<svg viewBox="0 0 340 520" style="width:100%;height:100%;display:block" role="img" aria-label="왕국 이웃 지도">'+
+  '<defs><linearGradient id="v64nbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf7ff"/><stop offset="1" stop-color="#dcf0d0"/></linearGradient></defs>'+
+  '<rect width="340" height="520" fill="url(#v64nbSky)"/>'+
+  '<ellipse cx="80" cy="470" rx="150" ry="52" fill="#cbe7b6" opacity=".85"/>'+
+  '<ellipse cx="280" cy="486" rx="140" ry="46" fill="#b9dfa4" opacity=".75"/>'+
+  '<circle cx="52" cy="70" r="26" fill="#fff8c9" opacity=".9"/>'+
+  '<text x="170" y="200" text-anchor="middle" font-size="46">🏡</text>'+
+  '<text x="170" y="240" text-anchor="middle" font-size="14" font-weight="900" fill="#3d6a45">아직 이웃이 없어요</text>'+
+  '<text x="170" y="262" text-anchor="middle" font-size="11" font-weight="800" fill="#6b8a6f">«🏡 왕국 이웃»에서 이웃을 추가하면</text>'+
+  '<text x="170" y="278" text-anchor="middle" font-size="11" font-weight="800" fill="#6b8a6f">이 지도에 이웃 성이 세워져요</text>'+
+  '</svg></div>';
+}
+function setMapTab(tab){
+ if(!MAPTAB.some(function(t){return t.id===tab;}))tab='mine';
+ mcur=tab;
+ ensureMap();
+ /* 다른 지도로 옮겨 갈 때 먼저 원래 자리로 돌려놓기 */
+ restore('home');restore('atlas');
+ clearStage();
+ if(tab==='mine')openHomeMap(1);
+ else if(tab==='sea')openHomeMap(2);
+ else if(tab==='world')openWorldAtlas();
+ else if(tab==='neighbor')openNeighborMap();
+ paintMapTabs();
+}
+function openMap(tab){
+ ensureMap();
+ var s=Q('v64MapFull');
+ s.classList.add('on');s.hidden=false;
+ D.body.classList.add('v64-map-open');
+ setMapTab(tab||'mine');
+}
+function closeMap(){
+ var s=Q('v64MapFull');if(!s)return;
+ restore('home');restore('atlas');
+ clearStage();
+ s.classList.remove('on');s.hidden=true;
+ D.body.classList.remove('v64-map-open');
+ try{if(W.renderHomeMap)W.renderHomeMap(true);}catch(e){}
+}
+V.openMap=openMap;V.closeMap=closeMap;V.setMapTab=setMapTab;
+
+/* 지도 이동 버튼 — 홈 지도 상단 바(내 왕국·세계·이웃)를 4종 통합 지도로 연결 */
+D.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-v64openmap]');
+ if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ openMap(b.dataset.v64openmap||'mine');
+},true);
+
+/* 지도 전환 바 — 4종 통합 지도 열기(기존 3버튼 바는 숨기고 새 4버튼 바) */
+function hookMapBar(){
+ var old=Q('v61MapSwitch');
+ if(!old)return;
+ try{old.style.setProperty('display','none','important');}catch(e){}
+ var st=Q('v62MapSteps');
+ if(st){try{st.style.setProperty('display','none','important');}catch(e){}}
+ if(Q('v64MapBar'))return;
+ var bar=D.createElement('div');
+ bar.id='v64MapBar';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','지도 이동');
+ bar.innerHTML=MAPTAB.map(function(t){return '<button type="button" role="tab" data-v64mapbtn="'+t.id+'">'+t.lb+'</button>';}).join('');
+ old.parentNode.insertBefore(bar,old);
+ bar.addEventListener('click',function(e){
+  var b=e.target.closest('[data-v64mapbtn]');if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  openMap(b.dataset.v64mapbtn);
+ },true);
+}
+
+/* ═════════════ 2) 🧭 모든 팝업 [← 뒤로] [✕] ═════════════ */
+var MODALS=['v64MapFull','v64ItemSheet','v63NbSheet','v62WhSheet','v61WhSheet','v61PalaceSheet','v61Panel','v49IdMenu','v48Help',
+ 'v54MapFull','v53CertModal','v52LoanCard','v50CopyBox','v50Unlock','v50Party','v50Vault','v55Event','eventPopup','v60Dart','v58Dart','gdfPanelSheet'];
+var xbar=null;
+function visible(el){
+ if(!el||el.hidden)return false;
+ try{var s=W.getComputedStyle(el);if(s.display==='none'||s.visibility==='hidden'||s.opacity==='0')return false;}catch(e){}
+ var r=el.getBoundingClientRect();
+ return r.width>20&&r.height>20;
+}
+function topModal(){
+ var best=null,bz=-1;
+ var list=D.querySelectorAll('[role="dialog"]');
+ for(var i=0;i<list.length;i++){
+  var el=list[i];if(!visible(el))continue;
+  if(el.id==='gdfPanelSheet'&&!D.body.classList.contains('gdf-sheet-open'))continue;
+  var z=0;try{z=parseInt(W.getComputedStyle(el).zIndex,10)||0;}catch(e){}
+  if(z>=bz){bz=z;best=el;}
+ }
+ if(!best&&D.body.classList.contains('gdf-sheet-open'))best=Q('gdfPanelSheet');
+ return best;
+}
+function closeOf(el){
+ var sels=['[data-v64xclose]','#gdfSheetClose','.v49-idm-close','[data-v61close]','[data-v62whclose]','[data-v63nbx]',
+  '[data-v61arclose]','[data-v64mapgo="close"]','.v61sh-head .x','.x[aria-label*="닫기"]','[data-close]','.v61sh-head button.x','.close-x'];
+ for(var i=0;i<sels.length;i++){
+  var b=el.querySelector(sels[i]);
+  if(b&&b!==el)return b;
+ }
+ return null;
+}
+function closeModal(el){
+ if(!el){return;}
+ if(el.id==='v64MapFull'){closeMap();return;}
+ var b=closeOf(el);
+ if(b){try{b.click();}catch(e){} if(!visible(el))return;}
+ if(visible(el)){try{el.hidden=true;}catch(e){}
+  if(el.id==='gdfPanelSheet')D.body.classList.remove('gdf-sheet-open');
+ }
+}
+function backStep(){
+ var el=topModal();
+ if(!el){return;}
+ if(el.id==='gdfPanelSheet'){
+  var bk=Q('gdfSheetBack');
+  if(bk&&!bk.disabled){try{bk.click();return;}catch(e){}}
+  closeModal(el);return;
+ }
+ closeModal(el);
+}
+function paintX(){
+ var el=topModal();
+ if(!xbar){
+  xbar=D.createElement('div');xbar.id='v64Xbar';
+  xbar.innerHTML='<button type="button" id="v64Xback">← 뒤로</button><button type="button" id="v64Xclose" aria-label="닫기">✕</button>';
+  D.body.appendChild(xbar);
+  xbar.addEventListener('click',function(e){
+   if(e.target.closest('#v64Xback')){e.preventDefault();backStep();return;}
+   if(e.target.closest('#v64Xclose')){e.preventDefault();var t=topModal();if(t)closeModal(t);return;}
+  },true);
+ }
+ var on=!!el&&el.id!=='v17Toast';
+ xbar.classList.toggle('on',on);
+ var bk=Q('v64Xback');
+ if(bk)bk.disabled=(el&&el.id==='gdfPanelSheet')?false:!on;
+ /* 패널 전용 창은 자체 뒤로/닫기 버튼을 숨겨 [←][✕]로 통일 */
+ D.body.classList.toggle('v64-panel',!!(el&&el.id==='gdfPanelSheet'));
+}
+
+/* ═════════════ 3) 🗂️ 겹치는 메뉴 3쌍 통합 ═════════════ */
+var PAIRS=[
+ {a:'craft',b:'factory',lbA:'🛠️ 수동 제작',lbB:'🏭 자동 제작',title:'🛠️ 제작소'},
+ {a:'kingdom',b:'management',lbA:'👑 운영 관리',lbB:'🏙️ 경영 현황',title:'👑 왕국 운영실'},
+ {a:'worldatlas',b:'worldmap',lbA:'🌌 세계·태양계',lbB:'🗺️ 월드맵',title:'🌌 왕국 세계지도'}
+];
+function segHtml(p,which){
+ return '<div class="v64seg" role="tablist" aria-label="'+p.title+' 구분">'+
+  '<button type="button" role="tab" class="'+(which==='a'?'on':'')+'" data-v64seg="'+p.a+'">'+p.lbA+'</button>'+
+  '<button type="button" role="tab" class="'+(which==='b'?'on':'')+'" data-v64seg="'+p.b+'">'+p.lbB+'</button></div>';
+}
+function buildPairs(){
+ PAIRS.forEach(function(p){
+  var sa=Q(p.a),sb=Q(p.b);
+  if(sa&&!sa.querySelector('.v64seg')){sa.insertAdjacentHTML('afterbegin',segHtml(p,'a'));}
+  if(sb&&!sb.querySelector('.v64seg')){sb.insertAdjacentHTML('afterbegin',segHtml(p,'b'));}
+ });
+}
+function paintPairs(){
+ PAIRS.forEach(function(p){
+  ['a','b'].forEach(function(k){
+   var sec=Q(p[k]);if(!sec)return;
+   var on=!sec.hidden;
+   Array.prototype.forEach.call(sec.querySelectorAll('.v64seg button'),function(b){
+    b.classList.toggle('on',(on&&b.dataset.v64seg===p[k]));
+   });
+  });
+ });
+}
+D.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('.v64seg button[data-v64seg]');
+ if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ var id=b.dataset.v64seg;
+ var p=null;PAIRS.forEach(function(x){if(x.a===id||x.b===id)p=x;});
+ if(!p)return;
+ try{W.gdfShowTab(id,p.a===id?'industry':(p.a==='worldatlas'?'kingdom':'kingdom'));}catch(err){}
+ setTimeout(paintPairs,30);
+},true);
+
+/* ═════════════ 4) 🔧 표시 불일치 수정 ═════════════ */
+function fixEventTimer(){
+ var l=Q('evLeft');if(!l)return;
+ var sm=l.parentNode?l.parentNode.querySelector('small'):null;
+ if(!sm){if(!l.nextSibling)return;sm=l.nextSibling;}
+ if(sm&&!sm.dataset.v64){sm.dataset.v64='1';}
+ var banner=Q('eventBanner');
+ var active=banner&&banner.getAttribute('aria-hidden')!=='true'&&visible(banner);
+ var t=Q('evTitle')?String(Q('evTitle').textContent||'').trim():'';
+ if(!active&&!t){
+  if(l.textContent!=='—')l.textContent='—';
+  if(sm&&sm.textContent!=='대기 중')sm.textContent='대기 중';
+ }else if(sm&&sm.textContent!=='초 남음'){sm.textContent='초 남음';}
+}
+function fixCatCount(){
+ var c=Q('subCatCount');if(!c)return;
+ var n=0;
+ Array.prototype.forEach.call(D.querySelectorAll('#subTabs button'),function(b){
+  if(!b.hidden&&b.offsetParent!==null)n++;
+ });
+ if(n>0){var t=n+'개';if(c.textContent!==t)c.textContent=t;}
+}
+function fixCoins(){
+ var real=0;
+ try{real=W.v63Coins?W.v63Coins():Number(W.eval('coins'))||0;}catch(e){real=0;}
+ if(!real)return;
+ var t=fmt(real);
+ ['slotCoins','chestCoins','mgCash','econCash'].forEach(function(id){
+  var el=Q(id);if(!el)return;
+  var cur=String(el.textContent||'').replace(/[^0-9]/g,'');
+  if(cur!==String(Math.round(real)))el.textContent=t;
+ });
+}
+function tick(){
+ fixEventTimer();fixCatCount();paintX();paintPairs();fixCoins();
+}
+var boots=0;
+function boot(){
+ boots++;
+ hookMapBar();buildPairs();
+ if(boots<6)setTimeout(boot,900);
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+setInterval(tick,900);
+setTimeout(function(){tick();},1200);
+V.tick=tick;
+})();
+
+/* ── v64_p2.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v64 · p2 — 🔮 철학관 시주 «12지지 + 조자시/야자시 + 시간대» 개편
+             · 야자시법(당일 일주 유지) ↔ 다음 날 일주 스위치
+             · 📋 복사·공유 — 안드로이드에서도 길게 눌러 복사되는 선택 상자
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document,W=window;
+var V=W.V64=W.V64||{};
+function Q(id){return D.getElementById(id);}
+function toast(m,ms){try{W.showToast(m,ms||3400);}catch(e){}}
+
+/* ── 13지지 + 모름 ── */
+var JB=[
+ {v:'0', nm:'조자시', rg:'00:00~01:29', hb:0},
+ {v:'2', nm:'축시',  rg:'01:30~03:29', hb:1},
+ {v:'4', nm:'인시',  rg:'03:30~05:29', hb:2},
+ {v:'6', nm:'묘시',  rg:'05:30~07:29', hb:3},
+ {v:'8', nm:'진시',  rg:'07:30~09:29', hb:4},
+ {v:'10',nm:'사시',  rg:'09:30~11:29', hb:5},
+ {v:'12',nm:'오시',  rg:'11:30~13:29', hb:6},
+ {v:'14',nm:'미시',  rg:'13:30~15:29', hb:7},
+ {v:'16',nm:'신시',  rg:'15:30~17:29', hb:8},
+ {v:'18',nm:'유시',  rg:'17:30~19:29', hb:9},
+ {v:'20',nm:'술시',  rg:'19:30~21:29', hb:10},
+ {v:'22',nm:'해시',  rg:'21:30~23:29', hb:11},
+ {v:'23',nm:'야자시',rg:'23:30~23:59', hb:0},
+ {v:'',  nm:'모름',  rg:'태어난 시를 몰라요', hb:-1}
+];
+var BRANCH=['자','축','인','묘','진','사','오','미','신','유','술','해'];
+function jbOfHour(h){
+ if(h===null||h===undefined||h==='')return null;
+ var n=Math.trunc(Number(h));if(!isFinite(n))return null;
+ if(n===23)return JB[12];
+ var hb=Math.floor(((n+1)%24)/2);
+ for(var i=0;i<JB.length;i++)if(JB[i].hb===hb)return JB[i];
+ return null;
+}
+function jbLabel(h){
+ var j=jbOfHour(h);if(!j)return '시 모름';
+ return j.nm+'('+j.rg+')';
+}
+function birthText(b){
+ if(!b||!b.y)return '생년월일 미입력';
+ var s;
+ if(b.cal&&b.cal!=='solar'&&b.iy)s='음력 '+b.iy+'.'+b.im+'.'+b.id+' (양력 '+b.y+'.'+b.m+'.'+b.d+')';
+ else if(b.by)s=b.by+'.'+b.bm+'.'+b.bd;
+ else s=b.y+'.'+b.m+'.'+b.d;
+ if(b.h===null||b.h===undefined||b.h==='')return s+' (시 모름)';
+ var lb=jbLabel(b.h);
+ if(b.yaja==='next')lb='야자시법 — 다음 날 일주';
+ else if(b.yaja==='keep')lb='야자시법 — 당일 일주 유지';
+ return s+' · '+lb;
+}
+V.jbLabel=jbLabel;V.birthText=birthText;
+
+/* ── 시주 선택 상자 다시 만들기 ── */
+var yajaSel='keep';
+function yajaBox(){
+ return Q('v64Yaja');
+}
+function buildYaja(){
+ if(yajaBox())return;
+ var hv=Q('foHour');if(!hv||!hv.parentNode)return;
+ var d=D.createElement('div');d.id='v64Yaja';d.className='v64yaja';
+ d.innerHTML='<b>🌙 야자시법</b>'+
+  '<button type="button" data-v64yaja="keep">야자시법 적용 (당일 일주 유지)</button>'+
+  '<button type="button" data-v64yaja="next">다음 날 일주</button>';
+ hv.parentNode.parentNode.insertBefore(d,hv.parentNode.nextSibling);
+ d.addEventListener('click',function(e){
+  var b=e.target.closest('[data-v64yaja]');if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  yajaSel=b.dataset.v64yaja;paintYaja();
+  toast(yajaSel==='keep'?'🌙 야자시법 — 23:30~24:00을 그날의 자시로 봐요':'🌙 야자시 — 23:30부터는 다음 날 일주로 봐요',3800);
+ },true);
+ paintYaja();
+}
+function paintYaja(){
+ var d=yajaBox();if(!d)return;
+ var hv=Q('foHour');
+ var on=hv&&String(hv.value)==='23';
+ d.style.display=on?'flex':'none';
+ Array.prototype.forEach.call(d.querySelectorAll('button'),function(b){
+  b.classList.toggle('on',b.dataset.v64yaja===yajaSel);
+ });
+}
+function rebuild(){
+ ['foHour','foHour2'].forEach(function(id){
+  var sel=Q(id);if(!sel)return;
+  if(sel.dataset.v64==='1')return;
+  sel.dataset.v64='1';
+  while(sel.firstChild)sel.removeChild(sel.firstChild);
+  JB.forEach(function(j){
+   var o=D.createElement('option');
+   o.value=j.v;o.textContent=j.nm+' '+j.rg;
+   sel.appendChild(o);
+  });
+  sel.addEventListener('change',function(){
+   if(id==='foHour'){paintYaja();}
+  });
+ });
+ /* 저장된 시각을 13지지 값으로 맞춤 (기존 저장값 1967-02-01 8시 → 진시) */
+ try{
+  var f=savedBirth();
+  if(f&&selHas(Q('foHour'),f.h)){Q('foHour').value=String(f.h);}
+  if(f&&f.yaja)yajaSel=f.yaja;
+ }catch(e){}
+ paintYaja();
+}
+function selHas(sel,v){return !!(sel&&v!==null&&v!==undefined&&v!==''&&sel.querySelector('option[value="'+String(v)+'"]'));}
+function savedBirth(){
+ try{
+  var d=JSON.parse(W.localStorage.getItem('gdf_v50')||'null');
+  if(d&&d.fortune&&d.fortune.birth)return d.fortune.birth;
+ }catch(e){}
+ return null;
+}
+
+/* ── 저장값 후처리 — 야자시 선택 시 일주 처리 ── */
+function addDay(y,m,d){
+ var t=new Date(y,m-1,d);t.setDate(t.getDate()+1);
+ return {y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()};
+}
+function fixSaved(){
+ var d=null;try{d=JSON.parse(W.localStorage.getItem('gdf_v50')||'null');}catch(e){}
+ if(!d||!d.fortune||!d.fortune.birth)return;
+ var b=d.fortune.birth;
+ if(b.h!==23&&b.h!=='23')return;
+ var yaja=yajaSel==='next'?'next':'keep';
+ var oy=b.by||b.y, om=b.bm||b.m, od=b.bd||b.d;
+ if(yaja==='next'&&!b.by){
+  var nx=addDay(b.y,b.m,b.d);
+  b.by=oy;b.bm=om;b.bd=od;
+  b.y=nx.y;b.m=nx.m;b.d=nx.d;b.h=0;
+ }
+ b.yaja=yaja;b.hb=0;
+ try{W.localStorage.setItem('gdf_v50',JSON.stringify(d));}catch(e){}
+ try{if(W.v50RenderSaju)W.v50RenderSaju();}catch(e){}
+ try{if(W.V63&&W.V63.sajuEnhance)W.V63.sajuEnhance();}catch(e){}
+}
+D.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('#foSajuBtn');
+ if(!b)return;
+ setTimeout(fixSaved,60);
+},true);
+
+/* ── 📋 복사·공유 — 언제나 선택 가능한 상자로 ── */
+function installCopy(){
+ if(W.__v64copy)return;W.__v64copy=1;
+ W.v50Clipboard=function(text,title,finish){
+  try{if(typeof W.v50TextBox==='function'){W.v50TextBox(title,text);return;}}catch(e){}
+  var old=Q('v50CopyBox');if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var d=D.createElement('div');d.id='v50CopyBox';
+  d.style.cssText='position:fixed;inset:0;z-index:9999;background:#00000066;display:flex;align-items:center;justify-content:center;padding:14px';
+  d.innerHTML='<div style="width:100%;max-width:420px;background:#fffdf6;border-radius:14px;padding:12px">'+
+   '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:13px;color:#3a3020">'+(title||'복사')+'</b>'+
+   '<button type="button" id="v50CopyClose" aria-label="닫기" style="border:0;background:transparent;font-size:18px;cursor:pointer;color:#6b5a2f">✕</button></div>'+
+   '<textarea id="v50CopyArea" readonly style="width:100%;height:200px;font-size:11.5px;line-height:1.5;border:1.5px solid #ddd3b4;border-radius:9px;padding:7px;font-family:inherit;box-sizing:border-box"></textarea>'+
+   '<p style="font-size:10.5px;font-weight:800;color:#8a7d5c;margin:6px 0 0">손가락으로 길게 눌러 «전체 선택» → «복사»를 눌러 주세요.</p></div>';
+  D.body.appendChild(d);
+  var ta=Q('v50CopyArea');if(ta)ta.value=text||'';
+  var close=function(){if(d.parentNode)d.parentNode.removeChild(d);};
+  var c=Q('v50CopyClose');if(c)c.onclick=close;
+  try{ta.focus();ta.select();}catch(e){}
+ };
+}
+
+function boot(){
+ rebuild();buildYaja();installCopy();
+ setTimeout(function(){rebuild();buildYaja();paintYaja();installCopy();},1200);
+ setTimeout(function(){rebuild();buildYaja();paintYaja();installCopy();},3200);
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+V.sajuHours=rebuild;
+})();
+
+/* ── v64_p3.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v64 · p3 — 🕹️ 그린스(GRS)·오락실 신작 2종
+             🎯 초록워치 v1 (드론 사격 + 궁극기)   🍄 초록메이플 v1 (횡스크롤)
+             + 모든 미니게임 «v1 · v2 · v3» 버전 배지
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document,W=window;
+var V=W.V64=W.V64||{};
+function Q(id){return D.getElementById(id);}
+function C(){return W.V58CORE||{};}
+function fmt(n){try{return (C().fmt||function(x){return Number(x).toLocaleString('ko-KR');})(n);}catch(e){return String(n);}}
+function toast(m,ms){try{W.showToast(m,ms||3600);}catch(e){}}
+function coins(n){try{if(W.V60&&W.V60.coinsAdd){W.V60.coinsAdd(n);return;}}catch(e){}try{W.eval('coinsAdd('+n+')');}catch(e){}}
+function xp(n){try{if(C().xpAdd)C().xpAdd(n);}catch(e){}}
+function ticket(n){try{if(C().ticketAdd)C().ticketAdd(n);}catch(e){}}
+function dkey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+
+/* ── 하루 기록 ── */
+var AK='gdf_v64_arcade';
+function st(){
+ var d=null;try{d=JSON.parse(W.localStorage.getItem(AK)||'null');}catch(e){}
+ if(!d||typeof d!=='object')d={};
+ ['watch','maple'].forEach(function(k){
+  if(!d[k]||typeof d[k]!=='object')d[k]={};
+  if(d[k].day!==dkey()){d[k]={day:dkey(),n:0,best:Number(d[k].best)||0,coin:0};}
+  d[k].n=Number(d[k].n)||0;d[k].coin=Number(d[k].coin)||0;
+ });
+ return d;
+}
+function sv(d){try{W.localStorage.setItem(AK,JSON.stringify(d));}catch(e){}}
+function daily(k){return 40;}   /* 게임당 하루 판 수 */
+function used(k){return Number(st()[k].n)||0;}
+function addPlay(k){var d=st();d[k].n++;sv(d);return d;}
+function autoOn(){
+ try{var a=JSON.parse(W.localStorage.getItem('gdf_v63_arcade')||'null');return !!(a&&a.auto);}catch(e){return false;}
+}
+
+/* ── 섹션 만들기 ── */
+function sec(id,html){
+ var s=Q(id);
+ if(s){if(!s.innerHTML)s.innerHTML=html;return s;}
+ s=D.createElement('section');s.id=id;s.className='panel';s.setAttribute('data-cat','arcade');
+ s.innerHTML=html;
+ var body=Q('gdfSheetBody');
+ if(body)body.appendChild(s);
+ return s;
+}
+
+/* ═════════════ 🎯 초록워치 v1 ═════════════ */
+var WH={run:0,raf:0,score:0,lives:3,wave:0,drones:[],bullets:[],ult:0,flash:0,last:0,msg:'',autoT:0,best:0};
+function watchHtml(){
+ var d=st();
+ return '<h2>🎯 초록워치 v1 <span class="v64vb">v1</span></h2>'+
+  '<p class="muted" style="font-size:11.5px;line-height:1.55">초록 하늘을 지키는 왕실 포탑! <b>화면을 톡 누르면 그 자리로 조준해 발사</b>해요. '+
+  '드론을 잡아 <b>궁극기 게이지</b>를 채우고, 가득 차면 <b>⚡ 궁극기</b>로 화면을 한 번에 쓸어 버려요.</p>'+
+  '<div class="v64g-wrap"><canvas id="v64WatchCv" width="360" height="230" aria-label="초록워치 게임 화면"></canvas></div>'+
+  '<div class="v64g-hud"><span class="chip">점수 <b id="v64WScore">0</b></span>'+
+   '<span class="chip">❤️ <b id="v64WLives">3</b></span>'+
+   '<span class="chip hot">⚡ 궁극기 <b id="v64WUlt">0</b>%</span>'+
+   '<span class="chip">최고 <b id="v64WBest">'+fmt(d.watch.best||0)+'</b></span></div>'+
+  '<div class="v64g-btns"><button type="button" class="pri" id="v64WStart">🎯 출격</button>'+
+   '<button type="button" id="v64WUltBtn">⚡ 궁극기</button>'+
+   '<button type="button" id="v64WStop">⏸ 정지</button></div>'+
+  '<p class="v64g-msg" id="v64WMsg">«🎯 출격»을 누르면 드론이 몰려와요. 자동 관전을 켜면 혼자서도 잘 싸워요 ('+used('watch')+'/'+daily()+'판)</p>';
+}
+function ensureWatch(){
+ if(!Q('v64watch')){
+  var s=sec('v64watch',watchHtml());
+  s.addEventListener('click',function(e){watchClick(e);});
+ }
+ var s2=Q('v64watch');
+ if(s2&&!s2.dataset.v64pt){s2.dataset.v64pt='1';
+  s2.addEventListener('pointerdown',function(e){
+   var cv2=Q('v64WatchCv');if(!cv2)return;
+   var r2=cv2.getBoundingClientRect();
+   if(e.clientX>=r2.left&&e.clientX<=r2.right&&e.clientY>=r2.top&&e.clientY<=r2.bottom)watchTap(e);
+  },true);}
+ var cv=Q('v64WatchCv');
+ if(cv&&!cv.dataset.v64){cv.dataset.v64='1';}
+}
+function watchPaint(){
+ var s=Q('v64WScore');if(s)s.textContent=fmt(WH.score);
+ var l=Q('v64WLives');if(l)l.textContent=String(WH.lives);
+ var u=Q('v64WUlt');if(u)u.textContent=String(Math.round(WH.ult*100));
+}
+function watchMsg(t){WH.msg=t;var m=Q('v64WMsg');if(m)m.textContent=t;}
+function watchStart(){
+ ensureWatch();
+ if(WH.run){watchMsg('이미 출격 중이에요!');return;}
+ if(used('watch')>=daily()){watchMsg('오늘은 '+daily()+'판 다 했어요 · 내일 다시 만나요!');return;}
+ WH.run=1;WH.score=0;WH.lives=3;WH.wave=0;WH.drones=[];WH.bullets=[];WH.ult=0;WH.flash=0;WH.last=0;WH.spawnT=0;
+ watchSpawn();watchSpawn();
+ watchPaint();watchMsg('출격! 드론을 눌러 격추해요');
+ WH.raf=requestAnimationFrame(watchLoop);
+}
+function watchStop(silent){
+ if(!WH.run)return;
+ WH.run=0;
+ try{cancelAnimationFrame(WH.raf);}catch(e){}
+ if(!silent){
+  var d=st();
+  if(WH.score>Number(d.watch.best||0)){d.watch.best=WH.score;sv(d);}
+  var gain=Math.round(WH.score*6);
+  var tk=WH.score>=600?1:0;
+  coins(gain);xp(Math.max(4,Math.round(WH.score/18)));if(tk)ticket(1);
+  watchMsg('🏁 작전 종료 — 점수 '+fmt(WH.score)+' · 🪙 +'+fmt(gain)+(tk?' · 🎟️ +1':'')+' (다시 출격!)');
+  var b=Q('v64WBest');if(b)b.textContent=fmt(Math.max(WH.score,Number(d.watch.best||0)));
+ }
+}
+function watchSpawn(){
+ var n=1+Math.floor(Math.random()*Math.min(4,1+Math.floor(WH.wave/2)));
+ for(var i=0;i<n;i++){
+  WH.drones.push({
+   x:24+Math.random()*(312-48), y:6+Math.random()*34,
+   vx:(Math.random()-0.5)*0.7, vy:0.55+Math.random()*0.5+WH.wave*0.04,
+   hp:1, r:12, t:0
+  });
+ }
+ WH.wave++;
+}
+function watchLoop(ts){
+ if(!WH.run)return;
+ var cv=Q('v64WatchCv');if(!cv||Q('v64watch').hidden){watchStop(true);return;}
+ if(!WH.last)WH.last=ts;
+ var dt=Math.min(50,ts-WH.last);WH.last=ts;
+ var g=cv.getContext('2d');
+ var Wd=cv.width,Hd=cv.height;
+ if(!WH.spawnT)WH.spawnT=0;
+ WH.spawnT+=dt;
+ if(WH.spawnT>Math.max(700,1800-WH.wave*90)){WH.spawnT=0;watchSpawn();}
+ /* 탄 */
+ WH.bullets.forEach(function(b){b.y-=0.62*dt/16;});
+ WH.bullets=WH.bullets.filter(function(b){return b.y>-8;});
+ /* 드론 */
+ WH.drones.forEach(function(d){
+  d.t+=dt;d.x+=d.vx*dt/16;d.y+=d.vy*dt/16;
+  if(d.x<14||d.x>Wd-14)d.vx*=-1;
+ });
+ WH.bullets.forEach(function(b){
+  WH.drones.forEach(function(d){
+   if(d.hp<=0)return;
+   var dx=d.x-b.x,dy=d.y-b.y;
+   if(dx*dx+dy*dy<220){d.hp=0;b.y=-99;WH.score+=100;WH.ult=Math.min(1,WH.ult+0.07);}
+  });
+ });
+ WH.bullets=WH.bullets.filter(function(b){return b.y>-20;});
+ /* 놓친 드론 → 목숨 */
+ WH.drones.forEach(function(d){if(d.hp>0&&d.y>Hd+10){d.hp=0;WH.lives--;}});
+ WH.drones=WH.drones.filter(function(d){return d.hp>0;});
+ if(WH.lives<=0){watchStop();watchPaint();return;}
+ /* 자동 관전 */
+ if(autoOn()){
+  WH.autoT+=dt;
+  if(WH.autoT>420){
+   WH.autoT=0;
+   var best=null;
+   WH.drones.forEach(function(d){if(!best||d.y>best.y)best=d;});
+   if(best)watchShootAt(best.x,best.y-6);
+   if(WH.ult>=1)watchUlt();
+  }
+ }
+ watchPaint();
+ drawWatch(g,Wd,Hd,dt);
+ WH.raf=requestAnimationFrame(watchLoop);
+}
+function drawWatch(g,Wd,Hd,dt){
+ g.clearRect(0,0,Wd,Hd);
+ var sky=g.createLinearGradient(0,0,0,Hd);
+ sky.addColorStop(0,'#dff1ff');sky.addColorStop(1,'#e8f7e2');
+ g.fillStyle=sky;g.fillRect(0,0,Wd,Hd);
+ /* 별·구름 */
+ g.fillStyle='#ffffff';
+ for(var i=0;i<6;i++){var cx=(i*61+((WH.wave*7)%40))%Wd;g.globalAlpha=.5;g.beginPath();g.arc(cx,26+(i%3)*18,13,0,7);g.fill();}
+ g.globalAlpha=1;
+ /* 포탑 */
+ g.save();g.translate(Wd/2,Hd-16);
+ g.fillStyle='#2f7a43';g.beginPath();g.arc(0,0,14,Math.PI,0);g.fill();
+ g.fillStyle='#1f4d2b';g.fillRect(-4,-18,8,18);
+ g.restore();
+ /* 드론 */
+ WH.drones.forEach(function(d){
+  g.save();g.translate(d.x,d.y);
+  g.fillStyle='#b02a3d';g.beginPath();g.ellipse(0,0,13,8,0,0,7);g.fill();
+  g.fillStyle='#ffe08a';g.beginPath();g.arc(0,0,4,0,7);g.fill();
+  g.strokeStyle='#7d1c29';g.lineWidth=2;g.beginPath();g.moveTo(-11,-6);g.lineTo(-17,-11);g.moveTo(11,-6);g.lineTo(17,-11);g.stroke();
+  g.restore();
+ });
+ /* 탄 */
+ g.fillStyle='#2f7a43';
+ WH.bullets.forEach(function(b){g.beginPath();g.arc(b.x,b.y,3.6,0,7);g.fill();});
+ /* 궁극기 게이지 */
+ g.fillStyle='#ffffffcc';g.fillRect(8,Hd-10,Wd-16,5);
+ g.fillStyle='#f2a51e';g.fillRect(8,Hd-10,(Wd-16)*WH.ult,5);
+ if(WH.flash>0){WH.flash-=dt;g.fillStyle='rgba(255,240,180,'+Math.min(.75,WH.flash/320)+')';g.fillRect(0,0,Wd,Hd);}
+}
+function watchShootAt(x,y){
+ if(!WH.run)return;
+ var cv=Q('v64WatchCv');if(!cv)return;
+ WH.bullets.push({x:cv.width/2,y:cv.height-24,tx:x,ty:y});
+ /* 조준선 대신 바로 판정(터치 게임이라 즉발이 손맛이 좋아요) */
+ WH.drones.forEach(function(d){
+  var dx=d.x-x,dy=d.y-y;
+  if(dx*dx+dy*dy<950){d.hp=0;WH.score+=100;WH.ult=Math.min(1,WH.ult+0.08);}
+ });
+}
+function watchTap(e){
+ e.preventDefault();
+ var cv=Q('v64WatchCv');if(!cv)return;
+ if(!WH.run){watchStart();return;}
+ var r=cv.getBoundingClientRect();
+ var x=(e.clientX-r.left)/r.width*cv.width;
+ var y=(e.clientY-r.top)/r.height*cv.height;
+ watchShootAt(x,y);
+}
+function watchUlt(){
+ if(!WH.run){return;}
+ if(WH.ult<1){toast('⚡ 궁극기 게이지가 아직 '+Math.round(WH.ult*100)+'%예요');return;}
+ WH.ult=0;WH.flash=340;
+ var n=0;
+ WH.drones.forEach(function(d){ if(d.hp>0){d.hp=0;n++;WH.score+=150;} });
+ WH.drones=WH.drones.filter(function(d){return d.hp>0;});
+ toast('⚡ 초록 궁극기! 드론 '+n+'기 격추 · 점수 +'+fmt(n*150),3600);
+}
+function watchClick(e){
+ if(e.target.closest('#v64WStart')){watchStart();return;}
+ if(e.target.closest('#v64WUltBtn')){watchUlt();return;}
+ if(e.target.closest('#v64WStop')){watchStop();return;}
+}
+
+/* ═════════════ 🍄 초록메이플 v1 ═════════════ */
+var MP={run:0,raf:0,px:60,py:0,vx:0,vy:0,onGround:0,face:1,score:0,coins:0,lives:3,
+ mobs:[],drops:[],plats:[],cam:0,last:0,keyL:0,keyR:0,jumpT:0,atkT:0,autoT:0,msg:''};
+var GRAV=0.55,JUMP=-8.4,SPEED=2.5;
+function mapleHtml(){
+ return '<h2>🍄 초록메이플 v1 <span class="v64vb">v1</span></h2>'+
+  '<p class="muted" style="font-size:11.5px;line-height:1.55">초록 숲을 달리며 <b>초록 슬라임·주황 버섯</b>을 무찌르고 떨어진 <b>🪙 코인</b>을 주워요. '+
+  '엄지 버튼으로 ◀ ▶ 이동 · ⬆ 점프 · ⚔️ 공격! 자동 관전을 켜면 알아서 사냥해요.</p>'+
+  '<div class="v64g-wrap"><canvas id="v64MapleCv" width="360" height="210" aria-label="초록메이플 게임 화면"></canvas></div>'+
+  '<div class="v64g-hud"><span class="chip">점수 <b id="v64MScore">0</b></span>'+
+   '<span class="chip">🪙 <b id="v64MCoin">0</b></span>'+
+   '<span class="chip">❤️ <b id="v64MLives">3</b></span></div>'+
+  '<div class="v64g-pad">'+
+   '<button type="button" data-v64mk="L" aria-label="왼쪽">◀</button>'+
+   '<button type="button" data-v64mk="R" aria-label="오른쪽">▶</button>'+
+   '<button type="button" data-v64mk="J" aria-label="점프">⬆ 점프</button>'+
+   '<button type="button" class="atk" data-v64mk="A" aria-label="공격">⚔️</button></div>'+
+  '<div class="v64g-btns"><button type="button" class="pri" id="v64MStart">🍄 모험 시작</button>'+
+   '<button type="button" id="v64MStop">⏸ 정지</button></div>'+
+  '<p class="v64g-msg" id="v64MMsg">«🍄 모험 시작»을 누르면 초록 숲이 열려요 ('+used('maple')+'/'+daily()+'판)</p>';
+}
+function ensureMaple(){
+ if(!Q('v64maple')){
+  var s=sec('v64maple',mapleHtml());
+  s.addEventListener('click',function(e){
+   if(e.target.closest('#v64MStart')){mapleStart();return;}
+   if(e.target.closest('#v64MStop')){mapleStop();return;}
+   var k=e.target.closest('[data-v64mk]');
+   if(k){e.preventDefault();mapleKey(k.dataset.v64mk,1);}
+  });
+  s.addEventListener('pointerup',function(){MP.keyL=0;MP.keyR=0;});
+  s.addEventListener('pointercancel',function(){MP.keyL=0;MP.keyR=0;});
+ }
+ var cv=Q('v64MapleCv');
+ if(cv&&!cv.dataset.v64){cv.dataset.v64='1';}
+}
+function mapleKey(k,hold){
+ if(k==='L')MP.keyL=1;
+ else if(k==='R')MP.keyR=1;
+ else if(k==='J'){if(MP.onGround){MP.vy=JUMP;MP.onGround=0;}}
+ else if(k==='A'){MP.atkT=260;}
+}
+function mapleMsg(t){MP.msg=t;var m=Q('v64MMsg');if(m)m.textContent=t;}
+function mapleStart(){
+ ensureMaple();
+ if(MP.run){mapleMsg('이미 모험 중이에요!');return;}
+ if(used('maple')>=daily()){mapleMsg('오늘은 '+daily()+'판 다 했어요 · 내일 다시 만나요!');return;}
+ MP.run=1;MP.px=60;MP.py=0;MP.vx=0;MP.vy=0;MP.onGround=0;MP.face=1;MP.score=0;MP.coins=0;MP.lives=3;
+ MP.mobs=[];MP.drops=[];MP.cam=0;MP.last=0;MP.keyL=0;MP.keyR=0;MP.atkT=0;
+ MP.plats=[{x:0,y:170,w:520,h:14},{x:560,y:140,w:220,h:14},{x:820,y:170,w:420,h:14},
+           {x:1280,y:132,w:240,h:14},{x:1560,y:170,w:600,h:14}];
+ MP.ground=170;
+ for(var i=0;i<6;i++)mapleSpawnMob(140+i*180);
+ maplePaint();mapleMsg('모험 시작! 슬라임과 버섯을 무찔러요');
+ MP.raf=requestAnimationFrame(mapleLoop);
+}
+function mapleSpawnMob(x){
+ var orange=Math.random()<0.45;
+ MP.mobs.push({x:x,y:140,vy:0,hp:orange?2:1,orange:orange,dead:0,vx:(Math.random()<0.5?-0.9:0.9),t:0});
+}
+function mapleStop(){
+ if(!MP.run)return;
+ MP.run=0;try{cancelAnimationFrame(MP.raf);}catch(e){}
+ var d=st();
+ if(MP.score>Number(d.maple.best||0)){d.maple.best=MP.score;}
+ var gain=MP.coins*40+Math.round(MP.score*3);
+ var tk=MP.score>=400?1:0;
+ sv(d);
+ coins(gain);xp(Math.max(4,Math.round(MP.score/16)));if(tk)ticket(1);
+ mapleMsg('🏁 모험 종료 — 점수 '+fmt(MP.score)+' · 🪙 +'+fmt(gain)+(tk?' · 🎟️ +1':''));
+}
+function maplePaint(){
+ var s=Q('v64MScore');if(s)s.textContent=fmt(MP.score);
+ var c=Q('v64MCoin');if(c)c.textContent=fmt(MP.coins);
+ var l=Q('v64MLives');if(l)l.textContent=String(MP.lives);
+}
+function mapleLoop(ts){
+ if(!MP.run)return;
+ var cv=Q('v64MapleCv');if(!cv||Q('v64maple').hidden){mapleStop();return;}
+ if(!MP.last)MP.last=ts;
+ var dt=Math.min(50,ts-MP.last);MP.last=ts;
+ if(MP.atkT>0)MP.atkT-=dt;
+ /* 자동 관전 */
+ if(autoOn()){
+  MP.autoT=(MP.autoT||0)+dt;
+  if(MP.autoT>90){
+   MP.autoT=0;
+   var near=null;
+   MP.mobs.forEach(function(m){if(!m.dead&&Math.abs(m.x-MP.px)<90&&Math.abs(m.x-MP.px)>6)near=m;});
+   if(near){MP.face=near.x>MP.px?1:-1;MP.atkT=260;if(near.x>MP.px)MP.keyR=1;else MP.keyL=1;}
+   else {MP.keyR=1;MP.keyL=0;}
+   if(MP.onGround&&Math.random()<0.25){MP.vy=JUMP;MP.onGround=0;}
+  }
+ }
+ /* 이동 */
+ var ax=0;
+ if(MP.keyL)ax-=SPEED;
+ if(MP.keyR)ax+=SPEED;
+ if(ax!==0)MP.face=ax>0?1:-1;
+ MP.px=Math.max(10,MP.px+ax*dt/16);
+ /* 점프·중력 */
+ MP.vy+=GRAV*dt/16;
+ MP.py+=MP.vy;
+ var feet=MP.ground;
+ MP.plats.forEach(function(p){
+  if(MP.px+10>p.x&&MP.px-10<p.x+p.w&&MP.py>=p.y&&MP.py<=p.y+p.h+10){if(feet>p.y)feet=p.y;}
+ });
+ if(MP.py>=feet){MP.py=feet;MP.vy=0;MP.onGround=1;}else{MP.onGround=0;}
+ /* 몹 */
+ MP.mobs.forEach(function(m){
+  m.t+=dt;
+  if(m.dead){m.dead+=dt;return;}
+  m.x+=m.vx*dt/16;
+  if(Math.abs(m.x-MP.px)>260)m.vx*=-1;
+  var dx=m.x-MP.px,dy=140-MP.py;
+  if(Math.abs(dx)<26&&Math.abs(dy)<26){
+   if(MP.atkT>0){
+    m.hp--;
+    if(m.hp<=0){m.dead=1;MP.score+=m.orange?40:25;
+     MP.drops.push({x:m.x,y:140,vy:-3,vx:(Math.random()-0.5)*1.4,t:0});
+    }else{MP.score+=5;}
+   }else if(m.t>400){MP.lives--;m.t=0;
+    if(MP.lives<=0){mapleStop();maplePaint();return;}
+   }
+  }
+ });
+ MP.mobs=MP.mobs.filter(function(m){return !m.dead||m.dead<420;});
+ if(MP.mobs.length<4){mapleSpawnMob(MP.px+260+Math.random()*160);}
+ /* 코인 */
+ MP.drops.forEach(function(c){
+  c.vy+=GRAV*dt/16;c.y+=c.vy;c.x+=c.vx;
+  if(c.y>MP.ground){c.y=MP.ground;c.vy*=-0.35;}
+  if(Math.abs(c.x-MP.px)<22&&Math.abs(c.y-MP.py)<26){c.got=1;MP.coins++;MP.score+=10;}
+ });
+ MP.drops=MP.drops.filter(function(c){return !c.got;});
+ MP.cam=Math.max(0,MP.px-140);
+ maplePaint();
+ drawMaple(cv.getContext('2d'),cv.width,cv.height);
+ MP.raf=requestAnimationFrame(mapleLoop);
+}
+function drawMaple(g,Wd,Hd){
+ g.clearRect(0,0,Wd,Hd);
+ /* 하늘·숲 */
+ var sky=g.createLinearGradient(0,0,0,Hd);
+ sky.addColorStop(0,'#dff4ff');sky.addColorStop(1,'#e6f6da');
+ g.fillStyle=sky;g.fillRect(0,0,Wd,Hd);
+ g.fillStyle='#cdeac0';
+ for(var i=0;i<8;i++){
+  var tx=(i*140-MP.cam*0.4)%1400;if(tx<-80)tx+=1400;
+  g.beginPath();g.arc(tx,Hd-46,52,0,7);g.fill();
+ }
+ /* 발판 */
+ MP.plats.forEach(function(p){
+  var x=p.x-MP.cam;
+  if(x>Wd+40||x+p.w<-40)return;
+  g.fillStyle='#8fbf74';g.fillRect(x,p.y,p.w,p.h);
+  g.fillStyle='#6ba258';g.fillRect(x,p.y,p.w,4);
+ });
+ /* 몹 */
+ MP.mobs.forEach(function(m){
+  var x=m.x-MP.cam;if(x<-40||x>Wd+40)return;
+  g.save();g.translate(x,140);
+  if(m.dead){g.globalAlpha=Math.max(0,1-m.dead/420);g.translate(0,-m.dead/40);}
+  if(m.orange){
+   g.fillStyle='#e8862f';g.beginPath();g.arc(0,0,12,Math.PI,0);g.fill();
+   g.fillStyle='#f7e2c4';g.fillRect(-12,0,24,8);
+   g.fillStyle='#5a3a1a';g.beginPath();g.arc(-4,3,1.8,0,7);g.arc(4,3,1.8,0,7);g.fill();
+  }else{
+   g.fillStyle='#5fb85f';g.beginPath();g.arc(0,2,12,0,7);g.fill();
+   g.fillStyle='#2f6b2f';g.beginPath();g.arc(-4,0,1.8,0,7);g.arc(4,0,1.8,0,7);g.fill();
+  }
+  g.restore();
+ });
+ /* 코인 */
+ MP.drops.forEach(function(c){
+  var x=c.x-MP.cam;
+  g.fillStyle='#f2c14e';g.beginPath();g.arc(x,c.y-4,5,0,7);g.fill();
+  g.strokeStyle='#b8902a';g.lineWidth=1.4;g.stroke();
+ });
+ /* 주인공 */
+ var px=MP.px-MP.cam;
+ g.save();g.translate(px,MP.py);
+ g.scale(MP.face,1);
+ g.fillStyle='#3a7bd5';g.fillRect(-8,-26,16,20);
+ g.fillStyle='#ffe0c2';g.beginPath();g.arc(0,-32,9,0,7);g.fill();
+ g.fillStyle='#2b4a33';g.beginPath();g.arc(0,-36,9,Math.PI,0);g.fill();
+ g.fillStyle='#1d2b22';g.beginPath();g.arc(3,-32,1.6,0,7);g.fill();
+ if(MP.atkT>0){g.strokeStyle='#b02a3d';g.lineWidth=3;g.beginPath();g.arc(6,-20,18,-1.1,1.1);g.stroke();}
+ g.restore();
+ /* 바닥 */
+ g.fillStyle='#7fb069';g.fillRect(0,MP.ground+2,Wd,Hd-MP.ground);
+}
+
+/* ═════════════ 버전 배지 ═════════════ */
+var MGVER={race:'v3',racegame:'v2',popeye:'v2',dart:'v3',luck:'v2',slot:'v2',chest:'v2',
+           v63yut:'v1',v63plinko:'v1',v63run:'v1',v64watch:'v1',v64maple:'v1'};
+function verOf(id){return MGVER[id]||'v1';}
+function paintVer(){
+ Array.prototype.forEach.call(D.querySelectorAll('#subTabs button[data-cat="arcade"]'),function(b){
+  var id=b.dataset.tab;if(!id)return;
+  var v=verOf(id);
+  if(b.dataset.v64vb===v)return;
+  b.dataset.v64vb=v;
+  var base=(b.dataset.name||b.textContent||'').replace(/\s*v\d+\s*$/,'').trim();
+  b.dataset.name=base;
+  b.innerHTML=base+' <em class="v64vb">'+v+'</em>';
+ });
+ Array.prototype.forEach.call(D.querySelectorAll('#gdfSheetBody > section'),function(sec){
+  var id=sec.id;if(!id)return;
+  var h=sec.querySelector('h2');if(!h)return;
+  if(h.querySelector('.v64vb'))return;
+  h.insertAdjacentHTML('beforeend',' <span class="v64vb">'+verOf(id)+'</span>');
+ });
+}
+
+/* ═════════════ 안내 문구(섹션 준비) ═════════════ */
+function boot(){
+ setTimeout(function(){ensureWatch();ensureMaple();paintVer();},900);
+ setTimeout(function(){ensureWatch();ensureMaple();paintVer();},2600);
+ setInterval(paintVer,5000);
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+V.watchDbg=function(){return {drones:WH.drones.map(function(d){return {x:Math.round(d.x),y:Math.round(d.y),hp:d.hp};}),score:WH.score,run:WH.run};};
+V.watchStart=watchStart;V.mapleStart=mapleStart;V.watchStop=watchStop;V.mapleStop=mapleStop;
+})();
+
+/* ── v64_p4.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v64 · p4 — 🎒 통합 대창고 아이템 상세 정보 팝업
+   · 정확한 보유 개수(쉼표)  · 획득처  · 사용처·레시피  · 개당 시세 & 총액
+   · 바로 팔기 / 제작하러 가기  · 창을 열 때마다 최신 개수 + 🔄 새로고침
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document,W=window;
+var V=W.V64=W.V64||{};
+function Q(id){return D.getElementById(id);}
+function C(){return W.V58CORE||{};}
+function fmt(n){try{return (C().fmt||function(x){return Number(x).toLocaleString('ko-KR');})(n);}catch(e){return String(n);}}
+function toast(m,ms){try{W.showToast(m,ms||3600);}catch(e){}}
+
+/* ── 개당 시세(참고) ── */
+var PRICE={
+ '상추':6,'벼':14,'고추':20,'배추':16,'밀':8,'당근':16,'옥수수':13,'감자':12,'콩':14,'생강':24,'고구마':15,
+ '토마토':18,'커피원두':30,'양배추':17,'딸기':28,'목화':22,'수박':34,'참외':32,'멜론':36,'키위':38,'파인애플':45,'블루베리':40,
+ '쌀':18,'현미':20,'보리':10,'팥':22,'녹두':24,'무':14,'양파':18,'마늘':26,'오이':15,'호박':17,'가지':19,'시금치':16,'깻잎':12,'파':9,
+ '사과':30,'배':32,'복숭아':30,'포도':34,'감':26,'귤':18,'레몬':31,'바나나':28,'망고':48,'코코넛':52,'아보카도':55,'두리안':120,
+ '우유':40,'양털':45,'달걀':22,'계란':22,'치즈':90,'버터':80,'요거트':70,'한우고기':160,'소고기':160,'돼지고기':110,'닭고기':90,'양고기':140,'오리고기':130,
+ '물고기':35,'생선':35,'고등어':40,'갈치':70,'광어':90,'대구':65,'방어':110,'조기':50,'장어':180,'오징어':60,'낙지':80,
+ '전복':240,'소라':120,'해삼':200,'미역':45,'다시마':50,'김':40,'새우':70,'게':150,'조개':60,'굴':80,'진주':900,
+ '석탄':12,'구리':26,'은':60,'금':220,'다이아몬드':1500,'철':40,'티타늄':260,'문스톤':800,'헬륨-3':900,
+ '목재':9,'원단':140,'실':30,'부자재':15,'가죽':120,'천':140,'비단':400,
+ '숙성 퇴비':60,'고급 천연 거름':120,'천연 응가':8,'낙엽':4,'겨울 볏단':6,'똥파리':1,'방앗간 가루':16,'밀가루':18,'설탕':24,'소금':18,'기름':45,'꿀':90
+};
+var CATP={crop:10,stock:45,ore:40,item:150,potion:600,etc:12};
+var CATNAME={crop:'🌾 작물',stock:'🥩 축산·수산',ore:'⛏️ 광석·자원',item:'📦 물품·가공',potion:'🧪 물약·비약·퇴비',etc:'🧺 기타'};
+var GET={
+ crop:'🌾 내 밭·자동농장에서 씨앗을 심어 수확해요. 과수원 나무에서도 열려요.',
+ stock:'🐄 동물농장(우유·양털·달걀·고기)·🎣 어업(물고기·해산물)·🏝️ 과수원에서 얻어요.',
+ ore:'⛏️ 광산에서 캐고, 용광로·제련소에서 다듬어요. 달·화성 광산에서도 나와요.',
+ item:'🏭 종합 제작·🛠️ 제작소·🏭 공장에서 재료를 조합해 만들어요. 초록팡 주문으로도 받아요.',
+ potion:'🧪 왕실 실험실(가마솥·마법 다트)·💎 경험치 물약 창고·♻️ 퇴비장에서 나와요.',
+ etc:'♻️ 왕실 퇴비장 숙성·이벤트 선물·바다 횟집·낚시 등 여러 곳에서 모여요.'
+};
+var USE={
+ crop:'🍲 K-밥상 · 🏺 장독대 · 🏭 종합 제작 · 🥐 제과점 재료로 쓰여요.',
+ stock:'🍽️ 레스토랑·🏭 종합 제작·🐟 바다 횟집 재료로 쓰여요.',
+ ore:'⚒️ 대장간·💎 보석 공방·🚀 우주센터 재료로 쓰여요.',
+ item:'🎒 창고 보관·🛒 마트 판매·🚢 수출·🎁 선물에 쓰여요.',
+ potion:'⭐ 경험치를 올리거나 🌱 거름으로 밭에 써요.',
+ etc:'♻️ 퇴비·거름으로 밭에 쓰거나 🎁 이웃 선물로 나눠요.'
+};
+var RECIPE={
+ '밀':['식빵','김치전','칼국수','만두'],'벼':['흰쌀밥','현미밥','쌀국수'],'배추':['배추김치','김치전','만두'],
+ '고추':['김치','마라탕','고추장'],'당근':['당근 케이크','간식 빵'],'감자':['수제비'],'콩':['두부','된장','간장'],
+ '생강':['레몬 생강차'],'커피원두':['아이스 아메리카노'],'딸기':['딸기라떼'],'토마토':['샐러드','소스'],
+ '우유':['생크림 케이크','버터','치즈'],'달걀':['케이크','부침개'],'물고기':['모둠회','물회','해물탕'],
+ '목화':['원단','모시 한복'],'석탄':['제련 연료'],'구리':['부자재','팔찌'],'은':['은 귀걸이'],'금':['순금 팔찌','다이아몬드 반지'],
+ '목재':['가구','한옥'],'숙성 퇴비':['고급 천연 거름'],'고급 천연 거름':['밭 성장 +']
+};
+function priceOf(name,cat){
+ if(PRICE[name])return PRICE[name];
+ var s=String(name||'');
+ if(/물약|비약|엘릭서|포션/.test(s))return 1200;
+ if(/씨앗|모종/.test(s))return 30;
+ if(/김치|장아찌|젓갈/.test(s))return 180;
+ if(/떡$|빵$|케이크|쿠키/.test(s))return 220;
+ if(/국$|탕$|찌개|죽$|밥$/.test(s))return 260;
+ if(/옷|한복|원피스|셔츠/.test(s))return 600;
+ if(/로봇|부품/.test(s))return 800;
+ return CATP[cat]||20;
+}
+
+/* ── 창고 목록에서 클릭한 칸 → 아이템 ── */
+function activeTabBox(){
+ var b=Q('v62WhBody');if(!b)return null;
+ var t=b.querySelector('[data-v62whtab].on');
+ return t?t.dataset.v62whtab:null;
+}
+function itemAtCell(cell){
+ var box=Q('v62WhBody');if(!box)return null;
+ var cat=activeTabBox();
+ var buckets=null;try{buckets=W.V62&&W.V62.warehouseBuckets?W.V62.warehouseBuckets():null;}catch(e){}
+ if(!cat||!buckets||!buckets[cat])return null;
+ var list=Object.keys(buckets[cat]).map(function(k){return buckets[cat][k];});
+ list.sort(function(a,b){return b.n-a.n;});
+ var cells=Array.prototype.slice.call(box.querySelectorAll('.v61wh-cell'));
+ var i=cells.indexOf(cell);
+ if(i<0)return null;
+ var it=list[i];
+ if(!it)return null;
+ return {cat:cat,icon:it.icon,name:it.name,n:it.n};
+}
+
+/* ── 상세 팝업 ── */
+var curItem=null;
+function ensureSheet(){
+ var s=Q('v64ItemSheet');
+ if(s)return s;
+ s=D.createElement('div');s.id='v64ItemSheet';s.hidden=true;
+ s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','아이템 상세');
+ s.innerHTML='<div class="card"><div id="v64ItemBody"></div></div>';
+ D.body.appendChild(s);
+ s.addEventListener('click',function(e){
+  if(e.target===s){s.hidden=true;return;}
+  if(e.target.closest('[data-v64itclose]')){s.hidden=true;return;}
+  if(e.target.closest('[data-v64itrefresh]')){renderSheet(true);return;}
+  if(e.target.closest('[data-v64itsell]')){
+   s.hidden=true;
+   try{W.gdfShowTab('market','kingdom');}catch(err){}
+   toast('🛒 시장 판매대에서 「'+(curItem?curItem.name:'아이템')+'」을(를) 팔 수 있어요',4200);
+   return;
+  }
+  if(e.target.closest('[data-v64itcraft]')){
+   s.hidden=true;
+   try{W.gdfShowTab('craft','industry');}catch(err){}
+   toast('🛠️ 제작소에서 「'+(curItem?curItem.name:'재료')+'」으로 만들 수 있는 물건을 확인해요',4200);
+   return;
+  }
+ });
+ return s;
+}
+function renderSheet(fresh){
+ var s=ensureSheet();
+ var body=Q('v64ItemBody');if(!body||!curItem)return;
+ var it=itemAtCellByKey(curItem.cat,curItem.name)||curItem;
+ var unit=priceOf(it.name,it.cat);
+ var total=unit*it.n;
+ var rec=(RECIPE[it.name]||[]).slice(0,4);
+ if(!rec.length){
+  Object.keys(RECIPE).forEach(function(k){
+   if(rec.length>=4)return;
+   if(String(it.name).indexOf(k)>=0||k.indexOf(String(it.name))>=0)rec=rec.concat(RECIPE[k]);
+  });
+ }
+ body.innerHTML=
+  '<h3>🎒 아이템 상세 '+(fresh?'<span style="font-size:10.5px;color:#2f7a43">· 🔄 방금 새로고침</span>':'')+'</h3>'+
+  '<div class="v64it-hero"><span class="em">'+it.icon+'</span><div style="flex:1 1 auto"><div class="nm">'+esc(it.name)+'</div>'+
+   '<div class="qty">'+fmt(it.n)+'개</div></div></div>'+
+  '<div class="v64it-kv">'+
+   '<div class="row"><span class="k">분류</span><span class="v">'+(CATNAME[it.cat]||'🎒 창고')+'</span></div>'+
+   '<div class="row"><span class="k">획득처</span><span class="v">'+(GET[it.cat]||GET.etc)+'</span></div>'+
+   '<div class="row"><span class="k">사용처</span><span class="v">'+(USE[it.cat]||USE.etc)+(rec.length?'<br><b>관련 레시피 · '+rec.slice(0,4).join(' · ')+'</b>':'')+'</span></div>'+
+   '<div class="row"><span class="k">시세</span><span class="v">개당 <b>🪙'+fmt(unit)+'</b> · '+fmt(it.n)+'개 = <b>🪙'+fmt(total)+'</b> <span style="color:#8a7f66">(참고 시세)</span></span></div>'+
+  '</div>'+
+  '<div class="v64it-btns"><button type="button" class="gold" data-v64itsell="1">💰 바로 팔기</button>'+
+   '<button type="button" class="pri" data-v64itcraft="1">🛠️ 제작하러 가기</button></div>'+
+  '<div class="v64it-btns" style="grid-template-columns:1fr 1fr">'+
+   '<button type="button" data-v64itrefresh="1">🔄 새로고침</button>'+
+   '<button type="button" data-v64itclose="1">✕ 닫기</button></div>'+
+  '<p class="v64it-note">※ 숫자는 창을 열 때마다 최신 개수로 다시 읽어요(읽는 동안 1초마다 흔들리지 않아요). 바뀐 게 보이면 «🔄 새로고침»을 눌러 주세요.</p>'+
+  '<input type="hidden" id="v64ItSig" value="'+esc(it.n+'')+'">';
+}
+function itemAtCellByKey(cat,name){
+ var buckets=null;try{buckets=W.V62&&W.V62.warehouseBuckets?W.V62.warehouseBuckets():null;}catch(e){}
+ if(!buckets||!buckets[cat])return null;
+ var list=Object.keys(buckets[cat]).map(function(k){return buckets[cat][k];});
+ list.sort(function(a,b){return b.n-a.n;});
+ for(var i=0;i<list.length;i++)if(list[i].name===name)return {cat:cat,icon:list[i].icon,name:list[i].name,n:list[i].n};
+ return null;
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function openItem(item){
+ if(!item){return;}
+ curItem=item;
+ var s=ensureSheet();
+ renderSheet(false);
+ s.hidden=false;
+}
+
+/* ── 창고 칸 클릭 연결 ── */
+D.addEventListener('click',function(e){
+ var cell=e.target.closest&&e.target.closest('#v62WhBody .v61wh-cell');
+ if(!cell||cell.classList.contains('empty'))return;
+ var box=Q('v62WhBody');if(!box)return;
+ e.preventDefault();e.stopPropagation();
+ var it=itemAtCell(cell);
+ if(!it){toast('아이템 정보를 읽지 못했어요 · 🔄 새로고침 후 다시 눌러 주세요');return;}
+ openItem(it);
+},true);
+
+var boots=0;
+function boot(){boots++;ensureSheet();if(boots<4)setTimeout(boot,1500);}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+V.openItemDetail=openItem;
+})();
+
+/* ── v64_p5.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v64 · p5 — 🌱 초반 성장 밸런스 & 레벨별 해금
+   · ⭐ 전 구간 1회 최대 10% XP 상한(전역)      · 🎯 Lv.1~9 다트 XP 0 / Lv.10+ 해금
+   · 🔓 레벨별 해금 수 제한(Lv.1:1 … Lv.5:5, Lv.6+:5) + 새 해금 안내
+   · 🗺️ 미해금 지도 건물 잠금 표시
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document,W=window;
+var V=W.V64=W.V64||{};
+function Q(id){return D.getElementById(id);}
+function C(){return W.V58CORE||{};}
+function fmt(n){try{return (C().fmt||function(x){return Number(x).toLocaleString('ko-KR');})(n);}catch(e){return String(n);}}
+function toast(m,ms){try{W.showToast(m,ms||4200);}catch(e){}}
+function lv(){
+ try{if(W.V60&&W.V60.lv)return Number(W.V60.lv())||1;}catch(e){}
+ try{if(C().lv)return Number(C().lv())||1;}catch(e){}
+ return 1;
+}
+function needNow(){
+ try{if(W.V60&&W.V60.need)return Number(W.V60.need(lv()))||100;}catch(e){}
+ return 100;
+}
+
+/* ── ⭐ 전역 XP 상한 — 1회 지급은 다음 레벨 필요 경험치의 10% 이하 ── */
+function cap(n){
+ n=Math.round(Number(n)||0);
+ if(!n||n<=0)return 0;
+ var lim=Math.max(1,Math.floor(needNow()*0.10));
+ return Math.min(n,lim);
+}
+W.V64XPCAP=cap;
+
+/* ── 🎯 다트 경험치 — Lv.10부터 해금, Lv.1~9는 0 ── */
+function dartXp(n){
+ n=Math.round(Number(n)||0);
+ if(!n||n<=0)return 0;
+ return lv()>=10?cap(n):0;
+}
+W.V64DARTXP=dartXp;
+V.cap=cap;V.dartXp=dartXp;
+
+/* ── 🔓 레벨별 해금 수 제한 ── */
+function perLevel(L){
+ L=Number(L)||1;
+ if(L<=1)return 1;
+ if(L<=5)return L;
+ return 5;
+}
+function wrapUnlocks(){
+ var cur=W.v27UnlocksAt;
+ if(typeof cur!=='function'||cur.__v64)return;
+ var f=function(L){
+  var list=[];
+  try{list=cur.apply(this,arguments)||[];}catch(e){list=[];}
+  return list.slice(0,perLevel(L));
+ };
+ f.__v64=1;
+ W.v27UnlocksAt=f;
+ W.__v64unl=1;
+}
+wrapUnlocks();
+V.unlockLimit=perLevel;
+
+/* ── 레벨업 시 «새로 열린 것» 안내 ── */
+var lastLv=0;
+function unlockName(u){
+ if(!u)return '';
+ var s=String(u.plain||u.label||'');
+ return s.replace(/\s*·\s*.*$/,'');
+}
+function noticeUnlock(){
+ var L=lv();
+ if(!lastLv){lastLv=L;return;}
+ if(L<=lastLv){if(L<lastLv)lastLv=L;return;}
+ var from=lastLv;lastLv=L;
+ var list=[];try{list=W.v27UnlocksAt?W.v27UnlocksAt(L):[];}catch(e){}
+ var names=list.map(unlockName).filter(function(x){return x&&x!=='자동농장';}).slice(0,5);
+ if(!names.length)return;
+ toast('🔓 Lv.'+L+' 새로 열렸어요 — '+names.join(' · ')+' (한 레벨에 최대 '+perLevel(L)+'개까지)',5200);
+}
+
+/* ── 🗺️ 미해금 지도 건물 잠금 ── */
+var BLDNEED={pharm:15,gym:12,post:5,pang:5};
+function markBuildings(){
+ var map=Q('v51HomeMap');if(!map)return;
+ var L=lv();
+ Array.prototype.forEach.call(map.querySelectorAll('[data-v62go]'),function(g){
+  var k=g.dataset.v62go;
+  var need=BLDNEED[k]||0;
+  var lock=need>0&&L<need;
+  if(lock){
+   if(!g.classList.contains('v64lock')){
+    g.classList.add('v64lock');
+    try{g.setAttribute('aria-label',(g.getAttribute('aria-label')||'건물')+' · Lv.'+need+'에 열려요');}catch(e){}
+    var svg=g.ownerSVGElement;
+    if(svg&&!g.querySelector('.v64lockmark')){
+     var t=D.createElementNS('http://www.w3.org/2000/svg','text');
+     t.setAttribute('class','v64lockmark');
+     t.setAttribute('x','0');t.setAttribute('y','-22');t.setAttribute('text-anchor','middle');
+     t.setAttribute('font-size','13');t.textContent='🔒';
+     g.appendChild(t);
+    }
+   }
+  }else if(g.classList.contains('v64lock')){
+   g.classList.remove('v64lock');
+   var t2=g.querySelector('.v64lockmark');if(t2)t2.remove();
+  }
+ });
+}
+
+function tick(){
+ wrapUnlocks();noticeUnlock();markBuildings();
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',tick);else tick();
+setInterval(tick,1500);
+})();
+
+/* ── v64_p6.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v64 · p6 — 🧞 지니 (Lv.1 첫 안내 도우미 · 우측 하단 상담 버튼)
+             · 🎀 상담자 지식에 v64 변경 사항 교육
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document,W=window;
+var V=W.V64=W.V64||{};
+function Q(id){return D.getElementById(id);}
+function C(){return W.V58CORE||{};}
+function lv(){try{if(W.V60&&W.V60.lv)return Number(W.V60.lv())||1;}catch(e){}try{if(C().lv)return Number(C().lv())||1;}catch(e){}return 1;}
+function toast(m,ms){try{W.showToast(m,ms||4200);}catch(e){}}
+
+/* ═════════ 1) 버튼·이름 «🧞 지니» ═════════ */
+function renameGenie(){
+ var fab=Q('v48HelpFabTx');
+ if(fab&&fab.textContent!=='🧞 지니')fab.textContent='🧞 지니';
+ var fb=Q('v48HelpFab');
+ if(fb){fb.setAttribute('aria-label','🧞 지니에게 묻기');fb.title='🧞 지니에게 물어보세요';}
+ var nm=Q('v48hName');
+ if(nm&&nm.textContent!=='🧞 지니')nm.textContent='🧞 지니';
+ var gr=Q('v48hGreet');
+ if(gr&&!gr.dataset.v64){gr.dataset.v64='1';gr.textContent='무엇이든 물어보세요 · 왕국 상담은 그대로예요.';}
+}
+
+/* ═════════ 2) Lv.1 첫 안내 말풍선 ═════════ */
+var GK='gdf_v64_genie';
+function gs(){
+ var d=null;try{d=JSON.parse(W.localStorage.getItem(GK)||'null');}catch(e){}
+ if(!d||typeof d!=='object')d={};
+ if(typeof d.step!=='number')d.step=0;
+ d.hide=!!d.hide;
+ return d;
+}
+function gsave(d){try{W.localStorage.setItem(GK,JSON.stringify(d));}catch(e){}}
+var STEPS=[
+ {t:'① 지도에서 🌱 내 밭을 눌러 보세요!',d:'왕국 지도 위의 🌱 내 밭 건물을 톡 누르면 밭으로 이동해요.',btn:'🌱 내 밭 열기',go:['farm','farm']},
+ {t:'② 밭을 눌러 씨앗을 심어요',d:'«👑 내 밭» 칸을 톡 누르면 씨앗이 심겨요 (5코인). 1초가 게임 1일!',btn:'🌱 내 밭 열기',go:['farm','farm']},
+ {t:'③ 다 익은 밭을 다시 눌러 수확!',d:'🌾 작물이 다 자라면 다시 톡 눌러 수확해요. 코인과 경험치가 들어와요.',btn:'🌾 밭 보기',go:['farm','farm']},
+ {t:'④ 다 봤으면 오른쪽 위 ✕로 닫아요',d:'모든 창은 화면 오른쪽 위 «✕»로 한 번에 닫혀요. 그 옆 «← 뒤로»는 이전 화면으로 돌아가요.',btn:'알겠어요!',go:null}
+];
+function genieEl(){
+ var b=Q('v64Genie');
+ if(b)return b;
+ b=D.createElement('div');b.id='v64Genie';
+ b.innerHTML='<div class="gd"><button type="button" class="x" data-v64gx="1" aria-label="닫기">✕</button>'+
+  '<div class="hd"><span class="av">🧞</span><b>지니</b></div>'+
+  '<p class="tx" id="v64GenieTx"></p><p class="sub" id="v64GenieSub"></p>'+
+  '<div class="bt"><button type="button" class="pri" id="v64GenieGo"></button>'+
+  '<button type="button" id="v64GenieNext">다음 ▶</button></div></div>';
+ D.body.appendChild(b);
+ b.addEventListener('click',function(e){
+  if(e.target.closest('[data-v64gx]')){var d=gs();d.hide=true;gsave(d);paintGenie();return;}
+  if(e.target.closest('#v64GenieNext')){var d2=gs();d2.step=Math.min(STEPS.length-1,d2.step+1);gsave(d2);paintGenie();return;}
+  if(e.target.closest('#v64GenieGo')){
+   var d3=gs();
+   var s=STEPS[d3.step]||STEPS[0];
+   if(s.go){try{W.gdfShowTab(s.go[0],s.go[1]);}catch(err){}
+    if(d3.step===0){setTimeout(function(){advance(1);},500);}}
+   else{d3.hide=true;gsave(d3);paintGenie();toast('🧞 지니 — 이제 혼자서도 잘할 수 있어요! 궁금하면 언제든 눌러 주세요',4200);}
+   return;
+  }
+ },true);
+ return b;
+}
+function paintGenie(){
+ var b=genieEl();
+ var d=gs();
+ var show=!d.hide&&lv()<=3;
+ b.classList.toggle('on',show);
+ if(!show)return;
+ var s=STEPS[Math.min(d.step,STEPS.length-1)];
+ var tx=Q('v64GenieTx'),sub=Q('v64GenieSub'),go=Q('v64GenieGo');
+ if(tx)tx.textContent=s.t;
+ if(sub)sub.textContent=s.d;
+ if(go)go.textContent=s.btn;
+}
+function advance(to){
+ var d=gs();
+ if(d.hide)return;
+ if(typeof to==='number')d.step=to;else d.step=Math.min(STEPS.length-1,d.step+1);
+ gsave(d);paintGenie();
+}
+/* 진행 감지 */
+D.addEventListener('click',function(e){
+ var t=e.target.closest&&e.target.closest('#fields .plot,#autoFields .plot');
+ if(t){setTimeout(function(){
+  var d=gs();
+  if(d.step===1)advance(2);
+ },400);}
+},true);
+function watchTab(){
+ var msg=Q('farmMsg');
+ if(msg&&/수확/.test(msg.textContent||'')){var d2=gs();if(d2.step===2)advance(3);}
+}
+function watchClose(){
+ /* ✕를 누르면 마지막 단계 완료 */
+ D.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('#v64Xclose')){
+   var d=gs();if(d.step===3){d.hide=true;gsave(d);paintGenie();}
+  }
+ },true);
+}
+
+/* ═════════ 3) 지니(=상담자) 지식 — v64 변경 사항 ═════════ */
+function teach(){
+ var Q64=[
+  {keys:'닫기 엑스 x 뒤로 닫는법 팝업 창 닫아',q:'창은 어떻게 닫아요? (v64)',
+   a:'🧭 v64부터 <b>모든 팝업·창의 오른쪽 위</b>에 <b>«← 뒤로» «✕»</b> 두 버튼이 늘 있어요. <b>✕</b>는 한 번에 닫기, <b>← 뒤로</b>는 바로 앞 화면으로 돌아가기! 스크롤을 내리지 않아도 언제나 같은 자리에 있어요.',
+   go:[['🏠 홈','farm','farm','']]},
+  {keys:'지도 4종 지도크기 지도 크게 내왕국 바다 세계 태양계 이웃',q:'지도가 왜 이렇게 커졌어요? (v64)',
+   a:'🗺️ v64부터 <b>내 왕국 동네 · 바다·대륙 · 세계·태양계 · 왕국 이웃</b> 네 지도가 <b>같은 풀사이즈 틀</b>로 열려요. 화면을 꽉 채우고, 위쪽 «내 왕국 | 바다·대륙 | 세계·태양계 | 왕국 이웃» 버튼으로 바로 옮겨 다니고 오른쪽 위 ✕로 닫아요.',
+   go:[['🗺️ 지도 열기','farm','farm','']]},
+  {keys:'사주 시주 12지지 야자시 조자시 시간 철학관',q:'태어난 시는 어떻게 넣어요? (v64)',
+   a:'🔮 철학관 → 🀄 사주팔자에서 <b>조자시(00:00~01:29) · 축시 · 인시 … 해시 · 야자시(23:30~23:59) · 모름</b> 중에서 고르면 돼요. <b>야자시</b>를 고르면 «야자시법 적용(당일 일주 유지) | 다음 날 일주» 스위치가 나타나요(기본: 야자시법).',
+   go:[['☯️ 왕실 철학관','fortune','legend','saju']]},
+  {keys:'초록워치 초록메이플 그린스 신작 오락실 게임 오버워치 메이플',q:'새 게임은 어디 있어요? (v64)',
+   a:'🕹️ 오락실 → <b>🎯 초록워치 v1</b>(드론 사격·궁극기)과 <b>🍄 초록메이플 v1</b>(횡스크롤 점프·사냥)이 새로 들어왔어요. 둘 다 🛋️ 자동 관전을 켜면 혼자서도 플레이하고, 코인·게임 티켓을 줘요. 모든 미니게임에는 v1·v2·v3 버전 배지가 붙어요.',
+   go:[['🕹️ 오락실','v64watch','arcade','']]},
+  {keys:'창고 아이템 정보 상세 개수 시세 획득처',q:'창고에서 재료를 누르면 뭐가 나와요? (v64)',
+   a:'🎒 통합 대창고에서 아이템을 톡 누르면 <b>정확한 개수(27,537개처럼 쉼표)</b> · 획득처 · 사용처·관련 레시피 · 개당 시세와 총액이 뜨고, «🔄 새로고침»으로 최신 개수를 다시 볼 수 있어요.',
+   go:[['🎒 통합 대창고','warehouse','industry','']]},
+  {keys:'다트 경험치 렙업 레벨 10% 상한 밸런스',q:'경험치가 왜 덜 올라요? (v64)',
+   a:'🌱 v64부터 <b>Lv.1~9는 다트에서 경험치가 0</b>(왕궁·코인·씨앗만)이고 <b>Lv.10부터 다트 경험치가 열려요</b>. 게다가 어떤 경로든 <b>한 번에 받는 경험치는 다음 레벨 필요량의 10%를 넘지 않아요</b>. 레벨을 건너뛰지 않고 차근차근 자라요.',
+   go:[['🌾 내 밭','farm','farm','']]},
+  {keys:'메뉴 통합 제작소 자동제작 경영실 운영실 세계지도 월드맵',q:'메뉴가 합쳐졌어요? (v64)',
+   a:'🗂️ v64에서 겹치던 메뉴 3쌍을 합쳤어요 — <b>🛠️ 제작소(수동 제작 | 자동 제작)</b>, <b>👑 왕국 운영실(운영 관리 | 경영 현황)</b>, <b>🌌 왕국 세계지도(세계·태양계 | 월드맵)</b>. 위의 탭을 눌러 오가면 되고 기능은 하나도 사라지지 않았어요.',
+   go:[['🛠️ 제작소','craft','industry','']]},
+  {keys:'지니 도우미 안내 누구',q:'지니는 누구예요? (v64)',
+   a:'🧞 저는 <b>지니</b>예요! 오른쪽 아래 «🧞 지니»를 누르면 언제든 물어볼 수 있어요. Lv.1에는 첫 밭 만들기 → 씨앗 심기 → 수확 → 창 닫기(✕)까지 한 단계씩 알려 드려요.',
+   go:[]}
+ ];
+ function push(arr){
+  if(!Array.isArray(arr))return 0;
+  var n=0;
+  Q64.forEach(function(f){
+   var has=arr.some(function(x){return x&&(x.q===f.q||x.keys===f.keys);});
+   if(!has){arr.push(f);n++;}
+  });
+  return n;
+ }
+ var total=0;
+ total+=push(W.FAQ);
+ total+=push(W.V56_FAQ);
+ try{if(W.V56)total+=push(W.V56.faq);}catch(e){}
+ try{if(W.SARA_Q)total+=push(W.SARA_Q);}catch(e){}
+ return total;
+}
+
+var boots=0;
+function boot(){
+ boots++;
+ renameGenie();paintGenie();teach();watchTab();
+ if(boots<8)setTimeout(boot,1200);
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){boot();watchClose();});
+else{boot();watchClose();}
+setInterval(function(){renameGenie();paintGenie();watchTab();},2000);
+setInterval(teach,9000);
+V.genie=paintGenie;
 })();
 
 </script>

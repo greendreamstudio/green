@@ -61488,6 +61488,7 @@ function healHunt(amount){
   }
  }catch(e){}
 }
+function furnN(id){try{var st=(W.V54ROOM&&W.V54ROOM.sv)?W.V54ROOM.sv():null;var f=(st&&st.furn)||{};return Number(f[id])||0;}catch(e){return 0;}}
 function clockText(){
  var a=getAlarm();
  return a.armed&&a.time?a.time:'--:--';
@@ -61559,6 +61560,7 @@ function roomArtSvg(){
   +'<path d="M50 140h54M50 148h54" stroke="#ffffff" stroke-width="1" opacity=".55"/>'
   +'<rect x="13" y="157" width="100" height="10" rx="3" fill="#b07d4a"/>'
   +'<rect x="19" y="167" width="7" height="6" rx="2" fill="#7f5a35"/><rect x="100" y="167" width="7" height="6" rx="2" fill="#7f5a35"/>'
+  +(furnN('bed')>0?'':'<g><rect x="36" y="112" width="20" height="9" rx="4.5" fill="#ffffffcc" stroke="#cbb68f" stroke-width=".7"/><text x="40" y="119" font-size="6">🔒</text></g>')
   +'</g>';
 
  /* ⏰ 자명종 + 협탁 */
@@ -61661,6 +61663,7 @@ function sleepModalHtml(now,msg){
    '<div class="v67-mini"><b>🛌 잠깐 쉬기</b><small>눈 붙이고 쉬기 — 피로도 +15 · 체력 +10% · 행복 +3</small>'+
     '<div class="v67-row"><button type="button" class="v67-btn" data-v67sleep="nap"'+(coolN>0?' disabled':'')+'>'+(coolN>0?'⏳ '+Math.ceil(coolN/1000)+'초 뒤':'🛌 잠깐 쉬기')+'</button></div></div>'+
   '</div>'+
+  (furnN('bed')>0?'':'<div class="v67-msg" style="border-color:#e3cc8a;background:#fff8dd">🛋️ 아직 «왕실 호텔 침대»를 들이지 않았어요 — 가구 상점에서 들이면 방 그림도 더 포근해지고 체력 회복이 커져요.<div class="v67-row"><button type="button" class="v67-btn gold" data-v67shop="1">🛋️ 가구 상점 가기</button></div></div>')+
   '<div class="v67-msg" id="v67SleepMsg">'+(msg||'🛏️ 침대에 눕고 싶으면 «😴 잠자기»를 눌러요. 자동 저장돼요!')+'</div>'+
   '<div class="v67-row"><button type="button" class="v67-btn" data-v67close="1">닫기</button></div>';
 }
@@ -61770,6 +61773,8 @@ D.addEventListener('click',function(e){
   }
   return;
  }
+ var sh=t.closest('[data-v67shop]');
+ if(sh){var sm=Q('v67Sleep');if(sm)sm.hidden=true;var segB=document.querySelector('#room [data-v48-seg="shop"]');if(segB)segB.click();return;}
  var sl=t.closest('[data-v67sleep]');if(sl){doSleep(sl.dataset.v67sleep);return;}
  var al=t.closest('[data-v67alarm]');if(al){setAlarm(al.dataset.v67alarm);return;}
 },false);

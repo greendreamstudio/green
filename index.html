@@ -64239,6 +64239,7 @@ function installBuffs(){
  V.addCoins=function(n){
   n=Math.round(Number(n)||0);
   if(!n)return 0;
+  if(n<0)return _add(n);              /* 차감·벌금은 버프 배율을 적용하지 않아요 */
   var m=buffMul(),want=(m===1?n:Math.round(n*m));
   var r=_add(want);
   return (typeof r==='number'&&isFinite(r)&&r>0)?r:want;

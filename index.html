@@ -56773,6 +56773,8 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',lBoot);else lB
    ══════════════════════════════════════════════════════════════════ */
 
 /* ── 상단 [← 뒤로][✕] ↔ 프로필(Lv.87) 겹침 제거 ── */
+body.v65-king #v50HeadProfile .hp-av svg{display:none!important}
+body.v65-king #v50HeadProfile .hp-av{background:url(king_1.png) center/contain no-repeat #eef7e8!important}
 body.v65-xbar-on header#v61Head .v50-head-top{padding-right:104px}
 body.v65-xbar-on header#v61Head h1{font-size:16.5px}
 #v65Dash{padding:2px 2px 10px}
@@ -56916,7 +56918,10 @@ function C(){return W.V58CORE||{};}
 function fmt(n){try{return (C().fmt||function(x){return Number(x||0).toLocaleString('ko-KR');})(n);}catch(e){return String(n);}}
 function toast(m,ms){try{W.showToast(m,ms||3600);}catch(e){}}
 function lv(){try{if(W.V60&&W.V60.lv)return Number(W.V60.lv())||1;}catch(e){}try{if(C().lv)return Number(C().lv())||1;}catch(e){}return 1;}
-function isMale(){try{return (typeof gdfHonor==='function' && gdfHonor()==='폐하');}catch(e){return false;}}
+function isMale(){
+ try{var a=JSON.parse(W.localStorage.getItem('gdf_avatar')||'null');if(a&&a.gender==='male')return true;if(a&&a.gender==='female')return false;}catch(e){}
+ try{return (typeof gdfHonor==='function' && gdfHonor()==='폐하');}catch(e){return false;}
+}
 function honor(){return isMale()?'국왕님':'여왕님';}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 V.honor=honor; V.isMale=isMale; V.fmt=fmt; V.toast=toast; V.lv=lv; V.Q=Q; V.esc=esc;
@@ -57656,12 +57661,11 @@ function fabEnsure(){
 /* 🏰 국왕님(남자 프사) 이모티콘 연동 */
 function headPatch(){
  try{
+  var male=isMaleNow();
+  D.body.classList.toggle('v65-king',male);
+  if(!male)return;
   var el=Q('v50HeadProfile');if(!el)return;
-  if(!isMaleNow()){if(el.dataset.v65king==='1'){delete el.dataset.v65king;try{if(W.v50RenderHeadProfile)W.v50RenderHeadProfile();}catch(e){}}return;}
-  var av=el.querySelector('.hp-av');if(!av)return;
-  if(el.dataset.v65king==='1'&&av.querySelector('img'))return;
-  av.innerHTML='<img src="king_1.png" alt="국왕님" style="width:100%;height:100%;object-fit:contain;display:block">';
-  el.dataset.v65king='1';
+  el.setAttribute('aria-label','Lv.'+(V.lv?V.lv():'')+' 국왕님 내 신분증 · 꾸미기 · 명예 뱃지 · 왕실 방명록');
  }catch(e){}
 }
 function isMaleNow(){try{return V.isMale?V.isMale():(typeof gdfHonor==='function'&&gdfHonor()==='폐하');}catch(e){return false;}}

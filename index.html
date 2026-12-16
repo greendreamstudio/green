@@ -20881,7 +20881,7 @@ function v50TourTick(){
  if(!t)return 0;
  V50.tour.stamps[t.id]=Date.now();V50.tour.trips++;
  v50Coin(t.reward);
- try{xp+=t.seg==='world'?60:30;}catch(e){}
+ try{xp+=window.V64XPCAP?window.V64XPCAP(t.seg==='world'?60:30):(t.seg==='world'?60:30);}catch(e){}
  var msg=t.icon+' '+t.name+' 스탬프 획득! 🪙 +'+fmt(t.reward);
  var dom=V50_TOUR.filter(function(x){return x.seg==='dom';}),world=V50_TOUR.filter(function(x){return x.seg==='world';});
  if(!V50.tour.domBonus&&dom.every(function(x){return V50.tour.stamps[x.id];})){

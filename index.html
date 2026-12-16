@@ -61966,7 +61966,8 @@ W.v67RenderMarket=render;
 /* ── 동작 ── */
 function act(cmd,arg){
  var d=st();
- if(cmd==='seg'){SEG=arg||'stalls';var host=Q('v67MarketBody');if(host)host.__v67sig='';render();return;}
+ if(cmd==='seg'){SEG=arg||'stalls';var host=Q('v67MarketBody');if(host)host.__v67sig='';render();
+  setTimeout(function(){var el=Q('v67MarketPane');if(el&&el.scrollIntoView)try{el.scrollIntoView({block:'start'});}catch(e){}},40);return;}
  if(cmd==='enter'){
   SEG='stalls';var host=Q('v67MarketBody');if(host)host.__v67sig='';
   toast(isMarketDay()?'🎪 오늘은 오일장 장날! 상시 체험 입장 — 장날 특가가 적용돼요':'🧺 상시 체험 입장! 오일장 장날에는 희귀 씨앗이 20% 특가예요',3200);
@@ -62433,8 +62434,10 @@ function msg(t){var d=st();d.lastMsg=t;save(d);var el=Q('v67SpaceMsg');if(el)el.
 function forceRender(){var host=Q('v67SpaceBody');if(host)host.__v67sig='';render(true);}
 function act(cmd,args){
  var d=st();
- if(cmd==='seg'){SEG=args[0]||'build';if(Q('v67SpaceBody')){Q('v67SpaceBody').__v67sig='';}render(true);return;}
- if(cmd==='planet'){SPLANET=args[0]||'moon';SEG='build';forceRender();return;}
+ if(cmd==='seg'){SEG=args[0]||'build';if(Q('v67SpaceBody')){Q('v67SpaceBody').__v67sig='';}render(true);
+  setTimeout(function(){var el=Q('v67SpacePane');if(el&&el.scrollIntoView)try{el.scrollIntoView({block:'start'});}catch(e){}},40);return;}
+ if(cmd==='planet'){SPLANET=args[0]||'moon';SEG='build';forceRender();
+  setTimeout(function(){var el=Q('v67SpacePane');if(el&&el.scrollIntoView)try{el.scrollIntoView({block:'start'});}catch(e){}},40);return;}
  if(cmd==='go'){V.goTab(args[0],args[1]||'kingdom');return;}
  if(cmd==='prod'){prodTick(true);forceRender();return;}
  if(cmd==='up'){

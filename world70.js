@@ -258,7 +258,15 @@ function guardWorldmap(){
  var wm=Q('worldmap');
  if(wm&&visible(wm)){toAtlas();return;}
  var at=Q('worldatlas');
- if(at&&visible(at)){closeV54Full();enhance();}
+ if(at&&visible(at)){
+  closeV54Full();
+  /* 전체화면 지도가 떠 있는데 세계지도 탭이 열리면, 지도 팝업을 «세계» 탭으로 맞춰 한 장만 보이게 */
+  var mf=Q('v64MapFull'),stg=Q('v64MapStage');
+  if(mf&&mf.classList.contains('on')&&!mf.hidden&&stg&&!stg.querySelector('#v58Atlas')){
+   try{if(W.V64&&W.V64.setMapTab)W.V64.setMapTab('world');}catch(e){}
+  }
+  enhance();
+ }
 }
 function guardSoon(){
  if(guardTimer)return;

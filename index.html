@@ -68049,7 +68049,7 @@ D.addEventListener('click',function(e){
  if(cp){
   var txt2=fill(cp.dataset.v69copy);
   try{
-   if(W.navigator&&W.navigator.clipboard&&W.navigator.clipboard.writeText&&location.protocol!=='file:'){
+   if(W.navigator&&W.navigator.clipboard&&W.navigator.clipboard.writeText&&(function(){try{return !location||location.protocol!=='file:';}catch(e){return true;}})()){
     W.navigator.clipboard.writeText(txt2);toast('📋 복사했어요 — 카톡에 붙여 넣으세요!',2600);return;
    }
   }catch(err){}

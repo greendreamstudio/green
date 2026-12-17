@@ -6176,6 +6176,7 @@ function v26TouchSeen(){
   /* v43: 복귀 팝업에서 '비운 동안 쌓인 코인·경험치'를 보여 주려고 마지막 값도 함께 기억합니다. */
   localStorage.setItem('gdf_last_seen_coins',String(coins));
   localStorage.setItem('gdf_last_seen_xp',String(xp));
+  try{localStorage.setItem('gdf_last_seen_level',String(typeof level==='function'?level():(window.V60&&V60.lv?V60.lv():1)));}catch(e){}
  }catch(e){}
 }
 /* v43: 👑 여왕님 오셨어요! — 페이지 안 배너 대신 돌발 소식창처럼 귀엽고 아담한 팝업 카드로 보여 줍니다. */
@@ -6193,8 +6194,12 @@ function showWelcomeReport(){
  if(!prev)return;
  const gap=Date.now()-prev;
  if(gap<60000)return;
+ /* 🎨 v69 2차 다듬기 — 실제 새 소식·사건(오프라인 정산 수익·적금 만기·기념일·새 해금)이 있을 때만 띄워요 */
+ let wbWhy=null;
+ try{wbWhy=window.v69WelcomeWhy?window.v69WelcomeWhy(gap):null;}catch(e){wbWhy=null;}
+ if(wbWhy&&!wbWhy.length){try{v26TouchSeen();}catch(e){}return;}
  const msg=$('wbMsg');
- if(msg)msg.textContent='마지막 접속에서 '+v26FmtGap(gap)+' 지났어요 · 그동안 왕국이 열심히 돌아가고 있었어요.';
+ if(msg)msg.textContent='마지막 접속에서 '+v26FmtGap(gap)+' 지났어요 · 그동안 왕국이 열심히 돌아가고 있었어요.'+(wbWhy&&wbWhy.length?'  '+wbWhy.join(' · '):'');
  const st=$('wbStats');
  if(st){
   const pCoin=Number(localStorage.getItem('gdf_last_seen_coins')||0),pXp=Number(localStorage.getItem('gdf_last_seen_xp')||0);
@@ -17132,6 +17137,27 @@ function wmSvg2(){
  /* 푸른 바다 글씨·배 */
  s+='<text x="252" y="120" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff" opacity=".72" letter-spacing="2">푸른 바다</text>';
  s+='<g opacity=".9"><path d="M236 150h34l-6 9h-22z" fill="#fdfcf4" stroke="#b9c9d2" stroke-width="1"/><path d="M252 150v-12l10 12z" fill="#fff8e0" stroke="#cfc2a0" stroke-width="1"/></g>';
+ /* 🎨 v69 다듬기: 바다에 어울리는 등대·돛단배·갈매기·잔잔한 파도 (꽃 장식은 육지에만) */
+ s+='<g class="wm2-sea" aria-hidden="true">';
+ s+='<g stroke="#ffffff" stroke-width="1.4" opacity=".5" fill="none">'+
+  '<path d="M288 296c8 -5 16 5 24 0s16 -5 24 0"/><path d="M300 120c8 -5 16 5 24 0"/>'+
+  '<path d="M112 444c8 -5 16 5 24 0"/><path d="M252 480c8 -5 16 5 24 0"/><path d="M304 176c8 -5 16 5 24 0"/></g>';
+ /* 등대 (작은 섬 위) */
+ s+='<g transform="translate(304,76)"><ellipse cx="0" cy="13" rx="16" ry="5" fill="#cbe4a8" stroke="#8fb673" stroke-width="1"/>'+
+  '<path d="M-4.5 12l1.5 -21h6l1.5 21z" fill="#fffdf4" stroke="#b9a37c" stroke-width="1"/>'+
+  '<path d="M-3.4 3.2h7.2l.4 5.4h-8z" fill="#d8674a"/>'+
+  '<rect x="-5.4" y="-13" width="10.8" height="4.2" rx="1.2" fill="#ffe9a2" stroke="#c9a86a" stroke-width=".9"/>'+
+  '<path d="M-6.6 -13l6.6 -6 6.6 6z" fill="#c8452f"/>'+
+  '<circle cx="0" cy="-11" r="5" fill="#ffe9a2" opacity=".35"/></g>';
+ /* 돛단배 2척 */
+ s+='<g opacity=".95" transform="translate(128,478) scale(.92)"><path d="M-14 0h28l-5 7h-18z" fill="#fffdf4" stroke="#a9c1d2" stroke-width="1"/><path d="M0 0v-14l11 14z" fill="#fff6d8" stroke="#cfc2a0" stroke-width="1"/></g>';
+ s+='<g opacity=".9" transform="translate(268,486) scale(.8)"><path d="M-14 0h28l-5 7h-18z" fill="#fffdf4" stroke="#a9c1d2" stroke-width="1"/><path d="M0 0v-14l11 14z" fill="#fff6d8" stroke="#cfc2a0" stroke-width="1"/></g>';
+ /* 갈매기 */
+ s+='<g stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".9">'+
+  '<path d="M276 48q4 -4 8 0q4 -4 8 0"/><path d="M306 100q3.4 -3.4 6.8 0q3.4 -3.4 6.8 0"/>'+
+  '<path d="M262 104q3 -3 6 0q3 -3 6 0"/><path d="M134 448q3.4 -3.4 6.8 0q3.4 -3.4 6.8 0"/>'+
+  '<path d="M242 492q3 -3 6 0q3 -3 6 0"/></g>';
+ s+='</g>';
  /* 영토 확장 지역(미개척 섬) */
  s+='<text x="258" y="184" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff" opacity=".8">🏳️ 영토 확장 지역</text>';
  terr.forEach(function(t){
@@ -47982,8 +48008,8 @@ function dashHtml(){
  var todoHtml=todo.slice(0,3).map(function(t){
   return '<button type="button" data-v65todo="'+esc(t.go||'')+'">'+t.ic+' '+String(t.t||'').replace(/<[^>]+>/g,'')+'</button>';
  }).join('');
- return '<section class="v65d-card v65d-chori">'+'<span class="v66-dash-mascot" title="초록몽글이"><img src="mongle_w1.png" alt="초록몽글이" style="width:44px;height:44px;object-fit:contain;display:block"></span>'+
-   '<span class="av"><img src="chori_lamp.png" alt="요정 초리" loading="lazy"></span>'+
+ return '<section class="v65d-card v65d-chori">'+'<span class="v66-dash-mascot" title="초록몽글이"><img src="mongle_w1.webp" alt="초록몽글이" style="width:44px;height:44px;object-fit:contain;display:block"></span>'+
+   '<span class="av"><img src="chori_lamp.webp" alt="요정 초리" loading="lazy"></span>'+
    '<div class="txt"><small>🪔 초록꿈 요정 초리 · 오늘의 인사</small><p>'+greet+'</p>'+
    '<div class="v65d-todo">'+todoHtml+'</div></div></section>'+
   '<div class="v65d-sum">'+
@@ -48449,8 +48475,8 @@ V.openChori=function(){
  var todo=[];try{todo=(W.V61&&W.V61.todoList)?W.V61.todoList():[];}catch(e){}
  s.innerHTML='<div class="v65-card">'+
   '<div class="v65-head"><h3>🪔 초록꿈 요정 초리 &amp; 마법 램프</h3><button type="button" class="v65-x x" data-v65close="1" aria-label="닫기">✕</button></div>'+
-  '<img class="v65-hero" src="chori_house.gif" alt="초리의 집과 마법 램프" loading="lazy">'+
-  '<div class="v65-chori-top"><img src="chori_lamp.png" alt="요정 초리"><div class="bubble">'+V.greet()+'</div></div>'+
+  '<img class="v65-hero" src="chori_house.webp" alt="초리의 집과 마법 램프" loading="lazy">'+
+  '<div class="v65-chori-top"><img src="chori_lamp.webp" alt="요정 초리"><div class="bubble">'+V.greet()+'</div></div>'+
   '<div class="v65-sec"><h4>🔍 오늘의 생산 진단</h4><p>'+esc(diagLine())+'</p>'+
    (todo.length?('<div class="v65-chips">'+todo.slice(0,4).map(function(t){return '<span class="v65-chip">'+t.ic+' '+String(t.t||'').replace(/<[^>]+>/g,'')+'</span>';}).join('')+'</div>'):'')+'</div>'+
   '<div class="v65-draw">'+
@@ -48512,7 +48538,7 @@ function kingStrip(){
   if(!isMaleNow())return;
   var menu=Q('v49IdMenu');if(!menu||menu.hidden)return;
   var host=menu.querySelector('.v49-idm');if(!host||host.querySelector('#v65KingStrip'))return;
-  var img=D.createElement('img');img.id='v65KingStrip';img.src='king_emoticons_v1.png';img.alt='국왕님 이모티콘 6종';
+  var img=D.createElement('img');img.id='v65KingStrip';img.src='king_emoticons_v1.webp';img.alt='국왕님 이모티콘 6종';
   img.style.cssText='width:100%;border-radius:12px;border:1.5px solid #dbe8d3;margin-top:8px';
   host.appendChild(img);
  }catch(e){}
@@ -48663,7 +48689,7 @@ function cookShelfRender(force){
   var lib=Q('library');if(!lib)return;
   var pane=lib.querySelector('[data-v48-pane="shelf"]');if(!pane)return;
   if(!pane.querySelector('#v65Galaxy')){
-   var img=D.createElement('img');img.id='v65Galaxy';img.className='v65-hero';img.src='galaxy_train.gif';img.alt='은하수 우주 열차';
+   var img=D.createElement('img');img.id='v65Galaxy';img.className='v65-hero';img.src='galaxy_train.webp';img.alt='은하수 우주 열차';
    pane.insertBefore(img,pane.firstChild);
   }
   var old=Q('v65Shelf');
@@ -49067,30 +49093,30 @@ V.open=function(s){s.hidden=false;try{if(W.V65&&W.V65.sweepZ)W.V65.sweepZ();}cat
 
 /* ── 몽글이 12종 & 기존 왕실 스티커 ── */
 var MONGLE=[
- {id:'w1',src:'mongle_w1.png',name:'산타 몽글이',grp:'winter',tag:'메리 크리스마스!'},
- {id:'w2',src:'mongle_w2.png',name:'귀도리 몽글이',grp:'winter',tag:'호호 추워요~'},
- {id:'w3',src:'mongle_w3.png',name:'파티 몽글이',grp:'winter',tag:'짝짝 축하해요!'},
- {id:'w4',src:'mongle_w4.png',name:'코코아 몽글이',grp:'winter',tag:'냠냠 따뜻해'},
- {id:'w5',src:'mongle_w5.png',name:'응원 몽글이',grp:'winter',tag:'할 수 있어요!'},
- {id:'w6',src:'mongle_w6.png',name:'쿨쿨 몽글이',grp:'winter',tag:'포근포근 잠이 와'},
- {id:'s1',src:'mongle_s1.png',name:'물뿌리개 몽글이',grp:'daily',tag:'쑥쑥 자라라'},
- {id:'s2',src:'mongle_s2.png',name:'딸기 몽글이',grp:'daily',tag:'딸기 한 바구니'},
- {id:'s3',src:'mongle_s3.png',name:'왕관 몽글이',grp:'daily',tag:'여왕님 만세!'},
- {id:'s4',src:'mongle_s4.png',name:'요리사 몽글이',grp:'daily',tag:'냠냠 맛있어요'},
- {id:'s5',src:'mongle_s5.png',name:'돋보기 몽글이',grp:'daily',tag:'어디 있나 찾아요'},
- {id:'s6',src:'mongle_s6.png',name:'하트 몽글이',grp:'daily',tag:'사랑해요 여왕님'}
+ {id:'w1',src:'mongle_w1.webp',name:'산타 몽글이',grp:'winter',tag:'메리 크리스마스!'},
+ {id:'w2',src:'mongle_w2.webp',name:'귀도리 몽글이',grp:'winter',tag:'호호 추워요~'},
+ {id:'w3',src:'mongle_w3.webp',name:'파티 몽글이',grp:'winter',tag:'짝짝 축하해요!'},
+ {id:'w4',src:'mongle_w4.webp',name:'코코아 몽글이',grp:'winter',tag:'냠냠 따뜻해'},
+ {id:'w5',src:'mongle_w5.webp',name:'응원 몽글이',grp:'winter',tag:'할 수 있어요!'},
+ {id:'w6',src:'mongle_w6.webp',name:'쿨쿨 몽글이',grp:'winter',tag:'포근포근 잠이 와'},
+ {id:'s1',src:'mongle_s1.webp',name:'물뿌리개 몽글이',grp:'daily',tag:'쑥쑥 자라라'},
+ {id:'s2',src:'mongle_s2.webp',name:'딸기 몽글이',grp:'daily',tag:'딸기 한 바구니'},
+ {id:'s3',src:'mongle_s3.webp',name:'왕관 몽글이',grp:'daily',tag:'여왕님 만세!'},
+ {id:'s4',src:'mongle_s4.webp',name:'요리사 몽글이',grp:'daily',tag:'냠냠 맛있어요'},
+ {id:'s5',src:'mongle_s5.webp',name:'돋보기 몽글이',grp:'daily',tag:'어디 있나 찾아요'},
+ {id:'s6',src:'mongle_s6.webp',name:'하트 몽글이',grp:'daily',tag:'사랑해요 여왕님'}
 ];
 var OLDSTICK=[
- {id:'o1',src:'sticker_o1.png',name:'초리 커피',grp:'old'},
- {id:'o2',src:'sticker_o2.png',name:'초리 만세',grp:'old'},
- {id:'o3',src:'sticker_o3.png',name:'여왕님 부채',grp:'old'},
- {id:'o4',src:'sticker_o4.png',name:'여왕님 별가루',grp:'old'},
- {id:'o5',src:'sticker_o5.png',name:'도토리 다람쥐',grp:'old'},
- {id:'o6',src:'sticker_o6.png',name:'연꽃 개구리',grp:'old'}
+ {id:'o1',src:'sticker_o1.webp',name:'초리 커피',grp:'old'},
+ {id:'o2',src:'sticker_o2.webp',name:'초리 만세',grp:'old'},
+ {id:'o3',src:'sticker_o3.webp',name:'여왕님 부채',grp:'old'},
+ {id:'o4',src:'sticker_o4.webp',name:'여왕님 별가루',grp:'old'},
+ {id:'o5',src:'sticker_o5.webp',name:'도토리 다람쥐',grp:'old'},
+ {id:'o6',src:'sticker_o6.webp',name:'연꽃 개구리',grp:'old'}
 ];
 var ALLSTICK=MONGLE.concat(OLDSTICK);
 V.mongle=MONGLE;V.stickers=ALLSTICK;
-V.mongleSrc=function(id){var m=ALLSTICK.filter(function(x){return x.id===id;})[0];return m?m.src:'mongle_w1.png';};
+V.mongleSrc=function(id){var m=ALLSTICK.filter(function(x){return x.id===id;})[0];return m?m.src:'mongle_w1.webp';};
 
 /* ── 스티커함 ── */
 var stickerFilter='all';
@@ -49165,7 +49191,7 @@ function phoneCardEnsure(){
   var body=Q('v54PhoneBody');if(!body||Q('v66PhoneCard'))return;
   var hero=body.querySelector('.v50-hero');
   var d=D.createElement('div');d.id='v66PhoneCard';d.className='v66-phone-card';
-  d.innerHTML='<img src="mongle_s2.png" alt="몽글이"><div><b>🐣 몽글이 스티커함 · 18종</b><small>겨울 몽글이 6 + 일상 몽글이 6 + 기존 왕실 스티커 6</small></div><button type="button" data-v66stickeropen="1">열기</button>';
+  d.innerHTML='<img src="mongle_s2.webp" alt="몽글이"><div><b>🐣 몽글이 스티커함 · 18종</b><small>겨울 몽글이 6 + 일상 몽글이 6 + 기존 왕실 스티커 6</small></div><button type="button" data-v66stickeropen="1">열기</button>';
   if(hero&&hero.parentNode)hero.insertAdjacentHTML('afterend',''); // keep
   if(hero&&hero.nextSibling)body.insertBefore(d,hero.nextSibling);else body.insertBefore(d,body.firstChild);
  }catch(e){}
@@ -49173,12 +49199,12 @@ function phoneCardEnsure(){
 
 /* ── 아기 그림동화책 «초록몽글이의 겨울 대모험» ── */
 var BOOKPAGES=[
- {cls:'',imgs:['mongle_w1.png'],side:'',text:'겨울이 <em>쿵쿵</em> 찾아온 초록 왕국! 초록몽글이가 빨간 산타 모자를 <em>폭</em> 눌러쓰고 밖으로 <em>폴짝!</em>'},
- {cls:'',imgs:['mongle_w2.png'],side:'mongle_w6.png',text:'눈이 <em>사각사각</em> 내려요. 귀도리 몽글이가 두 손을 <em>호호</em> 불며 웃어요.'},
- {cls:'warm',imgs:['mongle_w4.png'],side:'',text:'코코아를 <em>냠냠</em> 한 모금! 김이 <em>모락모락</em>, 마음도 <em>포근포근</em> 따뜻해져요.'},
- {cls:'warm',imgs:['mongle_w3.png'],side:'mongle_w5.png',text:'친구들과 겨울 파티! 색종이가 <em>반짝반짝</em>, 박수가 <em>짝짝짝!</em> 새해를 축하해요.'},
- {cls:'',imgs:['mongle_w6.png'],side:'',text:'쿨쿨… 눈 위에서 <em>새근새근</em> 잠든 몽글이. 꿈속에서 봄 꽃이 <em>활짝</em> 피어나요.'},
- {cls:'spring',imgs:['mongle_s1.png'],side:'mongle_s6.png',text:'그리고 봄이 오면, 꽃에 물을 주는 몽글이가 <em>반짝</em> 웃어요. <em>끝!</em>'}
+ {cls:'',imgs:['mongle_w1.webp'],side:'',text:'겨울이 <em>쿵쿵</em> 찾아온 초록 왕국! 초록몽글이가 빨간 산타 모자를 <em>폭</em> 눌러쓰고 밖으로 <em>폴짝!</em>'},
+ {cls:'',imgs:['mongle_w2.webp'],side:'mongle_w6.webp',text:'눈이 <em>사각사각</em> 내려요. 귀도리 몽글이가 두 손을 <em>호호</em> 불며 웃어요.'},
+ {cls:'warm',imgs:['mongle_w4.webp'],side:'',text:'코코아를 <em>냠냠</em> 한 모금! 김이 <em>모락모락</em>, 마음도 <em>포근포근</em> 따뜻해져요.'},
+ {cls:'warm',imgs:['mongle_w3.webp'],side:'mongle_w5.webp',text:'친구들과 겨울 파티! 색종이가 <em>반짝반짝</em>, 박수가 <em>짝짝짝!</em> 새해를 축하해요.'},
+ {cls:'',imgs:['mongle_w6.webp'],side:'',text:'쿨쿨… 눈 위에서 <em>새근새근</em> 잠든 몽글이. 꿈속에서 봄 꽃이 <em>활짝</em> 피어나요.'},
+ {cls:'spring',imgs:['mongle_s1.webp'],side:'mongle_s6.webp',text:'그리고 봄이 오면, 꽃에 물을 주는 몽글이가 <em>반짝</em> 웃어요. <em>끝!</em>'}
 ];
 var BOOKTEXT=BOOKPAGES.map(function(p){return p.text.replace(/<[^>]+>/g,'');});
 var bookPage=0, bookSpeaking=false;
@@ -49337,7 +49363,7 @@ function eventMonglePatch(){
   if(s.querySelector('.v66-ev-mongle'))return;
   var box=s.querySelector('.v65-card');if(!box)return;
   var big=box.querySelector('.big');
-  var img=D.createElement('img');img.className='v66-ev-mongle';img.src='mongle_w1.png';img.alt='산타 몽글이';
+  var img=D.createElement('img');img.className='v66-ev-mongle';img.src='mongle_w1.webp';img.alt='산타 몽글이';
   img.style.cssText='width:104px;height:104px;object-fit:contain;display:block;margin:-4px auto 4px;filter:drop-shadow(0 4px 8px #1d4d2a33)';
   if(big&&big.parentNode){big.style.fontSize='22px';big.insertAdjacentElement('afterend',img);}else box.insertBefore(img,box.children[1]||null);
   var cap=D.createElement('div');cap.className='v66-ev-cap';
@@ -49361,7 +49387,7 @@ function dashMascotEnsure(){
   if(d.querySelector('.v66-dash-mascot'))return;
   var card=d.querySelector('.v65d-chori');if(!card)return;
   var sp=D.createElement('span');sp.className='v66-dash-mascot';
-  sp.innerHTML='<img src="mongle_w1.png" alt="겨울 몽글이" style="width:46px;height:46px;object-fit:contain;display:block">';
+  sp.innerHTML='<img src="mongle_w1.webp" alt="겨울 몽글이" style="width:46px;height:46px;object-fit:contain;display:block">';
   card.insertBefore(sp,card.firstChild);
  }catch(e){}
 }
@@ -51445,7 +51471,7 @@ function roomArtSvg(){
   +'<text x="292" y="96" font-size="10">🧊</text><text x="297" y="108" font-size="7">🍓</text><text x="288" y="140" font-size="9">🥕</text><text x="300" y="146" font-size="8">🥛</text></g>';
 
  /* 🐣 몽글이 마스코트 */
- s+='<g class="v67-mascot-bob" aria-label="몽글이 마스코트"><image href="mongle_s3.png" x="160" y="152" width="44" height="44" preserveAspectRatio="xMidYMid meet"/></g>';
+ s+='<g class="v67-mascot-bob" aria-label="몽글이 마스코트"><image href="mongle_s3.webp" x="160" y="152" width="44" height="44" preserveAspectRatio="xMidYMid meet"/></g>';
  /* 화분 소품 */
  s+='<g><path d="M116 182h9l-2 8h-5Z" fill="#c98b5e"/><path d="M120 182c-1-5-4-7-7-8 3 0 4 1 6 3 1-4 3-5 5-6-1 3-1 4-1 6 2-2 3-2 5-2-2 2-3 3-3 5" fill="#5f9a52"/></g>';
  s+='</svg>';
@@ -53018,6 +53044,8 @@ var D=document, W=window;
 var V=W.V68=W.V68||{};
 var Q=V.Q, esc=V.esc, fmt=V.fmt, toast=V.toast;
 var MK='gdf_v68_map';
+/* 🎨 v69 다듬기: 지금 지도 단계(1=동네 2=바다·대륙 3=우주) */
+function curZoom(){try{return Math.max(1,Math.min(3,Number(W.V51&&W.V51.ui&&W.V51.ui.zoom)||1));}catch(e){return 1;}}
 
 /* ── 저장값 ── */
 function mstate(){var m=V.getJ(MK,{});if(!m.pos||typeof m.pos!=='object')m.pos={};if(!m.pan||typeof m.pan!=='object')m.pan={x:0,y:0};return m;}
@@ -53206,11 +53234,10 @@ function decoSvg(svg){
   '<circle cx="170" cy="228.6" r="2.2" fill="#dff4ff"/>'+
   '<path d="M170 232c-5.4 2-7.6 5.4-8.6 8.6M170 232c5.4 2 7.6 5.4 8.6 8.6" stroke="#cfe9f7" stroke-width="1.3" fill="none" opacity=".95"/>'+
   '<path d="M152 236c6-4 30-4 36 0" stroke="#ffffff" stroke-width=".9" opacity=".55"/></g>';
- /* 꽃밭 */
- var beds=[[26,300,7],[318,300,7],[40,430,8],[300,352,6],[126,62,7],[212,120,7],[74,196,6],[250,196,6],
-  [34,562,8],[126,470,6],[210,470,6],[300,140,5],[150,560,7],[210,588,6]];
+ /* 꽃밭 (🎨 v69 다듬기: 넓게 흩어지던 14곳 → 6곳, 송이도 4~5개로 소담하게) */
+ var beds=[[40,430,5],[300,352,4],[126,62,5],[250,196,4],[34,562,5],[210,588,4]];
  beds.forEach(function(b,i){
-  s+=flowerBed(b[0],b[1],b[2],i%3===0?['#f6a6c1','#fff2a8','#d8c4f5']:(i%3===1?['#ffd0b0','#ffe08a','#bfe6fb']:['#f6a6c1','#ffe08a','#9fd3ea']));
+  s+=flowerBed(b[0],b[1],b[2],i%2===0?['#f6a6c1','#fff2a8','#d8c4f5']:['#ffd0b0','#ffe08a','#bfe6fb']);
  });
  /* 가로수 (가장자리·골목 입구) */
  var trees=[[14,108],[14,176],[14,258],[14,344],[14,412],[14,478],[14,548],[14,584],
@@ -53225,32 +53252,41 @@ function decoSvg(svg){
  /* 덤불 */
  var bushes=[[70,150],[214,240],[290,470],[60,470],[176,308],[176,404],[316,180],[24,140],[316,330],[68,250]];
  bushes.forEach(function(b){s+=bush(b[0],b[1],0.85);});
- /* 흩뿌린 소품 (조밀하게, 건물 자리 피해서) */
- var props=['🌿','🌸','🍀','🌼','🍄','🪨','🌾','🌻','🪵','🫧','🌱','🦋'];
+ /* 흩뿌린 소품 (🎨 v69 다듬기: 꽃·나비는 덜고 초록 잎 중심으로 380 → 110개만 소담하게) */
+ var props=['🌿','🌿','🍀','🌾','🌱','🌿','🍄','🪨','🪵'];
  var placed=0;
- for(var gy=12;gy<592;gy+=11){
-  for(var gx=10;gx<336;gx+=11){
-   if(r()>0.55)continue;
-   var px=gx+(r()*10-5), py=gy+(r()*10-5);
+ for(var gy=14;gy<592;gy+=16){
+  for(var gx=10;gx<336;gx+=16){
+   if(r()>0.42)continue;
+   var px=gx+(r()*12-6), py=gy+(r()*12-6);
    if(near(pts,px,py,34))continue;
    if(px<270&&py>204&&py<278)continue;          /* 개울 위 금지 */
    if(py>308&&py<324)continue;                  /* 골목길 위 */
    if(py>404&&py<420)continue;
    var ch=props[Math.floor(r()*props.length)];
-   var sz=(4.4+r()*4.2).toFixed(1);
-   s+='<text x="'+px.toFixed(1)+'" y="'+py.toFixed(1)+'" font-size="'+sz+'" opacity="'+(0.5+r()*0.45).toFixed(2)+'">'+ch+'</text>';
+   var sz=(4.2+r()*3.4).toFixed(1);
+   s+='<text x="'+px.toFixed(1)+'" y="'+py.toFixed(1)+'" font-size="'+sz+'" opacity="'+(0.42+r()*0.34).toFixed(2)+'">'+ch+'</text>';
    placed++;
-   if(placed>380)break;
+   if(placed>110)break;
   }
-  if(placed>380)break;
+  if(placed>110)break;
+ }
+ /* 작은 꽃송이 몇 송이만 은은하게 */
+ var flC=['🌸','🌼','🌷'];
+ for(var fi=0;fi<16;fi++){
+  var fx=18+r()*304, fy=22+r()*560;
+  if(near(pts,fx,fy,34))continue;
+  if(fx<272&&fy>202&&fy<282)continue;
+  if(fy>304&&fy<328)continue;
+  if(fy>400&&fy<424)continue;
+  s+='<text x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" font-size="'+(4.6+r()*2.0).toFixed(1)+'" opacity="'+(0.58+r()*0.24).toFixed(2)+'">'+flC[Math.floor(r()*3)]+'</text>';
  }
  /* ── 마을 광장 돌바닥 · 꽃 아치 (골목 위) ── */
  s+='<circle cx="170" cy="240" r="25" fill="none" stroke="#e6dcc0" stroke-width="3" stroke-dasharray="4 4" opacity=".85"/>';
- s+='<g><path d="M96 300c0-16 8-24 18-24s18 8 18 24" stroke="#7cbb62" stroke-width="3" fill="none" opacity=".5"/>'+
-  '<text x="95" y="282" font-size="7">🌺</text><text x="126" y="282" font-size="7">🌺</text><text x="110" y="278" font-size="7">🌷</text></g>';
- /* ── 빈 자리를 채우는 자연 클러스터 (건물 자리 피해서) ── */
+ s+='<g><path d="M96 300c0-16 8-24 18-24s18 8 18 24" stroke="#7cbb62" stroke-width="3" fill="none" opacity=".5"/></g>';
+ /* ── 빈 자리를 채우는 자연 클러스터 (🎨 v69 다듬기: 34 → 20곳, 꽃밭 몫은 줄이고 나무·덤불 중심) ── */
  var tries=0,made=0;
- while(made<34&&tries<420){
+ while(made<20&&tries<420){
   tries++;
   var cx=16+r()*308, cy=20+r()*566;
   if(near(pts,cx,cy,44))continue;
@@ -53258,9 +53294,9 @@ function decoSvg(svg){
   if(cy>306&&cy<326)continue;
   if(cy>402&&cy<422)continue;
   var kind=r();
-  if(kind<0.42){s+=tree(cx,cy,0.72+r()*0.34,r()<0.5?'#7cbb62':'#8fcb74');}
-  else if(kind<0.7){s+=bush(cx,cy,0.7+r()*0.3);}
-  else{s+=flowerBed(cx,cy,5+Math.floor(r()*3),['#f6a6c1','#ffe08a','#bfe6fb','#d8c4f5']);}
+  if(kind<0.52){s+=tree(cx,cy,0.72+r()*0.34,r()<0.5?'#7cbb62':'#8fcb74');}
+  else if(kind<0.86){s+=bush(cx,cy,0.7+r()*0.3);}
+  else{s+=flowerBed(cx,cy,4+Math.floor(r()*2),['#f6a6c1','#ffe08a','#bfe6fb','#d8c4f5']);}
   made++;
  }
  return s;
@@ -53281,6 +53317,8 @@ function theaterNode(){
 
 function ensureRich(svg){
  try{
+  /* 🎨 v69 다듬기: 풀채색 장식(꽃밭·소품·극장)은 «왕국 동네»(z=1)에만 — 바다·대륙(z=2)에 꽃이 바다로 뜨지 않게 */
+  if(curZoom()!==1){var od=svg.querySelector('#v68MapDeco');if(od)od.remove();var oa=svg.querySelector('#v68MapAlley');if(oa)oa.remove();return;}
   if(svg.querySelector('#v68MapDeco'))return;
   if(!svg.querySelector('#v68MapAlley')){
    var a=D.createElementNS('http://www.w3.org/2000/svg','g');
@@ -53422,8 +53460,8 @@ function pass(){
   try{
    if(svg.getAttribute('preserveAspectRatio')!=='xMidYMid slice')svg.setAttribute('preserveAspectRatio','xMidYMid slice');
   }catch(e){}
-  ensureRich(svg);
-  scatterStrip(svg);
+  if(curZoom()===1){ensureRich(svg);scatterStrip(svg);}
+  else{try{var od2=svg.querySelector('#v68MapDeco');if(od2)od2.remove();var oa2=svg.querySelector('#v68MapAlley');if(oa2)oa2.remove();}catch(e){}}
   ensureBar();
   if(!svg.__v68bind)bindMap(svg);
   if(!editOn()&&!(drag&&drag.pan))applyPan();

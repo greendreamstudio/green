@@ -83,7 +83,7 @@ function snowHtml(){
    '<button type="button" id="v66SnowSt2" data-v66snowst="2">2단계 ❄️ 퐁당 겨울놀이<small>눈송이 받기 · 좌우 조작</small></button>'+
   '</div>'+
   '<div class="v66cocoa" id="v66SnowCocoa">'+
-   '<img src="mongle_w4.png" alt="코코아 몽글이"><div><b>☕ 코코아 냠냠 받기</b><small>오늘 마신 코코아 <b id="v66SnowCocoaN">'+g.cocoa.total+'</b>잔 · 스테이지 2가 열려요!</small></div>'+
+   '<img src="mongle_w4.webp" alt="코코아 몽글이"><div><b>☕ 코코아 냠냠 받기</b><small>오늘 마신 코코아 <b id="v66SnowCocoaN">'+g.cocoa.total+'</b>잔 · 스테이지 2가 열려요!</small></div>'+
    '<button type="button" id="v66SnowCocoaBtn" data-v66cocoa="1">냠냠 받기</button>'+
   '</div>'+
   '<div class="v66g-wrap"><canvas id="v66SnowCv" width="'+SNW+'" height="'+SNH+'" aria-label="몽글몽글 눈송이 대작전 화면"></canvas></div>'+

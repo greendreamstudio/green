@@ -4385,7 +4385,7 @@ button.v56-full:active{transform:none}
 
 /* ── 상단 [← 뒤로][✕] ↔ 프로필(Lv.87) 겹침 제거 ── */
 body.v65-king #v50HeadProfile .hp-av svg{display:none!important}
-body.v65-king #v50HeadProfile .hp-av{background:url(king_1.png) center/contain no-repeat #eef7e8!important}
+body.v65-king #v50HeadProfile .hp-av{background:url(king_1.webp) center/contain no-repeat #eef7e8!important}
 body.v65-xbar-on header#v61Head .v50-head-top{padding-right:104px}
 body.v65-xbar-on header#v61Head h1{font-size:16.5px}
 #v65Dash{padding:2px 2px 10px}
@@ -5406,3 +5406,75 @@ body.v69-zone-card .v69mp-legend{display:none}
  .v69wf-grid{grid-template-columns:1fr}
 }
 
+
+/* ══════════════════════════════════════════════════════════════════════
+   🎨 v69 2차 다듬기
+   ① 접속 팝업·돌발 소식·모달·토스트 — 뒤가 은은하게 비치는 반투명
+   ② 초리 오두막 — 그림 위 하얀 동그라미·딱지 숨김 (투명 핫스팟은 그대로)
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ①-1 👑 복귀 정산 팝업 */
+#welcomeBackPopup{background:rgba(10,26,16,.30)!important}
+#welcomeBackPopup .wb-card{
+  background:linear-gradient(160deg,rgba(255,253,244,.90),rgba(238,248,228,.86) 74%)!important;
+  -webkit-backdrop-filter:blur(4px) saturate(1.05);backdrop-filter:blur(4px) saturate(1.05);
+  box-shadow:0 18px 44px rgba(11,32,17,.38);
+}
+#welcomeBackPopup .v61wb-block{background:rgba(255,253,243,.62)!important}
+#welcomeBackPopup .wb-chip{background:rgba(255,255,255,.62)!important}
+#welcomeBackPopup .wb-msg{background:rgba(255,255,255,.50);border-radius:10px;padding:4px 8px}
+#welcomeBackPopup .wb-actions{background:linear-gradient(180deg,rgba(255,253,245,0),rgba(255,253,245,.86) 46%)!important}
+
+/* ①-2 ✨ 돌발 왕국 소식 팝업 */
+#eventPopup{
+  background:linear-gradient(125deg,rgba(255,253,244,.90),rgba(255,245,216,.86) 52%,rgba(255,253,242,.90))!important;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+#eventPopup .ep-tag{background:rgba(255,255,255,.72)!important}
+
+/* ①-3 모달 — 바깥은 가볍게, 카드는 반투명 + blur */
+#gdfModal.gdf-modal{background:rgba(10,26,16,.30)!important}
+.gdf-modal-card{
+  background:linear-gradient(155deg,rgba(255,253,244,.90),rgba(238,248,230,.86) 72%)!important;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.v61sheet{background:rgba(10,26,16,.28)!important}
+.v61sheet-card{
+  background:rgba(247,251,242,.90)!important;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.v65modal{background:rgba(12,30,18,.28)!important}
+.v65modal .v65-card{
+  background:rgba(251,253,248,.90)!important;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.v65modal .v65-event{background:linear-gradient(160deg,rgba(255,250,240,.90),rgba(240,251,234,.86))!important}
+.lvup-overlay{background:rgba(18,38,24,.30)!important}
+.lvup-card{
+  background:linear-gradient(150deg,rgba(255,253,244,.90),rgba(238,248,230,.86) 70%)!important;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+
+/* ①-4 🔔 상단 알림 토스트 — 반투명 (탭하면 즉시 닫히는 동작은 그대로) */
+#v17Toast{
+  background:linear-gradient(180deg,rgba(36,83,45,.90),rgba(29,66,37,.87))!important;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,.22)!important;
+}
+
+/* ② 🧚 초리 오두막 — 그림 위 하얀 동그라미·글자 딱지 숨김 (핫스팟 44px 투명 클릭 영역은 그대로) */
+.v69cb-hot{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  animation:none!important;color:transparent!important;font-size:0!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.v69cb-hot span{display:none!important}
+.v69cb-hot:active{transform:translate(-50%,-50%) scale(.94);background:rgba(255,255,255,.14)!important}
+.v69cb-hot:focus-visible{outline:2px dashed #7fae62;outline-offset:-4px}
+.v69cb-hintbar{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 2px 0}
+.v69cb-hintbar button{
+  border:1.5px solid #d7e6c8;background:rgba(255,255,255,.86);color:#345338;
+  border-radius:999px;padding:5px 10px;min-height:32px;font-size:11px;font-weight:900;
+  font-family:inherit;cursor:pointer;line-height:1.2;
+}
+.v69cb-hintbar button:active{transform:translateY(1px);background:#eef7e6}

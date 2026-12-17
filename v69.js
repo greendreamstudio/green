@@ -322,7 +322,7 @@ function bannerEnsure(){
   if(!dash||dash.hidden)return;
   if(Q('v69KingdomBanner'))return;
   var d=D.createElement('div');d.id='v69KingdomBanner';d.className='v69banner';
-  d.innerHTML='<img src="kingdom_frame.gif" alt="초록꿈 왕국 마을 수채화" loading="lazy">'+
+  d.innerHTML='<img src="kingdom_frame.webp" alt="초록꿈 왕국 마을 수채화" loading="lazy">'+
    '<div class="bt"><b>👑 '+esc(honor())+'의 왕국</b> — 작은 씨앗 하나가 별빛까지 자라난 곳 🌱</div>';
   dash.insertBefore(d,dash.firstChild);
  }catch(e){}
@@ -439,8 +439,41 @@ function worldSvg(){
  s+='<rect width="1180" height="900" fill="url(#v69sea)"/>';
  /* 바다 물결 */
  for(var wy=40;wy<900;wy+=70){s+='<path d="M0 '+wy+'q60 -14 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".45"/>';}
+ /* 🎨 v69 다듬기: 바다에 어울리는 잔잔한 파도·돛단배·등대·갈매기 */
+ s+='<g aria-hidden="true">';
+ s+='<g stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".55" stroke-linecap="round">'+
+  '<path d="M866 792q10 -7 20 0t20 0"/><path d="M1026 782q10 -7 20 0t20 0"/>'+
+  '<path d="M944 726q10 -7 20 0t20 0"/><path d="M1052 846q10 -7 20 0t20 0"/>'+
+  '<path d="M772 842q10 -7 20 0t20 0"/><path d="M110 806q10 -7 20 0t20 0"/></g>';
+ /* 등대 */
+ s+='<g transform="translate(1104,712) scale(1.7)"><ellipse cx="0" cy="13" rx="16" ry="5" fill="#cbe4a8" stroke="#8fb673" stroke-width="1"/>'+
+  '<path d="M-4.5 12l1.5 -21h6l1.5 21z" fill="#fffdf4" stroke="#b9a37c" stroke-width="1"/>'+
+  '<path d="M-3.4 3.2h7.2l.4 5.4h-8z" fill="#d8674a"/>'+
+  '<rect x="-5.4" y="-13" width="10.8" height="4.2" rx="1.2" fill="#ffe9a2" stroke="#c9a86a" stroke-width=".9"/>'+
+  '<path d="M-6.6 -13l6.6 -6 6.6 6z" fill="#c8452f"/>'+
+  '<circle cx="0" cy="-11" r="6" fill="#ffe9a2" opacity=".35"/></g>';
+ /* 돛단배 2척 */
+ s+='<g transform="translate(806,848) scale(1.6)"><path d="M-14 0h28l-5 7h-18z" fill="#fffdf4" stroke="#a9c1d2" stroke-width="1"/><path d="M0 0v-14l11 14z" fill="#fff6d8" stroke="#cfc2a0" stroke-width="1"/></g>';
+ s+='<g transform="translate(1002,800) scale(1.3)"><path d="M-14 0h28l-5 7h-18z" fill="#fffdf4" stroke="#a9c1d2" stroke-width="1"/><path d="M0 0v-14l11 14z" fill="#fff6d8" stroke="#cfc2a0" stroke-width="1"/></g>';
+ /* 갈매기 */
+ s+='<g stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".9">'+
+  '<path d="M1096 62q7 -7 14 0q7 -7 14 0"/><path d="M1130 98q6 -6 12 0q6 -6 12 0"/>'+
+  '<path d="M1122 150q6 -6 12 0q6 -6 12 0"/><path d="M116 792q6 -6 12 0q6 -6 12 0"/>'+
+  '<path d="M150 830q6 -6 12 0q6 -6 12 0"/></g>';
+ s+='</g>';
  /* 큰 땅 */
  s+='<path d="M30 60q240 -40 520 -6t400 22 190 120 -30 300 -180 160 -420 130 -430 -80 -120 -290 70 -356z" fill="url(#v69land)" stroke="#a9d18e" stroke-width="4"/>';
+ /* 🎨 v69 다듬기: 육지 위 소담한 나무·작은 꽃 (과했던 장식 대신 편안하게) */
+ s+='<g aria-hidden="true">';
+ [[180,80],[40,300],[500,60],[1140,360],[100,620],[80,680]].forEach(function(p){
+  s+='<text x="'+p[0]+'" y="'+p[1]+'" font-size="24" opacity=".92">🌲</text>';
+ });
+ var __flC=['#f6a6c1','#ffe08a','#ffd0b0','#d8c4f5','#bfe6fb'];
+ [[320,60],[40,120],[380,160],[420,220],[20,240],[220,280],[460,300],[700,320],[860,360],[1000,400],[360,560],[240,620],[740,660],[280,700],[200,800],[340,820]].forEach(function(p,i){
+  var c=__flC[i%__flC.length];
+  s+='<g transform="translate('+p[0]+','+p[1]+')" opacity=".9"><circle cx="0" cy="-4" r="3.4" fill="'+c+'"/><circle cx="3.8" cy="1.2" r="3.4" fill="'+c+'"/><circle cx="-3.8" cy="1.2" r="3.4" fill="'+c+'"/><circle cx="0" cy="0" r="2.4" fill="#ffe9a2"/></g>';
+ });
+ s+='</g>';
  /* 도로망 (교통 모드에서만) */
  s+='<g class="road">';
  s+='<path d="M225 340 L560 290 L940 300" fill="none" stroke="#c9b48b" stroke-width="14" stroke-linecap="round" opacity=".9"/>';
@@ -475,10 +508,6 @@ function worldSvg(){
    '<circle cx="'+b.x+'" cy="'+b.y+'" r="20" fill="#fffdf6" stroke="#8fbf74" stroke-width="2.6"/>'+
    '<text x="'+b.x+'" y="'+(b.y+8)+'" font-size="22" text-anchor="middle">'+b.ic+'</text>'+
    '<text x="'+b.x+'" y="'+(b.y+36)+'" font-size="15" font-weight="bold" fill="#40603a" text-anchor="middle">'+esc(b.nm)+'</text></g>';
- });
- /* 나무·꽃 장식 */
- [[60,860],[1100,80],[180,80],[760,860],[1130,760],[40,300]].forEach(function(p){
-  s+='<text x="'+p[0]+'" y="'+p[1]+'" font-size="24">🌲</text>';
  });
  s+='</svg>';
  return s;
@@ -1742,6 +1771,14 @@ function heroHtml(){
   '<button type="button" class="v69cb-hot" data-v69cspot="fire" style="left:34%;top:41%" aria-label="벽난로">🔥<span>벽난로</span></button>'+
   '<button type="button" class="v69cb-hot" data-v69cspot="bed" style="left:76%;top:49%" aria-label="체크 침대">🛏️<span>체크 침대</span></button>'+
   '<button type="button" class="v69cb-hot" data-v69cspot="books" style="left:86%;top:70%" aria-label="스툴 책">📖<span>비밀 일기</span></button>'+
+ '</div>'+
+ '<div class="v69cb-hintbar" role="group" aria-label="오두막 물건 바로 열기">'+
+  '<button type="button" data-v69cspot="fridge">🧊 냉장고</button>'+
+  '<button type="button" data-v69cspot="cauldron">🪄 마법의 솥</button>'+
+  '<button type="button" data-v69cspot="shelf">🧪 약병 선반</button>'+
+  '<button type="button" data-v69cspot="fire">🔥 벽난로</button>'+
+  '<button type="button" data-v69cspot="bed">🛏️ 체크 침대</button>'+
+  '<button type="button" data-v69cspot="books">📖 비밀 일기</button>'+
  '</div>';
 }
 function panelHtml(kind){
@@ -1811,7 +1848,7 @@ function cabinBody(){
    '<div class="v65-head"><h3 style="margin:0">🧚 초리의 포근한 오두막</h3>'+
    '<button type="button" class="v65-x" data-v69cclose="1" aria-label="닫기">✕</button></div>'+
    heroHtml()+
-   '<div class="v69cb-caption">그림 속 물건을 톡 누르면 초리가 안내해요 — <b>냉장고 · 솥 · 약병 선반 · 벽난로 · 침대 · 비밀 일기</b>.<br>'+
+   '<div class="v69cb-caption">그림 속 물건을 톡 누르거나 아래 작은 버튼을 눌러도 돼요 — <b>냉장고 · 솥 · 약병 선반 · 벽난로 · 침대 · 비밀 일기</b>.<br>'+
     '솥 위에서만 김(수증기)이 은은하게 피어올라요. 🍀'+fmt(po.luck)+' ❤️'+fmt(po.hw)+' 🥇'+fmt(po.gold)+'</div>'+
    '<div id="v69CabinPanel" class="v69cb-panel"><h4>🧚 오늘의 초리</h4>'+
     '<p>어서 와요, '+esc(honor())+'! 오늘은 어떤 이야기를 들려드릴까요? 그림 속 물건을 눌러 보세요. 🌿</p>'+
@@ -2510,4 +2547,61 @@ D.addEventListener('click',function(e){
   return orig.apply(W,arguments);
  };
 })();
+})();
+
+/* ══════════════════════════════════════════════════════════════════════
+   🎨 v69 2차 다듬기 — 접속 팝업은 «실제 새 소식·사건»이 있을 때만
+   · 오프라인 정산 수익(5분 이상 비운 동안 코인·경험치 증가)
+   · 적금 만기(받을 수 있는 예적금) · 기념일(오늘 날짜, 아직 안 챙김)
+   · 새 해금(레벨이 올라 새 시설·작물이 열림)
+   하나도 없으면 팝업 없이 조용히 지나가요.
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var W=window, V=W.V69||{};
+W.v69WelcomeWhy=function(gap){
+ var out=[];
+ try{
+  var LS=W.localStorage;
+  function gnum(k){var n=Number(LS.getItem(k));return isFinite(n)?n:0;}
+  /* ① 오프라인 정산 수익 — 5분 이상 자리를 비운 동안 코인·경험치가 쌓였을 때 */
+  if(gap>=5*60*1000){
+   var cNow=0,xNow=0;
+   try{cNow=Math.round(Number(W.eval('coins'))||0);}catch(e){}
+   try{xNow=Math.round(Number(W.eval('xp'))||0);}catch(e){}
+   if(!cNow&&V&&V.coins)cNow=Math.round(V.coins()||0);
+   var hasC=LS.getItem('gdf_last_seen_coins')!==null, hasX=LS.getItem('gdf_last_seen_xp')!==null;
+   var dC=hasC?Math.max(0,cNow-gnum('gdf_last_seen_coins')):0;
+   var dX=hasX?Math.max(0,xNow-gnum('gdf_last_seen_xp')):0;
+   if(dC>0||dX>0)out.push('💰 오프라인 정산 수익');
+  }
+  /* ② 적금 만기 */
+  try{
+   var f=JSON.parse(LS.getItem('gdf_v66_fin')||'{}');
+   if(f&&Array.isArray(f.savings)){
+    for(var i=0;i<f.savings.length;i++){
+     var it=f.savings[i];
+     if(it&&(Date.now()-Number(it.startAt)>=Number(it.days)*86400000)){out.push('🏦 적금 만기');break;}
+    }
+   }
+  }catch(e){}
+  /* ③ 기념일 (오늘 날짜가 왕국 기념일이고 아직 안 챙겼을 때) */
+  try{
+   if(W.V65&&W.V65.eventsOn){
+    var now=new Date(), y=now.getFullYear(), list=W.V65.eventsOn(now)||[];
+    var evs=JSON.parse(LS.getItem('gdf_v65_events')||'{}')||{};
+    var done=evs.done||{};
+    for(var j=0;j<list.length;j++){
+     if(!done[list[j].id+'_'+y]){out.push('🎉 기념일 '+list[j].nm);break;}
+    }
+   }
+  }catch(e){}
+  /* ④ 새 해금 — 레벨이 올랐을 때 */
+  try{
+   var lastLv=gnum('gdf_last_seen_level');
+   var lvNow=Number(V.lv?V.lv():(W.V60&&W.V60.lv?W.V60.lv():0))||0;
+   if(lastLv>0&&lvNow>lastLv)out.push('🔓 새 해금 Lv.'+lvNow);
+  }catch(e){}
+ }catch(e){}
+ return out;
+};
 })();

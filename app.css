@@ -5521,3 +5521,16 @@ body.v69-xbar-on #v64MapHead{padding-left:50px}
   body.v69-xbar-on .gdf-sheet-bar-in{padding-left:44px}
   body.v69-xbar-on .v61sheet.panel-top .v61sh-head{padding-left:44px}
 }
+
+/* ══════════ v70 · 🌌 심우주(낙원성·광명성·지옥) 안내 창 ══════════ */
+.v70rw{display:grid;grid-template-columns:auto 1fr;gap:3px 9px;align-items:start;padding:8px 0;border-top:1px dashed #dbead1;font-size:12px}
+.v70rw:first-child{border-top:0}
+.v70rw b{color:#1f4d2b;font-weight:900;white-space:nowrap;font-size:12px}
+.v70rw span{color:#41603f;line-height:1.55}
+.v70realm{cursor:pointer}
+.v70realm:active circle{opacity:.9}
+/* v70: 전체화면 지도에서도 🌌 세계지도 한 장이 세로로 다 들어오게 (낙원성·광명성·지옥까지 한눈에) */
+#v64MapStage>#v58Atlas>.v62atlas{max-width:calc((100vh - 205px) * 0.6538);margin-left:auto;margin-right:auto}
+#v64MapStage>#v58Atlas>.v62atlas svg{width:100%!important;height:auto!important}
+/* v70: 전체화면 지도에서는 «게임모드» 칩이 지도 탭 줄을 가리지 않게 아래로 비켜 둡니다 */
+body.v64-map-open #v59FocusChip{top:auto!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;left:50%!important;transform:translateX(-50%)!important}

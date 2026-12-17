@@ -2624,7 +2624,7 @@ $('harvestAll').onclick=()=>{let n=0,total=0;plots.forEach((v,i)=>{if(i%2===1&&v
 const GDF_CATEGORIES=[
  {id:'farm',label:'🌾 농업·자연',tabs:['farm','autoFarm','animals','orchard','develop','climate']},
  {id:'industry',label:'🏭 산업·의류',tabs:['mine','fish','sea','craft','factory','fashion','warehouse','energy','garage','space','bakery','forge']},
- {id:'kingdom',label:'👑 왕국·경제',tabs:['worldatlas','moon','market','foodstreet','kingdom','palace','management','economy','bank','worldmap','military','army','hunt','leisure','themePark','pharmacy','defense','quests','fitness','avatar','cinema','airport','cruise','hotel','kpop','magic','realestate','social','exchange','diplomacy']},
+ {id:'kingdom',label:'👑 왕국·경제',tabs:['worldatlas','moon','market','foodstreet','kingdom','palace','management','economy','bank','military','army','hunt','leisure','themePark','pharmacy','defense','quests','fitness','avatar','cinema','airport','cruise','hotel','kpop','magic','realestate','social','exchange','diplomacy']},
  {id:'arcade',label:'🕹️ 오락실',tabs:['arcadeHome','dart','v64watch','v64maple','v645pubg','v645snake','v645lol','arcadeShop','luck','slot','chest','mole','memory','catch','dice','race','racegame','bomb','fishtime','stack','highlow','esports','popeye','pacman','bubble','snake','g2048','mines','balloon','claw','taiyaki','alkkagi','matgo']},
  {id:'kfood',label:'🍽️ K-먹거리·축산',tabs:['jangdok','royalTable','icehouse','nightmarket','reststop','stable','evolution']},
  {id:'legend',label:'🏮 전설·문화·스포츠',tabs:['dokkaebi','dragon','hanok','fortune','brain','ksports','tour','newspaper','sejong','museum','royaltube','museum2','artgallery']},
@@ -2678,6 +2678,8 @@ let gdfActiveCat='farm',gdfActiveTab='farm';
 const gdfLastTabByCat={};
 function gdfCategoryOf(tab){const c=GDF_CATEGORIES.find(x=>x.tabs.indexOf(tab)>=0);return c?c.id:'farm';}
 function gdfShowTab(tab,catHint){
+ /* v70: 🌌 세계지도는 한 개 — 옛 «월드맵» 화면은 세계지도로 모았어요 (기능·데이터는 그대로) */
+ if(tab==='worldmap'){tab='worldatlas';catHint=catHint||'kingdom';var _wm=document.getElementById('worldmap');if(_wm)_wm.hidden=true;}
  if(GDF_ALL_TABS.indexOf(tab)<0)tab='farm';
  /* v54opt: 누른 탭을 그대로 엽니다 — 잠긴 탭은 그 화면의 잠금 안내 카드가 보이고, #farm으로 튕기지 않습니다. */
  if(gdfActiveTab==='mole'&&tab!=='mole'&&typeof gdfMoleAbandon==='function')gdfMoleAbandon();
@@ -42275,9 +42277,11 @@ W.V62.spaceBuilt=spaceBuilt;
 
 /* ── 🌌 몽환 파스텔 은하수 SVG ── */
 var POS={
- earth:{x:120,y:158,r:22}, moon:{x:104,y:400,r:14}, sun:{x:56,y:250,r:26},
- mercury:{x:182,y:216,r:11}, venus:{x:160,y:470,r:13}, mars:{x:224,y:104,r:14},
- jupiter:{x:236,y:300,r:19}, saturn:{x:300,y:178,r:15}, uranus:{x:308,y:352,r:12}, neptune:{x:312,y:72,r:11}, pluto:{x:292,y:468,r:10}
+ /* v70: 행성 간격을 세로 20% 압축 — 해왕성·명왕성 너머 «심우주» 띠(낙원성·광명성·지옥)를
+    같은 한 화면(viewBox 340×520) 안에 넣기 위한 자리 조정. 해금 조건·클릭 동작은 그대로. */
+ earth:{x:120,y:126,r:22}, moon:{x:104,y:320,r:14}, sun:{x:56,y:200,r:26},
+ mercury:{x:182,y:173,r:11}, venus:{x:160,y:376,r:13}, mars:{x:224,y:83,r:14},
+ jupiter:{x:236,y:240,r:19}, saturn:{x:300,y:142,r:15}, uranus:{x:308,y:282,r:12}, neptune:{x:312,y:58,r:11}, pluto:{x:292,y:374,r:10}
 };
 function planetSvg(id){
  var i=infoOf(id),p=POS[id];if(!i||!p)return '';
@@ -42357,7 +42361,7 @@ function atlasSvg2(){
  s+='<ellipse cx="34" cy="238" rx="240" ry="200" fill="none" stroke="#e0d8ff" stroke-width="1" stroke-dasharray="3 9" opacity=".26"/>';
  s+='<ellipse cx="34" cy="238" rx="300" ry="250" fill="none" stroke="#d8f0e8" stroke-width="1" stroke-dasharray="2 10" opacity=".2"/>';
  /* 은하 나선 */
- s+='<g transform="translate(292,462)" opacity=".8">'+
+ s+='<g transform="translate(304,434)" opacity=".8">'+
   '<ellipse rx="34" ry="12" fill="none" stroke="#e8d8ff" stroke-width="1.2" opacity=".7"/>'+
   '<ellipse rx="20" ry="7" fill="none" stroke="#fff0ff" stroke-width="1" opacity=".7"/>'+
   '<circle r="4" fill="#fff4ff"/><circle r="7" fill="#f0d8ff" opacity=".3"/></g>';
@@ -46474,8 +46478,7 @@ function paintX(){
 /* ═════════════ 3) 🗂️ 겹치는 메뉴 3쌍 통합 ═════════════ */
 var PAIRS=[
  {a:'craft',b:'factory',lbA:'🛠️ 수동 제작',lbB:'🏭 자동 제작',title:'🛠️ 제작소'},
- {a:'kingdom',b:'management',lbA:'👑 운영 관리',lbB:'🏙️ 경영 현황',title:'👑 왕국 운영실'},
- {a:'worldatlas',b:'worldmap',lbA:'🌌 세계·태양계',lbB:'🗺️ 월드맵',title:'🌌 왕국 세계지도'}
+ {a:'kingdom',b:'management',lbA:'👑 운영 관리',lbB:'🏙️ 경영 현황',title:'👑 왕국 운영실'}
 ];
 function segHtml(p,which){
  return '<div class="v64seg" role="tablist" aria-label="'+p.title+' 구분">'+

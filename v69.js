@@ -75,6 +75,12 @@ function drawerHtml(){
  return '<div class="v69dw-head"><div class="av">🧚</div>'+
   '<div><b>'+esc(honor())+'의 왕국 서랍</b><small>Lv.'+fmt(lv())+' · 🪙 '+fmt(coins())+'</small></div>'+
   '<button type="button" data-v69dw="close" aria-label="서랍 닫기">✕</button></div>'+
+  /* 서랍 창 안 상단 — [← 뒤로][🏠 홈][✕ 닫기] 한 줄 */
+  '<div class="v69dw-nav" role="group" aria-label="화면 이동">'+
+   '<button type="button" data-v69dw="back" aria-label="뒤로 가기">← 뒤로</button>'+
+   '<button type="button" data-v69dw="home" aria-label="홈으로">🏠 홈</button>'+
+   '<button type="button" data-v69dw="xclose" aria-label="열린 창 닫기">✕ 닫기</button>'+
+  '</div>'+
   '<div id="v69DrawerBody">'+
    '<button type="button" class="v69dw-item" data-v69dw="laptop"><span class="ic">📓</span>'+
     '<span><b>왕국 노트북</b><small>현황·코딩·초록팡·알림 한 화면</small></span><span class="bd"></span></button>'+
@@ -122,6 +128,7 @@ function drawerOpen(){
  D.body.classList.add('v69-drawer-open');
  try{Q('v69Drawer').setAttribute('aria-expanded','true');}catch(e){}
  try{Q('v69MenuBtn').setAttribute('aria-expanded','true');}catch(e){}
+ try{var xm=Q('v69Xmenu');if(xm){xm.setAttribute('aria-expanded','true');}}catch(e){}
  badgeSync();
  drawerZGuard();
  setTimeout(drawerZGuard,120);setTimeout(drawerZGuard,420);setTimeout(drawerZGuard,900);
@@ -131,6 +138,7 @@ function drawerClose(){
  D.body.classList.remove('v69-drawer-open');
  try{Q('v69Drawer').setAttribute('aria-expanded','false');}catch(e){}
  try{Q('v69MenuBtn').setAttribute('aria-expanded','false');}catch(e){}
+ try{var xm=Q('v69Xmenu');if(xm){xm.setAttribute('aria-expanded','false');}}catch(e){}
 }
 function menuBtnEnsure(){
  var top=D.querySelector('#v61Head .v50-head-top');
@@ -140,12 +148,45 @@ function menuBtnEnsure(){
  top.insertBefore(b,top.firstChild);
  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();drawerOpen();});
 }
+/* 팝업·지도 위에서도 서랍을 여는 좌측 상단 ☰ (본 화면에서는 헤더의 ☰가 그대로 보여요) */
+function xmenuEnsure(){
+ if(Q('v69Xmenu'))return;
+ var b=D.createElement('button');b.type='button';b.id='v69Xmenu';
+ b.setAttribute('aria-label','왕국 서랍 메뉴 열기');b.setAttribute('aria-expanded','false');b.title='왕국 서랍 메뉴';
+ b.textContent='☰';
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();drawerOpen();},true);
+ D.body.appendChild(b);
+}
+
+/* 서랍에서 다른 화면으로 이동할 때 — 뒤에 열려 있던 팝업·지도는 먼저 닫아요 */
+function drawerClearBehind(k){
+ if(!k||k==='close'||k==='home'||k==='back'||k==='xclose')return;
+ try{var wb=Q('welcomeBackPopup');if(wb&&!wb.hidden){if(typeof W.wbClose==='function')W.wbClose();else wb.hidden=true;}}catch(e){}
+ try{var mm=Q('v64MapFull');if(mm&&(mm.classList.contains('on')||!mm.hidden)){if(W.V64&&W.V64.closeMap)W.V64.closeMap();else mm.hidden=true;}}catch(e){}
+ try{var m69=Q('v69Map');if(m69&&!m69.hidden&&V.mapClose)V.mapClose();}catch(e){}
+ try{var ds=D.querySelectorAll('[role="dialog"]');Array.prototype.forEach.call(ds,function(el){if(el.hidden||el.id==='v17Toast')return;el.hidden=true;});}catch(e){}
+ try{var sh=Q('gdfPanelSheet');if(sh&&!sh.hidden){var cb=Q('gdfSheetClose');if(cb)cb.click();else sh.hidden=true;}}catch(e){}
+ try{D.body.classList.remove('gdf-sheet-open','v64-panel','v69-zone-card');}catch(e){}
+}
 
 /* 서랍 클릭 처리 — 기능은 기존 그대로 호출 */
 function drawerAction(k){
  if(k==='close'){drawerClose();return;}
+ if(k==='back'){
+  drawerClose();
+  setTimeout(function(){
+   try{var b=Q('v64Xback');if(b&&!b.disabled){b.click();return;}toast('돌아갈 화면이 없어요',1600);}catch(e){}
+  },60);
+  return;
+ }
+ if(k==='xclose'){
+  drawerClose();
+  setTimeout(function(){try{var c=Q('v64Xclose');if(c)c.click();}catch(e){}},60);
+  return;
+ }
  drawerClose();
  setTimeout(function(){
+  try{drawerClearBehind(k);}catch(e){}
   if(k==='laptop'){var f=Q('v66LaptopFab');if(f)f.click();else toast('📓 노트북을 여는 중이에요…',2000);}
   else if(k==='notify'){var n=Q('v66NotifyFab');if(n)n.click();}
   else if(k==='sara'){try{if(W.V61&&W.V61.openSara)W.V61.openSara();else toast('💬 세라를 열 수 없어요',2200);}catch(e){}}
@@ -171,6 +212,12 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&D.body.classList.c
 function home(){
  try{drawerClose();}catch(e){}
  try{
+  /* 풀사이즈 지도(#v64MapFull)는 hidden 속성만으로는 안 닫혀요(.on 클래스를 지워야 해요) */
+  var mm=Q('v64MapFull');
+  if(mm&&(mm.classList.contains('on')||!mm.hidden)){if(W.V64&&W.V64.closeMap)W.V64.closeMap();else{mm.classList.remove('on');mm.hidden=true;}}
+  if(V.mapClose){var m69=Q('v69Map');if(m69&&!m69.hidden)V.mapClose();}
+ }catch(e){}
+ try{
   var top=null;
   var ds=D.querySelectorAll('[role="dialog"]');
   Array.prototype.forEach.call(ds,function(el){
@@ -192,6 +239,7 @@ function xbarEnsure(){
   var back=Q('v64Xback'),close=Q('v64Xclose');
   if(back)x.insertBefore(h,back.nextSibling);else x.insertBefore(h,x.firstChild);
  }
+ var xm=Q('v69Xmenu');if(xm)xm.setAttribute('aria-expanded',D.body.classList.contains('v69-drawer-open')?'true':'false');
  var on=x.classList.contains('on');
  D.body.classList.toggle('v69-xbar-on',on);
 }
@@ -332,6 +380,7 @@ function bannerEnsure(){
 function tick(){
  if(D.hidden)return;
  try{menuBtnEnsure();}catch(e){}
+ try{xmenuEnsure();}catch(e){}
  try{xbarEnsure();}catch(e){}
  try{badgeSync();}catch(e){}
  try{bannerEnsure();}catch(e){}

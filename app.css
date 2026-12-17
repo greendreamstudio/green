@@ -5478,3 +5478,46 @@ body.v69-zone-card .v69mp-legend{display:none}
   font-family:inherit;cursor:pointer;line-height:1.2;
 }
 .v69cb-hintbar button:active{transform:translateY(1px);background:#eef7e6}
+
+/* ══════════════════════════════════════════════════════════════════════
+   🧭 v69 · 화면 이동 버튼을 왼쪽 ☰ 서랍 안으로 통합
+     · 서랍 상단 한 줄 — [← 뒤로][🏠 홈][✕ 닫기] (위에 떠다니던 띠는 정리)
+     · 팝업/지도 위에서는 좌측 상단 ☰ 로 서랍 열기
+     · 우측 상단 띠(#v64Xbar)는 ✕ 닫기만 남김
+   ══════════════════════════════════════════════════════════════════════ */
+body #v64Xbar #v64Xback,
+body #v64Xbar #v64Xhome{display:none!important}
+
+/* 팝업·지도 위 좌측 상단 ☰ */
+#v69Xmenu{position:fixed;top:calc(7px + env(safe-area-inset-top,0px));left:7px;z-index:2147483000;
+  display:none;align-items:center;justify-content:center;width:38px;height:36px;min-height:0;padding:0;
+  border-radius:11px;border:1.6px solid #f0dfa6;background:linear-gradient(160deg,#fffdf1,#f7f0cf);
+  color:#3c5b2f;font-size:17px;font-weight:900;line-height:1;font-family:inherit;
+  box-shadow:0 3px 10px #14251a33;cursor:pointer}
+#v69Xmenu:active{transform:translateY(1px)}
+body.v69-xbar-on #v69Xmenu{display:inline-flex}
+body.v69-drawer-open #v69Xmenu{display:none!important}
+body.v69-readonly #v69Xmenu{display:none!important}
+/* 팝업이 열리면 머리글의 ☰ 대신 좌측 상단 ☰ 하나만 보여요 */
+body.v69-xbar-on #v69MenuBtn{visibility:hidden}
+
+/* 서랍 상단 [← 뒤로][🏠 홈][✕ 닫기] 한 줄 */
+.v69dw-nav{display:grid;grid-template-columns:1.08fr 1fr 1.02fr;gap:7px;padding:10px 10px 0;flex:0 0 auto}
+.v69dw-nav button{min-height:40px;border-radius:12px;border:1.6px solid #d7e6cd;background:#fffdf4;color:#2f5c39;
+  font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.5px;white-space:nowrap;cursor:pointer;
+  padding:0 4px;box-shadow:0 2px 0 #dcebd3}
+.v69dw-nav button:active{transform:translateY(1px)}
+.v69dw-nav button[data-v69dw="home"]{background:#f4f0d6;border-color:#ddd6a8;color:#6a5a17}
+.v69dw-nav button[data-v69dw="xclose"]{background:#397b45;border-color:#2d6436;color:#fff}
+
+/* v64 통합 지도 머리글 — 좌측 ☰ 자리를 비워 제목·탭이 겹치지 않게 */
+body.v69-xbar-on #v64MapHead{padding-left:50px}
+@media(max-width:480px){
+  body.v69-xbar-on #v64MapTabs{margin-top:20px}
+}
+
+/* 좁은 화면에서 팝업·탭 화면의 머리글 글자가 좌측 ☰ 에 가리지 않게 자리를 비워요 */
+@media(max-width:480px){
+  body.v69-xbar-on .gdf-sheet-bar-in{padding-left:44px}
+  body.v69-xbar-on .v61sheet.panel-top .v61sh-head{padding-left:44px}
+}

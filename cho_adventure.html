@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>초록꿈 어드벤처</title>
+<style>
+:root{--green:#235c3a;--gold:#f6d36b;--panel:#153b2b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;background:#102b24;color:#fff;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;touch-action:none}
+#gameWrap{position:relative;isolation:isolate;width:100%;height:100%;min-height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(#8bd3a0,#244c3b)}
+canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;background:#9edba9}
+#hud{position:absolute;z-index:10;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;flex-wrap:wrap}
+.panel{background:#143c2ee8;border:2px solid #d4bd6a;border-radius:12px;padding:7px 10px;box-shadow:0 3px 0 #102b20;font-size:13px;text-shadow:1px 1px #000}
+#bars{min-width:160px} .bar{height:9px;background:#392b2b;border-radius:8px;overflow:hidden;margin:3px 0 5px}.fill{height:100%;width:100%;transition:width .12s}
+#hpFill{background:#e95858}#xpFill{background:#f2cf58}
+#hint{margin-left:auto;max-width:290px}
+#message{position:absolute;z-index:40;left:50%;top:23%;transform:translateX(-50%);background:#163b2cdd;border:2px solid #e6ce78;border-radius:12px;padding:9px 15px;text-align:center;min-width:180px;pointer-events:none;opacity:0;transition:opacity .2s}
+#menu{position:absolute;z-index:1000;inset:0;background:#0b241dcc;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{width:min(430px,95vw);background:linear-gradient(145deg,#24583d,#102f27);border:3px solid #e1c66e;border-radius:18px;padding:22px;text-align:center;box-shadow:0 12px 40px #0008}
+h1{margin:0 0 5px;color:#d9f4a8;font-size:clamp(27px,6vw,42px);text-shadow:2px 3px #143b2b}
+.sub{color:#f3d982;margin:0 0 15px}.classes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+button{border:2px solid #e3cc7d;background:#2e7048;color:white;border-radius:10px;padding:11px 8px;font-weight:700;font-size:15px;cursor:pointer}
+button:active{transform:translateY(2px);filter:brightness(1.2)}
+#startBtn{width:100%;background:#d6a93e;color:#24351f;font-size:18px}
+#controls{position:absolute;z-index:20;bottom:14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;pointer-events:none}
+.pad,.actions{display:flex;gap:9px;pointer-events:auto;align-items:end}
+.ctrl{width:58px;height:58px;border-radius:50%;background:#153b2ccc;border:2px solid #e7d48a;font-size:22px;touch-action:none;user-select:none}
+.ctrl.attack{width:68px;height:68px;background:#9b4937dd}.ctrl.jump{background:#3d7395dd}
+#quest{position:absolute;z-index:12;bottom:95px;left:12px;font-size:12px;max-width:220px;pointer-events:none}
+#autoHuntBtn{position:absolute;z-index:35;right:14px;bottom:96px;min-width:142px;padding:12px 14px;border-radius:14px;background:#4a5145;border:2px solid #f0d477;color:#fff;font-size:14px;box-shadow:0 3px 0 #102b20;touch-action:manipulation}
+#autoHuntBtn.active{background:#176b43;border-color:#c8f08c;box-shadow:0 0 0 3px #8cdb8a55}
+#autoHuntBtn:disabled{opacity:.45}
+@media(max-width:520px){#autoHuntBtn{right:12px;bottom:100px;min-width:132px;font-size:13px;padding:11px 10px}#quest{max-width:175px;font-size:11px;bottom:100px}.panel{font-size:12px;padding:6px 8px}}
+#toast{position:absolute;z-index:50;bottom:95px;left:50%;transform:translateX(-50%);background:#132e24dd;padding:8px 13px;border-radius:9px;border:1px solid #d8c36e;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){#controls{opacity:.5}.ctrl{width:48px;height:48px}}
+</style>
+</head>
+<body>
+<div id="gameWrap">
+<canvas id="c" width="960" height="540" aria-label="초록꿈 어드벤처 게임 화면"></canvas>
+<div id="hud">
+ <div class="panel" id="bars"><b id="heroName">초록꿈 모험가</b> · Lv.<span id="level">1</span>
+  <div>HP <span id="hpTxt">100/100</span></div><div class="bar"><div class="fill" id="hpFill"></div></div>
+  <div>EXP <span id="xpTxt">0/30</span></div><div class="bar"><div class="fill" id="xpFill"></div></div>
+ </div>
+ <div class="panel">🪙 <b id="coins">0</b> 코인<br>🧪 <span id="potions">0</span> 물약</div>
+ <div class="panel" id="area">🌿 초록빛 마을</div>
+ <div class="panel" id="hint">A/D 또는 ←/→ 이동 · Space 점프 · J 공격</div>
+</div>
+<div id="message"></div><div id="toast"></div>
+<div id="quest" class="panel">📜 초보 모험가의 첫 임무<br>숲의 초록 슬라임 3마리를 처치하자!</div>
+<button id="autoHuntBtn" type="button" aria-pressed="false" disabled>⚔ 자동 사냥 OFF</button>
+<div id="controls">
+ <div class="pad"><button class="ctrl" data-key="left">◀</button><button class="ctrl" data-key="right">▶</button></div>
+ <div class="actions"><button class="ctrl jump" data-key="jump">⬆</button><button class="ctrl attack" data-key="attack">⚔</button></div>
+</div>
+<div id="menu"><div class="card">
+ <h1>초록꿈 어드벤처</h1><p class="sub">초록빛 왕국의 작은 모험이 시작된다</p>
+ <p>모험가의 직업을 선택하세요</p>
+ <div class="classes">
+  <button data-class="전사">🛡️ 전사</button><button data-class="마법사">✨ 마법사</button>
+  <button data-class="궁수">🏹 궁수</button><button data-class="도적">🗡️ 도적</button>
+ </div>
+ <p id="classDesc">전사: 튼튼한 체력과 강한 근접 공격</p>
+ <button id="startBtn">모험 시작</button>
+ <p style="font-size:11px;color:#c9ddc8;margin:12px 0 0">저장 데이터는 이 브라우저에 보관됩니다.</p>
+ </div></div>
+</div>
+<script>
+(()=>{
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+const W=960,H=540,ground=435;
+const $=id=>document.getElementById(id);
+let selected='전사',started=false,area='town',cam=0,last=0,toastTimer=0,msgTimer=0;
+// 자동 사냥은 반드시 플레이어가 버튼을 눌러 켜야 하며, 새 게임/불러오기 때는 항상 OFF입니다.
+let autoHunt=false,autoPotionCd=0;
+const keys={left:false,right:false,jump:false,attack:false};
+const classInfo={
+ '전사':{hp:120,damage:22,speed:3.5,desc:'튼튼한 체력과 강한 근접 공격'},
+ '마법사':{hp:85,damage:29,speed:3.3,desc:'강력한 마법 공격, 낮은 체력'},
+ '궁수':{hp:95,damage:19,speed:4.0,desc:'빠른 이동과 균형 잡힌 원거리 공격'},
+ '도적':{hp:90,damage:17,speed:4.7,desc:'빠른 이동과 연속 공격'}
+};
+let player={x:150,y:ground-48,vx:0,vy:0,w:30,h:48,hp:100,maxHp:100,xp:0,level:1,coins:0,potions:0,dir:1,damage:22,speed:3.5,onGround:true,attackCd:0,invuln:0};
+let mobs=[],drops=[],particles=[],kills=0,spawnClock=0,worldTime=0;
+const saveKey='greendream_adventure_save_v1';
+function notify(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,1900)}
+function say(t){$('message').textContent=t;$('message').style.opacity=1;clearTimeout(msgTimer);msgTimer=setTimeout(()=>$('message').style.opacity=0,2200)}
+function choose(c){selected=c;document.querySelectorAll('[data-class]').forEach(b=>b.style.background=b.dataset.class===c?'#b68a34':'#2e7048');$('classDesc').textContent=c+': '+classInfo[c].desc}
+document.querySelectorAll('[data-class]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.class)));
+function setAutoHunt(on){
+ autoHunt=!!on && started;
+ const b=$('autoHuntBtn');
+ if(b){b.disabled=!started;b.classList.toggle('active',autoHunt);b.textContent=autoHunt?'⚔ 자동 사냥 ON':'⚔ 자동 사냥 OFF';b.setAttribute('aria-pressed',String(autoHunt));}
+}
+function stopAutoForManual(){if(autoHunt){setAutoHunt(false);notify('수동 조작으로 전환했습니다.');}}
+$('autoHuntBtn').addEventListener('click',()=>{if(!started)return;setAutoHunt(!autoHunt);notify(autoHunt?'자동 사냥을 시작합니다.':'자동 사냥을 중지했습니다.');});
+function newGame(){
+ const s=classInfo[selected];player={x:150,y:ground-48,vx:0,vy:0,w:30,h:48,hp:s.hp,maxHp:s.hp,xp:0,level:1,coins:0,potions:0,dir:1,damage:s.damage,speed:s.speed,onGround:true,attackCd:0,invuln:0};
+ area='town';mobs=[];drops=[];kills=0;spawnClock=0;started=true;autoPotionCd=0;setAutoHunt(false);$('menu').style.display='none';$('heroName').textContent=selected+' 모험가';spawnMobs();updateHud();say('초록빛 마을에 오신 것을 환영합니다!');
+}
+$('startBtn').onclick=()=>newGame();
+function save(){const data={selected,player:{...player},area,kills};localStorage.setItem(saveKey,JSON.stringify(data));notify('모험 기록을 저장했습니다.')}
+function load(){
+ try{const d=JSON.parse(localStorage.getItem(saveKey));if(!d||!d.player)return false;selected=d.selected||'전사';player={...player,...d.player};area=d.area||'town';kills=d.kills||0;started=true;autoPotionCd=0;setAutoHunt(false);$('menu').style.display='none';$('heroName').textContent=selected+' 모험가';spawnMobs();updateHud();say('저장된 모험을 불러왔습니다.');return true}catch(e){return false}
+}
+function updateHud(){
+ $('level').textContent=player.level;$('hpTxt').textContent=Math.ceil(player.hp)+'/'+player.maxHp;$('hpFill').style.width=Math.max(0,player.hp/player.maxHp*100)+'%';
+ const need=player.level*30;$('xpTxt').textContent=player.xp+'/'+need;$('xpFill').style.width=player.xp/need*100+'%';
+ $('coins').textContent=player.coins;$('potions').textContent=player.potions;$('area').textContent=area==='town'?'🌿 초록빛 마을':'🌲 이끼바람 숲';
+ $('quest').innerHTML='📜 초보 모험가의 첫 임무<br>숲의 초록 슬라임 처치: '+Math.min(kills,3)+'/3';
+}
+function spawnMobs(){
+ mobs=[];if(area==='forest'){for(let i=0;i<5;i++)mobs.push(makeMob(300+i*145));}
+}
+function makeMob(x){return {x,y:ground-30,w:34,h:30,hp:45,maxHp:45,dir:-1,cd:0,flash:0};}
+function switchArea(a){area=a;player.x=a==='town'?130:120;player.y=ground-player.h;spawnMobs();updateHud();say(a==='town'?'초록빛 마을로 돌아왔습니다.':'이끼바람 숲에 도착했습니다. 슬라임을 조심하세요!');}
+function gainXp(n){player.xp+=n;let need=player.level*30;while(player.xp>=need){player.xp-=need;player.level++;player.maxHp+=12;player.hp=player.maxHp;player.damage+=3;say('레벨 업! Lv.'+player.level+' · 체력이 회복되었습니다.');need=player.level*30;}updateHud();}
+function attack(){
+ if(player.attackCd>0)return;player.attackCd=selected==='도적'?0.28:0.42;
+ let hit=false;
+ mobs.forEach(m=>{let dx=m.x-player.x,front=dx*player.dir> -8&&Math.abs(dx)<(selected==='마법사'?125:76)&&Math.abs(m.y-player.y)<58;
+ if(front){m.hp-=player.damage+(Math.random()*5|0);m.flash=.13;hit=true;for(let i=0;i<5;i++)particles.push({x:m.x+16,y:m.y+10,vx:(Math.random()-.5)*4,vy:-Math.random()*3,life:.35});}});
+ if(hit)notify('공격 적중!');mobs=mobs.filter(m=>{if(m.hp<=0){drops.push({x:m.x+12,y:ground-12,coin:5+Math.floor(Math.random()*8),potion:Math.random()<0.22});gainXp(12);kills++;return false;}return true;});
+}
+function update(dt){
+ worldTime+=dt;player.attackCd=Math.max(0,player.attackCd-dt);player.invuln=Math.max(0,player.invuln-dt);autoPotionCd=Math.max(0,autoPotionCd-dt);
+ let autoMove=0,autoAttack=false;
+ if(autoHunt && area==='forest'){
+  // 체력이 40% 이하이고 물약이 있으면 자동 사용 (재사용 대기 1초)
+  if(player.hp<=player.maxHp*0.4 && player.potions>0 && autoPotionCd<=0){player.potions--;player.hp=Math.min(player.maxHp,player.hp+45);autoPotionCd=1;notify('자동 물약 사용! HP를 회복했습니다.');updateHud();}
+  // 가장 가까운 생존 몬스터를 찾아 공격 사거리까지 접근
+  let target=null,best=Infinity;
+  for(const m of mobs){const d=Math.abs((m.x+m.w/2)-(player.x+player.w/2));if(m.hp>0 && d<best){best=d;target=m;}}
+  if(target){const dx=(target.x+target.w/2)-(player.x+player.w/2);const reach=selected==='마법사'?105:48; if(Math.abs(dx)>reach)autoMove=Math.sign(dx);else{player.dir=Math.sign(dx)||player.dir;autoAttack=true;}}
+  else if(drops.length){const d=drops.reduce((a,b)=>Math.abs(a.x-player.x)<Math.abs(b.x-player.x)?a:b);if(Math.abs(d.x-player.x)>12)autoMove=Math.sign(d.x-player.x);}
+ }
+ const move=autoHunt&&area==='forest'?autoMove:((keys.right?1:0)-(keys.left?1:0));player.vx=move*player.speed;if(move)player.dir=move;
+ player.x+=player.vx;player.x=Math.max(20,Math.min(940,player.x));
+ if(keys.jump&&player.onGround){player.vy=-10.8;player.onGround=false;}
+ player.vy+=26*dt;player.y+=player.vy;
+ if(player.y+player.h>=ground){player.y=ground-player.h;player.vy=0;player.onGround=true;}
+ if((autoHunt&&area==='forest'&&autoAttack)||keys.attack)attack();
+ if(area==='forest'){
+  spawnClock+=dt;if(mobs.length<5&&spawnClock>3.5){mobs.push(makeMob(250+Math.random()*650));spawnClock=0;}
+  mobs.forEach(m=>{let dx=player.x-m.x;if(Math.abs(dx)<245){m.x+=Math.sign(dx)*48*dt;m.dir=Math.sign(dx);}m.x=Math.max(25,Math.min(935,m.x));m.cd-=dt;
+   if(Math.abs(dx)<34&&m.cd<=0&&player.invuln<=0){player.hp-=8;player.invuln=.75;m.cd=1.1;say('슬라임에게 공격받았습니다!');if(player.hp<=0){player.hp=player.maxHp;player.x=120;player.coins=Math.max(0,player.coins-5);say('기절했습니다. 마을에서 다시 시작합니다.');switchArea('town');}}
+   if(m.flash>0)m.flash-=dt;
+  });
+ } else {mobs=[];}
+ drops=drops.filter(d=>{if(Math.abs(d.x-player.x)<30){if(d.potion){player.potions++;notify('물약 1개 획득!');}else{player.coins+=d.coin;notify('코인 '+d.coin+'개 획득!');}updateHud();return false;}return true;});
+ particles=particles.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=12*dt;p.life-=dt;return p.life>0;});
+ if(area==='town'&&player.x>900)switchArea('forest');
+ if(area==='forest'&&player.x<35)switchArea('town');
+ if(Math.random()<0.002&&area==='town'){} 
+ updateHud();
+}
+function rounded(x,y,w,h,r,color){
+ ctx.fillStyle=color;ctx.beginPath();
+ // 구형 모바일 Chrome 등 roundRect 미지원 환경용 대체 경로
+ if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r);}
+ else{const rr=Math.min(r,w/2,h/2);ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);}
+ ctx.fill();
+}
+function drawTree(x,y,s=1){ctx.fillStyle='#704a31';ctx.fillRect(x-7*s,y-42*s,14*s,48*s);ctx.fillStyle='#267347';for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(x,y-52*s-i*18*s,28*s-i*3*s,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#70b96d';ctx.beginPath();ctx.arc(x-10*s,y-65*s,8*s,0,Math.PI*2);ctx.fill();}
+function drawNpc(x,y){
+ // 마을 안내인: 독창적인 초록 망토와 황금색 모자 디자인
+ ctx.fillStyle='#285a43';ctx.beginPath();ctx.moveTo(x+7,y+18);ctx.lineTo(x-2,y+39);ctx.lineTo(x+27,y+39);ctx.lineTo(x+22,y+18);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#e8bd8a';ctx.beginPath();ctx.arc(x+13,y+11,10,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#d5b84f';ctx.beginPath();ctx.moveTo(x+2,y+8);ctx.lineTo(x+12,y-5);ctx.lineTo(x+25,y+8);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#263d32';ctx.fillRect(x+8,y+10,2,3);ctx.fillRect(x+17,y+10,2,3);
+ ctx.fillStyle='#f2d47d';ctx.fillRect(x+5,y+38,8,4);ctx.fillRect(x+16,y+38,8,4);
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#8ed8a8');sky.addColorStop(1,'#d4edaa');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // distant hills
+ ctx.fillStyle='#75b987';ctx.beginPath();ctx.moveTo(0,330);for(let x=0;x<=W;x+=80)ctx.quadraticCurveTo(x+40,250+Math.sin(x)*15,x+80,330);ctx.lineTo(W,440);ctx.lineTo(0,440);ctx.fill();
+ for(let i=0;i<10;i++)drawTree(i*115+25,390,.65+(i%3)*.12);
+ // village or forest details
+ if(area==='town'){
+  // cottage
+  rounded(650,315,125,105,8,'#e7d8a2');ctx.fillStyle='#a65b43';ctx.beginPath();ctx.moveTo(635,320);ctx.lineTo(712,260);ctx.lineTo(790,320);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#6e4931';ctx.fillRect(700,360,28,60);ctx.fillStyle='#8ac8d2';ctx.fillRect(665,340,23,24);ctx.fillRect(740,340,23,24);
+  rounded(810,350,105,70,8,'#d6c48a');ctx.fillStyle='#7a4b39';ctx.beginPath();ctx.moveTo(800,352);ctx.lineTo(862,310);ctx.lineTo(925,352);ctx.fill();
+  ctx.fillStyle='#5a9a55';ctx.fillRect(0,ground,W,H-ground);
+  ctx.fillStyle='#c4a36a';ctx.fillRect(0,ground+20,W,30);
+  ctx.fillStyle='#fff3c5';ctx.font='bold 18px sans-serif';ctx.fillText('초록빛 마을',390,150);
+  ctx.font='14px sans-serif';ctx.fillText('숲으로 가려면 오른쪽 끝으로 이동하세요 →',300,180);
+  // NPC
+  drawNpc(510,ground-42);ctx.fillStyle='#143c2e';ctx.font='bold 13px sans-serif';ctx.fillText('마을 안내인',477,ground-55);
+ }else{
+  ctx.fillStyle='#3f8c52';ctx.fillRect(0,ground,W,H-ground);
+  ctx.fillStyle='#b7a16b';ctx.fillRect(0,ground+15,W,28);
+  for(let i=0;i<8;i++){drawTree(i*145+45,ground,.9+(i%2)*.15);}
+  ctx.fillStyle='#e5f6bb';ctx.font='bold 18px sans-serif';ctx.fillText('이끼바람 숲',410,150);
+  ctx.font='14px sans-serif';ctx.fillText('초록 슬라임을 처치하고 코인을 모으세요',335,180);
+ }
+ // portals
+ if(area==='town'){ctx.fillStyle='#6fe4a2';ctx.beginPath();ctx.ellipse(925,ground-4,18,10,0,0,Math.PI*2);ctx.fill();}else{ctx.fillStyle='#6fe4a2';ctx.beginPath();ctx.ellipse(25,ground-4,18,10,0,0,Math.PI*2);ctx.fill();}
+ // drops
+ drops.forEach(d=>{if(d.potion){rounded(d.x-6,d.y-14,12,16,3,'#d85b72');ctx.fillStyle='#fff0b5';ctx.fillRect(d.x-3,d.y-18,6,5);ctx.fillStyle='#fff';ctx.fillRect(d.x-1,d.y-11,2,8);}else{ctx.fillStyle='#f7d04f';ctx.beginPath();ctx.arc(d.x,d.y-5,7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff3a0';ctx.fillRect(d.x-2,d.y-9,3,8);}});
+ // monsters
+ mobs.forEach(m=>{ctx.fillStyle=m.flash>0?'#fff':'#55b96a';ctx.beginPath();ctx.ellipse(m.x+17,m.y+16,18,15,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f4fff0';ctx.beginPath();ctx.arc(m.x+11,m.y+12,4,0,Math.PI*2);ctx.arc(m.x+23,m.y+12,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#173d2a';ctx.fillRect(m.x+10,m.y+12,2,4);ctx.fillRect(m.x+22,m.y+12,2,4);rounded(m.x,m.y-8,34,4,2,'#542f32');rounded(m.x,m.y-8,34*Math.max(0,m.hp/m.maxHp),4,2,'#ed6b5c');});
+ // player shadow and sprite
+ ctx.fillStyle='#24563b55';ctx.beginPath();ctx.ellipse(player.x+15,ground+2,19,5,0,0,Math.PI*2);ctx.fill();
+ ctx.save();if(player.invuln>0&&Math.floor(worldTime*15)%2===0)ctx.globalAlpha=.45;
+ // cape
+ ctx.fillStyle=selected==='마법사'?'#684f9b':selected==='궁수'?'#b17b36':selected==='도적'?'#394a63':'#2f7547';
+ ctx.beginPath();ctx.moveTo(player.x+8,player.y+17);ctx.lineTo(player.x-5,player.y+43);ctx.lineTo(player.x+20,player.y+38);ctx.closePath();ctx.fill();
+ rounded(player.x+5,player.y+17,21,27,6,'#e7c28b');
+ ctx.fillStyle='#4a3327';ctx.beginPath();ctx.arc(player.x+15,player.y+11,12,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#d9e9b1';ctx.fillRect(player.x+5,player.y+5,20,5);
+ ctx.fillStyle='#263d32';ctx.fillRect(player.x+9+(player.dir>0?7:0),player.y+12,3,3);
+ ctx.fillStyle='#f2d47d';ctx.fillRect(player.x+7,player.y+43,8,5);ctx.fillRect(player.x+18,player.y+43,8,5);
+ // weapon swing
+ if(player.attackCd>0){ctx.strokeStyle='#fff2a4';ctx.lineWidth=5;ctx.beginPath();ctx.arc(player.x+15+player.dir*15,player.y+25,25,-1.1,1.1);ctx.stroke();}
+ ctx.restore();
+ particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/.35);ctx.fillStyle='#fff2a0';ctx.fillRect(p.x,p.y,4,4);ctx.globalAlpha=1;});
+ // bottom hints
+ ctx.fillStyle='#173d2a';ctx.font='12px sans-serif';ctx.fillText(area==='town'?'마을에서 안전하게 준비하세요':'왼쪽 끝 포털로 마을에 돌아갈 수 있습니다',18,510);
+}
+let renderErrorShown=false;
+function loop(t){
+ const dt=Math.min(.033,(t-last)/1000||0);last=t;
+ try{if(started)update(dt);draw();}
+ catch(err){
+  console.error('[초록꿈 어드벤처 렌더링 오류]',err);
+  if(!renderErrorShown){renderErrorShown=true;const box=document.getElementById('message');box.textContent='화면 처리 오류: '+(err&&err.message?err.message:'알 수 없는 오류');box.style.opacity=1;}
+ }
+ requestAnimationFrame(loop);
+}
+// 초기 화면은 직업 선택 메뉴가 항상 표시되며, 게임 캔버스도 첫 프레임부터 그립니다.
+const menuEl=document.getElementById('menu');
+if(menuEl)menuEl.style.display='flex';
+if(!player || typeof player.x!=='number'){throw new Error('플레이어 초기화 실패');}
+requestAnimationFrame(loop);
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' ','a','A','d','D','j','J','e','E'].includes(e.key))e.preventDefault();
+ if(started && ['ArrowLeft','ArrowRight','ArrowUp',' ','a','A','d','D','j','J','x','X'].includes(e.key))stopAutoForManual();
+ if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=true;
+ if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=true;
+ if(e.key===' '||e.key==='ArrowUp'||e.key.toLowerCase()==='w')keys.jump=true;
+ if(e.key.toLowerCase()==='j'||e.key.toLowerCase()==='x')keys.attack=true;
+ if(e.key.toLowerCase()==='e'&&started){if(area==='town')say('안내인: 숲에는 슬라임이 나타납니다. 조심하세요!');else say('안내인: 슬라임을 처치하면 경험치와 코인을 얻습니다.');}
+ if(e.key.toLowerCase()==='p'&&started)save();
+ if(e.key.toLowerCase()==='l'&&!started)load();
+});
+window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=false;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=false;if(e.key===' '||e.key==='ArrowUp'||e.key.toLowerCase()==='w')keys.jump=false;if(e.key.toLowerCase()==='j'||e.key.toLowerCase()==='x')keys.attack=false;});
+document.querySelectorAll('.ctrl').forEach(b=>{
+ const k=b.dataset.key;
+ const down=e=>{e.preventDefault();if(started)stopAutoForManual();keys[k]=true;try{b.setPointerCapture(e.pointerId)}catch(_){}};
+ const up=e=>{e.preventDefault();keys[k]=false};
+ b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);
+});
+window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));
+window.addEventListener('error',e=>{console.error('[초록꿈 어드벤처 JavaScript 오류]',e.error||e.message);const box=document.getElementById('message');if(box){box.textContent='게임 오류: '+(e.message||'스크립트 오류');box.style.opacity=1;}});
+choose('전사');
+})();
+</script>
+</body></html>

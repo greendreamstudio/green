@@ -25,7 +25,6 @@
 
 ## 함께 보기
 
-- 🌱 [land.html — 초록꿈 왕국 v69 (가로 화면용)](https://greendreamstudio.github.io/green/land.html)
 - 🎨 [code_artifact.html — 초록꿈 어드벤처 · 초록빛 마을](https://greendreamstudio.github.io/green/code_artifact.html)
 
 ## 게임 소개
@@ -50,4 +49,4 @@
 - `game_pack.js` — 미니게임 7종 묶음
 - `green_dream_*.mp3` · `green_kingdom_musical.mp3` — 게임 안에서 부르는 노래
 - `gallery_*.jpg` · `chori_*.jpg/webp` · `mongle_*.webp` — 왕실 화랑 그림과 왕국 일러스트
-- `land.html` · `code_artifact.html` — 함께 올려 둔 별도 페이지
+- `code_artifact.html` — 함께 올려 둔 별도 페이지

@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>초록꿈 어드벤처 — 초록빛 마을</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Gaegu', 'Noto Sans KR', cursive, sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at top, #1b3b2b 0%, #0e1f17 65%, #08120d 100%);
+      color: #f3f7f2;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-fantasy {
+      font-family: var(--font-display);
+    }
+
+    /* 따뜻한 2D 판타지 패널 및 나무/양피지 질감 */
+    .fantasy-card {
+      background: linear-gradient(180deg, rgba(28, 52, 39, 0.94) 0%, rgba(18, 34, 26, 0.97) 100%);
+      border: 2px solid rgba(163, 214, 157, 0.28);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .parchment-panel {
+      background: linear-gradient(180deg, #fbf3dc 0%, #f1e2ba 100%);
+      color: #2b2114;
+      border: 2px solid #9c7a44;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(180, 140, 75, 0.22);
+    }
+
+    /* 맵 건물/NPC 인터랙션 애니메이션 */
+    .map-node {
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .map-node:hover,
+    .map-node:focus-visible {
+      transform: translateY(-4px) scale(1.04);
+      filter: drop-shadow(0 8px 14px rgba(255, 243, 176, 0.42));
+      outline: none;
+    }
+
+    .map-node:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes ripple {
+      0% { r: 6; opacity: 0.85; }
+      100% { r: 22; opacity: 0; }
+    }
+
+    .float-slow {
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+
+    .glow-pulse {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .fountain-ripple {
+      animation: ripple 2.6s ease-out infinite;
+    }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 29, 22, 0.6);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(134, 198, 138, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(134, 198, 138, 0.72);
+    }
+  </style>
+</head>
+<body class="selection:bg-emerald-400 selection:text-emerald-950">
+  <!-- 상단 상태 HUD -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#0d1e15]/90 border-b border-emerald-300/20 shadow-lg">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- 타이틀 및 현재 위치 -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-700 flex items-center justify-center text-xl shadow-md border border-emerald-200/40 shrink-0">
+            🌿
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-fantasy text-xl sm:text-2xl font-bold tracking-wide text-amber-200 truncate">
+                초록꿈 어드벤처
+              </h1>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                1/10 초록빛 마을
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-emerald-200/80 truncate">
+              현재 위치: <strong id="hudLocation" class="text-amber-300">초록빛 마을 광장</strong> · <span id="hudSaveStatus">저장 동기화 준비 중</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 캐릭터 스탯 & 게이지 HUD -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+          <!-- 직업 선택/표시 -->
+          <div class="flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-400/25 rounded-xl px-2.5 py-1.5">
+            <span id="hudClassIcon" class="text-base">⚔️</span>
+            <label for="classSelect" class="sr-only">직업 선택</label>
+            <select id="classSelect" class="bg-transparent text-emerald-100 font-semibold focus:outline-none cursor-pointer pr-1">
+              <option value="warrior" class="bg-emerald-950 text-emerald-100">전사 (Lv.<span class="lv-tag"></span>)</option>
+              <option value="mage" class="bg-emerald-950 text-emerald-100">마법사</option>
+              <option value="archer" class="bg-emerald-950 text-emerald-100">궁수</option>
+              <option value="thief" class="bg-emerald-950 text-emerald-100">도적</option>
+            </select>
+            <span id="hudLevel" class="px-1.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 font-bold text-xs">Lv.1</span>
+          </div>
+
+          <!-- HP 바 -->
+          <div class="bg-emerald-950/80 border border-rose-400/25 rounded-xl px-2.5 py-1.5 min-w-[106px]">
+            <div class="flex justify-between text-[11px] font-bold text-rose-200 mb-0.5">
+              <span>HP</span>
+              <span id="hudHpText">100/100</span>
+            </div>
+            <div class="w-full h-2 bg-rose-950 rounded-full overflow-hidden">
+              <div id="hudHpBar" class="h-full bg-gradient-to-r from-rose-500 to-red-400 transition-all duration-300" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- MP 바 -->
+          <div class="bg-emerald-950/80 border border-sky-400/25 rounded-xl px-2.5 py-1.5 min-w-[100px]">
+            <div class="flex justify-between text-[11px] font-bold text-sky-200 mb-0.5">
+              <span>MP</span>
+              <span id="hudMpText">50/50</span>
+            </div>
+            <div class="w-full h-2 bg-sky-950 rounded-full overflow-hidden">
+              <div id="hudMpBar" class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-300" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- EXP 바 -->
+          <div class="bg-emerald-950/80 border border-lime-400/25 rounded-xl px-2.5 py-1.5 min-w-[104px]">
+            <div class="flex justify-between text-[11px] font-bold text-lime-200 mb-0.5">
+              <span>EXP</span>
+              <span id="hudExpText">0/100</span>
+            </div>
+            <div class="w-full h-2 bg-lime-950 rounded-full overflow-hidden">
+              <div id="hudExpBar" class="h-full bg-gradient-to-r from-lime-500 to-emerald-300 transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- 코인 -->
+          <div class="flex items-center gap-1 bg-amber-950/85 border border-amber-400/35 rounded-xl px-3 py-1.5 text-amber-200 font-bold">
+            <span>🪙</span>
+            <span id="hudCoins">150</span>
+          </div>
+
+          <!-- 빠른 메뉴 버튼 -->
+          <button id="btnOpenStatus" type="button" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-emerald-700/70 hover:bg-emerald-600 active:scale-95 border border-emerald-300/30 font-semibold transition cursor-pointer" title="스탯 및 인벤토리">
+            🎒 <span class="hidden md:inline">가방·스탯</span>
+          </button>
+          <button id="btnManualSave" type="button" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-amber-600/75 hover:bg-amber-500 active:scale-95 border border-amber-200/30 font-semibold transition cursor-pointer" title="지금 저장">
+            💾 <span class="hidden lg:inline">저장</span>
+          </button>
+          <button id="btnScopeInfo" type="button" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800/85 hover:bg-slate-700 active:scale-95 border border-slate-400/30 font-semibold transition cursor-pointer" title="구현 범위 안내">
+            📋 <span class="hidden xl:inline">구현현황</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 가로형(와이드) 레이아웃 -->
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+    <!-- 좌/중앙: 초록빛 마을 인터랙티브 2D 맵 (8컬럼) -->
+    <section class="lg:col-span-8 fantasy-card rounded-3xl p-3 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-fantasy text-2xl sm:text-3xl font-bold text-amber-200 flex items-center gap-2">
+            <span>🏡 초록빛 마을 지도</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-200/85">
+            건물, 분수, 주민(NPC), 숲길 출구를 클릭하거나 탭하여 대화하고 기능을 이용해 보세요!
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px] sm:text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-emerald-900/80 border border-emerald-400/30 text-emerald-200">
+            ✨ 클릭/터치 상호작용
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-amber-900/70 border border-amber-400/30 text-amber-200">
+            🛡️ 4직업 지원
+          </span>
+        </div>
+      </div>
+
+      <!-- 2D 판타지 마을 인터랙티브 SVG 맵 -->
+      <div class="relative w-full rounded-2xl overflow-hidden border-2 border-emerald-400/30 bg-[#2b5938] shadow-inner">
+        <svg id="villageMapSvg" viewBox="0 0 1120 680" class="w-full h-auto block select-none" role="img" aria-label="초록빛 마을 2D 판타지 맵">
+          <defs>
+            <!-- 초록빛 초원 그라데이션 -->
+            <linearGradient id="meadowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#68b867" />
+              <stop offset="50%" stop-color="#4e9d53" />
+              <stop offset="100%" stop-color="#387c42" />
+            </linearGradient>
+
+            <!-- 깊은 숲 그라데이션 -->
+            <radialGradient id="deepForestGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#285c38" />
+              <stop offset="100%" stop-color="#143320" />
+            </radialGradient>
+
+            <!-- 개울 및 분수 물 그라데이션 -->
+            <linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7be0ff" />
+              <stop offset="55%" stop-color="#38a6d8" />
+              <stop offset="100%" stop-color="#1d6fa5" />
+            </linearGradient>
+
+            <!-- 흙길 그라데이션 -->
+            <linearGradient id="pathGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ebd29b" />
+              <stop offset="100%" stop-color="#cfa867" />
+            </linearGradient>
+
+            <!-- 광장 석재 그라데이션 -->
+            <radialGradient id="plazaGrad" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#f5ecd6" />
+              <stop offset="70%" stop-color="#dfd0ae" />
+              <stop offset="100%" stop-color="#b8a57d" />
+            </radialGradient>
+
+            <!-- 지붕 컬러들 -->
+            <linearGradient id="roofRed" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d65a47" />
+              <stop offset="100%" stop-color="#963426" />
+            </linearGradient>
+            <linearGradient id="roofBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4e89c9" />
+              <stop offset="100%" stop-color="#2b5587" />
+            </linearGradient>
+            <linearGradient id="roofPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#8b5fcf" />
+              <stop offset="100%" stop-color="#58348c" />
+            </linearGradient>
+            <linearGradient id="roofGold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e5a93c" />
+              <stop offset="100%" stop-color="#a86d16" />
+            </linearGradient>
+            <linearGradient id="roofGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#3ea66b" />
+              <stop offset="100%" stop-color="#226941" />
+            </linearGradient>
+
+            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#091810" flood-opacity="0.38" />
+            </filter>
+          </defs>
+
+          <!-- 1. 기본 초원 및 외곽 숲 배경 -->
+          <rect width="1120" height="680" fill="url(#meadowGrad)" />
+
+          <!-- 상단 및 좌우 울창한 초록빛 숲 테두리 -->
+          <ellipse cx="140" cy="70" rx="220" ry="110" fill="url(#deepForestGrad)" opacity="0.85" />
+          <ellipse cx="470" cy="45" rx="260" ry="95" fill="url(#deepForestGrad)" opacity="0.82" />
+          <ellipse cx="830" cy="55" rx="250" ry="105" fill="url(#deepForestGrad)" opacity="0.82" />
+          <ellipse cx="1060" cy="180" rx="140" ry="220" fill="url(#deepForestGrad)" opacity="0.78" />
+          <ellipse cx="65" cy="360" rx="120" ry="240" fill="url(#deepForestGrad)" opacity="0.78" />
+
+          <!-- 우측 하단: 이끼바람 숲으로 이어지는 출구 숲 영역 -->
+          <path d="M 790 680 Q 820 510 950 475 Q 1050 450 1120 480 L 1120 680 Z" fill="url(#deepForestGrad)" />
+          <path d="M 835 680 Q 860 545 975 512 Q 1055 492 1120 515 L 1120 680 Z" fill="#1e472d" opacity="0.85" />
+
+          <!-- 2. 작은 개울 (왼쪽 상단~중앙 하단 관통) -->
+          <path d="M 65 210 Q 170 235 235 315 Q 295 390 250 485 Q 210 570 295 680 L 235 680 Q 155 575 198 480 Q 240 395 188 332 Q 130 262 35 242 Z"
+                fill="url(#waterGrad)" stroke="#bfefff" stroke-width="2" opacity="0.92" />
+          <!-- 개울 물결 하이라이트 -->
+          <path d="M 95 235 Q 165 255 215 318" fill="none" stroke="#e4faff" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+          <path d="M 235 445 Q 215 510 255 585" fill="none" stroke="#e4faff" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+
+          <!-- 3. 마을 흙길 네트워크 -->
+          <!-- 남쪽 마을 입구 -> 중앙 광장 -->
+          <path d="M 560 665 C 560 585 555 510 555 430" fill="none" stroke="#a67c3b" stroke-width="34" stroke-linecap="round" opacity="0.45" />
+          <path d="M 560 665 C 560 585 555 510 555 430" fill="none" stroke="url(#pathGrad)" stroke-width="26" stroke-linecap="round" />
+
+          <!-- 중앙 광장 -> 서쪽(무기점/방어구점/나무다리) -->
+          <path d="M 540 375 C 430 365 320 355 195 335" fill="none" stroke="#a67c3b" stroke-width="30" stroke-linecap="round" opacity="0.45" />
+          <path d="M 540 375 C 430 365 320 355 195 335" fill="none" stroke="url(#pathGrad)" stroke-width="22" stroke-linecap="round" />
+
+          <!-- 중앙 광장 -> 북서쪽(여관) -->
+          <path d="M 505 345 C 430 285 375 245 315 215" fill="none" stroke="#a67c3b" stroke-width="26" stroke-linecap="round" opacity="0.45" />
+          <path d="M 505 345 C 430 285 375 245 315 215" fill="none" stroke="url(#pathGrad)" stroke-width="19" stroke-linecap="round" />
+
+          <!-- 중앙 광장 -> 북동쪽(모험가 길드) -->
+          <path d="M 605 345 C 675 280 735 235 795 205" fill="none" stroke="#a67c3b" stroke-width="26" stroke-linecap="round" opacity="0.45" />
+          <path d="M 605 345 C 675 280 735 235 795 205" fill="none" stroke="url(#pathGrad)" stroke-width="19" stroke-linecap="round" />
+
+          <!-- 중앙 광장 -> 동쪽(물약 상점/안내소) -->
+          <path d="M 615 380 C 715 375 805 365 895 345" fill="none" stroke="#a67c3b" stroke-width="28" stroke-linecap="round" opacity="0.45" />
+          <path d="M 615 380 C 715 375 805 365 895 345" fill="none" stroke="url(#pathGrad)" stroke-width="20" stroke-linecap="round" />
+
+          <!-- 남쪽 길 -> 좌측 주민 주택 -->
+          <path d="M 555 545 C 460 555 385 545 320 515" fill="none" stroke="#a67c3b" stroke-width="24" stroke-linecap="round" opacity="0.45" />
+          <path d="M 555 545 C 460 555 385 545 320 515" fill="none" stroke="url(#pathGrad)" stroke-width="17" stroke-linecap="round" />
+
+          <!-- 중앙 광장/동쪽 -> 우측 하단 이끼바람 숲 출구 -->
+          <path d="M 610 410 C 735 455 855 520 970 575" fill="none" stroke="#9e7434" stroke-width="30" stroke-linecap="round" opacity="0.5" />
+          <path d="M 610 410 C 735 455 855 520 970 575" fill="none" stroke="url(#pathGrad)" stroke-width="22" stroke-linecap="round" />
+
+          <!-- 나무다리 (개울 위) -->
+          <g transform="translate(182, 312) rotate(14)" filter="url(#softShadow)">
+            <rect x="0" y="0" width="76" height="36" rx="5" fill="#7c4d25" stroke="#472910" stroke-width="2" />
+            <line x1="12" y1="2" x2="12" y2="34" stroke="#b37842" stroke-width="4" />
+            <line x1="25" y1="2" x2="25" y2="34" stroke="#b37842" stroke-width="4" />
+            <line x1="38" y1="2" x2="38" y2="34" stroke="#b37842" stroke-width="4" />
+            <line x1="51" y1="2" x2="51" y2="34" stroke="#b37842" stroke-width="4" />
+            <line x1="64" y1="2" x2="64" y2="34" stroke="#b37842" stroke-width="4" />
+            <line x1="0" y1="4" x2="76" y2="4" stroke="#9e632e" stroke-width="3" />
+            <line x1="0" y1="32" x2="76" y2="32" stroke="#9e632e" stroke-width="3" />
+          </g>
+
+          <!-- 꽃밭 장식들 -->
+          <g id="flowerBeds">
+            <!-- 좌측 하단 꽃밭 -->
+            <rect x="355" y="565" width="96" height="54" rx="14" fill="#3e8e48" stroke="#8de08b" stroke-width="1.5" opacity="0.85" />
+            <circle cx="375" cy="582" r="4.5" fill="#ff7aa2" />
+            <circle cx="395" cy="590" r="4.5" fill="#ffe066" />
+            <circle cx="418" cy="578" r="4.5" fill="#ffffff" />
+            <circle cx="435" cy="596" r="4.5" fill="#ff9f43" />
+            <circle cx="386" cy="604" r="4.5" fill="#a29bfe" />
+            <circle cx="410" cy="606" r="4.5" fill="#ff7aa2" />
+
+            <!-- 중앙 상단 꽃밭 -->
+            <rect x="445" y="232" width="84" height="44" rx="12" fill="#3e8e48" stroke="#8de08b" stroke-width="1.5" opacity="0.85" />
+            <circle cx="464" cy="248" r="4" fill="#ffe066" />
+            <circle cx="485" cy="256" r="4" fill="#ff7aa2" />
+            <circle cx="508" cy="246" r="4" fill="#ffffff" />
+            <circle cx="496" cy="264" r="4" fill="#74b9ff" />
+
+            <!-- 동쪽 꽃밭 -->
+            <rect x="705" y="405" width="88" height="48" rx="12" fill="#3e8e48" stroke="#8de08b" stroke-width="1.5" opacity="0.85" />
+            <circle cx="724" cy="422" r="4.5" fill="#ff7aa2" />
+            <circle cx="748" cy="432" r="4.5" fill="#ffe066" />
+            <circle cx="772" cy="420" r="4.5" fill="#ffffff" />
+            <circle cx="758" cy="442" r="4.5" fill="#ff9f43" />
+          </g>
+
+          <!-- 장식용 숲 나무들 -->
+          <g id="scenicTrees" filter="url(#softShadow)">
+            <!-- 좌측 상단 -->
+            <circle cx="95" cy="115" r="34" fill="#235c36" />
+            <circle cx="88" cy="108" r="26" fill="#36824b" />
+            <rect x="90" y="142" width="10" height="18" rx="3" fill="#5e3819" />
+
+            <circle cx="155" cy="95" r="28" fill="#1e4f2e" />
+            <circle cx="150" cy="90" r="20" fill="#2e7342" />
+            <rect x="150" y="118" width="9" height="15" rx="3" fill="#5e3819" />
+
+            <!-- 중앙 상단 -->
+            <circle cx="565" cy="82" r="38" fill="#235c36" />
+            <circle cx="558" cy="74" r="28" fill="#3b8c50" />
+            <rect x="560" y="114" width="11" height="18" rx="3" fill="#5e3819" />
+
+            <!-- 우측 상단 -->
+            <circle cx="980" cy="105" r="36" fill="#235c36" />
+            <circle cx="972" cy="98" r="27" fill="#36824b" />
+            <rect x="975" y="135" width="11" height="18" rx="3" fill="#5e3819" />
+
+            <!-- 우측 하단 숲 나무들 -->
+            <circle cx="885" cy="540" r="34" fill="#194226" />
+            <circle cx="878" cy="532" r="25" fill="#29663c" />
+            <circle cx="1045" cy="530" r="38" fill="#163b22" />
+            <circle cx="1038" cy="522" r="28" fill="#265e37" />
+          </g>
+
+          <!-- 4. 마을 입구: 초록꿈 왕국 상징물 (남쪽 중앙) -->
+          <g id="node_entrance" class="map-node" tabindex="0" role="button" aria-label="초록꿈 왕국 상징물 및 마을 입구" data-target="entrance" filter="url(#softShadow)">
+            <!-- 아치형 왕국 게이트 -->
+            <rect x="498" y="582" width="18" height="58" rx="5" fill="#8b95a1" stroke="#47515c" stroke-width="2" />
+            <rect x="604" y="582" width="18" height="58" rx="5" fill="#8b95a1" stroke="#47515c" stroke-width="2" />
+            <path d="M 490 586 Q 560 538 630 586 L 624 598 Q 560 554 496 598 Z" fill="#398a58" stroke="#1f5434" stroke-width="2" />
+            <!-- 왕국 문장 보석 -->
+            <polygon points="560,552 574,567 560,582 546,567" fill="#ffd166" stroke="#9e6b13" stroke-width="2" />
+            <circle cx="560" cy="567" r="5" fill="#38d996" />
+            <!-- 표지판 -->
+            <g transform="translate(458, 608)">
+              <rect x="0" y="0" width="196" height="28" rx="14" fill="#173324" stroke="#8ce09e" stroke-width="2" />
+              <text x="98" y="18" text-anchor="middle" fill="#e9ffef" font-size="13" font-weight="bold">🏛️ 초록꿈 왕국 입구</text>
+            </g>
+          </g>
+
+          <!-- 5. 중앙 광장 & 분수 (클릭 가능) -->
+          <g id="node_plaza" class="map-node" tabindex="0" role="button" aria-label="마을 광장 및 분수" data-target="plaza" filter="url(#softShadow)">
+            <ellipse cx="560" cy="382" rx="92" ry="62" fill="url(#plazaGrad)" stroke="#8f7c58" stroke-width="3" />
+            <ellipse cx="560" cy="382" rx="76" ry="50" fill="none" stroke="#b5a27c" stroke-width="1.5" stroke-dasharray="6 5" />
+
+            <!-- 분수대 -->
+            <ellipse cx="560" cy="382" rx="34" ry="23" fill="#788591" stroke="#434c54" stroke-width="2" />
+            <ellipse cx="560" cy="380" rx="27" ry="17" fill="url(#waterGrad)" />
+            <!-- 분수 물결 파동 -->
+            <ellipse cx="560" cy="380" rx="12" ry="8" fill="none" stroke="#e8fbff" stroke-width="1.5" class="fountain-ripple" />
+            <!-- 분수 중앙 조각 & 물줄기 -->
+            <rect x="555" y="362" width="10" height="18" rx="3" fill="#d8e2eb" stroke="#5b6670" stroke-width="1.5" />
+            <path d="M 560 362 Q 546 346 538 358" fill="none" stroke="#b8f2ff" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 560 362 Q 574 346 582 358" fill="none" stroke="#b8f2ff" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 560 362 L 560 343" fill="none" stroke="#e0fbff" stroke-width="3" stroke-linecap="round" />
+
+            <!-- 라벨 -->
+            <g transform="translate(486, 444)">
+              <rect x="0" y="0" width="148" height="26" rx="13" fill="#183626" stroke="#f5d478" stroke-width="1.8" />
+              <text x="74" y="17" text-anchor="middle" fill="#fff0ba" font-size="12.5" font-weight="bold">⛲ 마을 광장 · 분수</text>
+            </g>
+          </g>
+
+          <!-- 6. 무기점 (좌측 상단-중간) -->
+          <g id="node_weapon" class="map-node" tabindex="0" role="button" aria-label="무기점" data-target="weapon" filter="url(#softShadow)">
+            <rect x="92" y="232" width="118" height="72" rx="10" fill="#e8cfa2" stroke="#6b4423" stroke-width="2.5" />
+            <polygon points="82,235 151,186 220,235" fill="url(#roofRed)" stroke="#591d14" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- 문 & 창문 -->
+            <rect x="139" y="262" width="24" height="42" rx="4" fill="#6e411e" />
+            <rect x="104" y="250" width="24" height="22" rx="4" fill="#aee7ff" stroke="#5c3818" stroke-width="2" />
+            <rect x="174" y="250" width="24" height="22" rx="4" fill="#aee7ff" stroke="#5c3818" stroke-width="2" />
+            <!-- 검 아이콘 간판 -->
+            <line x1="151" y1="202" x2="151" y2="224" stroke="#ffe599" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="143" y1="215" x2="159" y2="215" stroke="#ffe599" stroke-width="3" stroke-linecap="round" />
+            <!-- 라벨 -->
+            <g transform="translate(96, 310)">
+              <rect x="0" y="0" width="110" height="25" rx="12.5" fill="#24160e" stroke="#ff9e80" stroke-width="1.6" />
+              <text x="55" y="16.5" text-anchor="middle" fill="#ffd8cc" font-size="12" font-weight="bold">⚔️ 무기점</text>
+            </g>
+          </g>
+
+          <!-- 7. 방어구점 (좌측 중앙-하단) -->
+          <g id="node_armor" class="map-node" tabindex="0" role="button" aria-label="방어구점" data-target="armor" filter="url(#softShadow)">
+            <rect x="78" y="388" width="114" height="68" rx="10" fill="#e5d0ab" stroke="#6b4423" stroke-width="2.5" />
+            <polygon points="68,391 135,346 202,391" fill="url(#roofBlue)" stroke="#1b395c" stroke-width="2.5" stroke-linejoin="round" />
+            <rect x="123" y="416" width="22" height="40" rx="4" fill="#6e411e" />
+            <rect x="90" y="405" width="22" height="20" rx="4" fill="#aee7ff" stroke="#5c3818" stroke-width="2" />
+            <rect x="158" y="405" width="22" height="20" rx="4" fill="#aee7ff" stroke="#5c3818" stroke-width="2" />
+            <!-- 라벨 -->
+            <g transform="translate(78, 462)">
+              <rect x="0" y="0" width="114" height="25" rx="12.5" fill="#132438" stroke="#8ec5ff" stroke-width="1.6" />
+              <text x="57" y="16.5" text-anchor="middle" fill="#d9ecff" font-size="12" font-weight="bold">🛡️ 방어구점</text>
+            </g>
+          </g>
+
+          <!-- 8. 여관 (북서쪽 언덕) -->
+          <g id="node_inn" class="map-node" tabindex="0" role="button" aria-label="초록별 여관" data-target="inn" filter="url(#softShadow)">
+            <rect x="242" y="128" width="136" height="82" rx="12" fill="#f2dcb3" stroke="#6b4423" stroke-width="2.5" />
+            <polygon points="230,132 310,76 390,132" fill="url(#roofGold)" stroke="#6e4509" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- 굴뚝과 따뜻한 연기 -->
+            <rect x="352" y="84" width="16" height="32" rx="3" fill="#9e5b40" />
+            <circle cx="360" cy="72" r="6" fill="#ffffff" opacity="0.55" class="float-slow" />
+            <rect x="298" y="164" width="26" height="46" rx="5" fill="#6e411e" />
+            <rect x="258" y="148" width="24" height="22" rx="4" fill="#ffe48f" stroke="#5c3818" stroke-width="2" />
+            <rect x="338" y="148" width="24" height="22" rx="4" fill="#ffe48f" stroke="#5c3818" stroke-width="2" />
+            <!-- 라벨 -->
+            <g transform="translate(248, 215)">
+              <rect x="0" y="0" width="124" height="25" rx="12.5" fill="#2d1e0b" stroke="#ffd166" stroke-width="1.6" />
+              <text x="62" y="16.5" text-anchor="middle" fill="#ffe9a8" font-size="12" font-weight="bold">🛏️ 여관 (HP/MP)</text>
+            </g>
+          </g>
+
+          <!-- 9. 초보자 모험가 길드 (북동쪽) -->
+          <g id="node_guild" class="map-node" tabindex="0" role="button" aria-label="초보자 모험가 길드" data-target="guild" filter="url(#softShadow)">
+            <rect x="742" y="126" width="154" height="86" rx="12" fill="#ead5b0" stroke="#5c3a1e" stroke-width="2.5" />
+            <polygon points="728,130 819,68 910,130" fill="url(#roofPurple)" stroke="#381c61" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- 길드 엠블럼 -->
+            <circle cx="819" cy="108" r="13" fill="#ffd166" stroke="#5c3a1e" stroke-width="2" />
+            <text x="819" y="113" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a2c08">★</text>
+            <rect x="805" y="164" width="28" height="48" rx="5" fill="#5c3818" />
+            <rect x="760" y="148" width="26" height="24" rx="4" fill="#aee7ff" stroke="#5c3818" stroke-width="2" />
+            <rect x="852" y="148" width="26" height="24" rx="4" fill="#aee7ff" stroke="#5c3818" stroke-width="2" />
+            <!-- 라벨 -->
+            <g transform="translate(736, 218)">
+              <rect x="0" y="0" width="166" height="25" rx="12.5" fill="#221436" stroke="#cfa8ff" stroke-width="1.6" />
+              <text x="83" y="16.5" text-anchor="middle" fill="#ebd8ff" font-size="12" font-weight="bold">📜 초보자 모험가 길드</text>
+            </g>
+          </g>
+
+          <!-- 10. 물약 상점 (동쪽) -->
+          <g id="node_potion" class="map-node" tabindex="0" role="button" aria-label="물약 상점" data-target="potion" filter="url(#softShadow)">
+            <rect x="862" y="274" width="122" height="72" rx="11" fill="#e8d8b7" stroke="#5c3a1e" stroke-width="2.5" />
+            <polygon points="850,278 923,228 996,278" fill="url(#roofGreen)" stroke="#144529" stroke-width="2.5" stroke-linejoin="round" />
+            <rect x="911" y="304" width="24" height="42" rx="4" fill="#5c3818" />
+            <rect x="876" y="292" width="22" height="22" rx="4" fill="#9bf6ff" stroke="#5c3a18" stroke-width="2" />
+            <rect x="948" y="292" width="22" height="22" rx="4" fill="#ffadad" stroke="#5c3a18" stroke-width="2" />
+            <!-- 라벨 -->
+            <g transform="translate(864, 352)">
+              <rect x="0" y="0" width="118" height="25" rx="12.5" fill="#102b1c" stroke="#7bf1a8" stroke-width="1.6" />
+              <text x="59" y="16.5" text-anchor="middle" fill="#c7f9cc" font-size="12" font-weight="bold">🧪 물약 상점</text>
+            </g>
+          </g>
+
+          <!-- 11. 마을 안내소 (중앙 동쪽) -->
+          <g id="node_info" class="map-node" tabindex="0" role="button" aria-label="마을 안내소" data-target="info" filter="url(#softShadow)">
+            <rect x="652" y="295" width="94" height="58" rx="9" fill="#f0dec0" stroke="#6b4423" stroke-width="2" />
+            <polygon points="644,298 699,260 754,298" fill="#c97b38" stroke="#5c3310" stroke-width="2" stroke-linejoin="round" />
+            <rect x="689" y="318" width="20" height="35" rx="3" fill="#6e411e" />
+            <!-- 라벨 -->
+            <g transform="translate(646, 358)">
+              <rect x="0" y="0" width="106" height="24" rx="12" fill="#261b0d" stroke="#f7c579" stroke-width="1.5" />
+              <text x="53" y="16" text-anchor="middle" fill="#ffe7bd" font-size="11.5" font-weight="bold">🗺️ 마을 안내소</text>
+            </g>
+          </g>
+
+          <!-- 12. 주민 주택 (남서쪽) -->
+          <g id="node_house" class="map-node" tabindex="0" role="button" aria-label="주민 주택" data-target="house" filter="url(#softShadow)">
+            <rect x="234" y="458" width="114" height="64" rx="10" fill="#ebd5ae" stroke="#6b4423" stroke-width="2.2" />
+            <polygon points="224,461 291,418 358,461" fill="#b86b35" stroke="#5c3112" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="281" y="484" width="20" height="38" rx="4" fill="#6e411e" />
+            <rect x="248" y="474" width="20" height="18" rx="3" fill="#ffe699" stroke="#5c3818" stroke-width="1.8" />
+            <rect x="314" y="474" width="20" height="18" rx="3" fill="#ffe699" stroke="#5c3818" stroke-width="1.8" />
+            <!-- 라벨 -->
+            <g transform="translate(234, 528)">
+              <rect x="0" y="0" width="114" height="24" rx="12" fill="#1e2b18" stroke="#b7e4c7" stroke-width="1.5" />
+              <text x="57" y="16" text-anchor="middle" fill="#d8f3dc" font-size="11.5" font-weight="bold">🏠 주민 주택</text>
+            </g>
+          </g>
+
+          <!-- 13. 이끼바람 숲 출구 (남동쪽 숲길) -->
+          <g id="node_forestExit" class="map-node" tabindex="0" role="button" aria-label="이끼바람 숲 출구 및 숲길 전투 테스트" data-target="forestExit" filter="url(#softShadow)">
+            <ellipse cx="985" cy="596" rx="74" ry="38" fill="#132b1c" stroke="#6ee7b7" stroke-width="2.5" stroke-dasharray="7 4" />
+            <circle cx="985" cy="596" r="24" fill="#34d399" opacity="0.22" class="glow-pulse" />
+            <text x="985" y="592" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="bold">🌲 이끼바람 숲 출구</text>
+            <text x="985" y="610" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="bold">(숲길 탐험·전투 테스트)</text>
+          </g>
+
+          <!-- 클릭 가능한 마을 주민(NPC) 캐릭터들 -->
+          <!-- 주민 1: 광장 꽃집 소녀 리아 -->
+          <g id="npc_ria" class="map-node float-slow" tabindex="0" role="button" aria-label="광장 주민 리아와 대화" data-target="npc_ria" filter="url(#softShadow)">
+            <circle cx="486" cy="396" r="14" fill="#ff9ebb" stroke="#6b2742" stroke-width="2" />
+            <circle cx="486" cy="382" r="9" fill="#ffe0bd" stroke="#6b2742" stroke-width="1.5" />
+            <path d="M 477 380 Q 486 371 495 380" fill="#ff6b9d" />
+            <rect x="462" y="412" width="48" height="18" rx="9" fill="#2b121c" stroke="#ffb3c6" stroke-width="1.2" />
+            <text x="486" y="424" text-anchor="middle" fill="#ffe5ec" font-size="10.5" font-weight="bold">💬 리아</text>
+          </g>
+
+          <!-- 주민 2: 길드 앞 베테랑 모험가 톨 -->
+          <g id="npc_tol" class="map-node" tabindex="0" role="button" aria-label="모험가 톨과 대화" data-target="npc_tol" filter="url(#softShadow)">
+            <circle cx="722" cy="212" r="14" fill="#5c85d6" stroke="#1f3561" stroke-width="2" />
+            <circle cx="722" cy="198" r="9" fill="#ffd8b1" stroke="#1f3561" stroke-width="1.5" />
+            <path d="M 713 195 L 731 195 L 722 186 Z" fill="#d97706" />
+            <rect x="698" y="228" width="48" height="18" rx="9" fill="#111d36" stroke="#93c5fd" stroke-width="1.2" />
+            <text x="722" y="240" text-anchor="middle" fill="#dbeafe" font-size="10.5" font-weight="bold">💬 톨</text>
+          </g>
+
+          <!-- 주민 3: 주택 앞 할아버지 마르코 -->
+          <g id="npc_marco" class="map-node" tabindex="0" role="button" aria-label="주민 마르코 할아버지와 대화" data-target="npc_marco" filter="url(#softShadow)">
+            <circle cx="388" cy="488" r="14" fill="#9c7a54" stroke="#3d2b16" stroke-width="2" />
+            <circle cx="388" cy="474" r="9" fill="#f7d5b5" stroke="#3d2b16" stroke-width="1.5" />
+            <circle cx="388" cy="469" r="7" fill="#e5e7eb" />
+            <rect x="356" y="504" width="64" height="18" rx="9" fill="#241b11" stroke="#fcd34d" stroke-width="1.2" />
+            <text x="388" y="516" text-anchor="middle" fill="#fef3c7" font-size="10.5" font-weight="bold">💬 마르코</text>
+          </g>
+
+          <!-- 현재 플레이어 위치 마커 -->
+          <g id="playerMarker" transform="translate(560, 412)" class="float-slow" filter="url(#softShadow)">
+            <circle cx="0" cy="6" r="13" fill="#34d399" opacity="0.35" />
+            <circle cx="0" cy="-6" r="11" fill="#fef08a" stroke="#14532d" stroke-width="2.5" />
+            <text x="0" y="-2" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">★</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 하단 빠른 이동/상호작용 칩 바 (모바일/키보드 접근성 강화) -->
+      <div class="mt-3 pt-3 border-t border-emerald-300/15">
+        <div class="text-xs text-emerald-200/75 mb-2 font-semibold">빠른 시설 선택:</div>
+        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button type="button" data-quick-target="plaza" class="quick-spot-btn px-3 py-1.5 rounded-xl bg-emerald-900/75 hover:bg-emerald-800 border border-emerald-400/25 text-xs sm:text-sm font-medium transition cursor-pointer">⛲ 광장·분수</button>
+          <button type="button" data-quick-target="weapon" class="quick-spot-btn px-3 py-1.5 rounded-xl bg-emerald-900/75 hover:bg-emerald-800 border border-emerald-400/25 text-xs sm:text-sm font-medium transition cursor-pointer">⚔️ 무기점</button>
+          <button type="button" data-quick-target="armor" class="quick-spot-btn px-3 py-1.5 rounded-xl bg-emerald-900/75 hover:bg-emerald-800 border border-emerald-400/25 text-xs sm:text-sm font-medium transition cursor-pointer">🛡️ 방어구점</button>
+          <button type="button" data-quick-target="potion" class="quick-spot-btn px-3 py-1.5 rounded-xl bg-emerald-900/75 hover:bg-emerald-800 border border-emerald-400/25 text-xs sm:text-sm font-medium transition cursor-pointer">🧪 물약 상점</button>
+          <button type="button" data-quick-target="inn" class="quick-spot-btn px-3 py-1.5 rounded-xl bg-emerald-900/75 hover:bg-emerald-800 border border-emerald-400/25 text-xs sm:text-sm font-medium transition cursor-pointer">🛏️ 여관</button>
+          <button type="button" data-quick-target="guild" class="quick-spot-btn px-3 py-1.5 rounded-xl bg-emerald-900/75 hover:bg-emerald-800 border border-emerald-400/25 text-xs sm:text-sm font-medium transition cursor-pointer">📜 모험가 길드</button>
+          <button type="button" data-quick-target="house" class="quick-spot-btn px-3 py-1.5 rounded-xl bg-emerald-900/75 hover:bg-emerald-800 border border-emerald-400/25 text-xs sm:text-sm font-medium transition cursor-pointer">🏠 주민 주택</button>
+          <button type="button" data-quick-target="info" class="quick-spot-btn px-3 py-1.5 rounded-xl bg-emerald-900/75 hover:bg-emerald-800 border border-emerald-400/25 text-xs sm:text-sm font-medium transition cursor-pointer">🗺️ 마을 안내소</button>
+          <button type="button" data-quick-target="forestExit" class="quick-spot-btn px-3 py-1.5 rounded-xl bg-amber-900/75 hover:bg-amber-800 border border-amber-400/30 text-amber-200 text-xs sm:text-sm font-medium transition cursor-pointer">🌲 이끼바람 숲 출구</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 우측: 대화창 & 전용 기능 패널 + 모험 로그 (4컬럼) -->
+    <aside class="lg:col-span-4 space-y-4">
+      <!-- 양피지 스타일 대화 & 시설 액션 패널 -->
+      <div id="interactionPanel" class="parchment-panel rounded-3xl p-4 sm:p-5">
+        <div class="flex items-start justify-between gap-2 border-b border-amber-900/20 pb-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span id="panelIcon" class="text-3xl bg-amber-200/80 border border-amber-700/30 w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm">
+              ⛲
+            </span>
+            <div>
+              <span id="panelCategory" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-800/15 text-amber-900">
+                초록빛 마을 중심
+              </span>
+              <h3 id="panelTitle" class="font-fantasy text-2xl sm:text-3xl font-bold text-amber-950 leading-tight">
+                마을 광장 &amp; 분수
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- NPC / 시설 대화 대사 -->
+        <div class="bg-white/65 border border-amber-900/15 rounded-2xl p-3.5 mb-3.5 text-sm leading-relaxed text-[#2b2114]">
+          <p id="panelDialogue" class="font-medium"></p>
+          <p id="panelSubtext" class="text-xs text-amber-900/75 mt-1.5"></p>
+        </div>
+
+        <!-- 시설별 전용 액션/상점/퀘스트/전투 영역 -->
+        <div id="panelActionArea" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 실시간 모험 기록 & 퀘스트 요약 카드 -->
+      <div class="fantasy-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="font-fantasy text-xl font-bold text-amber-200 flex items-center gap-1.5">
+            <span>📖 모험 일지 &amp; 진행</span>
+          </h3>
+          <span id="questBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold">
+            퀘스트 확인 중
+          </span>
+        </div>
+
+        <!-- 현재 퀘스트 요약 박스 -->
+        <div id="questSummaryBox" class="rounded-2xl bg-emerald-950/75 border border-emerald-400/20 p-3 mb-3 text-xs sm:text-sm">
+          <!-- JS로 렌더링 -->
+        </div>
+
+        <!-- 최근 로그 리스트 -->
+        <div id="adventureLog" class="space-y-1.5 max-h-48 overflow-y-auto pr-1 text-xs text-emerald-100/90">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 모달: 가방·스탯·직업 관리 -->
+  <div id="statusModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
+    <div class="fantasy-card w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl p-4 sm:p-6">
+      <div class="flex items-center justify-between border-b border-emerald-300/20 pb-3 mb-4">
+        <h2 id="statusModalTitle" class="font-fantasy text-2xl sm:text-3xl font-bold text-amber-200">
+          🎒 모험가 가방 · 스탯 · 저장 관리
+        </h2>
+        <button type="button" data-close-modal="statusModal" class="px-3 py-1.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-sm font-bold cursor-pointer">
+          ✕ 닫기
+        </button>
+      </div>
+
+      <!-- 직업 및 상세 스탯 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div class="rounded-2xl bg-emerald-950/75 border border-emerald-400/20 p-4">
+          <h3 class="font-bold text-amber-200 mb-2">✨ 직업 및 능력치</h3>
+          <div id="detailedStatsBox" class="space-y-1.5 text-sm"></div>
+          <div class="mt-3 pt-3 border-t border-emerald-400/15">
+            <div class="text-xs text-emerald-200/80 mb-2">직업 전환 (기존 레벨·코인·인벤토리 보존):</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" data-switch-class="warrior" class="class-switch-btn px-2.5 py-1.5 rounded-xl bg-emerald-800/70 hover:bg-emerald-700 text-xs font-bold text-left cursor-pointer">⚔️ 전사</button>
+              <button type="button" data-switch-class="mage" class="class-switch-btn px-2.5 py-1.5 rounded-xl bg-emerald-800/70 hover:bg-emerald-700 text-xs font-bold text-left cursor-pointer">🔮 마법사</button>
+              <button type="button" data-switch-class="archer" class="class-switch-btn px-2.5 py-1.5 rounded-xl bg-emerald-800/70 hover:bg-emerald-700 text-xs font-bold text-left cursor-pointer">🏹 궁수</button>
+              <button type="button" data-switch-class="thief" class="class-switch-btn px-2.5 py-1.5 rounded-xl bg-emerald-800/70 hover:bg-emerald-700 text-xs font-bold text-left cursor-pointer">🗡️ 도적</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-emerald-950/75 border border-emerald-400/20 p-4 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-amber-200 mb-2">🛡️ 현재 장착 장비</h3>
+            <div id="equippedGearBox" class="space-y-2 text-sm"></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-emerald-400/15">
+            <div class="text-xs text-emerald-200/75 mb-2">
+              저장 키: <code class="text-amber-300">green_dream_adventure_save_v1</code> (기존 데이터 보호)
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="modalSaveBtn" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold cursor-pointer">
+                💾 수동 저장
+              </button>
+              <button type="button" id="btnResetConfirmOpen" class="px-3 py-1.5 rounded-xl bg-rose-950 hover:bg-rose-900 border border-rose-400/30 text-rose-200 text-xs font-bold cursor-pointer">
+                ⚠️ 새 모험 시작(확인 필요)
+              </button>
+            </div>
+            <!-- 초기화 2단계 확인 패널 (alert/confirm 대체) -->
+            <div id="resetConfirmBox" class="hidden mt-3 p-3 rounded-xl bg-rose-950/95 border border-rose-400/50 text-xs text-rose-100">
+              <p class="font-bold text-amber-200 mb-1.5">정말 현재 진행 데이터를 새 상태로 초기화하시겠습니까?</p>
+              <p class="text-rose-200/85 mb-2.5">기존 세이브 백업 키(<code class="text-amber-200">green_dream_adventure_save_v1_backup</code>)를 남긴 뒤 진행합니다.</p>
+              <div class="flex gap-2">
+                <button type="button" id="btnExecuteReset" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 font-bold cursor-pointer">네, 백업 후 초기화</button>
+                <button type="button" id="btnCancelReset" class="px-3 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 font-bold cursor-pointer">취소</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 인벤토리 목록 -->
+      <div class="rounded-2xl bg-emerald-950/75 border border-emerald-400/20 p-4">
+        <h3 class="font-bold text-amber-200 mb-3">🧳 보유 아이템 인벤토리</h3>
+        <div id="inventoryListBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 구현 범위 및 개발 원칙 안내 -->
+  <div id="scopeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="scopeModalTitle">
+    <div class="fantasy-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-4 sm:p-6">
+      <div class="flex items-center justify-between border-b border-emerald-300/20 pb-3 mb-4">
+        <h2 id="scopeModalTitle" class="font-fantasy text-2xl sm:text-3xl font-bold text-amber-200">
+          📋 초록꿈 어드벤처 구현 현황 안내
+        </h2>
+        <button type="button" data-close-modal="scopeModal" class="px-3 py-1.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-sm font-bold cursor-pointer">
+          ✕ 닫기
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm leading-relaxed text-emerald-100/95">
+        <div class="rounded-2xl bg-emerald-950/80 border border-emerald-400/25 p-3.5">
+          <h3 class="font-bold text-emerald-300 mb-1">✅ 현재 구현 완료 (1/10 초록빛 마을)</h3>
+          <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+            <li>초록빛 마을 인터랙티브 2D 맵(광장·분수, 무기점, 방어구점, 물약 상점, 여관, 초보자 모험가 길드, 주민 주택, 마을 안내소, 이끼바람 숲 출구, 주민 NPC 3명)</li>
+            <li>전사·마법사·궁수·도적 4직업 선택/전환, 레벨/EXP/HP/MP/코인 및 장비 착용·포션 사용</li>
+            <li>초보자 길드 퀘스트 수령·진행·보상 지급 및 숲길 슬라임/숲정령 전투 테스트</li>
+            <li><code class="text-amber-300">green_dream_adventure_save_v1</code> localStorage 안전 저장 및 기존 키 병합 보존</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-amber-950/65 border border-amber-400/30 p-3.5">
+          <h3 class="font-bold text-amber-300 mb-1">🚧 준비 중 (미구현 범위 — 완료 처리하지 않음)</h3>
+          <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm text-amber-100/90">
+            <li>나머지 9개 마을(2. 이끼바람 숲 ~ 10. 왕국수도) 전체 지역 및 세계지도 클릭 이동 연동은 순차 제작 예정입니다.</li>
+            <li>실기기 브라우저 테스트 전까지 외부 멀티플레이/서버 동기화 기능은 포함되어 있지 않습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 배너 -->
+  <div id="toastBanner" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-2xl bg-emerald-950/95 border-2 border-amber-300/60 px-4 py-3 text-xs sm:text-sm text-amber-100 shadow-2xl">
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    /**
+     * 초록꿈 어드벤처 — 초록빛 마을 (단일 HTML 파일)
+     * - 기존 저장 데이터 보존 및 안전한 병합/백업 지원
+     * - 전사/마법사/궁수/도적 4직업, 상점, 여관, 길드 퀘스트, 주민 대화, 숲길 전투 테스트 구현
+     */
+    (function () {
+      'use strict';
+
+      const SAVE_KEY = 'green_dream_adventure_save_v1';
+      const BACKUP_KEY = 'green_dream_adventure_save_v1_backup';
+      const LEGACY_KEYS = [
+        'green_dream_save',
+        'greenDreamSave',
+        'green_dream_adventure_save',
+        'choro_dream_save_v1'
+      ];
+
+      // 직업 메타데이터
+      const CLASS_INFO = {
+        warrior: {
+          id: 'warrior',
+          name: '전사',
+          icon: '⚔️',
+          hpPerLv: 24,
+          mpPerLv: 8,
+          baseAtk: 14,
+          baseDef: 9,
+          baseSpd: 8,
+          desc: '단단한 체력과 방어력으로 앞장서는 근접 모험가입니다.'
+        },
+        mage: {
+          id: 'mage',
+          name: '마법사',
+          icon: '🔮',
+          hpPerLv: 15,
+          mpPerLv: 22,
+          baseAtk: 17,
+          baseDef: 5,
+          baseSpd: 9,
+          desc: '풍부한 마나와 강력한 마법 공격력을 지닌 현자 지망생입니다.'
+        },
+        archer: {
+          id: 'archer',
+          name: '궁수',
+          icon: '🏹',
+          hpPerLv: 18,
+          mpPerLv: 12,
+          baseAtk: 15,
+          baseDef: 7,
+          baseSpd: 13,
+          desc: '민첩한 움직임과 정확한 원거리 사격이 특기인 숲의 사냥꾼입니다.'
+        },
+        thief: {
+          id: 'thief',
+          name: '도적',
+          icon: '🗡️',
+          hpPerLv: 17,
+          mpPerLv: 13,
+          baseAtk: 16,
+          baseDef: 6,
+          baseSpd: 15,
+          desc: '빠른 속도와 기습 공격으로 숲길 몬스터를 노리는 민첩한 모험가입니다.'
+        }
+      };
+
+      // 상점 및 인벤토리 아이템 카탈로그
+      const ITEMS = {
+        // 무기 (공용 + 직업별)
+        wooden_sword: {
+          id: 'wooden_sword',
+          name: '초록빛 목검',
+          type: 'weapon',
+          slot: 'weapon',
+          classes: ['warrior', 'thief', 'all'],
+          price: 45,
+          atk: 5,
+          icon: '🗡️',
+          desc: '초록빛 마을 무기점에서 깎아 만든 튼튼한 초보자용 검입니다.'
+        },
+        iron_broadSword: {
+          id: 'iron_broadSword',
+          name: '숲수호자 장검',
+          type: 'weapon',
+          slot: 'weapon',
+          classes: ['warrior'],
+          price: 110,
+          atk: 11,
+          icon: '⚔️',
+          desc: '전사 전용 검. 숲길 몬스터에게 묵직한 일격을 가합니다.'
+        },
+        apprentice_staff: {
+          id: 'apprentice_staff',
+          name: '새싹 마법 지팡이',
+          type: 'weapon',
+          slot: 'weapon',
+          classes: ['mage'],
+          price: 85,
+          atk: 9,
+          mpBonus: 15,
+          icon: '🪄',
+          desc: '마법사 전용 지팡이. 마력을 모아 공격력을 높이고 최대 MP를 15 늘립니다.'
+        },
+        oak_shortbow: {
+          id: 'oak_shortbow',
+          name: '참나무 단궁',
+          type: 'weapon',
+          slot: 'weapon',
+          classes: ['archer'],
+          price: 85,
+          atk: 9,
+          spdBonus: 3,
+          icon: '🏹',
+          desc: '궁수 전용 활. 가벼운 참나무로 만들어 속도와 공격력을 높입니다.'
+        },
+        shadow_dagger: {
+          id: 'shadow_dagger',
+          name: '이슬빛 단검',
+          type: 'weapon',
+          slot: 'weapon',
+          classes: ['thief'],
+          price: 85,
+          atk: 10,
+          spdBonus: 4,
+          icon: '🔪',
+          desc: '도적 전용 단검. 빠른 손놀림으로 치명적인 공격을 돕습니다.'
+        },
+
+        // 방어구 / 악세서리
+        cloth_tunic: {
+          id: 'cloth_tunic',
+          name: '모험가 천옷',
+          type: 'armor',
+          slot: 'armor',
+          classes: ['all'],
+          price: 40,
+          def: 4,
+          hpBonus: 10,
+          icon: '🧥',
+          desc: '바람을 잘 막아주는 깔끔한 여행자 복장입니다.'
+        },
+        leaf_leather_armor: {
+          id: 'leaf_leather_armor',
+          name: '초록잎 가죽갑옷',
+          type: 'armor',
+          slot: 'armor',
+          classes: ['all'],
+          price: 105,
+          def: 9,
+          hpBonus: 25,
+          icon: '🛡️',
+          desc: '초록빛 마을 장인이 무두질한 질긴 가죽 방어구입니다.'
+        },
+        clover_charm: {
+          id: 'clover_charm',
+          name: '네잎클로버 부적',
+          type: 'accessory',
+          slot: 'accessory',
+          classes: ['all'],
+          price: 75,
+          def: 3,
+          atk: 3,
+          icon: '🍀',
+          desc: '행운의 기운이 깃든 부적. 공격력과 방어력을 소폭 올립니다.'
+        },
+
+        // 소모품 (물약)
+        hp_potion_small: {
+          id: 'hp_potion_small',
+          name: '초록 허브 물약',
+          type: 'consumable',
+          price: 25,
+          healHp: 45,
+          icon: '🧪',
+          desc: '사용 시 HP를 45 회복합니다.'
+        },
+        mp_potion_small: {
+          id: 'mp_potion_small',
+          name: '푸른 이슬 물약',
+          type: 'consumable',
+          price: 30,
+          healMp: 35,
+          icon: '💧',
+          desc: '사용 시 MP를 35 회복합니다.'
+        },
+        elixir_herb: {
+          id: 'elixir_herb',
+          name: '황금꽃 영약',
+          type: 'consumable',
+          price: 65,
+          healHp: 90,
+          healMp: 60,
+          icon: '✨',
+          desc: '사용 시 HP 90과 MP 60을 함께 회복합니다.'
+        }
+      };
+
+      // 초보자 길드 퀘스트 정의
+      const GUILD_QUESTS = [
+        {
+          id: 'slime_patrol',
+          title: '숲길 슬라임 토벌 3마리',
+          desc: '이끼바람 숲 출구 근처 숲길에서 초록 슬라임 또는 이끼 정령을 3마리 물리쳐 주세요.',
+          targetCount: 3,
+          rewardCoins: 90,
+          rewardExp: 85,
+          rewardItemId: 'hp_potion_small'
+        },
+        {
+          id: 'village_scout',
+          title: '마을 주민 인사 나누기',
+          desc: '광장의 리아, 길드 앞 톨, 주택 앞 마르코 할아버지 중 2명 이상과 대화해 보세요.',
+          targetCount: 2,
+          rewardCoins: 60,
+          rewardExp: 55,
+          rewardItemId: 'clover_charm'
+        }
+      ];
+
+      // 숲길 전투 테스트 몬스터 정의
+      const FOREST_MONSTERS = [
+        {
+          id: 'green_slime',
+          name: '초록빛 슬라임',
+          icon: '🟢',
+          maxHp: 48,
+          atk: 7,
+          def: 2,
+          coinReward: 28,
+          expReward: 35,
+          desc: '말랑말랑하지만 튕겨 나오는 힘이 꽤 센 숲길 입구 슬라임입니다.'
+        },
+        {
+          id: 'moss_sprite',
+          name: '이끼바람 정령',
+          icon: '🍃',
+          maxHp: 65,
+          atk: 10,
+          def: 4,
+          coinReward: 42,
+          expReward: 50,
+          desc: '이끼바람 숲의 기운을 머금은 작은 정령입니다. 길드 퀘스트 카운트에도 반영됩니다.'
+        }
+      ];
+
+      // 맵 노드 메타데이터
+      const MAP_NODES = {
+        plaza: {
+          name: '마을 광장 & 분수',
+          category: '마을 중심 광장',
+          icon: '⛲',
+          markerX: 560,
+          markerY: 412,
+          dialogue: '“맑은 분수 물소리가 초록빛 마을 전체에 울려 퍼집니다. 꽃밭과 나무다리 너머로 상점들과 모험가 길드가 모여 있어요.”',
+          subtext: '광장 분수에서 잠시 숨을 고르면 HP와 MP를 소량 회복할 수 있습니다.'
+        },
+        weapon: {
+          name: '초록빛 무기점',
+          category: '장비 상점',
+          icon: '⚔️',
+          markerX: 151,
+          markerY: 318,
+          dialogue: '“어서 오게, 젊은 모험가! 네 직업에 맞는 무기를 골라야 이끼바람 숲에서도 든든하지.”',
+          subtext: '무기를 구매하면 바로 장착하거나 가방에서 언제든 바꿀 수 있습니다.'
+        },
+        armor: {
+          name: '방어구점',
+          category: '방어구 & 부적 상점',
+          icon: '🛡️',
+          markerX: 135,
+          markerY: 468,
+          dialogue: '“상처를 줄이는 게 최고의 생존술이지. 가죽갑옷이나 행운의 부적을 살펴보겠나?”',
+          subtext: '방어구와 악세서리를 장착해 방어력·체력·공격력을 강화하세요.'
+        },
+        potion: {
+          name: '물약 상점',
+          category: '소모품 상점',
+          icon: '🧪',
+          markerX: 923,
+          markerY: 358,
+          dialogue: '“숲길에 나가기 전에 허브 물약 몇 병은 꼭 챙겨 두세요! 위급할 때 큰 도움이 된답니다.”',
+          subtext: '구매한 물약은 아래 버튼이나 [가방·스탯] 창에서 바로 사용할 수 있습니다.'
+        },
+        inn: {
+          name: '초록별 여관',
+          category: '휴식 & 회복 시설',
+          icon: '🛏️',
+          markerX: 310,
+          markerY: 222,
+          dialogue: '“푹신한 침대와 따뜻한 차가 준비되어 있어요. 편히 쉬고 HP와 MP를 가득 채우세요!”',
+          subtext: '초보자 우대 요금 15코인으로 HP/MP를 100% 회복합니다. (코인이 부족해도 마을 응원 무료 1회 지원)'
+        },
+        guild: {
+          name: '초보자 모험가 길드',
+          category: '퀘스트 & 의뢰소',
+          icon: '📜',
+          markerX: 819,
+          markerY: 224,
+          dialogue: '“초록꿈 어드벤처에 오신 걸 환영합니다! 초보자 의뢰를 수행하고 코인과 경험치, 보상을 받아 보세요.”',
+          subtext: '의뢰를 수령한 뒤 조건을 달성하면 길드에서 보상을 받을 수 있습니다.'
+        },
+        house: {
+          name: '주민 주택',
+          category: '마을 주거지',
+          icon: '🏠',
+          markerX: 291,
+          markerY: 534,
+          dialogue: '“작은 개울과 나무다리가 있는 아늑한 주민 주택입니다. 주민들의 이야기와 모험 팁을 들어보세요.”',
+          subtext: '마을 주민과 대화하면 초보자 길드 퀘스트 진행에도 도움이 됩니다.'
+        },
+        info: {
+          name: '마을 안내소',
+          category: '가이드 & 현황판',
+          icon: '🗺️',
+          markerX: 699,
+          markerY: 365,
+          dialogue: '“초록빛 마을 안내소에 오신 것을 환영합니다! 현재 마을 시설과 구현 현황을 한눈에 안내해 드려요.”',
+          subtext: '초록꿈 어드벤처는 현재 1번 [초록빛 마을]을 중심으로 플레이할 수 있습니다.'
+        },
+        forestExit: {
+          name: '이끼바람 숲 출구',
+          category: '남동쪽 숲길 · 전투 테스트',
+          icon: '🌲',
+          markerX: 985,
+          markerY: 562,
+          dialogue: '“출구 너머로 이끼와 바람의 향기가 감돕니다. 현재는 초록빛 마을 주변 숲길 전투 테스트와 10개 마을 연결 안내를 제공합니다.”',
+          subtext: '주의: 나머지 9개 마을(이끼바람 숲 ~ 왕국수도) 전체 지역은 순차 개발 중입니다.'
+        },
+        npc_ria: {
+          name: '광장 주민 리아',
+          category: '마을 주민 (NPC)',
+          icon: '🌸',
+          markerX: 486,
+          markerY: 432,
+          dialogue: '“분수대 옆 꽃밭에 나비가 날아오면 그날은 꼭 좋은 일이 생기더라고요. 혹시 길드 의뢰도 확인해 보셨나요?”',
+          subtext: '리아와 대화하여 마을의 따뜻한 분위기를 느꼈습니다.'
+        },
+        npc_tol: {
+          name: '길드 앞 모험가 톨',
+          category: '초보자 선배 (NPC)',
+          icon: '🧭',
+          markerX: 722,
+          markerY: 248,
+          dialogue: '“숲길 슬라임은 만만해 보여도 뭉치면 따끔해! 무기점에서 장비를 갖추고, 체력이 줄면 여관이나 물약을 꼭 써.”',
+          subtext: '톨에게 실전 전투 팁을 들었습니다.'
+        },
+        npc_marco: {
+          name: '주민 마르코 할아버지',
+          category: '마을 원로 (NPC)',
+          icon: '👴',
+          markerX: 388,
+          markerY: 524,
+          dialogue: '“우리 초록빛 마을 입구의 왕국 상징물은 아주 오래전부터 여행자들을 지켜 왔지. 언젠가 왕국수도까지 이어지는 길도 활짝 열릴 걸세.”',
+          subtext: '마르코 할아버지에게 초록꿈 세계의 이야기를 들었습니다.'
+        },
+        entrance: {
+          name: '초록꿈 왕국 입구',
+          category: '마을 남쪽 관문',
+          icon: '🏛️',
+          markerX: 560,
+          markerY: 572,
+          dialogue: '“초록빛 보석과 황금 문장이 빛나는 초록꿈 왕국의 상징물입니다. 평화로운 모험의 출발점이 되어 줍니다.”',
+          subtext: '여기서 북쪽으로 올라가면 마을 광장과 각종 상점이 펼쳐집니다.'
+        }
+      };
+
+      // 기본 상태 생성 함수
+      function createDefaultState() {
+        return {
+          version: 1,
+          playerClass: 'warrior',
+          level: 1,
+          exp: 0,
+          hp: 100,
+          mp: 50,
+          coins: 150,
+          locationId: 'plaza',
+          inventory: {
+            wooden_sword: 1,
+            cloth_tunic: 1,
+            hp_potion_small: 2,
+            mp_potion_small: 1
+          },
+          equipped: {
+            weapon: 'wooden_sword',
+            armor: 'cloth_tunic',
+            accessory: null
+          },
+          quests: {
+            activeQuestId: 'slime_patrol',
+            progress: {
+              slime_patrol: 0,
+              village_scout: 0
+            },
+            claimed: {
+              slime_patrol: false,
+              village_scout: false
+            }
+          },
+          talkedNpcs: [],
+          fountainRestUsed: false,
+          freeInnUsed: false,
+          logs: [
+            '🌿 초록빛 마을에 도착했습니다! 건물과 주민을 클릭해 탐험을 시작하세요.'
+          ],
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      // 기존 저장 데이터 읽기 및 병합 (초기화 금지 원칙 준수)
+      function loadGameState() {
+        const base = createDefaultState();
+        let loadedRaw = null;
+        let sourceLabel = '새 모험 데이터';
+
+        try {
+          const currentJson = localStorage.getItem(SAVE_KEY);
+          if (currentJson) {
+            loadedRaw = JSON.parse(currentJson);
+            sourceLabel = '저장됨 (v1)';
+          } else {
+            // 이전 키가 있는지 탐색해 보존/병합
+            for (const legacyKey of LEGACY_KEYS) {
+              const legacyJson = localStorage.getItem(legacyKey);
+              if (legacyJson) {
+                loadedRaw = JSON.parse(legacyJson);
+                sourceLabel = `기존 키(${legacyKey})에서 불러옴`;
+                break;
+              }
+            }
+          }
+        } catch (err) {
+          console.error('저장 데이터 파싱 중 오류 발생:', err);
+          sourceLabel = '저장 읽기 오류 (안전 기본값 사용)';
+        }
+
+        if (!loadedRaw || typeof loadedRaw !== 'object') {
+          return { state: base, sourceLabel };
+        }
+
+        // 중첩 객체까지 안전하게 병합
+        const merged = {
+          ...base,
+          ...loadedRaw,
+          playerClass: CLASS_INFO[loadedRaw.playerClass] ? loadedRaw.playerClass : base.playerClass,
+          level: Number.isFinite(Number(loadedRaw.level)) && Number(loadedRaw.level) >= 1 ? Math.floor(Number(loadedRaw.level)) : 1,
+          exp: Number.isFinite(Number(loadedRaw.exp)) && Number(loadedRaw.exp) >= 0 ? Math.floor(Number(loadedRaw.exp)) : 0,
+          coins: Number.isFinite(Number(loadedRaw.coins)) && Number(loadedRaw.coins) >= 0 ? Math.floor(Number(loadedRaw.coins)) : base.coins,
+          inventory: {
+            ...base.inventory,
+            ...(loadedRaw.inventory && typeof loadedRaw.inventory === 'object' ? loadedRaw.inventory : {})
+          },
+          equipped: {
+            ...base.equipped,
+            ...(loadedRaw.equipped && typeof loadedRaw.equipped === 'object' ? loadedRaw.equipped : {})
+          },
+          quests: {
+            activeQuestId: loadedRaw.quests?.activeQuestId || base.quests.activeQuestId,
+            progress: {
+              ...base.quests.progress,
+              ...(loadedRaw.quests?.progress && typeof loadedRaw.quests.progress === 'object' ? loadedRaw.quests.progress : {})
+            },
+            claimed: {
+              ...base.quests.claimed,
+              ...(loadedRaw.quests?.claimed && typeof loadedRaw.quests.claimed === 'object' ? loadedRaw.quests.claimed : {})
+            }
+          },
+          talkedNpcs: Array.isArray(loadedRaw.talkedNpcs) ? loadedRaw.talkedNpcs : [],
+          logs: Array.isArray(loadedRaw.logs) && loadedRaw.logs.length > 0 ? loadedRaw.logs.slice(0, 30) : base.logs
+        };
+
+        const computed = computeDerivedStats(merged);
+        merged.hp = Number.isFinite(Number(loadedRaw.hp))
+          ? Math.max(1, Math.min(computed.maxHp, Math.floor(Number(loadedRaw.hp))))
+          : computed.maxHp;
+        merged.mp = Number.isFinite(Number(loadedRaw.mp))
+          ? Math.max(0, Math.min(computed.maxMp, Math.floor(Number(loadedRaw.mp))))
+          : computed.maxMp;
+
+        return { state: merged, sourceLabel };
+      }
+
+      // 현재 직업, 레벨, 장착 아이템 기반 최종 스탯 계산
+      function computeDerivedStats(s) {
+        const cls = CLASS_INFO[s.playerClass] || CLASS_INFO.warrior;
+        const lvBonus = Math.max(0, s.level - 1);
+
+        let eqAtk = 0;
+        let eqDef = 0;
+        let eqSpd = 0;
+        let eqHp = 0;
+        let eqMp = 0;
+
+        ['weapon', 'armor', 'accessory'].forEach((slot) => {
+          const itemId = s.equipped?.[slot];
+          if (itemId && ITEMS[itemId]) {
+            const it = ITEMS[itemId];
+            eqAtk += it.atk || 0;
+            eqDef += it.def || 0;
+            eqSpd += it.spdBonus || 0;
+            eqHp += it.hpBonus || 0;
+            eqMp += it.mpBonus || 0;
+          }
+        });
+
+        const maxHp = 76 + lvBonus * cls.hpPerLv + eqHp;
+        const maxMp = 28 + lvBonus * cls.mpPerLv + eqMp;
+        const atk = cls.baseAtk + lvBonus * 4 + eqAtk;
+        const def = cls.baseDef + lvBonus * 3 + eqDef;
+        const spd = cls.baseSpd + lvBonus * 2 + eqSpd;
+        const expNeeded = s.level * 100;
+
+        return {
+          classInfo: cls,
+          maxHp,
+          maxMp,
+          atk,
+          def,
+          spd,
+          expNeeded
+        };
+      }
+
+      // 저장 함수
+      function saveGameState(reasonText) {
+        try {
+          const stats = computeDerivedStats(gameState);
+          gameState.hp = Math.max(0, Math.min(stats.maxHp, gameState.hp));
+          gameState.mp = Math.max(0, Math.min(stats.maxMp, gameState.mp));
+          gameState.updatedAt = new Date().toISOString();
+          localStorage.setItem(SAVE_KEY, JSON.stringify(gameState));
+          const nowStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          document.getElementById('hudSaveStatus').textContent = `${reasonText || '저장됨'} (${nowStr})`;
+        } catch (err) {
+          console.error('저장 실패:', err);
+          document.getElementById('hudSaveStatus').textContent = '저장 공간 확인 필요';
+        }
+      }
+
+      // 로그 추가
+      function addLog(message) {
+        gameState.logs.unshift(message);
+        if (gameState.logs.length > 30) {
+          gameState.logs.length = 30;
+        }
+      }
+
+      // 토스트 메시지 표시
+      let toastTimer = null;
+      function showToast(message) {
+        const banner = document.getElementById('toastBanner');
+        const textEl = document.getElementById('toastText');
+        textEl.textContent = message;
+        banner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 2800);
+      }
+
+      // 경험치 획득 및 레벨업 처리
+      function grantExpAndCoins(expGain, coinGain, sourceLabel) {
+        let leveledUpCount = 0;
+        gameState.exp += Math.max(0, Math.floor(expGain));
+        gameState.coins += Math.max(0, Math.floor(coinGain));
+
+        let stats = computeDerivedStats(gameState);
+        while (gameState.exp >= stats.expNeeded) {
+          gameState.exp -= stats.expNeeded;
+          gameState.level += 1;
+          leveledUpCount += 1;
+          stats = computeDerivedStats(gameState);
+          // 레벨업 시 HP/MP 완전 회복
+          gameState.hp = stats.maxHp;
+          gameState.mp = stats.maxMp;
+        }
+
+        if (leveledUpCount > 0) {
+          const msg = `🎉 레벨 업! Lv.${gameState.level} 달성 및 HP/MP 완전 회복! (+${coinGain} 코인)`;
+          addLog(msg);
+          showToast(msg);
+        } else if (expGain > 0 || coinGain > 0) {
+          addLog(`✨ ${sourceLabel}: +${expGain} EXP, +${coinGain} 코인 획득!`);
+        }
+      }
+
+      // 전투 상태(숲길 전투 테스트용)
+      let activeBattle = null;
+
+      const loadedPack = loadGameState();
+      let gameState = loadedPack.state;
+      document.getElementById('hudSaveStatus').textContent = loadedPack.sourceLabel;
+
+      // 상단 HUD 갱신
+      function renderHud() {
+        const stats = computeDerivedStats(gameState);
+        gameState.hp = Math.max(0, Math.min(stats.maxHp, gameState.hp));
+        gameState.mp = Math.max(0, Math.min(stats.maxMp, gameState.mp));
+
+        document.getElementById('hudClassIcon').textContent = stats.classInfo.icon;
+        document.getElementById('classSelect').value = gameState.playerClass;
+        document.getElementById('hudLevel').textContent = `Lv.${gameState.level}`;
+
+        document.getElementById('hudHpText').textContent = `${gameState.hp}/${stats.maxHp}`;
+        const hpPct = stats.maxHp > 0 ? Math.max(0, Math.min(100, (gameState.hp / stats.maxHp) * 100)) : 0;
+        document.getElementById('hudHpBar').style.width = `${hpPct}%`;
+
+        document.getElementById('hudMpText').textContent = `${gameState.mp}/${stats.maxMp}`;
+        const mpPct = stats.maxMp > 0 ? Math.max(0, Math.min(100, (gameState.mp / stats.maxMp) * 100)) : 0;
+        document.getElementById('hudMpBar').style.width = `${mpPct}%`;
+
+        document.getElementById('hudExpText').textContent = `${gameState.exp}/${stats.expNeeded}`;
+        const expPct = stats.expNeeded > 0 ? Math.max(0, Math.min(100, (gameState.exp / stats.expNeeded) * 100)) : 0;
+        document.getElementById('hudExpBar').style.width = `${expPct}%`;
+
+        document.getElementById('hudCoins').textContent = gameState.coins.toLocaleString('ko-KR');
+
+        const nodeInfo = MAP_NODES[gameState.locationId] || MAP_NODES.plaza;
+        document.getElementById('hudLocation').textContent = nodeInfo.name;
+
+        // 지도 플레이어 마커 이동
+        const marker = document.getElementById('playerMarker');
+        if (marker) {
+          marker.setAttribute('transform', `translate(${nodeInfo.markerX}, ${nodeInfo.markerY})`)
+        }
+      }
+
+      // 모험 일지 및 퀘스트 요약 렌더링
+      function renderJournalAndQuest() {
+        const activeQuest = GUILD_QUESTS.find((q) => q.id === gameState.quests.activeQuestId) || GUILD_QUESTS[0];
+        const curProg = gameState.quests.progress[activeQuest.id] || 0;
+        const isClaimed = Boolean(gameState.quests.claimed[activeQuest.id]);
+        const isReady = !isClaimed && curProg >= activeQuest.targetCount;
+
+        const badge = document.getElementById('questBadge');
+        if (isClaimed) {
+          badge.textContent = '완료됨';
+          badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 font-semibold';
+        } else if (isReady) {
+          badge.textContent = '보상 수령 가능!';
+          badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-amber-400/30 text-amber-100 border border-amber-300/60 font-bold animate-pulse';
+        } else {
+          badge.textContent = `진행 ${Math.min(curProg, activeQuest.targetCount)}/${activeQuest.targetCount}`;
+          badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold';
+        }
+
+        const qBox = document.getElementById('questSummaryBox');
+        qBox.innerHTML = `
+          <div class="font-bold text-amber-200 mb-1">🎯 ${activeQuest.title}</div>
+          <p class="text-xs text-emerald-100/85 mb-2">${activeQuest.desc}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-200">
+            <span>진행도: <strong class="text-amber-300">${Math.min(curProg, activeQuest.targetCount)} / ${activeQuest.targetCount}</strong></span>
+            <span>보상: 🪙${activeQuest.rewardCoins} · ✨${activeQuest.rewardExp}EXP</span>
+          </div>
+        `;
+
+        const logEl = document.getElementById('adventureLog');
+        logEl.innerHTML = gameState.logs
+          .map((line, idx) => `<div class="rounded-xl px-2.5 py-1.5 ${idx === 0 ? 'bg-emerald-800/50 text-amber-100 font-medium border border-emerald-400/25' : 'bg-emerald-950/55 text-emerald-100/80'}">${line}</div>`)
+          .join('');
+      }
+
+      // 포션 사용 헬퍼
+      function usePotion(itemId) {
+        const item = ITEMS[itemId];
+        const count = gameState.inventory[itemId] || 0;
+        if (!item || item.type !== 'consumable' || count <= 0) {
+          showToast('사용할 수 있는 물약이 없습니다.');
+          return;
+        }
+        const stats = computeDerivedStats(gameState);
+        if (gameState.hp >= stats.maxHp && (!item.healMp || gameState.mp >= stats.maxMp)) {
+          showToast('이미 체력과 마력이 가득 찼습니다.');
+          return;
+        }
+
+        gameState.inventory[itemId] = count - 1;
+        const prevHp = gameState.hp;
+        const prevMp = gameState.mp;
+        if (item.healHp) gameState.hp = Math.min(stats.maxHp, gameState.hp + item.healHp);
+        if (item.healMp) gameState.mp = Math.min(stats.maxMp, gameState.mp + item.healMp);
+
+        const msg = `🧪 ${item.name} 사용! (HP +${gameState.hp - prevHp}${item.healMp ? `, MP +${gameState.mp - prevMp}` : ''})`;
+        addLog(msg);
+        showToast(msg);
+        saveGameState('포션 사용 저장');
+        renderAll();
+      }
+
+      // 장비 구매 및 장착 헬퍼
+      function buyOrEquipGear(itemId) {
+        const item = ITEMS[itemId];
+        if (!item) return;
+
+        const ownedCount = gameState.inventory[itemId] || 0;
+        if (ownedCount > 0) {
+          // 이미 보유 중이면 장착
+          gameState.equipped[item.slot] = itemId;
+          const stats = computeDerivedStats(gameState);
+          gameState.hp = Math.min(stats.maxHp, gameState.hp);
+          gameState.mp = Math.min(stats.maxMp, gameState.mp);
+          const msg = `🛡️ ${item.name}을(를) 장착했습니다!`;
+          addLog(msg);
+          showToast(msg);
+          saveGameState('장비 장착 저장');
+          renderAll();
+          return;
+        }
+
+        if (gameState.coins < item.price) {
+          showToast(`코인이 부족합니다! (필요: ${item.price} 코인)`);
+          return;
+        }
+
+        gameState.coins -= item.price;
+        gameState.inventory[itemId] = 1;
+        gameState.equipped[item.slot] = itemId;
+        const stats = computeDerivedStats(gameState);
+        gameState.hp = Math.min(stats.maxHp, gameState.hp);
+        gameState.mp = Math.min(stats.maxMp, gameState.mp);
+
+        const msg = `🛒 ${item.name} 구매 및 장착 완료! (-${item.price} 코인)`;
+        addLog(msg);
+        showToast(msg);
+        saveGameState('장비 구매 저장');
+        renderAll();
+      }
+
+      // 소모품 구매 헬퍼
+      function buyConsumable(itemId) {
+        const item = ITEMS[itemId];
+        if (!item || item.type !== 'consumable') return;
+        if (gameState.coins < item.price) {
+          showToast(`코인이 부족합니다! (필요: ${item.price} 코인)`);
+          return;
+        }
+        gameState.coins -= item.price;
+        gameState.inventory[itemId] = (gameState.inventory[itemId] || 0) + 1;
+        const msg = `🧪 ${item.name} 1개 구매! (-${item.price} 코인)`;
+        addLog(msg);
+        showToast(msg);
+        saveGameState('물약 구매 저장');
+        renderAll();
+      }
+
+      // 퀘스트 보상 수령 헬퍼
+      function claimQuestReward(questId) {
+        const q = GUILD_QUESTS.find((item) => item.id === questId);
+        if (!q) return;
+        const prog = gameState.quests.progress[q.id] || 0;
+        if (gameState.quests.claimed[q.id]) {
+          showToast('이미 보상을 수령한 퀘스트입니다.');
+          return;
+        }
+        if (prog < q.targetCount) {
+          showToast(`목표를 먼저 달성해 주세요! (${prog}/${q.targetCount})`);
+          return;
+        }
+
+        gameState.quests.claimed[q.id] = true;
+        if (q.rewardItemId && ITEMS[q.rewardItemId]) {
+          gameState.inventory[q.rewardItemId] = (gameState.inventory[q.rewardItemId] || 0) + 1;
+        }
+        grantExpAndCoins(q.rewardExp, q.rewardCoins, `길드 퀘스트 [${q.title}]`);
+        const rewardItemName = q.rewardItemId && ITEMS[q.rewardItemId] ? ` + ${ITEMS[q.rewardItemId].name} 1개` : '';
+        addLog(`🏅 퀘스트 완료 보상 수령: 🪙${q.rewardCoins}, ✨${q.rewardExp}EXP${rewardItemName}`);
+        showToast(`퀘스트 완료! 🪙${q.rewardCoins} 코인 & ✨${q.rewardExp} EXP 획득!`);
+
+        // 다음 퀘스트로 전환
+        const nextQuest = GUILD_QUESTS.find((item) => !gameState.quests.claimed[item.id]);
+        if (nextQuest) {
+          gameState.quests.activeQuestId = nextQuest.id;
+        }
+
+        saveGameState('퀘스트 보상 저장');
+        renderAll();
+      }
+
+      // 숲길 전투 시작 및 행동 처리
+      function startForestBattle(monsterId) {
+        const template = FOREST_MONSTERS.find((m) => m.id === monsterId) || FOREST_MONSTERS[0];
+        activeBattle = {
+          id: template.id,
+          name: template.name,
+          icon: template.icon,
+          hp: template.maxHp,
+          maxHp: template.maxHp,
+          atk: template.atk,
+          def: template.def,
+          coinReward: template.coinReward,
+          expReward: template.expReward,
+          statusText: `${template.icon} ${template.name}이(가) 숲길에서 나타났습니다!`
+        };
+        addLog(`⚔️ 숲길 전투 시작: ${template.name} (HP ${template.maxHp})`);
+        renderInteractionPanel();
+      }
+
+      function performBattleAction(actionType) {
+        if (!activeBattle) return;
+        const stats = computeDerivedStats(gameState);
+
+        if (actionType === 'flee') {
+          addLog(`💨 ${activeBattle.name}에게서 안전하게 물러났습니다.`);
+          showToast('숲길에서 안전하게 후퇴했습니다.');
+          activeBattle = null;
+          renderAll();
+          return;
+        }
+
+        if (actionType === 'skill') {
+          if (gameState.mp < 12) {
+            showToast('MP가 부족합니다! (필요: 12 MP)');
+            return;
+          }
+          gameState.mp -= 12;
+          const skillDmg = Math.max(8, Math.round(stats.atk * 1.65 - activeBattle.def * 0.5));
+          activeBattle.hp = Math.max(0, activeBattle.hp - skillDmg);
+          activeBattle.statusText = `✨ 직업 스킬 발동! ${activeBattle.name}에게 ${skillDmg} 피해! (-12 MP)`;
+        } else {
+          const normalDmg = Math.max(4, Math.round(stats.atk - activeBattle.def * 0.6));
+          activeBattle.hp = Math.max(0, activeBattle.hp - normalDmg);
+          activeBattle.statusText = `⚔️ 기본 공격! ${activeBattle.name}에게 ${normalDmg} 피해!`;
+        }
+
+        // 몬스터 처치 확인
+        if (activeBattle.hp <= 0) {
+          const defeated = activeBattle;
+          activeBattle = null;
+          gameState.quests.progress.slime_patrol = (gameState.quests.progress.slime_patrol || 0) + 1;
+          grantExpAndCoins(defeated.expReward, defeated.coinReward, `${defeated.name} 토벌`);
+          saveGameState('전투 승리 저장');
+          renderAll();
+          return;
+        }
+
+        // 몬스터 반격
+        const enemyDmg = Math.max(2, Math.round(activeBattle.atk - stats.def * 0.55));
+        gameState.hp = Math.max(1, gameState.hp - enemyDmg);
+        activeBattle.statusText += ` | ${defendedOrHitText(enemyDmg)}`;
+
+        if (gameState.hp <= 1) {
+          activeBattle.statusText += ' (체력이 낮으니 여관이나 물약으로 회복하세요!)';
+        }
+
+        renderHud();
+        renderInteractionPanel();
+      }
+
+      function defendedOrHitText(dmg) {
+        return `${activeBattle.name}의 반격으로 ${dmg} 피해를 입었습니다.`;
+      }
+
+      // 우측 대화 및 시설 액션 패널 렌더링
+      function renderInteractionPanel() {
+        const locId = gameState.locationId;
+        const node = MAP_NODES[locId] || MAP_NODES.plaza;
+        const stats = computeDerivedStats(gameState);
+
+        document.getElementById('panelIcon').textContent = node.icon;
+        document.getElementById('panelCategory').textContent = node.category;
+        document.getElementById('panelTitle').textContent = node.name;
+        document.getElementById('panelDialogue').textContent = node.dialogue;
+        document.getElementById('panelSubtext').textContent = node.subtext;
+
+        const actionArea = document.getElementById('panelActionArea');
+        actionArea.innerHTML = '';
+
+        // 1. 마을 광장 & 분수
+        if (locId === 'plaza') {
+          const btnRest = document.createElement('button');
+          btnRest.type = 'button';
+          btnRest.className = 'w-full py-2.5 px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow transition cursor-pointer';
+          btnRest.textContent = gameState.fountainRestUsed
+            ? '⛲ 분수대 곁에서 상쾌한 바람 쐬기 (+5 EXP)'
+            : '⛲ 분수대 물로 휴식하기 (HP +25, MP +15, EXP +10)';
+          btnRest.addEventListener('click', () => {
+            if (!gameState.fountainRestUsed) {
+              gameState.hp = Math.min(stats.maxHp, gameState.hp + 25);
+              gameState.mp = Math.min(stats.maxMp, gameState.mp + 15);
+              gameState.fountainRestUsed = true;
+              grantExpAndCoins(10, 0, '광장 분수 휴식');
+              addLog('⛲ 광장 분수에서 휴식하며 HP/MP를 회복했습니다.');
+              showToast('분수 물로 상쾌하게 회복했습니다!');
+            } else {
+              grantExpAndCoins(5, 0, '광장 산책');
+              addLog('⛲ 광장에서 평화로운 바람을 즐겼습니다.');
+              showToast('광장에서 평화로운 시간을 보냈습니다! (+5 EXP)');
+            }
+            saveGameState('광장 휴식 저장');
+            renderAll();
+          });
+          actionArea.appendChild(btnRest);
+        }
+
+        // 2. 무기점 & 3. 방어구점
+        if (locId === 'weapon' || locId === 'armor') {
+          const targetSlot = locId === 'weapon' ? 'weapon' : null;
+          const gearList = Object.values(ITEMS).filter((it) => {
+            if (locId === 'weapon') {
+              const classOk = !it.classes || it.classes.includes('all') || it.classes.includes(gameState.playerClass);
+              return it.slot === 'weapon' && classOk;
+            }
+            return it.slot === 'armor' || it.slot === 'accessory';
+          });
+
+          gearList.forEach((gear) => {
+            const owned = (gameState.inventory[gear.id] || 0) > 0;
+            const equipped = gameState.equipped[gear.slot] === gear.id;
+            const statSummary = [
+              gear.atk ? `공격+${gear.atk}` : '',
+              gear.def ? `방어+${gear.def}` : '',
+              gear.hpBonus ? `HP+${gear.hpBonus}` : '',
+              gear.mpBonus ? `MP+${gear.mpBonus}` : '',
+              gear.spdBonus ? `속도+${gear.spdBonus}` : ''
+            ].filter(Boolean).join(' · ');
+
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2 rounded-2xl bg-white/75 border border-amber-900/15 p-2.5';
+            row.innerHTML = `
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-amber-950 flex items-center gap-1.5">
+                  <span>${gear.icon}</span>
+                  <span class="truncate">${gear.name}</span>
+                </div>
+                <div class="text-[11px] text-amber-900/80">${statSummary}</div>
+                <div class="text-[11px] text-amber-950/70 truncate">${gear.desc}</div>
+              </div>
+              <button type="button" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                equipped
+                  ? 'bg-emerald-700 text-white cursor-default'
+                  : owned
+                  ? 'bg-amber-700 hover:bg-amber-800 text-white'
+                  : 'bg-amber-900 hover:bg-amber-950 text-amber-100'
+              }">
+                ${equipped ? '장착 중' : owned ? '장착하기' : `🪙 ${gear.price}`}
+              </button>
+            `;
+            const btn = row.querySelector('button');
+            if (!equipped) {
+              btn.addEventListener('click', () => buyOrEquipGear(gear.id));
+            }
+            actionArea.appendChild(row);
+          });
+
+          // 다른 직업 무기도 볼 수 있다는 친절한 안내
+          if (locId === 'weapon') {
+            const note = document.createElement('p');
+            note.className = 'text-[11px] text-amber-900/80 pt-1';
+            note.textContent = `현재 ${stats.classInfo.name} 전용 및 공용 무기를 표시 중입니다. 상단에서 직업을 바꾸면 해당 직업 무기도 확인할 수 있어요.`;
+            actionArea.appendChild(note);
+          }
+        }
+
+        // 4. 물약 상점
+        if (locId === 'potion') {
+          const potions = Object.values(ITEMS).filter((it) => it.type === 'consumable');
+          potions.forEach((pot) => {
+            const qty = gameState.inventory[pot.id] || 0;
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2 rounded-2xl bg-white/75 border border-amber-900/15 p-2.5';
+            row.innerHTML = `
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-amber-950">${pot.icon} ${pot.name} <span class="text-xs font-normal text-amber-800">(보유 ${qty}개)</span></div>
+                <div class="text-[11px] text-amber-900/80">${pot.desc}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-buy-pot="${pot.id}" class="px-2.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                  구매 🪙${pot.price}
+                </button>
+                <button type="button" data-use-pot="${pot.id}" class="px-2.5 py-1.5 rounded-xl bg-amber-800 hover:bg-amber-900 text-amber-100 text-xs font-bold cursor-pointer ${qty <= 0 ? 'opacity-45' : ''}">
+                  사용
+                </button>
+              </div>
+            `;
+            row.querySelector('[data-buy-pot]').addEventListener('click', () => buyConsumable(pot.id));
+            row.querySelector('[data-use-pot]').addEventListener('click', () => usePotion(pot.id));
+            actionArea.appendChild(row);
+          });
+        }
+
+        // 5. 여관 (HP/MP 완전 회복)
+        if (locId === 'inn') {
+          const innFee = 15;
+          const canAfford = gameState.coins >= innFee;
+          const btnPayInn = document.createElement('button');
+          btnPayInn.type = 'button';
+          btnPayInn.className = 'w-full py-2.5 px-4 rounded-2xl bg-amber-800 hover:bg-amber-900 text-amber-50 font-bold text-sm shadow transition cursor-pointer';
+          btnPayInn.textContent = `🛏️ 숙박하고 HP/MP 완전 회복 (🪙 ${innFee} 코인)`;
+          btnPayInn.addEventListener('click', () => {
+            if (!canAfford) {
+              showToast('코인이 부족합니다! 아래 마을 응원 무료 숙박을 이용해 보세요.');
+              return;
+            }
+            gameState.coins -= innFee;
+            gameState.hp = stats.maxHp;
+            gameState.mp = stats.maxMp;
+            addLog(`🛏️ 초록별 여관에서 푹 쉬며 HP/MP를 완전 회복했습니다! (-${innFee} 코인)`);
+            showToast('HP와 MP가 100% 회복되었습니다!');
+            saveGameState('여관 숙박 저장');
+            renderAll();
+          });
+          actionArea.appendChild(btnPayInn);
+
+          if (!gameState.freeInnUsed) {
+            const btnFreeInn = document.createElement('button');
+            btnFreeInn.type = 'button';
+            btnFreeInn.className = 'w-full py-2 px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow transition cursor-pointer';
+            btnFreeInn.textContent = '🎁 초보자 응원 무료 1박 이용하기 (HP/MP 완전 회복)';
+            btnFreeInn.addEventListener('click', () => {
+              gameState.freeInnUsed = true;
+              gameState.hp = stats.maxHp;
+              gameState.mp = stats.maxMp;
+              addLog('🎁 여관 주인의 초보자 응원 선물로 무료 숙박하여 HP/MP를 완전 회복했습니다!');
+              showToast('초보자 무료 숙박으로 HP/MP가 가득 찼습니다!');
+              saveGameState('무료 숙박 저장');
+              renderAll();
+            });
+            actionArea.appendChild(btnFreeInn);
+          }
+        }
+
+        // 6. 초보자 모험가 길드
+        if (locId === 'guild') {
+          GUILD_QUESTS.forEach((q) => {
+            const prog = gameState.quests.progress[q.id] || 0;
+            const claimed = Boolean(gameState.quests.claimed[q.id]);
+            const isActive = gameState.quests.activeQuestId === q.id;
+            const canClaim = !claimed && prog >= q.targetCount;
+
+            const card = document.createElement('div');
+            card.className = 'rounded-2xl bg-white/80 border border-amber-900/15 p-3';
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-bold text-sm text-amber-950">${q.title}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full ${claimed ? 'bg-amber-900/15 text-amber-900' : 'bg-emerald-700/15 text-emerald-900'}">
+                  ${claimed ? '완료됨' : `${Math.min(prog, q.targetCount)}/${q.targetCount}`}
+                </span>
+              </div>
+              <p class="text-xs text-amber-900/85 mb-2">${q.desc}</p>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-amber-900">보상: 🪙${q.rewardCoins} · ✨${q.rewardExp}EXP</span>
+                <button type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  claimed
+                    ? 'bg-stone-300 text-stone-600 cursor-default'
+                    : canClaim
+                    ? 'bg-emerald-700 hover:bg-emerald-800 text-white shadow'
+                    : isActive
+                    ? 'bg-amber-800/85 text-amber-100'
+                    : 'bg-amber-900 hover:bg-amber-950 text-amber-100'
+                }">
+                  ${claimed ? '수령 완료' : canClaim ? '🎁 보상 받기' : isActive ? '진행 중' : '의뢰 선택'}
+                </button>
+              </div>
+            `;
+            const btn = card.querySelector('button');
+            if (!claimed) {
+              btn.addEventListener('click', () => {
+                if (canClaim) {
+                  claimQuestReward(q.id);
+                } else {
+                  gameState.quests.activeQuestId = q.id;
+                  addLog(`📜 길드 퀘스트 [${q.title}]을(를) 현재 목표로 설정했습니다.`);
+                  showToast(`[${q.title}] 퀘스트를 확인했습니다.`);
+                  saveGameState('퀘스트 선택 저장');
+                  renderAll();
+                }
+              });
+            }
+            actionArea.appendChild(card);
+          });
+        }
+
+        // 7. 주민 주택 / 8. 마을 안내소 / NPC 대화
+        if (locId === 'house' || locId === 'info' || locId.startsWith('npc_') || locId === 'entrance') {
+          const btnTalk = document.createElement('button');
+          btnTalk.type = 'button';
+          btnTalk.className = 'w-full py-2.5 px-4 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-emerald-50 font-bold text-sm shadow transition cursor-pointer';
+          btnTalk.textContent = locId === 'info' ? '📋 구현 현황 및 조작법 자세히 보기' : '💬 조금 더 이야기 나누기 (+5 EXP)';
+          btnTalk.addEventListener('click', () => {
+            if (locId === 'info') {
+              openModal('scopeModal');
+              return;
+            }
+            if (!gameState.talkedNpcs.includes(locId)) {
+              gameState.talkedNpcs.push(locId);
+              gameState.quests.progress.village_scout = Math.min(2, (gameState.quests.progress.village_scout || 0) + 1);
+            }
+            grantExpAndCoins(5, 0, `${node.name} 대화`);
+            addLog(`💬 ${node.name}과(와) 대화했습니다.`);
+            showToast(`${node.name}과(와) 이야기를 나누었습니다! (+5 EXP)`);
+            saveGameState('대화 진행 저장');
+            renderAll();
+          });
+          actionArea.appendChild(btnTalk);
+        }
+
+        // 9. 이끼바람 숲 출구 (숲길 전투 테스트 + 10개 마을 안내)
+        if (locId === 'forestExit') {
+          const notice = document.createElement('div');
+          notice.className = 'rounded-2xl bg-amber-900/15 border border-amber-900/25 p-2.5 text-xs text-amber-950';
+          notice.innerHTML = '<strong>안내:</strong> 2번 [이끼바람 숲]을 비롯한 나머지 9개 마을은 순차 개발 중이며, 여기서는 숲길 입구 몬스터와 <strong>전투 테스트</strong>를 진행할 수 있습니다.';
+          actionArea.appendChild(notice);
+
+          if (!activeBattle) {
+            const btnSlime = document.createElement('button');
+            btnSlime.type = 'button';
+            btnSlime.className = 'w-full py-2 px-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm cursor-pointer';
+            btnSlime.textContent = '🟢 초록빛 슬라임과 전투 테스트 (HP 48)';
+            btnSlime.addEventListener('click', () => startForestBattle('green_slime'));
+            actionArea.appendChild(btnSlime);
+
+            const btnSprite = document.createElement('button');
+            btnSprite.type = 'button';
+            btnSprite.className = 'w-full py-2 px-3 rounded-2xl bg-teal-800 hover:bg-teal-900 text-white font-bold text-xs sm:text-sm cursor-pointer';
+            btnSprite.textContent = '🍃 이끼바람 정령과 전투 테스트 (HP 65 · 퀘스트 인정)';
+            btnSprite.addEventListener('click', () => startForestBattle('moss_sprite'));
+            actionArea.appendChild(btnSprite);
+          } else {
+            const battleBox = document.createElement('div');
+            battleBox.className = 'rounded-2xl bg-[#162b20] text-emerald-50 p-3 border border-emerald-400/40 space-y-2.5';
+            const mPct = Math.max(0, Math.min(100, (activeBattle.hp / activeBattle.maxHp) * 100));
+            battleBox.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-amber-200">${activeBattle.icon} ${activeBattle.name}</span>
+                <span class="text-xs font-bold text-rose-300">HP ${activeBattle.hp}/${activeBattle.maxHp}</span>
+              </div>
+              <div class="w-full h-2.5 bg-emerald-950 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300" style="width:${mPct}%"></div>
+              </div>
+              <p class="text-xs text-emerald-100/90 leading-relaxed">${activeBattle.statusText}</p>
+              <div class="grid grid-cols-3 gap-1.5 pt-1">
+                <button type="button" data-b-act="attack" class="py-2 px-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">⚔️ 공격</button>
+                <button type="button" data-b-act="skill" class="py-2 px-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">✨ 스킬(-12MP)</button>
+                <button type="button" data-b-act="flee" class="py-2 px-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold cursor-pointer">💨 후퇴</button>
+              </div>
+            `;
+            battleBox.querySelector('[data-b-act="attack"]').addEventListener('click', () => performBattleAction('attack'));
+            battleBox.querySelector('[data-b-act="skill"]').addEventListener('click', () => performBattleAction('skill'));
+            battleBox.querySelector('[data-b-act="flee"]').addEventListener('click', () => performBattleAction('flee'));
+            actionArea.appendChild(battleBox);
+          }
+        }
+      }
+
+      // 가방·스탯 모달 렌더링
+      function renderStatusModal() {
+        const stats = computeDerivedStats(gameState);
+        document.getElementById('detailedStatsBox').innerHTML = `
+          <div>직업: <strong class="text-amber-300">${stats.classInfo.icon} ${stats.classInfo.name}</strong> (Lv.${gameState.level})</div>
+          <div class="text-xs text-emerald-200/80">${stats.classInfo.desc}</div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1">
+            <div>❤️ 체력: <strong>${gameState.hp}/${stats.maxHp}</strong></div>
+            <div>💧 마나: <strong>${gameState.mp}/${stats.maxMp}</strong></div>
+            <div>⚔️ 공격력: <strong>${stats.atk}</strong></div>
+            <div>🛡️ 방어력: <strong>${stats.def}</strong></div>
+            <div>⚡ 민첩: <strong>${stats.spd}</strong></div>
+            <div>🪙 코인: <strong>${gameState.coins}</strong></div>
+          </div>
+        `;
+
+        const wItem = gameState.equipped.weapon && ITEMS[gameState.equipped.weapon] ? ITEMS[gameState.equipped.weapon].name : '없음';
+        const aItem = gameState.equipped.armor && ITEMS[gameState.equipped.armor] ? ITEMS[gameState.equipped.armor].name : '없음';
+        const cItem = gameState.equipped.accessory && ITEMS[gameState.equipped.accessory] ? ITEMS[gameState.equipped.accessory].name : '없음';
+
+        document.getElementById('equippedGearBox').innerHTML = `
+          <div class="flex justify-between bg-emerald-900/50 rounded-xl px-3 py-2"><span>무기</span><strong class="text-amber-200">${wItem}</strong></div>
+          <div class="flex justify-between bg-emerald-900/50 rounded-xl px-3 py-2"><span>방어구</span><strong class="text-amber-200">${aItem}</strong></div>
+          <div class="flex justify-between bg-emerald-900/50 rounded-xl px-3 py-2"><span>악세서리</span><strong class="text-amber-200">${cItem}</strong></div>
+        `;
+
+        const invEntries = Object.entries(gameState.inventory).filter(([, cnt]) => cnt > 0 && ITEMS[arguments[0]] !== undefined || cnt > 0);
+        const invBox = document.getElementById('inventoryListBox');
+        const validItems = Object.entries(gameState.inventory).filter(([id, cnt]) => cnt > 0 && ITEMS[id]);
+
+        if (validItems.length === 0) {
+          invBox.innerHTML = '<div class="col-span-full text-xs text-emerald-200/75">보유 중인 아이템이 없습니다. 상점에서 구매해 보세요!</div>';
+          return;
+        }
+
+        invBox.innerHTML = validItems
+          .map(([id, cnt]) => {
+            const it = ITEMS[id];
+            const isEquipped = gameState.equipped[it.slot] === id;
+            const actionBtnHtml =
+              it.type === 'consumable'
+                ? `<button type="button" data-inv-use="${id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold cursor-pointer">사용</button>`
+                : isEquipped
+                ? `<span class="px-2 py-1 rounded-lg bg-amber-400/20 text-amber-200 text-xs font-bold">장착 중</span>`
+                : `<button type="button" data-inv-equip="${id}" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-bold cursor-pointer">장착</button>`;
+
+            return `
+              <div class="flex items-center justify-between gap-2 rounded-2xl bg-emerald-900/55 border border-emerald-400/20 p-2.5">
+                <div class="min-w-0">
+                  <div class="font-bold text-amber-100 truncate">${it.icon} ${it.name} <span class="text-xs text-emerald-200">x${cnt}</span></div>
+                  <div class="text-[11px] text-emerald-200/80 truncate">${it.desc}</div>
+                </div>
+                <div class="shrink-0">${actionBtnHtml}</div>
+              </div>
+            `;
+          })
+          .join('');
+
+        invBox.querySelectorAll('[data-inv-use]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            usePotion(btn.getAttribute('data-inv-use'));
+            renderStatusModal();
+          });
+        });
+
+        invBox.querySelectorAll('[data-inv-equip]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buyOrEquipGear(btn.getAttribute('data-inv-equip'));
+            renderStatusModal();
+          });
+        });
+      }
+
+      // 전체 화면 렌더링
+      function renderAll() {
+        renderHud();
+        renderInteractionPanel();
+        renderJournalAndQuest();
+      }
+
+      // 노드 선택 핸들러
+      function selectMapNode(targetId) {
+        if (!MAP_NODES[targetId]) return;
+        if (activeBattle && targetId !== 'forestExit') {
+          activeBattle = null;
+        }
+        gameState.locationId = targetId;
+        if (targetId.startsWith('npc_')) {
+          if (!gameState.talkedNpcs.includes(targetId)) {
+            gameState.talkedNpcs.push(targetId);
+            gameState.quests.progress.village_scout = Math.min(2, (gameState.quests.progress.village_scout || 0) + 1);
+          }
+          addLog(`💬 ${MAP_NODES[targetId].name}에게 말을 걸었습니다.`);
+        } else {
+          addLog(`📍 ${MAP_NODES[targetId].name}(으)로 이동했습니다.`);
+        }
+        saveGameState('위치 이동 저장');
+        renderAll();
+      }
+
+      // 모달 열기/닫기
+      function openModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        if (modalId === 'statusModal') {
+          renderStatusModal();
+        }
+      }
+
+      function closeModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      // 이벤트 바인딩
+      document.querySelectorAll('.map-node').forEach((nodeEl) => {
+        const target = nodeEl.getAttribute('data-target');
+        nodeEl.addEventListener('click', () => selectMapNode(target));
+        nodeEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectMapNode(target);
+          }
+        });
+      });
+
+      document.querySelectorAll('.quick-spot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => selectMapNode(btn.getAttribute('data-quick-target')));
+      });
+
+      document.getElementById('classSelect').addEventListener('change', (e) => {
+        const nextCls = e.target.value;
+        if (!CLASS_INFO[nextCls]) return;
+        gameState.playerClass = nextCls;
+        const stats = computeDerivedStats(gameState);
+        gameState.hp = Math.min(stats.maxHp, gameState.hp);
+        gameState.mp = Math.min(stats.maxMp, gameState.mp);
+        addLog(`✨ 직업이 [${stats.classInfo.icon} ${stats.classInfo.name}](으)로 설정되었습니다.`);
+        showToast(`${stats.classInfo.name} 직업으로 전환했습니다!`);
+        saveGameState('직업 변경 저장');
+        renderAll();
+      });
+
+      document.querySelectorAll('.class-switch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextCls = btn.getAttribute('data-switch-class');
+          document.getElementById('classSelect').value = nextCls;
+          document.getElementById('classSelect').dispatchEvent(new Event('change'));
+          renderStatusModal();
+        });
+      });
+
+      document.getElementById('btnOpenStatus').addEventListener('click', () => openModal('statusModal'));
+      document.getElementById('btnScopeInfo').addEventListener('click', () => openModal('scopeModal'));
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      ['statusModal', 'scopeModal'].forEach((modalId) => {
+        document.getElementById(modalId).addEventListener('click', (e) => {
+          if (e.target.id === modalId) closeModal(modalId);
+        });
+      });
+
+      document.getElementById('btnManualSave').addEventListener('click', () => {
+        saveGameState('수동 저장 완료');
+        showToast('모험 진행 상황이 저장되었습니다!');
+      });
+
+      document.getElementById('modalSaveBtn').addEventListener('click', () => {
+        saveGameState('수동 저장 완료');
+        showToast('모험 진행 상황이 저장되었습니다!');
+      });
+
+      // 초기화 2단계 확인 및 백업 후 새 시작
+      const resetConfirmBox = document.getElementById('resetConfirmBox');
+      document.getElementById('btnResetConfirmOpen').addEventListener('click', () => {
+        resetConfirmBox.classList.toggle('hidden');
+      });
+      document.getElementById('btnCancelReset').addEventListener('click', () => {
+        resetConfirmBox.classList.add('hidden');
+      });
+      document.getElementById('btnExecuteReset').addEventListener('click', () => {
+        try {
+          const prev = localStorage.getItem(SAVE_KEY);
+          if (prev) {
+            localStorage.setItem(BACKUP_KEY, prev);
+          }
+        } catch (err) {
+          console.error('백업 실패:', err);
+        }
+        activeBattle = null;
+        gameState = createDefaultState();
+        addLog('🔄 기존 데이터를 백업하고 초록빛 마을에서 새 모험을 시작했습니다.');
+        saveGameState('백업 후 새 시작');
+        resetConfirmBox.classList.add('hidden');
+        renderAll();
+        renderStatusModal();
+        showToast('기존 세이브 백업 후 새 상태로 시작했습니다.');
+      });
+
+      // 초기 진입 시 저장본 동기화 및 렌더
+      saveGameState('불러오기 완료');
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

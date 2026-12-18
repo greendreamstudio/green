@@ -2543,13 +2543,13 @@ V.badges={state:bst,list:BADGES,final:FINAL,flag:function(id){try{var b=bst();if
 (function(){
 var W=window, D=document;
 var G={
- v645pubg:{f:'game_pubg.js',   n:'🍗 초록배그 v1'},
- v645snake:{f:'game_snake.js', n:'🐍 초록 뱀게임 v1'},
- v645lol:{f:'game_lol.js',     n:'⚔️ 초록롤 v1'},
- v66snow:{f:'game_snow.js',    n:'❄️ 눈송이 대작전 v1'},
- v66pacman:{f:'game_pacman.js',n:'🟡 초록팩맨 v1'},
- v68gem:{f:'game_gem.js',      n:'💎 보석 퍼즐'},
- v68kart:{f:'game_kart.js',    n:'🏎️ 왕국 카트레이싱'}
+ v645pubg:{f:'game_pack.js',   n:'🍗 초록배그 v1'},
+ v645snake:{f:'game_pack.js', n:'🐍 초록 뱀게임 v1'},
+ v645lol:{f:'game_pack.js',     n:'⚔️ 초록롤 v1'},
+ v66snow:{f:'game_pack.js',    n:'❄️ 눈송이 대작전 v1'},
+ v66pacman:{f:'game_pack.js',n:'🟡 초록팩맨 v1'},
+ v68gem:{f:'game_pack.js',      n:'💎 보석 퍼즐'},
+ v68kart:{f:'game_pack.js',    n:'🏎️ 왕국 카트레이싱'}
 };
 var ST={};      /* 0=없음 1=받는중 2=준비완료 3=실패 */
 var QS={};
@@ -2560,12 +2560,14 @@ function load(id,cb){
  var g=G[id];
  if(!g){if(cb)cb(false);return;}
  if(ST[id]===2){if(cb)cb(true);return;}
+ /* v70: 7종이 game_pack.js 한 파일 — 다른 게임이 받는 중이면 그 대기열에 합류해요 */
+ for(var k in G){if(G[k].f===g.f&&ST[k]===1){(G[k].q=G[k].q||[]).push(cb);return;}}
  if(ST[id]===1){(g.q=g.q||[]).push(cb);return;}
  ST[id]=1;g.q=[cb];
  var s=D.createElement('script');
  s.src=g.f;
- s.onload=function(){ST[id]=2;var q=g.q;g.q=[];for(var i=0;i<q.length;i++){try{if(q[i])q[i](true);}catch(e){}}};
- s.onerror=function(){ST[id]=3;var q=g.q;g.q=[];for(var i=0;i<q.length;i++){try{if(q[i])q[i](false);}catch(e){}};
+ s.onload=function(){for(var k2 in G){if(G[k2].f===g.f){ST[k2]=2;var q=G[k2].q||[];G[k2].q=[];for(var i=0;i<q.length;i++){try{if(q[i])q[i](true);}catch(e){}}}}};
+ s.onerror=function(){for(var k3 in G){if(G[k3].f===g.f){ST[k3]=3;var q2=G[k3].q||[];G[k3].q=[];for(var i=0;i<q2.length;i++){try{if(q2[i])q2[i](false);}catch(e){}}}}
   note('게임 파일('+g.f+')을 불러오지 못했어요 — 잠시 뒤 다시 눌러 주세요.',4200);};
  (D.head||D.documentElement).appendChild(s);
 }

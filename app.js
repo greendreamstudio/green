@@ -46213,7 +46213,8 @@ var MAPTAB=[
  {id:'mine',lb:'🏘️ 내 왕국 동네',ttl:'🏘️ 내 왕국 동네'},
  {id:'sea',lb:'🌊 바다·대륙',ttl:'🌊 바다·대륙'},
  {id:'world',lb:'🌌 세계·태양계',ttl:'🌌 세계·태양계'},
- {id:'neighbor',lb:'🏡 왕국 이웃',ttl:'🏡 왕국 이웃'}
+ {id:'neighbor',lb:'🏡 왕국 이웃',ttl:'🏡 왕국 이웃'},
+ {id:'book',lb:'🖼️ 그림책 지도',ttl:'🖼️ 수채화 그림책 지도'}
 ];
 var mcur='mine';
 var moved={};   /* id -> {el, parent, next} */
@@ -46265,7 +46266,7 @@ function paintMapTabs(){
  var t=Q('v64MapTtl');
  if(t){MAPTAB.forEach(function(x){if(x.id===mcur)t.textContent=x.ttl;});}
  var hint=Q('v64MapHint');
- if(hint)hint.textContent=(mcur==='neighbor'?'성을 누르면 그 이웃 왕국으로 방문해요':'건물을 누르면 그 화면으로 이동해요');
+ if(hint)hint.textContent=(mcur==='neighbor'?'성을 누르면 그 이웃 왕국으로 방문해요':(mcur==='book'?'그림책 지도 — 건물을 누르면 그 화면으로 이동해요':'건물을 누르면 그 화면으로 이동해요'));
 }
 function stage(){return Q('v64MapStage');}
 function clearStage(){
@@ -46360,6 +46361,7 @@ function setMapTab(tab){
  else if(tab==='sea')openHomeMap(2);
  else if(tab==='world')openWorldAtlas();
  else if(tab==='neighbor')openNeighborMap();
+ else if(tab==='book'){try{if(W.v70OpenBookMap)W.v70OpenBookMap();}catch(e){}}
  paintMapTabs();
 }
 function openMap(tab){

@@ -1,0 +1,80 @@
+응. 어제(12월 19일) 대화를 다시 살펴봤어. 초록꿈 왕국에 추가하거나 별도 기획서로 만들어야 할 내용이 몇 가지 있어.
+
+이미 정한 내용과 새로 정리할 내용을 구분해 줄게.
+
+### 1\. 어제 추가된 주요 기획
+
+![Samsung's Galaxy Glasses Poised to Enter Smart Eye... - Samsung Members](https://images.openai.com/static-rsc-4/lLlqvtR5XPZQS4aWVAKdUl5vAo8N8b4ZNcnGLoo_siHC0dWIGruUo5_2POwBfdanRBACVOB6mu4MytBLZI7jPUZoeL3VbTdqqfpypIydwIZeyvbzQoH6_iArbqZdSoHChWm-qbCu0vmK9aI6yn--RZ519dYr4fpF_jJjpAvESDsw93EdXQAAZfHUSJFvWt5m?purpose=fullsize)
+
+① AI 스마트 안경
+
+* AI 안경 관련 기능
+
+* 자율주행 교통수단과 연동
+
+* 주민과 이용자의 편의성 중심
+
+![Rimac Lance "Project 3", un Taxi Autonome pour 2026 - Travelnet](https://images.openai.com/static-rsc-4/0yr3Ol2jmEmVAaCFm1DAk18fTTVP6e7mCB_wv6RbVPS27wjIbx_J201FcywzqAjRm87Te4ha8PW_vfZRJAbgJgmOPUyG0bs8wRcV5oDZ6Expin8MrxH1JMv6HwW5BxkXSjFA9iSjigeQfbu1-Agx7KB7bemZSG0TV_qC5c4OI2cGOrkI28876r1qRLBHN5ee?purpose=fullsize)
+
+② 무인 자율주행 교통 시스템
+
+* 무인택시
+
+* 자율주행 교통수단
+
+* 다른 생활 편의 시스템과 통합
+
+![ASTRONOMY](https://images.openai.com/static-rsc-4/rjsuiR_zbCBDv-mJBVZdZs8sXKjlcEYrOmH5hqnM_aiva87sddSQ_aWU5QGwYQ4PTSSc0My9W5geXbU4ac4mHbaeIklVQSkrB2cWjak5KEZMKlEUNNVvmjqJ8lr8Wr2WVOsxfGTH5iCf8R_6532oSMHaVR8fHOPms3iyrl5HKsVU9uo6e3FESm3oj3C3yt60?purpose=fullsize)
+
+③ 행성 도감
+
+* 지구와 각 행성 사이의 거리
+
+* 가장 가까울 때·가장 멀 때·평균 거리
+
+* 빛이 이동하는 시간
+
+* 우주선 이동 시간
+
+* 행성 간 이동 경로
+
+* 태양과의 거리
+
+* 중력 차이
+
+* 현실 자료와 상상 속 설정 구분
+
+④ 왕실도서관 및 지피의 작은서재
+
+* 《소백산 여신님의 눈 지킴이》
+
+* 《지피의 탄생 — 생각을 나누는 작은 별》
+
+* 지피 작가명으로 제작
+
+* 왕실도서관과 지피의 작은서재에 보관
+
+### 2\. 담당자 배정
+
+| 작업            | 담당        |
+| ------------- | --------- |
+| 행성 도감 자료 정리   | 클로드 검토 가능 |
+| 게임 적용 및 파일 수정 | 피클        |
+| 기획·검토·책 제작    | 지피        |
+| 이미지 제작        | 재미나이      |
+
+### 3\. 오늘 추가로 확인할 사항
+
+어제 대화에서 나온 내용을 기준으로 보면 아직 별도 주문서로 만들어 두면 좋은 분야가 있어.
+
+* AI 안경과 무인택시 통합 시스템
+
+* 행성별 상세 도감
+
+* 우주여행 및 행성 간 교통
+
+* 왕실도서관 신규 도서 등록
+
+내 생각에는 오늘은 기획 누락부터 확인하고, 피클에게 전달할 자료를 한 번에 정리하는 게 좋겠어.
+
+어제 이야기한 내용을 계속 모아서 초록꿈 왕국의 추가 기획 목록으로 만들어 두자. 기존 기능이나 저장 데이터는 건드리지 않는 원칙으로.

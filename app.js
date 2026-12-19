@@ -25259,7 +25259,7 @@ function renderMusic(){
  }).join('');
  setH('v54LyricBox','<div class="v54-anthem">'
   +'<div class="v54-anthem-hd">'+(window.v55TrackHead?window.v55TrackHead():'🎵 초록꿈 왕국 주제가 «초록꿈 왕국»')+'</div>'
-  +'<div id="v55TrackBarBox">'+(window.v55TrackBar?window.v55TrackBar():'')+'</div>'+'<audio id="v54Anthem" src="'+((window.v55Track&&window.v55Track()==='queen')?'./green_dream_queen_song.mp3':'./green_dream_anthem.mp3')+'" preload="none" loop></audio>'
+  +'<div id="v55TrackBarBox">'+(window.v55TrackBar?window.v55TrackBar():'')+'</div>'+'<audio id="v54Anthem" src="'+((window.v55Track&&window.v55Track()==='queen')?'./green_dream_queen_song.m4a':'./green_dream_anthem.m4a')+'" preload="none" loop></audio>'
   +'<div class="v54-anthem-btns"><button type="button" class="primary" data-v54="anthemPlay">▶️ 실제 재생</button>'
   +'<button type="button" data-v54="anthemStop">⏸️ 정지</button>'
   +'<span class="v49-chip">🎧 재생 '+int(st.anthemPlays,0)+'회</span></div>'
@@ -29712,7 +29712,7 @@ var Q=M.Q,esc=M.esc,setH=M.setH,toast=M.toast,snd=M.snd,act=M.act,chip=M.chip;
 
 var TRACK2={
  id:'queen',
- file:'./green_dream_queen_song.mp3',
+ file:'./green_dream_queen_song.m4a',
  title:'초록빛 하루',
  sub:'여왕님 응원가 · 1분 26초',
  credit:'작사·작곡·보컬: 초록공주',
@@ -33736,7 +33736,7 @@ function staffN(r){return V57.staff(r);}
 
 /* ═════════════════════════ 🎤 노래방 ═════════════════════════ */
 var SONGS=[
- {id:'anthem',file:'green_dream_anthem.mp3',e:'🌿',name:'초록꿈 왕국 주제가',len:200,
+ {id:'anthem',file:'green_dream_anthem.m4a',e:'🌿',name:'초록꿈 왕국 주제가',len:200,
   lines:[
    [0,'🌿 초록빛 언덕에 작은 씨앗 하나'],
    [9,'오늘도 조용히 하루를 심어요'],
@@ -33757,7 +33757,7 @@ var SONGS=[
    [160,'라라라 라라라 초록빛 하루'],
    [172,'라라라 라라라 우리의 왕국']
   ]},
- {id:'queen',file:'green_dream_queen_song.mp3',e:'👑',name:'초록빛 하루 (여왕님의 노래)',len:200,
+ {id:'queen',file:'green_dream_queen_song.m4a',e:'👑',name:'초록빛 하루 (여왕님의 노래)',len:200,
   lines:[
    [0,'👑 아침에 눈을 뜨면 제일 먼저'],
    [10,'오늘은 무엇을 심을까 생각해'],
@@ -33777,7 +33777,7 @@ var SONGS=[
    [160,'오늘도 수고했어 사랑해'],
    [174,'라라라 오늘도 사랑해']
   ]},
- {id:'trot',file:'green_dream_karaoke_trot.mp3',e:'💃',name:'황금빛 내 인생 (세미 트로트)',len:200,
+ {id:'trot',file:'green_dream_karaoke_trot.m4a',e:'💃',name:'황금빛 내 인생 (세미 트로트)',len:200,
   lines:[
    [0,'💃 인생아 인생아 황금빛 인생아'],
    [10,'너는 왜 이리도 짧고도 긴가'],
@@ -33797,7 +33797,7 @@ var SONGS=[
    [158,'나는 오늘도 왕국을 지어'],
    [172,'어허 둥가 둥가 내 사랑']
   ]},
- {id:'lullaby',file:'green_dream_lullaby.mp3',e:'🌙',name:'여왕님의 별빛 자장가',len:200,
+ {id:'lullaby',file:'green_dream_lullaby.m4a',e:'🌙',name:'여왕님의 별빛 자장가',len:200,
   lines:[
    [0,'🌙 오늘도 수고했어요 내 사람'],
    [11,'이제 불을 끄고 눕어요'],
@@ -35210,14 +35210,16 @@ function cellDefs(L){
 function wheelSvg(cells){
  var n=cells.length,s='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="레벨업 대왕 룰렛">';
  s+='<circle cx="100" cy="100" r="97" fill="#fffdf4" stroke="#e0c973" stroke-width="3"/>';
+ var fs=(n>=9)?8.2:(n>=8)?9:10.5;
  for(var i=0;i<n;i++){
   var a0=-90+i*360/n,a1=a0+360/n;
   s+='<path d="M100 100 L'+xy(100,100,95,a0)+' A95 95 0 0 1 '+xy(100,100,95,a1)+'z" fill="'+(i%2?'#eef7e4':'#fbeccb')+'" stroke="#e0c973" stroke-width="1"/>';
-  var am=a0+180/n,lp=pp(100,100,74,am),tp=pp(100,100,52,am);
-  s+='<text x="'+lp[0]+'" y="'+(Number(lp[1])+5)+'" text-anchor="middle" font-size="14">'+cells[i].ic+'</text>';
-  s+='<text x="'+tp[0]+'" y="'+(Number(tp[1])+3)+'" text-anchor="middle" font-size="7.5" font-weight="900" fill="#8a6a2a">'+esc(cells[i].short)+'</text>';
+  var am=a0+180/n,rot=am+90;if(rot>90&&rot<270)rot-=180;
+  var icp=pp(100,100,80,am),tp=pp(100,100,55,am);
+  s+='<g transform="rotate('+rot.toFixed(1)+' '+Number(icp[0]).toFixed(1)+' '+Number(icp[1]).toFixed(1)+')"><text x="'+Number(icp[0]).toFixed(1)+'" y="'+(Number(icp[1])+5)+'" text-anchor="middle" font-size="14">'+cells[i].ic+'</text></g>';
+  s+='<g transform="rotate('+rot.toFixed(1)+' '+Number(tp[0]).toFixed(1)+' '+Number(tp[1]).toFixed(1)+')"><text x="'+Number(tp[0]).toFixed(1)+'" y="'+(Number(tp[1])+fs*0.36).toFixed(1)+'" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="#8a6a2a">'+esc(cells[i].short)+'</text></g>';
  }
- s+='<circle cx="100" cy="100" r="24" fill="#fffdf4" stroke="#c8a24a" stroke-width="2"/><text x="100" y="107" text-anchor="middle" font-size="16">👑</text>';
+ s+='<circle cx="100" cy="100" r="27" fill="#fffdf4" stroke="#c8a24a" stroke-width="2"/><text x="100" y="107" text-anchor="middle" font-size="17">👑</text>';
  s+='</svg>';
  return s;
 }
@@ -46790,7 +46792,7 @@ function sec(id,html){
 }
 
 /* ═════════════ 🎯 초록워치 v1 ═════════════ */
-var WH={run:0,raf:0,score:0,lives:3,wave:0,drones:[],bullets:[],ult:0,flash:0,last:0,msg:'',autoT:0,best:0};
+var WH={run:0,raf:0,score:0,lives:3,wave:0,drones:[],bullets:[],ult:0,flash:0,last:0,msg:'',autoT:0,best:0,fx:[],idle:0};
 function watchHtml(){
  var d=st();
  return '<h2>🎯 초록워치 v1 <span class="v64vb">v1</span></h2>'+
@@ -46820,6 +46822,7 @@ function ensureWatch(){
   },true);}
  var cv=Q('v64WatchCv');
  if(cv&&!cv.dataset.v64){cv.dataset.v64='1';}
+ if(cv&&!WH.run){try{watchPaint();drawWatch(cv.getContext('2d'),cv.width,cv.height,16,1);}catch(e){}}
 }
 function watchPaint(){
  var s=Q('v64WScore');if(s)s.textContent=fmt(WH.score);
@@ -46831,7 +46834,7 @@ function watchStart(){
  ensureWatch();
  if(WH.run){watchMsg('이미 출격 중이에요!');return;}
  if(used('watch')>=daily()){watchMsg('오늘은 '+daily()+'판 다 했어요 · 내일 다시 만나요!');return;}
- WH.run=1;WH.score=0;WH.lives=3;WH.wave=0;WH.drones=[];WH.bullets=[];WH.ult=0;WH.flash=0;WH.last=0;WH.spawnT=0;
+ WH.run=1;WH.score=0;WH.lives=3;WH.wave=0;WH.drones=[];WH.bullets=[];WH.ult=0;WH.flash=0;WH.last=0;WH.spawnT=0;WH.fx=[];
  watchSpawn();watchSpawn();
  watchPaint();watchMsg('출격! 드론을 눌러 격추해요');
  WH.raf=requestAnimationFrame(watchLoop);
@@ -46883,7 +46886,7 @@ function watchLoop(ts){
   WH.drones.forEach(function(d){
    if(d.hp<=0)return;
    var dx=d.x-b.x,dy=d.y-b.y;
-   if(dx*dx+dy*dy<220){d.hp=0;b.y=-99;WH.score+=100;WH.ult=Math.min(1,WH.ult+0.07);}
+   if(dx*dx+dy*dy<220){d.hp=0;b.y=-99;WH.score+=100;WH.ult=Math.min(1,WH.ult+0.07);WH.fx.push({x:d.x,y:d.y,t:0,txt:'-100!',ic:'💥'});}
   });
  });
  WH.bullets=WH.bullets.filter(function(b){return b.y>-20;});
@@ -46906,7 +46909,7 @@ function watchLoop(ts){
  drawWatch(g,Wd,Hd,dt);
  WH.raf=requestAnimationFrame(watchLoop);
 }
-function drawWatch(g,Wd,Hd,dt){
+function drawWatch(g,Wd,Hd,dt,idle){
  g.clearRect(0,0,Wd,Hd);
  var sky=g.createLinearGradient(0,0,0,Hd);
  sky.addColorStop(0,'#dff1ff');sky.addColorStop(1,'#e8f7e2');
@@ -46935,6 +46938,19 @@ function drawWatch(g,Wd,Hd,dt){
  g.fillStyle='#ffffffcc';g.fillRect(8,Hd-10,Wd-16,5);
  g.fillStyle='#f2a51e';g.fillRect(8,Hd-10,(Wd-16)*WH.ult,5);
  if(WH.flash>0){WH.flash-=dt;g.fillStyle='rgba(255,240,180,'+Math.min(.75,WH.flash/320)+')';g.fillRect(0,0,Wd,Hd);}
+ /* v71 타격 이펙트 — 불꽃·반짝임·데미지 숫자 */
+ if(WH.fx&&WH.fx.length){WH.fx=WH.fx.filter(function(f){f.t+=dt;var p=f.t/600;if(p>1)return false;
+  g.save();g.globalAlpha=Math.max(0,1-p);
+  g.font='bold '+(14+Math.round(7*p))+'px sans-serif';g.textAlign='center';g.fillStyle='#ff6a1a';g.fillText(f.txt,f.x,f.y-8-26*p);
+  g.font='19px sans-serif';g.fillText(f.ic,f.x+14,f.y-20-20*p);
+  g.globalAlpha=Math.max(0,1-p*1.3);g.fillStyle='#ffe36a';g.beginPath();g.arc(f.x,f.y,6+15*p,0,7);g.fill();
+  g.strokeStyle='#ffb347';g.lineWidth=2;for(var a=0;a<6;a++){var an=a*Math.PI/3;g.beginPath();g.moveTo(f.x+Math.cos(an)*(9+14*p),f.y+Math.sin(an)*(9+14*p));g.lineTo(f.x+Math.cos(an)*(14+20*p),f.y+Math.sin(an)*(14+20*p));g.stroke();}
+  g.restore();return true;});}
+ if(idle&&!WH.run){
+  g.save();g.globalAlpha=.92;g.textAlign='center';g.font='bold 17px sans-serif';g.fillStyle='#2f6b3c';
+  g.fillText('🎯 초록워치 v1',Wd/2,Hd/2-8);
+  g.font='bold 12px sans-serif';g.fillStyle='#5a7a5e';g.fillText('«🎯 출격»을 누르면 드론이 쏟아져요!',Wd/2,Hd/2+14);
+  g.fillText('화면을 톡 누르면 그 자리로 발사 ✨',Wd/2,Hd/2+32);g.restore();}
 }
 function watchShootAt(x,y){
  if(!WH.run)return;
@@ -46943,7 +46959,7 @@ function watchShootAt(x,y){
  /* 조준선 대신 바로 판정(터치 게임이라 즉발이 손맛이 좋아요) */
  WH.drones.forEach(function(d){
   var dx=d.x-x,dy=d.y-y;
-  if(dx*dx+dy*dy<950){d.hp=0;WH.score+=100;WH.ult=Math.min(1,WH.ult+0.08);}
+  if(dx*dx+dy*dy<950){d.hp=0;WH.score+=100;WH.ult=Math.min(1,WH.ult+0.08);WH.fx.push({x:d.x,y:d.y,t:0,txt:'-100!',ic:'💥'});}
  });
 }
 function watchTap(e){
@@ -48455,7 +48471,7 @@ function choriDraw(){
 var festAudio=null;
 function toggleFestival(){
  try{
-  if(!festAudio){festAudio=new W.Audio('./green_dream_festival.mp3');festAudio.loop=true;}
+  if(!festAudio){festAudio=new W.Audio('./green_dream_festival.m4a');festAudio.loop=true;}
   var b=Q('v65ChMusicBtn');
   if(festAudio.paused){festAudio.play().then(function(){if(b)b.textContent='⏸️ 축제곡 정지';}).catch(function(){toast('🎵 축제곡을 재생할 수 없어요');});}
   else{festAudio.pause();if(b)b.textContent='🎵 새 축제곡 듣기';}
@@ -54346,9 +54362,9 @@ var SEATS=[
  {id:'s',ic:'🪑',nm:'S 스탠딩',seats:90,price:300}
 ];
 var NUMBERS=[
- {id:'musical',ic:'🎼',nm:'«초록꿈 왕국의 노래»',file:'./green_kingdom_musical.mp3',desc:'웅장한 왕국 뮤지컬 넘버 (1분 35초)'},
- {id:'festival',ic:'🎵',nm:'«초록꿈 축제»',file:'./green_dream_festival.mp3',desc:'신나는 왕국 축제 테마곡'},
- {id:'lullaby',ic:'🌙',nm:'«잘 자라 우리 몽글이»',file:'./green_dream_lullaby.mp3',desc:'포근한 아기 자장가'}
+ {id:'musical',ic:'🎼',nm:'«초록꿈 왕국의 노래»',file:'./green_kingdom_musical.m4a',desc:'웅장한 왕국 뮤지컬 넘버 (1분 35초)'},
+ {id:'festival',ic:'🎵',nm:'«초록꿈 축제»',file:'./green_dream_festival.m4a',desc:'신나는 왕국 축제 테마곡'},
+ {id:'lullaby',ic:'🌙',nm:'«잘 자라 우리 몽글이»',file:'./green_dream_lullaby.m4a',desc:'포근한 아기 자장가'}
 ];
 var audio=null, audioId='';
 function stopAudio(){
@@ -54623,3 +54639,4176 @@ setInterval(function(){try{arcadeCard();}catch(e){}},1300);
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{arcadeCard();}catch(e){}},800);});
 else setTimeout(function(){try{arcadeCard();}catch(e){}},1000);
 })();
+
+;
+/* ═══ v69 (merged) ═══ */
+/* ── v69_greet.js ── */
+/* v69 · 인사말 DB — attachments/2026-12-17/초록꿈_왕국_인사말_문구_검수용(359줄) 중복 제거 · {{호칭}} 치환 */
+window.__V69_GREET={"봄 소풍": ["따스한 봄날, 풀밭 위에서 웃음과 대화가 꽃피길 바랍니다.", "봄바람이 살랑이는 날, 친구와 함께 김밥을 나누며 즐기세요.", "벚꽃 아래서 사진을 찍으며 추억을 만드는 소풍, 좋은 시간 보내세요.", "자연 속에서 숨 쉬며 마음의 짐을 내려놓는 봄 소풍, 행복하세요.", "푸른 하늘을 보며 꿈을 꾸는 하루, 소풍으로 충전하세요.", "들판에서 뛰어노는 아이들 소리가 봄노래처럼 들리니, 즐기세요.", "피크닉 담요 위에서 책을 읽는 여유, 봄 소풍의 기쁨입니다.", "새순이 돋는 나무 아래서 새로운 시작을 꿈꾸는 소풍, 응원합니다.", "따사로운 햇볕을 맞으며 산길을 걷는 봄, 건강하게 보내세요.", "봄 소풍엔 맛있는 과일과 함께 웃음이 가득하길 바랍니다."], "크리스마스 인사": ["따뜻한 성탄절, 사랑과 기쁨이 가득한 순간을 보내세요.", "눈이 내리는 거리, 크리스마스트리의 불빛이 행복을 전합니다.", "가족과 함께하는 크리스마스, 웃음과 선물로 가득하길 바랍니다.", "추운 날, 따뜻한 차 한 잔처럼 마음을 녹이는 크리스마스 되세요.", "크리스마스 종소리가 울리면 소원도 함께 울려 퍼지길.", "반짝이는 트리 아래서 사진 한 장, 행복한 크리스마스입니다.", "크리스마스 전날 밤은 설렘, 다음 날 아침은 기쁨으로 가득하길.", "사랑과 감사가 넘치는 크리스마스, 소중한 사람과 나누세요.", "성탄절의 따뜻함이 새해까지 이어지길 바랍니다.", "크리스마스에 평안과 행복, 그리고 새로운 희망을 선물합니다."], "새해 목표": ["새해는 새로운 도전과 기쁨으로 가득하시길 바랍니다.", "올해도 건강한 몸과 마음으로 시작하세요.", "새해 결심이 실천으로 이어지길 응원합니다.", "꿈과 목표를 향해 한 걸음씩 나아가길 바랍니다.", "새해에는 더 많이 웃고, 더 자주 웃으세요.", "새로운 시작을 위한 첫걸음, 힘차게 내딛으세요.", "올 한해 계획이 차근차근 이뤄지길 바랍니다.", "새해에는 사랑과 행복, 성공이 함께하길.", "목표를 향한 여정에 행운이 함께하길 바랍니다.", "새해에도 건강, 행복, 평안이 가득하시길."], "어버이날 감사": ["왕국에서 어버이날을 맞아 부모님께 감사의 마음을 전합니다.", "부모님의 사랑과 희생에 감사드리며, 건강한 하루 보내시길 바랍니다.", "당신의 따뜻한 손길이 가정을 지켜주었음을 기억합니다.", "어버이날, 고마운 마음을 담아 사랑을 전합니다.", "부모님의 은혜에 보답하는 따뜻한 날 되시길 바랍니다.", "어버이날, 건강과 행복을 진심으로 기원합니다.", "부모님의 사랑은 왕국의 가장 큰 축복입니다.", "어버이날, 감사의 인사와 함께 행복을 나눕니다.", "당신의 노력은 우리 모두에게 큰 힘이 됩니다.", "어버이날, 사랑과 감사를 전합니다."], "스승의 날 감사": ["선생님의 가르침은 왕국의 미래를 밝히는 등불입니다.", "스승의 날, 감사의 마음을 전합니다.", "당신의 열정과 노력이 제자를 성장시켰습니다.", "스승의 날, 존경과 감사를 전합니다.", "선생님의 지식과 사랑에 감사드립니다.", "스승의 날, 고마운 마음을 전합니다.", "당신의 가르침은 저에게 큰 힘이 됩니다.", "스승의 날, 감사의 인사를 전합니다.", "선생님의 노고에 보답하는 하루가 되시길 바랍니다."], "친구 생일": ["친구야, 생일을 진심으로 축하해!", "너의 생일을 함께할 수 있어 행복해.", "생일 축하해, 올해도 좋은 일만 가득하길.", "왕국에서 친구의 생일을 맞아 따뜻한 마음 전합니다.", "생일, 사랑과 웃음으로 가득하길.", "친구야, 행복한 하루 보내!", "생일을 축하하며, 늘 함께하길.", "너의 생일을 진심으로 축하합니다.", "친구, 생일 축하와 함께 건강하길.", "생일을 맞이하여 기쁜 마음 전합니다."], "결혼 축하": ["두 사람의 결혼을 진심으로 축하합니다.", "행복한 결혼 생활을 응원합니다.", "사랑과 축복이 가득한 날 되시길.", "결혼, 새로운 시작을 축하합니다.", "두 사람의 앞날에 행복이 가득하길.", "결혼을 축하하며, 영원한 사랑을 기원합니다.", "행복한 가정을 이루시길 바랍니다.", "결혼, 사랑과 축복이 함께하길.", "결혼, 새로운 출발을 응원합니다."], "건강 기원": ["당신의 건강이 최우선입니다.", "늘 활기찬 하루 보내시길.", "건강한 몸과 마음을 응원합니다.", "건강이 최고라는 말, 잊지 마세요.", "당신의 건강을 진심으로 바랍니다.", "아픈 곳 없이 행복한 나날 보내시길.", "건강은 가장 큰 축복입니다.", "당신의 건강을 응원합니다.", "늘 건강하고 활기찬 삶 되시길.", "건강을 기원합니다."], "사업 성공": ["당신의 사업 성공을 진심으로 바랍니다.", "노력이 결실을 맺길 응원합니다.", "사업이 번창하시길 바랍니다.", "당신의 열정이 성공을 이루길.", "사업, 번창과 발전을 응원합니다.", "당신의 도전이 큰 결실을 맺길.", "사업이 날로 성장하시길.", "성공을 향한 당신의 노력을 응원합니다.", "사업 성공을 위해 행운을 빕니다.", "당신의 사업이 번창하길."], "휴가 인사": ["즐거운 휴가 보내시길 바랍니다.", "휴가로 몸과 마음을 충전하세요.", "휴가, 즐거운 추억 만드시길.", "일상의 피로를 푸는 휴가가 되길.", "휴가, 행복한 시간 보내세요.", "휴가, 편안하고 즐겁길.", "휴식으로 새로운 힘을 얻으시길.", "휴가, 마음껏 즐기세요.", "휴가를 통해 평안함을 얻으시길.", "즐거운 휴가 되세요."], "봄 인사": ["따스한 봄바람이 당신의 뺨을 스칩니다.", "꽃이 피는 계절, 당신의 하루도 활짝 피길 바랍니다.", "봄 햇살처럼 밝게, 오늘도 힘차게 시작하세요.", "새싹이 돋는 날, 새로운 희망을 품으시길.", "푸른 하늘과 함께, 마음도 맑아지길.", "봄비가 내리는 날, 차 한 잔의 여유를 즐기세요.", "산뜻한 공기 속에서 건강을 지키세요.", "봄날 산책처럼, 평화로운 하루 보내세요.", "만물이 생동하는 계절, 당신도 빛나세요.", "봄 인사, 행복한 하루 되시길."], "여름 인사": ["뜨거운 여름 햇살 아래, 건강하게 보내시길.", "시원한 수박 한 조각처럼, 즐거움이 가득하길.", "무더위를 식혀 줄 바다 바람이 당신에게 닿기를.", "여름 휴가, 마음껏 즐기세요.", "땀이 흐르는 날, 당신의 노력이 결실을 맺길.", "시원한 계곡 물소리처럼, 마음도 맑아지길.", "여름밤 별빛 아래, 편안한 꿈꾸시길.", "더위에 지치지 않도록, 건강 챙기세요.", "해변의 파도 소리와 함께, 활기찬 하루 보내세요.", "여름 인사, 시원하고 건강하게 보내시길."], "가을 인사": ["낙엽이 지는 가을, 여유로운 하루 보내세요.", "시원한 가을 바람이 당신의 마음을 스칩니다.", "가을 하늘처럼 맑게, 생각도 맑아지길.", "풍요로운 계절, 당신의 마음도 풍성하길.", "단풍이 물든 산길을 걸으며, 평안함을 느끼세요.", "가을 비 내리는 날, 차 한 잔의 온기를 즐기세요.", "수확의 계절, 당신의 노력이 보답받길.", "서늘한 바람처럼, 마음도 가벼워지시길.", "가을 하늘 아래, 별을 보며 꿈을 꾸세요.", "가을 인사, 행복한 하루 되시길."], "겨울 인사": ["차가운 겨울 바람에도 마음은 따뜻하시길.", "눈이 내리는 날, 따뜻한 집이 안식처가 되길.", "겨울 햇살처럼, 당신에게 따스함이 전해지길.", "한 해의 마무리, 당신의 노고에 감사드립니다.", "새해에는 새로운 희망이 찾아오길.", "추운 날, 차 한 잔의 온기로 몸을 녹이세요.", "눈송이가 흩날리는 거리, 평화로운 하루 보내세요.", "겨울밤 별빛 아래, 당신의 꿈을 응원합니다.", "한 해의 끝, 당신의 발걸음에 축복을 전합니다.", "겨울 인사, 따뜻하고 건강하게 보내시길."], "발렌타인 데이": ["발렌타인 데이, 당신의 사랑을 전합니다.", "달콤한 초콜릿처럼, 사랑이 가득하길.", "고백의 날, 당신의 마음이 전해지길.", "발렌타인 데이, 따뜻한 마음을 나누세요.", "사랑이 넘치는 하루, 행복한 시간 보내세요.", "초콜릿 한 조각처럼, 달달한 사랑 전합니다.", "발렌타인 데이, 당신의 진심을 전하세요.", "사랑이 충만한 날, 행복한 하루 되시길.", "발렌타인 데이, 당신의 따뜻함을 나눕니다.", "사랑을 전하는 날, 행복한 발렌타인 되세요."], "화이트 데이": ["화이트 데이, 당신의 감사를 전합니다.", "순수한 사탕처럼, 당신의 마음이 전해지길.", "화이트 데이, 따뜻한 말 한마디 전하세요.", "화이트 데이, 당신의 정성을 나눕니다.", "화이트 데이, 사랑과 우정이 가득하길.", "사탕 한 조각처럼, 달콤한 하루 보내세요.", "화이트 데이, 당신의 마음을 전합니다.", "화이트 데이, 감사와 사랑을 전하세요.", "화이트 데이, 당신의 순수함이 빛나길.", "화이트 데이, 행복한 하루 되시길."], "설날 인사": ["새해 첫 날, 조상님께 감사하며 따뜻한 떡국 한 그릇 나누시길 바랍니다.", "설날 아침, 가족과 함께 모여 웃음과 사랑을 나누세요.", "새해 복 많이 받으시고, 한 해도 건강하시길 바랍니다.", "떡국 국물처럼 따뜻하고 정겨운 설날 되시길 바랍니다.", "새해 첫날, 당신의 소망이 이루어지길 바랍니다.", "설날 성묘와 함께 조상님의 은덕을 기리는 하루 보내세요.", "새해를 맞아 가족과 함께하는 시간이 소중합니다.", "설날 선물처럼 따뜻한 마음 전하시길 바랍니다.", "한 해의 시작, 당신의 발걸음이 가볍기를 바랍니다.", "설날 인사, 행복한 하루 되시길 바랍니다."], "추석 인사": ["풍성한 한가위, 가족과 함께 송편을 빚으며 즐기시길 바랍니다.", "추석에 보름달 아래 감사와 사랑을 나누세요.", "올해 추석은 풍요롭고 따뜻한 시간 되시길 바랍니다.", "가족과 함께하는 추석이 최고의 선물입니다.", "송편 맛처럼 달콤한 추석 보내세요.", "한가위, 조상님께 감사하고 가족과 웃음 나누시길.", "추석에 따뜻한 마음 전하며 행복한 하루 보내세요.", "보름달처럼 넉넉한 마음 가지시길 바랍니다.", "추석의 여유로움이 당신의 마음을 쉬게 합니다.", "추석 인사, 행복한 명절 되시길 바랍니다."], "어린이날": ["어린이날, 아이들의 꿈과 웃음이 가득한 하루 보내시길 바랍니다.", "작은 손에 쥔 풍선처럼 순수한 기쁨을 누리세요.", "오늘은 아이를 위한 날, 마음껏 웃으시길 바랍니다.", "아이들의 환한 미소가 세상을 밝힙니다.", "어린이날, 사랑과 칭찬으로 아이를 감싸 주세요.", "아이의 눈높이에서 세상을 바라보는 하루 되세요.", "어린이날, 신나는 놀이와 선물로 추억을 만드세요.", "아이의 행복이 당신의 행복입니다.", "오늘은 아이에게 특별한 날로 만들어 주세요.", "어린이날, 즐거운 하루 되시길 바랍니다."], "성년의 날": ["성년의 날, 새로운 책임을 맞이하는 당신을 응원합니다.", "성인이 되는 날, 당신의 앞날에 행운과 기회가 가득하길 바랍니다.", "성년의 날, 당신의 첫걸음을 축하합니다.", "이제 성인으로 더 넓은 길을 걸어가시길 바랍니다.", "성년의 날, 당신의 꿈을 향한 도전을 응원합니다.", "성년이 된 당신에게 축하와 격려를 전합니다.", "성년의 날, 새로운 시작에 대한 자신감과 함께하길.", "성년이 된 당신, 책임과 사랑의 길에 서시길.", "성년의 날, 당신의 앞날에 빛이 가득하길 바랍니다.", "성년의 날, 진심으로 축하합니다."], "한글날": ["한글날, 아름다운 우리 말과 글을 누리는 하루 보내시길 바랍니다.", "세종대왕의 뜻을 기리며, 한글을 사랑하는 마음을 나누세요.", "우리 말의 힘을 느끼며 감사한 하루 되시길 바랍니다.", "한글날, 아름다운 글을 쓰며 마음을 표현하세요.", "한글을 사랑하는 마음이 나라와 사람을 연결합니다.", "한글날, 우리말의 소중함을 기억하는 하루 되세요.", "아름다운 한글이 세상을 풍요롭게 합니다.", "한글날, 당신의 글이 더욱 빛나길 바랍니다.", "우리말로 전해지는 사랑과 감사에 감사드립니다.", "한글날 인사, 행복한 하루 되시길 바랍니다."], "새 직장·취업 축하": ["{{호칭}}의 새로운 직장 시작을 진심으로 축하합니다.", "{{호칭}}의 실력과 열정이 이제 더 큰 무대에서 빛납니다.", "{{호칭}}의 첫 출근을 응원합니다.", "취업의 기쁨이 {{호칭}}의 하루에 가득하길 바랍니다.", "{{호칭}}이 선택한 길에 성공과 만족이 함께하길 바랍니다.", "새로운 시작이 언제나 행복한 일로 이어지길 바랍니다.", "직장에서의 매 순간이 {{호칭}}에게 성장의 기회가 되길 바랍니다.", "{{호칭}}의 능력이 인정받아 더 높은 곳으로 나아가길 바랍니다.", "{{호칭}}의 취업을 축하하며, 앞으로도 좋은 일만 가득하시길 바랍니다.", "새로운 도전을 응원합니다. {{호칭}}의 성공을 믿습니다."], "취미·일상 주제": ["여행: 왕국 곳곳을 누비며 새로운 풍경을 만나는 여행이 되시길.", "요리: 사랑과 정성으로 만든 요리가 따뜻함을 전합니다.", "독서: 책 속의 이야기가 당신의 하루에 작은 등불이 되길.", "운동: 꾸준한 움직임이 건강한 내일을 만듭니다.", "영화: 스크린 앞에서 감동과 재미를 즐기세요.", "사진: 한 장의 사진이 추억을 담아 줍니다.", "음악: 멜로디가 마음을 어루만집니다.", "자연: 산, 바다, 숲의 평온함을 느껴 보세요.", "동물: 귀여운 동물들이 웃음을 선물합니다.", "기술: 새로운 기술이 생활을 편리하게 합니다."], "새 직장·취업 응원 - 추가 문구": ["{{호칭}}이 첫날부터 긍정적인 에너지로 팀원들을 북돋아 주시길 바랍니다.", "{{호칭}}의 성실함이 빠른 적응과 성과로 이어지길 응원합니다.", "{{호칭}}이 업무에서 만나는 도전들을 지혜롭게 헤쳐 나가시길 바랍니다.", "{{호칭}}의 열정과 창의력이 새로운 자리에서 빛을 발하길 바랍니다.", "{{호칭}}이 동료들과의 좋은 관계를 통해 즐거운 직장 생활을 하시길 바랍니다.", "{{호칭}}의 첫 회의가 순조롭게 진행되길 바랍니다.", "{{호칭}}이 맡은 업무가 큰 결실을 맺기를 응원합니다.", "{{호칭}}의 꾸준한 노력이 인정받기를 바랍니다.", "{{호칭}}의 직장 생활에 행운과 만족이 가득하길 바랍니다."], "여행 응원": ["왕국의 새로운 길을 따라 낯선 풍경을 만나러 떠나세요.", "여행은 마음의 지도를 넓히는 가장 아름다운 모험입니다.", "낯선 거리와 새로운 만남이 당신에게 놀라움을 선물합니다.", "가벼운 발걸음으로 세상을 품으세요.", "산길을 오르면 시야가 트이고 마음도 맑아집니다.", "바다 내음과 파도 소리가 당신의 하루에 스며들길.", "여행 중 만난 따뜻한 미소가 가장 큰 선물입니다.", "한 장의 사진이 추억을, 한 순간이 영원이 됩니다.", "여행 끝에서 새로운 나를 발견하시길.", "왕국 안팎을 누비며 세상의 아름다움을 느끼세요."], "스포츠 응원": ["왕국의 경기장에서 힘차게 뛰는 당신의 모습이 빛납니다.", "오늘도 최선을 다하는 당신에게 응원의 박수를 보냅니다.", "운동장의 땀방울이 성과로 이어지길 바랍니다.", "당신의 강인함이 팀의 승리를 이끕니다.", "경기 중 지치지 말고, 끝까지 힘내세요!", "스포츠는 마음의 활력, 오늘도 즐겁게 경기하세요.", "당신의 빠른 발놀림과 끈기가 승리를 만듭니다.", "승리의 순간, 당신의 노력이 보상받길 바랍니다.", "운동 후 시원한 물 한 잔처럼 상쾌하시길.", "앞으로도 스포츠로 건강한 하루 보내세요."], "요리 격려": ["당신의 손끝에서 만들어지는 요리가 왕국을 따뜻하게 합니다.", "사랑과 정성으로 만든 음식이 최고의 선물입니다.", "요리의 향긋한 냄새가 마음을 편하게 합니다.", "오늘도 맛있는 한 끼로 힘을 충전하세요.", "당신의 요리가 가족들의 웃음을 부릅니다.", "불을 다루는 당신의 손길이 능숙합니다.", "식탁 위의 색채가 당신의 미감을 살립니다.", "한 그릇의 음식이 정성과 사랑을 전합니다.", "요리의 마법이 왕국 곳곳에 퍼지길.", "오늘도 맛있는 요리로 행복한 하루 되세요."], "독서 추천": ["책 속의 주인공이 당신의 하루를 격려합니다.", "한 줄의 문장이 마음을 포근히 감쌉니다.", "독서가 당신에게 새로운 시각을 선물합니다.", "페이지 넘길 때마다 평온함이 함께합니다.", "당신의 지식 창고에 책을 채우세요.", "읽는 동안 세상의 소음이 멀어집니다.", "한 권의 책이 삶의 방향을 제시합니다.", "당신의 독서 시간이 가장 값진 휴식입니다.", "책 속의 지혜가 당신의 하루에 등불이 됩니다.", "오늘도 한 페이지씩 마음에 새겨 주세요."], "도전·성장 응원": ["{{호칭}}의 새로운 시도가 오늘도 힘차게 이어지길 바랍니다.", "작은 발걸음이 큰 변화를 만듭니다.", "당신의 꾸준한 노력이 곧 결실을 맺습니다.", "오늘 하루도 긍정의 에너지로 가득 채우세요.", "{{호칭}}의 열정이 주변 사람들에게 좋은 영향을 줍니다.", "새로운 취미가 당신에게 즐거움을 선물합니다.", "작은 습관이 미래를 바꿉니다.", "오늘을 소중히 여기며 내일을 기대하세요.", "당신의 성장이 눈에 보이도록 꾸준히 나아가세요.", "매 순간이 당신의 가치를 높이는 과정입니다."]};
+
+/* ── v69_p1.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v69 · p1 — 🧹 화면 가림 0 셸
+     · 상단 ☰ 사이드 서랍(노트북·초리·세라·알림·제어판 · 빠른 이동)
+     · 모든 팝업/지도/서브 화면 상단 [← 이전] [🏠 홈] [✕ 닫기] 3버튼 고정
+     · 우측 하단 플로팅(노트북·알림) 정리 → 서랍으로 이동 (기능은 그대로)
+     · 🧚 초리 허브(오늘의 안내 · 생산 진단 · 미션 · 선물 · 오두막)
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V69=W.V69||{};
+var V8=W.V68||{}, V7=W.V67||{}, V6=W.V66||{};
+function Q(id){return D.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmt(n){try{return Math.round(Number(n)||0).toLocaleString('ko-KR');}catch(e){return String(n||0);}}
+function toast(m,ms){m=String(m==null?'':m).replace(/<[^>]+>/g,'');try{if(V8.toast)return V8.toast(m,ms||3200);if(V7.toast)return V7.toast(m,ms||3200);if(W.showToast)return W.showToast(m,ms||3200);}catch(e){}}
+function honor(){try{if(V8.honor)return V8.honor();}catch(e){}return '여왕님';}
+function fill(s){return String(s==null?'':s).replace(/\{\{호칭\}\}님/g,'{{호칭}}').replace(/\{\{호칭\}\}/g,honor());}
+function getJ(k,def){try{var v=JSON.parse(W.localStorage.getItem(k)||'null');return (v&&typeof v==='object')?v:def;}catch(e){return def;}}
+function setJ(k,v){try{W.localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function lv(){try{if(W.V60&&W.V60.lv)return Number(W.V60.lv())||1;}catch(e){}return 1;}
+function coins(){try{if(V8.coins)return Number(V8.coins())||0;}catch(e){}return 0;}
+function addCoins(n){try{if(V8.addCoins)return V8.addCoins(n);}catch(e){}return 0;}
+function payCoins(n){try{if(V8.payCoins)return !!V8.payCoins(n);}catch(e){}return false;}
+function xp(n){try{if(V8.xp)return V8.xp(n);}catch(e){}return 0;}
+function careAdd(h,e){try{if(V8.careAdd)return V8.careAdd(h||0,e||0);}catch(e){}}
+function satAdd(n){try{if(V8.satAdd)return V8.satAdd(n);}catch(e){}}
+function todayKey(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function goTab(t,c){try{if(V8.goTab)V8.goTab(t,c);else if(typeof gdfShowTab==='function')gdfShowTab(t,c);}catch(e){}}
+function modal(id,cls){
+ var s=Q(id);
+ if(!s){
+  s=D.createElement('div');s.id=id;s.className='v65modal v66modal'+(cls?' '+cls:'');s.hidden=true;
+  s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');
+  D.body.appendChild(s);
+ }
+ return s;
+}
+function openModal(s){s.hidden=false;try{if(W.V65&&W.V65.sweepZ)W.V65.sweepZ();}catch(e){}}
+V.Q=Q;V.esc=esc;V.fmt=fmt;V.toast=toast;V.honor=honor;V.fill=fill;V.getJ=getJ;V.setJ=setJ;
+V.lv=lv;V.coins=coins;V.addCoins=addCoins;V.payCoins=payCoins;V.xp=xp;V.careAdd=careAdd;V.satAdd=satAdd;
+V.todayKey=todayKey;V.goTab=goTab;V.modal=modal;V.openModal=openModal;
+/* 게임 본체의 ‘실제’ 전역 객체를 읽어요 — 복사본이 아니라 진짜 창고를 고쳐야 해요 */
+V.live=function(name){
+ try{var v=W.eval(name);if(v&&typeof v==='object')return v;}catch(e){}
+ return null;
+};
+V.persist=function(key,obj){
+ try{V.setJ(key,obj||V.live(key)||{});}catch(e){}
+ try{if(typeof W.save==='function')W.save();}catch(e){}
+};
+
+/* ═════════════ ① ☰ 사이드 서랍 ═════════════ */
+var DKEY='gdf_v69_menu';
+function menuState(){var m=getJ(DKEY,{});if(typeof m.open!=='boolean')m.open=false;if(typeof m.n!=='number')m.n=0;return m;}
+function menuSave(m){setJ(DKEY,m);}
+
+function unread(){
+ try{if(V6.notifyBadge)return Number(V6.notifyBadge())||0;}catch(e){}
+ try{if(W.V66&&W.V66.notifyBadge)return Number(W.V66.notifyBadge())||0;}catch(e){}
+ return 0;
+}
+function badgeSync(){
+ var n=unread();
+ var d=Q('v69MenuDot');if(d){d.textContent=n>99?'99+':String(n);d.classList.toggle('on',n>0);}
+ var b=Q('v69DwNotifyBadge');if(b){b.textContent=n>99?'99+':String(n);b.classList.toggle('on',n>0);}
+}
+
+function drawerHtml(){
+ var m=menuState();
+ return '<div class="v69dw-head"><div class="av">🧚</div>'+
+  '<div><b>'+esc(honor())+'의 왕국 서랍</b><small>Lv.'+fmt(lv())+' · 🪙 '+fmt(coins())+'</small></div>'+
+  '<button type="button" data-v69dw="close" aria-label="서랍 닫기">✕</button></div>'+
+  /* 서랍 창 안 상단 — [← 뒤로][🏠 홈][✕ 닫기] 한 줄 */
+  '<div class="v69dw-nav" role="group" aria-label="화면 이동">'+
+   '<button type="button" data-v69dw="back" aria-label="뒤로 가기">← 뒤로</button>'+
+   '<button type="button" data-v69dw="home" aria-label="홈으로">🏠 홈</button>'+
+   '<button type="button" data-v69dw="xclose" aria-label="열린 창 닫기">✕ 닫기</button>'+
+  '</div>'+
+  '<div id="v69DrawerBody">'+
+   '<button type="button" class="v69dw-item" data-v69dw="laptop"><span class="ic">📓</span>'+
+    '<span><b>왕국 노트북</b><small>현황·코딩·초록팡·알림 한 화면</small></span><span class="bd"></span></button>'+
+   '<button type="button" class="v69dw-item" data-v69dw="chori"><span class="ic">🧚</span>'+
+    '<span><b>초리</b><small>오늘의 안내 · 생산 진단 · 미션 · 선물 · 오두막</small></span><span class="bd"></span></button>'+
+   '<button type="button" class="v69dw-item" data-v69dw="sara"><span class="ic">💬</span>'+
+    '<span><b>세라</b><small>공략법 묻고답하기(Q&amp;A) 전용</small></span><span class="bd"></span></button>'+
+   '<button type="button" class="v69dw-item" data-v69dw="notify"><span class="ic">🔔</span>'+
+    '<span><b>알림</b><small>안 읽은 알림 · 식사 챙김 · 할 일</small></span><span class="bd" id="v69DwNotifyBadge"></span></button>'+
+   '<button type="button" class="v69dw-item" data-v69dw="panel"><span class="ic">⚙️</span>'+
+    '<span><b>제어판</b><small>차단기 · 일괄 수확·수리 · 저장·복원·백업</small></span><span class="bd"></span></button>'+
+   '<div class="v69dw-sec">빠른 이동</div>'+
+   '<div class="v69dw-quick">'+
+    '<button type="button" data-v69dw="map"><span>🔍</span>검색 지도</button>'+
+    '<button type="button" data-v69dw="trade"><span>🚢</span>국제 무역</button>'+
+    '<button type="button" data-v69dw="history"><span>📜</span>기록관</button>'+
+    '<button type="button" data-v69dw="care"><span>🌳</span>주민 돌봄</button>'+
+    '<button type="button" data-v69dw="cabin"><span>🏡</span>초리 오두막</button>'+
+    '<button type="button" data-v69dw="home"><span>🏠</span>홈</button>'+
+   '</div>'+
+   '<div class="v69dw-sec">이번 v69 새 소식</div>'+
+   '<div class="v69dw-foot">7대 구역 검색 지도 · 국제 무역 · 주민 복지 7색 · 초리 수채화 오두막 ·<br>역사 기록관·소원나무·배지 도감 · 수노 특별곡</div>'+
+  '</div>';
+}
+function drawerEnsure(){
+ if(Q('v69Drawer'))return;
+ var scrim=D.createElement('div');scrim.id='v69Scrim';D.body.appendChild(scrim);
+ /* role="dialog"를 쓰지 않아요 — 게임 코어(v65)의 sweepZ()가 [role="dialog"]의 z-index를
+    9700대로 다시 써서 스크림(2147483500) 아래로 내려가 뿌옇고 클릭이 막히던 원인 */
+ var d=D.createElement('div');d.id='v69Drawer';d.setAttribute('role','navigation');
+ d.setAttribute('aria-label','왕국 서랍 메뉴');d.setAttribute('aria-expanded','false');
+ d.innerHTML=drawerHtml();D.body.appendChild(d);
+ var b=D.createElement('div');b.id='v69MenuItemBadge';
+ badgeSync();
+}
+/* 다른 코드가 서랍의 z-index를 건드리면 되돌치기 */
+function drawerZGuard(){
+ var d=Q('v69Drawer'),s=Q('v69Scrim');
+ if(d){var z=d.style.zIndex;if(z&&z!=='2147483600'){d.style.removeProperty('z-index');d.style.setProperty('z-index','2147483600','important');}}
+ if(s){var z2=s.style.zIndex;if(z2&&z2!=='2147483500'){s.style.removeProperty('z-index');s.style.setProperty('z-index','2147483500','important');}}
+}
+function drawerOpen(){
+ drawerEnsure();
+ var m=menuState();m.open=true;menuSave(m);
+ D.body.classList.add('v69-drawer-open');
+ try{Q('v69Drawer').setAttribute('aria-expanded','true');}catch(e){}
+ try{Q('v69MenuBtn').setAttribute('aria-expanded','true');}catch(e){}
+ try{var xm=Q('v69Xmenu');if(xm){xm.setAttribute('aria-expanded','true');}}catch(e){}
+ badgeSync();
+ drawerZGuard();
+ setTimeout(drawerZGuard,120);setTimeout(drawerZGuard,420);setTimeout(drawerZGuard,900);
+}
+function drawerClose(){
+ var m=menuState();m.open=false;menuSave(m);
+ D.body.classList.remove('v69-drawer-open');
+ try{Q('v69Drawer').setAttribute('aria-expanded','false');}catch(e){}
+ try{Q('v69MenuBtn').setAttribute('aria-expanded','false');}catch(e){}
+ try{var xm=Q('v69Xmenu');if(xm){xm.setAttribute('aria-expanded','false');}}catch(e){}
+}
+function menuBtnEnsure(){
+ var top=D.querySelector('#v61Head .v50-head-top');
+ if(!top||Q('v69MenuBtn'))return;
+ var b=D.createElement('button');b.type='button';b.id='v69MenuBtn';b.setAttribute('aria-label','왕국 서랍 메뉴 열기');
+ b.setAttribute('aria-expanded','false');b.innerHTML='☰<span class="v69mb-dot" id="v69MenuDot"></span>';
+ top.insertBefore(b,top.firstChild);
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();drawerOpen();});
+}
+/* 팝업·지도 위에서도 서랍을 여는 좌측 상단 ☰ (본 화면에서는 헤더의 ☰가 그대로 보여요) */
+function xmenuEnsure(){
+ if(Q('v69Xmenu'))return;
+ var b=D.createElement('button');b.type='button';b.id='v69Xmenu';
+ b.setAttribute('aria-label','왕국 서랍 메뉴 열기');b.setAttribute('aria-expanded','false');b.title='왕국 서랍 메뉴';
+ b.textContent='☰';
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();drawerOpen();},true);
+ D.body.appendChild(b);
+}
+
+/* 서랍에서 다른 화면으로 이동할 때 — 뒤에 열려 있던 팝업·지도는 먼저 닫아요 */
+function drawerClearBehind(k){
+ if(!k||k==='close'||k==='home'||k==='back'||k==='xclose')return;
+ try{var wb=Q('welcomeBackPopup');if(wb&&!wb.hidden){if(typeof W.wbClose==='function')W.wbClose();else wb.hidden=true;}}catch(e){}
+ try{var mm=Q('v64MapFull');if(mm&&(mm.classList.contains('on')||!mm.hidden)){if(W.V64&&W.V64.closeMap)W.V64.closeMap();else mm.hidden=true;}}catch(e){}
+ try{var m69=Q('v69Map');if(m69&&!m69.hidden&&V.mapClose)V.mapClose();}catch(e){}
+ try{var ds=D.querySelectorAll('[role="dialog"]');Array.prototype.forEach.call(ds,function(el){if(el.hidden||el.id==='v17Toast')return;el.hidden=true;});}catch(e){}
+ try{var sh=Q('gdfPanelSheet');if(sh&&!sh.hidden){var cb=Q('gdfSheetClose');if(cb)cb.click();else sh.hidden=true;}}catch(e){}
+ try{D.body.classList.remove('gdf-sheet-open','v64-panel','v69-zone-card');}catch(e){}
+}
+
+/* 서랍 클릭 처리 — 기능은 기존 그대로 호출 */
+function drawerAction(k){
+ if(k==='close'){drawerClose();return;}
+ if(k==='back'){
+  drawerClose();
+  setTimeout(function(){
+   try{var b=Q('v64Xback');if(b&&!b.disabled){b.click();return;}toast('돌아갈 화면이 없어요',1600);}catch(e){}
+  },60);
+  return;
+ }
+ if(k==='xclose'){
+  drawerClose();
+  setTimeout(function(){try{var c=Q('v64Xclose');if(c)c.click();}catch(e){}},60);
+  return;
+ }
+ drawerClose();
+ setTimeout(function(){
+  try{drawerClearBehind(k);}catch(e){}
+  if(k==='laptop'){var f=Q('v66LaptopFab');if(f)f.click();else toast('📓 노트북을 여는 중이에요…',2000);}
+  else if(k==='notify'){var n=Q('v66NotifyFab');if(n)n.click();}
+  else if(k==='sara'){try{if(W.V61&&W.V61.openSara)W.V61.openSara();else toast('💬 세라를 열 수 없어요',2200);}catch(e){}}
+  else if(k==='panel'){var p=D.querySelector('[data-v61dock="panel"]');if(p)p.click();else toast('⚙️ 제어판을 열 수 없어요',2200);}
+  else if(k==='chori'){choriOpen();}
+  else if(k==='map'){if(V.mapOpen)V.mapOpen();else goTab('v69map','city');}
+  else if(k==='trade'){goTab('v69trade','city');}
+  else if(k==='history'){goTab('v69history','legend');}
+  else if(k==='care'){goTab('v69care','farm');}
+  else if(k==='cabin'){if(V.cabin&&V.cabin.open)V.cabin.open();else toast('🏡 오두막을 여는 중이에요…',2000);}
+  else if(k==='home'){home();}
+ },60);
+}
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var a=t.closest('[data-v69dw]');
+ if(a){e.preventDefault();drawerAction(a.dataset.v69dw);return;}
+ if(t.id==='v69Scrim'){drawerClose();return;}
+},true);
+D.addEventListener('keydown',function(e){if(e.key==='Escape'&&D.body.classList.contains('v69-drawer-open'))drawerClose();});
+
+/* ═════════════ ① 상단 [← 이전][🏠 홈][✕ 닫기] ═════════════ */
+function home(){
+ try{drawerClose();}catch(e){}
+ try{
+  /* 풀사이즈 지도(#v64MapFull)는 hidden 속성만으로는 안 닫혀요(.on 클래스를 지워야 해요) */
+  var mm=Q('v64MapFull');
+  if(mm&&(mm.classList.contains('on')||!mm.hidden)){if(W.V64&&W.V64.closeMap)W.V64.closeMap();else{mm.classList.remove('on');mm.hidden=true;}}
+  if(V.mapClose){var m69=Q('v69Map');if(m69&&!m69.hidden)V.mapClose();}
+ }catch(e){}
+ try{
+  var top=null;
+  var ds=D.querySelectorAll('[role="dialog"]');
+  Array.prototype.forEach.call(ds,function(el){
+   if(!el.hidden&&el.id!=='v17Toast'&&el.id!=='gdfPanelSheet')el.hidden=true;
+  });
+  var sh=Q('gdfPanelSheet');
+  if(sh&&!sh.hidden){var cb=Q('gdfSheetClose');if(cb)cb.click();}
+ }catch(e){}
+ try{W.scrollTo({top:0,behavior:'smooth'});}catch(e){try{W.scrollTo(0,0);}catch(e2){}}
+ toast('🏠 홈으로 왔어요',1800);
+}
+V.home=home;
+function xbarEnsure(){
+ var x=Q('v64Xbar');
+ if(!x)return;
+ if(!Q('v64Xhome')){
+  var h=D.createElement('button');h.type='button';h.id='v64Xhome';h.textContent='🏠 홈';h.title='홈 화면으로';
+  h.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();home();},true);
+  var back=Q('v64Xback'),close=Q('v64Xclose');
+  if(back)x.insertBefore(h,back.nextSibling);else x.insertBefore(h,x.firstChild);
+ }
+ var xm=Q('v69Xmenu');if(xm)xm.setAttribute('aria-expanded',D.body.classList.contains('v69-drawer-open')?'true':'false');
+ var on=x.classList.contains('on');
+ D.body.classList.toggle('v69-xbar-on',on);
+}
+
+/* ═════════════ ① 🧚 초리 허브 ═════════════ */
+var CH='gdf_v69_chori';
+function chstate(){
+ var s=getJ(CH,{}),d=todayKey();
+ if(!s.day||s.day!==d){s.prev=s.day||'';s.day=d;s.harvest=0;s.care=0;s.visit=0;s.giftDay='';}
+ ['harvest','care','visit','missions'].forEach(function(k){if(typeof s[k]!=='number')s[k]=0;});
+ if(!s.stories||typeof s.stories!=='object')s.stories={};
+ if(typeof s.giftDay!=='string')s.giftDay='';
+ return s;
+}
+function chsave(s){setJ(CH,s);}
+var MISSIONS=[
+ {id:'harvest',ic:'🌾',t:'왕국 밭에서 한 번 수확하기',need:1,coin:1500,xp:40},
+ {id:'care',ic:'🌳',t:'주민 돌봄 한 번 채우기',need:1,coin:1500,xp:40},
+ {id:'visit',ic:'🚶',t:'새 화면(지도·기록관·무역) 한 곳 둘러보기',need:1,coin:1200,xp:30}
+];
+function chFlag(k,n){
+ try{var s=chstate();s[k]=(Number(s[k])||0)+(n||1);chsave(s);}catch(e){}
+}
+V.choriFlag=chFlag;
+function chDone(s,id){var m=MISSIONS.filter(function(x){return x.id===id;})[0];if(!m)return false;return (Number(s[id])||0)>=m.need;}
+function chClaim(){
+ var s=chstate(),got=[];
+ MISSIONS.forEach(function(m){
+  if(chDone(s,m.id)&&!s.stories['m_'+m.id+'_'+s.day]){
+   s.stories['m_'+m.id+'_'+s.day]=1;
+   addCoins(m.coin);xp(m.xp);s.missions=(Number(s.missions)||0)+1;
+   got.push(m.ic+' '+m.t+' 🪙+'+fmt(m.coin)+' ⭐+'+m.xp);
+  }
+ });
+ chsave(s);
+ if(!got.length){toast('🌱 아직 다 못 채운 미션이 있어요 — 초리 목록을 확인해 주세요',2800);return;}
+ toast('🎁 초리 미션 완료!\n'+got.join('\n'),4200);
+ choriRender();
+}
+function chGift(){
+ var s=chstate();
+ if(s.giftDay===s.day){toast('🎁 오늘 초리 선물은 이미 받았어요 — 내일 또 와요!',2600);return;}
+ var r=Math.random();
+ var coin=r<0.5?3000:(r<0.85?5000:8000);
+ addCoins(coin);xp(30);careAdd(3,4);satAdd(1);
+ s.giftDay=s.day;chsave(s);
+ toast('🎁 초리가 선물을 내밀었어요! 🪙+'+fmt(coin)+' · ⭐+30XP · 😊행복+1',3200);
+ choriRender();
+}
+/* 생산 진단 — 실제 창고 재고를 읽어요 */
+var CROPNAME={corn:'옥수수',potato:'감자',sweetpotato:'고구마',carrot:'당근',tomato:'토마토',cabbage:'배추',soybean:'콩',rice:'쌀',strawberry:'딸기',cotton:'목화',lettuce:'상추',pepper:'고추',napa:'배추(김장)',ginger:'생강',coffee:'커피',watermelon:'수박',melon_k:'참외',melon:'멜론',kiwi:'키위',pineapple:'파인애플',blueberry:'블루베리',perilla:'깻잎',scallion:'쪽파',radish:'무',cucumber:'오이',tealeaf:'찻잎',mosi:'모시풀',cacao:'카카오'};
+function stockTop(kind){
+ var src={};
+ try{
+  if(kind==='crop')src=getJ('gdf_crop_stock',{});
+  else if(kind==='craft')src=getJ('gdf_crafted',{});
+  else if(kind==='live')src=(getJ('gdf_livestock',{}).stock)||{};
+ }catch(e){}
+ var arr=[];
+ Object.keys(src).forEach(function(k){var n=Number(src[k])||0;if(n>0)arr.push({k:k,n:n});});
+ arr.sort(function(a,b){return b.n-a.n;});
+ return arr;
+}
+function diagHtml(){
+ var c=stockTop('crop'),cr=stockTop('craft'),li=stockTop('live');
+ var ohob=getJ('gdf_ore_bag',{});
+ var ore=[];Object.keys(ohob||{}).forEach(function(k){var n=Number(ohob[k])||0;if(n>0)ore.push({k:k,n:n});});
+ ore.sort(function(a,b){return b.n-a.n;});
+ function line(a,f){return a.slice(0,3).map(function(x){return '<span>'+esc(f?f(x.k):CROPNAME[x.k]||x.k)+' <b>'+fmt(x.n)+'</b></span>';}).join('');}
+ var out='<div class="v69soil">'+(line(c)||'<span>🌾 작물 재고 없음</span>')+'</div>';
+ var tip='';
+ if(c.length){
+  var low=c[c.length-1];
+  tip='<p>🌾 <b>'+esc(CROPNAME[low.k]||low.k)+'</b>이(가) '+fmt(low.n)+'개로 가장 적어요. 밭 한 칸만 더 심으면 균형이 맞아요.</p>';
+ }else{
+  tip='<p>🌾 지금 창고가 비어 있어요. <b>내 밭</b>에서 상추부터 심어 보면 1초에 하루씩 자라요!</p>';
+ }
+ if(cr.length)out+='<div class="v69soil">'+line(cr)+'</div>';
+ if(li.length)out+='<div class="v69soil">'+line(li)+'</div>';
+ if(ore.length)out+='<div class="v69soil">'+line(ore)+'</div>';
+ return out+tip;
+}
+function choriBody(){
+ var s=chstate();
+ var hi=['오늘도 반가워요, '+honor()+'! 🌿','왕국의 아침이 초록빛으로 반짝여요 ✨','초리는 '+honor()+' 옆에 늘 있을게요 🧡'];
+ var list=MISSIONS.map(function(m){
+  var done=chDone(s,m.id);
+  return '<div class="v69cb-panel" style="margin:4px 0;padding:7px 9px"><h4>'+m.ic+' '+esc(m.t)+
+   '<span class="bd" style="margin-left:auto">'+(done?'✅ 완료':'진행 '+(Number(s[m.id])||0)+'/'+m.need)+'</span></h4>'+
+   '<p style="margin:0">보상 🪙'+fmt(m.coin)+' · ⭐'+m.xp+'XP</p></div>';
+ }).join('');
+ var today=new Date();
+ return '<div class="v65-card" data-v69chori>'+
+  '<div class="v65-head"><h3>🧚 초리</h3><button type="button" class="v65-x" data-v69chclose="1" aria-label="닫기">✕</button></div>'+
+  '<div class="v65-chiprow" style="margin-bottom:6px"><span class="v65-chip gold">🪙 '+fmt(coins())+'</span>'+
+   '<span class="v65-chip">🏅 Lv.'+fmt(lv())+'</span><span class="v65-chip">🗓️ '+(today.getMonth()+1)+'월 '+today.getDate()+'일</span></div>'+
+  '<div class="v69cb-panel"><h4>💬 초리의 오늘 한마디</h4><p>'+esc(hi[today.getDate()%hi.length])+'</p>'+
+   '<div class="row"><button type="button" class="pri" data-v69chcabin="1">🏡 오두막 방 가기</button>'+
+   '<button type="button" data-v69chgift="1">🎁 오늘의 선물</button>'+
+   '<button type="button" data-v69chclaim="1">✅ 미션 보상 받기</button></div></div>'+
+  '<div class="v69cb-panel"><h4>🔍 생산 진단 <small style="font-size:10px;color:#7b8a6e">창고 재고 그대로</small></h4>'+diagHtml()+'</div>'+
+  '<div class="v69cb-panel"><h4>📜 오늘의 초리 미션 <span class="bd" style="margin-left:auto">'+fmt(s.missions)+'회 완료</span></h4>'+list+'</div>'+
+  '<div class="v65-row"><button type="button" class="v65-btn" data-v69chclose="1">닫기</button></div></div>';
+}
+function choriRender(){
+ var s=Q('v69Chori');if(!s||s.hidden)return;
+ s.innerHTML=choriBody();
+ try{if(W.V65&&W.V65.sweepZ)W.V65.sweepZ();}catch(e){}
+}
+function choriOpen(){
+ var s=modal('v69Chori');
+ s.innerHTML=choriBody();
+ openModal(s);
+}
+V.chori={open:choriOpen,render:choriRender,state:chstate,flag:chFlag,diag:diagHtml};
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('[data-v69chclose]')){var s=Q('v69Chori');if(s)s.hidden=true;return;}
+ if(t.closest('[data-v69chclaim]')){chClaim();return;}
+ if(t.closest('[data-v69chgift]')){chGift();return;}
+ if(t.closest('[data-v69chcabin]')){var c=Q('v69Chori');if(c)c.hidden=true;if(V.cabin&&V.cabin.open)V.cabin.open();return;}
+},false);
+
+/* ═════════════ ① 오늘 첫 화면에 v69 배너(왕국 그림) ═════════════ */
+function bannerEnsure(){
+ try{
+  var dash=Q('v65Dash');
+  if(!dash||dash.hidden)return;
+  if(Q('v69KingdomBanner'))return;
+  var d=D.createElement('div');d.id='v69KingdomBanner';d.className='v69banner';
+  d.innerHTML='<img src="kingdom_frame.webp" alt="초록꿈 왕국 마을 수채화" loading="lazy">'+
+   '<div class="bt"><b>👑 '+esc(honor())+'의 왕국</b> — 작은 씨앗 하나가 별빛까지 자라난 곳 🌱</div>';
+  dash.insertBefore(d,dash.firstChild);
+ }catch(e){}
+}
+
+/* ═════════════ 주기 정리 ═════════════ */
+function tick(){
+ if(D.hidden)return;
+ try{menuBtnEnsure();}catch(e){}
+ try{xmenuEnsure();}catch(e){}
+ try{xbarEnsure();}catch(e){}
+ try{badgeSync();}catch(e){}
+ try{bannerEnsure();}catch(e){}
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(tick,700);});
+else setTimeout(tick,700);
+setInterval(tick,1200);
+
+/* 오늘 첫 실행 인사 — 하루 1회 */
+try{
+ var m=menuState();
+ if(!m.helloDay||m.helloDay!==todayKey()){
+  m.helloDay=todayKey();menuSave(m);
+ }
+}catch(e){}
+})();
+
+/* ── v69_p2.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v69 · p2 — 🗺️🔍 «검색용 7대 구역 지도» & 🚄 교통 모드
+     · 기존 v68 지도(#v51HomeMap)는 손대지 않고, 별도의 검색용 지도를 하나 더 둡니다.
+     · 7대 구역(농업·주거·상업·산업·군사·항구·우주) + 🏰 왕궁 랜드마크
+     · 한 손가락 드래그 · 두 손가락 핀치 · ＋/－/🎯 전체보기
+     · 표시 필터(건물·주민·생산·도로·자원·특별) + 교통 모드
+     · 🔍 검색(별명 포함) → 지도 중앙 이동·확대 + 반짝 핀 → 누르면 최상위로 즉시 이동
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V69=W.V69||{};
+var Q=V.Q, esc=V.esc, fmt=V.fmt, toast=V.toast, honor=V.honor, fill=V.fill;
+var MK='gdf_v69_map';
+
+/* ── 7대 구역 ── */
+var ZONES=[
+ {id:'farm',ic:'🌾',nm:'농업구역',x:60,y:110,w:330,h:250,
+  desc:'상추·벼·채소부터 과수원·축산까지, 왕국의 첫 아침이 시작되는 곳이에요.',
+  line:'{{호칭}}, 초록밭의 곡식이 쑥쑥 자라요!'},
+ {id:'home',ic:'🏘️',nm:'주거구역',x:430,y:80,w:300,h:210,
+  desc:'내 방·초리의 집·왕립학교·주민 마을이 모인 따뜻한 골목이에요.',
+  line:'{{호칭}}, 집 앞 담장마다 웃음꽃이 피었어요!'},
+ {id:'shop',ic:'🛍️',nm:'상업구역',x:770,y:110,w:340,h:230,
+  desc:'전통시장·오락실·백화점·은행·카페가 나란한 왕국의 중심 상가예요.',
+  line:'{{호칭}}, 달콤한 호떡 냄새에 마음이 녹아요!'},
+ {id:'factory',ic:'🏭',nm:'산업구역',x:60,y:400,w:310,h:220,
+  desc:'광산·공장·제작소·제약회사·통합 창고가 돌아가는 일터예요.',
+  line:'{{호칭}}, 튼튼한 옷과 신발이 이곳에서 태어나요!'},
+ {id:'army',ic:'🛡️',nm:'군사구역',x:410,y:350,w:250,h:190,
+  desc:'성벽·군사학교·방어 기지가 왕국을 지키는 곳이에요.',
+  line:'{{호칭}}, 용감한 수호대가 성을 지킨다고요!'},
+ {id:'port',ic:'⚓',nm:'항구·해양구역',x:720,y:400,w:390,h:230,
+  desc:'국제항구·국제공항·낚시터·해변이 있는, 세상과 이어지는 문이에요.',
+  line:'{{호칭}}, 뱃고동 소리에 배가 떠나요!'},
+ {id:'space',ic:'🚀',nm:'우주센터·우주개발',x:290,y:660,w:400,h:190,
+  desc:'우주센터·달·화성·은하 열차로 별빛 너머까지 뻗어 나가는 구역이에요.',
+  line:'{{호칭}}, 하늘 너머까지 꿈을 싣고 날아요!'}
+];
+/* ── 건물 (cat: bld 주민 prod road res spec) ── */
+var BLD=[
+ {id:'farm',ic:'🌱',nm:'내 밭',z:'farm',x:120,y:200,cat:'prod',tab:'farm',catg:'farm',al:'내밭 밭 농사 상추'},
+ {id:'orchard',ic:'🍎',nm:'과수원',z:'farm',x:215,y:170,cat:'prod',tab:'orchard',catg:'farm',al:'과수원 사과 과일'},
+ {id:'animals',ic:'🐄',nm:'축산',z:'farm',x:300,y:215,cat:'prod',tab:'animals',catg:'farm',al:'축산 소 닭 농장'},
+ {id:'autoFarm',ic:'🤖',nm:'자동농장',z:'farm',x:150,y:295,cat:'prod',tab:'autoFarm',catg:'farm',al:'자동농장 자동'},
+ {id:'library',ic:'📚',nm:'도서관',z:'farm',x:275,y:300,cat:'spec',tab:'library',catg:'life',al:'도서관 책 요리책'},
+ {id:'room',ic:'🛋️',nm:'내 방',z:'home',x:500,y:150,cat:'bld',tab:'room',catg:'life',al:'내방 냉장고 침대 가전'},
+ {id:'chori',ic:'🧚',nm:'초리의 집',z:'home',x:590,y:125,cat:'spec',tab:'',catg:'',al:'초리 오두막 요정'},
+ {id:'school',ic:'🏫',nm:'왕립학교',z:'home',x:660,y:190,cat:'bld',tab:'v66school',catg:'city',al:'학교 유치원 코딩'},
+ {id:'town',ic:'🏡',nm:'주민 마을',z:'home',x:505,y:250,cat:'res',tab:'city',catg:'city',al:'주민 마을 사람'},
+ {id:'market',ic:'🧺',nm:'전통시장',z:'shop',x:830,y:190,cat:'bld',tab:'v67market',catg:'kingdom',al:'시장 오일장 전통시장'},
+ {id:'arcade',ic:'🕹️',nm:'오락실',z:'shop',x:920,y:160,cat:'spec',tab:'arcadeHome',catg:'arcade',al:'오락실 게임 미니게임'},
+ {id:'bank',ic:'🏦',nm:'은행·금고',z:'shop',x:1000,y:210,cat:'bld',tab:'bank',catg:'kingdom',al:'금고 은행 예금 적금 돈'},
+ {id:'cafe',ic:'☕',nm:'카페',z:'shop',x:870,y:280,cat:'bld',tab:'cafe',catg:'city',al:'카페 커피'},
+ {id:'theater',ic:'🎭',nm:'뮤지컬 극장',z:'shop',x:980,y:290,cat:'spec',tab:'v68theater',catg:'legend',al:'극장 뮤지컬 수노 노래'},
+ {id:'mine',ic:'⛏️',nm:'광산',z:'factory',x:120,y:470,cat:'prod',tab:'mine',catg:'industry',al:'광산 광물'},
+ {id:'factory',ic:'🏭',nm:'공장',z:'factory',x:220,y:450,cat:'prod',tab:'factory',catg:'industry',al:'공장 생산'},
+ {id:'pharm',ic:'💊',nm:'제약회사',z:'factory',x:300,y:520,cat:'prod',tab:'pharmacy',catg:'kingdom',al:'제약 약품 약'},
+ {id:'warehouse',ic:'📦',nm:'통합 창고',z:'factory',x:145,y:560,cat:'prod',tab:'warehouse',catg:'industry',al:'창고 물건 보관'},
+ {id:'armys',ic:'🎖️',nm:'군사학교',z:'army',x:450,y:420,cat:'bld',tab:'army',catg:'kingdom',al:'군대 군인 계급'},
+ {id:'defense',ic:'🛡️',nm:'방어 기지',z:'army',x:560,y:470,cat:'spec',tab:'defense',catg:'kingdom',al:'방어 성 지킴'},
+ {id:'trade',ic:'🚢',nm:'국제항구',z:'port',x:800,y:470,cat:'bld',tab:'v69trade',catg:'city',al:'항구 무역 수출 수입 배'},
+ {id:'airport',ic:'✈️',nm:'국제공항',z:'port',x:930,y:440,cat:'bld',tab:'v69trade',catg:'city',al:'공항 비행기 무역'},
+ {id:'fish',ic:'🎣',nm:'낚시터',z:'port',x:1040,y:510,cat:'prod',tab:'fish',catg:'industry',al:'낚시 물고기'},
+ {id:'sea',ic:'🏖️',nm:'해변',z:'port',x:860,y:570,cat:'spec',tab:'cruise',catg:'kingdom',al:'바다 해변 크루즈'},
+ {id:'space',ic:'🚀',nm:'우주센터',z:'space',x:360,y:730,cat:'bld',tab:'v67space',catg:'industry',al:'우주센터 로켓'},
+ {id:'moon',ic:'🌕',nm:'달 기지',z:'space',x:470,y:740,cat:'spec',tab:'moon',catg:'kingdom',al:'달 월석'},
+ {id:'galaxy',ic:'🌌',nm:'은하 열차',z:'space',x:580,y:780,cat:'spec',tab:'worldatlas',catg:'kingdom',al:'은하 우주 행성'},
+ {id:'park',ic:'🌳',nm:'하늘공원',z:'space',x:660,y:700,cat:'spec',tab:'v69history',catg:'legend',al:'하늘공원 소원나무 나현'},
+ {id:'palace',ic:'🏰',nm:'왕궁',z:'',x:560,y:290,cat:'spec',tab:'palace',catg:'kingdom',al:'왕궁 성 어전 여왕'},
+ {id:'fortune',ic:'🔮',nm:'철학관',z:'shop',x:1040,y:150,cat:'bld',tab:'fortune',catg:'legend',al:'사주 타로 운세 철학관'},
+ {id:'history',ic:'📜',nm:'역사 기록관',z:'home',x:450,y:110,cat:'spec',tab:'v69history',catg:'legend',al:'기록관 역사 신화 배지 소원'},
+ {id:'welfare',ic:'🌳',nm:'복지 센터',z:'home',x:690,y:250,cat:'res',tab:'v69care',catg:'farm',al:'복지 돌봄 주민'}
+];
+var ALIAS={'내밭':'farm','밭':'farm','농장':'farm','금고':'bank','돈':'bank','은행':'bank','오락실':'arcade','게임':'arcade','초리':'chori','요정':'chori','항구':'trade','배':'trade','무역':'trade','공항':'airport','비행기':'airport','사주':'fortune','타로':'fortune','운세':'fortune','창고':'warehouse','약':'pharm','병원':'pharm','학교':'school','유치원':'school','도서관':'library','책':'library','소원':'park','나현':'park','하늘공원':'park','기록관':'history','역사':'history','왕궁':'palace','성':'palace','광산':'mine','공장':'factory','냉장고':'room','내방':'room','룸':'room','우주':'space','달':'moon','화성':'space','복지':'welfare','돌봄':'welfare','주민':'town','극장':'theater','뮤지컬':'theater','노래':'theater','수노':'theater'};
+
+function zById(id){return ZONES.filter(function(z){return z.id===id;})[0];}
+function bById(id){return BLD.filter(function(b){return b.id===id;})[0];}
+
+/* ── 그림(SVG) ── */
+function worldSvg(){
+ var s='<svg viewBox="0 0 1180 900" role="img" aria-label="초록꿈 왕국 7대 구역 검색 지도">';
+ s+='<defs>'+
+  '<linearGradient id="v69sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8eef6"/><stop offset="1" stop-color="#b9e0ee"/></linearGradient>'+
+  '<linearGradient id="v69land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7f6d3"/><stop offset="1" stop-color="#cfeab6"/></linearGradient>'+
+  '<radialGradient id="v69glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>'+
+  '</defs>';
+ s+='<rect width="1180" height="900" fill="url(#v69sea)"/>';
+ /* 바다 물결 */
+ for(var wy=40;wy<900;wy+=70){s+='<path d="M0 '+wy+'q60 -14 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".45"/>';}
+ /* 🎨 v69 다듬기: 바다에 어울리는 잔잔한 파도·돛단배·등대·갈매기 */
+ s+='<g aria-hidden="true">';
+ s+='<g stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".55" stroke-linecap="round">'+
+  '<path d="M866 792q10 -7 20 0t20 0"/><path d="M1026 782q10 -7 20 0t20 0"/>'+
+  '<path d="M944 726q10 -7 20 0t20 0"/><path d="M1052 846q10 -7 20 0t20 0"/>'+
+  '<path d="M772 842q10 -7 20 0t20 0"/><path d="M110 806q10 -7 20 0t20 0"/></g>';
+ /* 등대 */
+ s+='<g transform="translate(1104,712) scale(1.7)"><ellipse cx="0" cy="13" rx="16" ry="5" fill="#cbe4a8" stroke="#8fb673" stroke-width="1"/>'+
+  '<path d="M-4.5 12l1.5 -21h6l1.5 21z" fill="#fffdf4" stroke="#b9a37c" stroke-width="1"/>'+
+  '<path d="M-3.4 3.2h7.2l.4 5.4h-8z" fill="#d8674a"/>'+
+  '<rect x="-5.4" y="-13" width="10.8" height="4.2" rx="1.2" fill="#ffe9a2" stroke="#c9a86a" stroke-width=".9"/>'+
+  '<path d="M-6.6 -13l6.6 -6 6.6 6z" fill="#c8452f"/>'+
+  '<circle cx="0" cy="-11" r="6" fill="#ffe9a2" opacity=".35"/></g>';
+ /* 돛단배 2척 */
+ s+='<g transform="translate(806,848) scale(1.6)"><path d="M-14 0h28l-5 7h-18z" fill="#fffdf4" stroke="#a9c1d2" stroke-width="1"/><path d="M0 0v-14l11 14z" fill="#fff6d8" stroke="#cfc2a0" stroke-width="1"/></g>';
+ s+='<g transform="translate(1002,800) scale(1.3)"><path d="M-14 0h28l-5 7h-18z" fill="#fffdf4" stroke="#a9c1d2" stroke-width="1"/><path d="M0 0v-14l11 14z" fill="#fff6d8" stroke="#cfc2a0" stroke-width="1"/></g>';
+ /* 갈매기 */
+ s+='<g stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".9">'+
+  '<path d="M1096 62q7 -7 14 0q7 -7 14 0"/><path d="M1130 98q6 -6 12 0q6 -6 12 0"/>'+
+  '<path d="M1122 150q6 -6 12 0q6 -6 12 0"/><path d="M116 792q6 -6 12 0q6 -6 12 0"/>'+
+  '<path d="M150 830q6 -6 12 0q6 -6 12 0"/></g>';
+ s+='</g>';
+ /* 큰 땅 */
+ s+='<path d="M30 60q240 -40 520 -6t400 22 190 120 -30 300 -180 160 -420 130 -430 -80 -120 -290 70 -356z" fill="url(#v69land)" stroke="#a9d18e" stroke-width="4"/>';
+ /* 🎨 v69 다듬기: 육지 위 소담한 나무·작은 꽃 (과했던 장식 대신 편안하게) */
+ s+='<g aria-hidden="true">';
+ [[180,80],[40,300],[500,60],[1140,360],[100,620],[80,680]].forEach(function(p){
+  s+='<text x="'+p[0]+'" y="'+p[1]+'" font-size="24" opacity=".92">🌲</text>';
+ });
+ var __flC=['#f6a6c1','#ffe08a','#ffd0b0','#d8c4f5','#bfe6fb'];
+ [[320,60],[40,120],[380,160],[420,220],[20,240],[220,280],[460,300],[700,320],[860,360],[1000,400],[360,560],[240,620],[740,660],[280,700],[200,800],[340,820]].forEach(function(p,i){
+  var c=__flC[i%__flC.length];
+  s+='<g transform="translate('+p[0]+','+p[1]+')" opacity=".9"><circle cx="0" cy="-4" r="3.4" fill="'+c+'"/><circle cx="3.8" cy="1.2" r="3.4" fill="'+c+'"/><circle cx="-3.8" cy="1.2" r="3.4" fill="'+c+'"/><circle cx="0" cy="0" r="2.4" fill="#ffe9a2"/></g>';
+ });
+ s+='</g>';
+ /* 도로망 (교통 모드에서만) */
+ s+='<g class="road">';
+ s+='<path d="M225 340 L560 290 L940 300" fill="none" stroke="#c9b48b" stroke-width="14" stroke-linecap="round" opacity=".9"/>';
+ s+='<path class="dash" d="M225 340 L560 290 L940 300" fill="none" stroke="#fffdf2" stroke-width="3" opacity=".85"/>';
+ s+='<path d="M560 290 L200 500 L420 470 L620 520 L900 500" fill="none" stroke="#c9b48b" stroke-width="12" stroke-linecap="round"/>';
+ s+='<path class="dash" d="M560 290 L200 500 L420 470 L620 520 L900 500" fill="none" stroke="#fffdf2" stroke-width="2.6" opacity=".8"/>';
+ s+='<path d="M900 500 L980 610 L700 760 L480 745" fill="none" stroke="#8fb7cc" stroke-width="10" stroke-linecap="round" opacity=".85"/>';
+ s+='<path class="dash" d="M900 500 L980 610 L700 760 L480 745" fill="none" stroke="#eaf6ff" stroke-width="2.4"/>';
+ s+='<path d="M120 700 L250 780 L480 745" fill="none" stroke="#8a8a8a" stroke-width="7" stroke-dasharray="3 6" stroke-linecap="round"/>';
+ s+='<path d="M1060 380 L1120 620" fill="none" stroke="#8fb7cc" stroke-width="16" opacity=".5" stroke-linecap="round"/>';
+ s+='<text x="236" y="332" font-size="15">🚌</text><text x="600" y="282" font-size="15">🚄</text>'+
+   '<text x="905" y="492" font-size="15">⛴️</text><text x="930" y="432" font-size="15">✈️</text>'+
+   '<text x="470" y="736" font-size="15">🚂</text>';
+ s+='</g>';
+ /* 구역 */
+ ZONES.forEach(function(z){
+  s+='<g class="v69z" data-zone="'+z.id+'" role="button" tabindex="0" aria-label="'+esc(z.nm)+' 확대">';
+  s+='<rect class="land" x="'+z.x+'" y="'+z.y+'" width="'+z.w+'" height="'+z.h+'" rx="30" fill="#ffffff" opacity=".52" stroke="#9cc781" stroke-width="3"/>';
+  s+='<text x="'+(z.x+16)+'" y="'+(z.y+36)+'" font-size="30">'+z.ic+'</text>';
+  s+='<text x="'+(z.x+54)+'" y="'+(z.y+34)+'" font-size="26" font-weight="bold" fill="#3f6a34">'+esc(z.nm)+'</text>';
+  s+='</g>';
+ });
+ /* 왕궁 랜드마크 */
+ s+='<circle cx="560" cy="290" r="74" fill="url(#v69glow)"/>';
+ s+='<g class="v69z" data-bld="palace" role="button" tabindex="0" aria-label="왕궁 열기">'+
+  '<circle cx="560" cy="290" r="40" fill="#fffdf2" stroke="#e0b64a" stroke-width="4"/>'+
+  '<text x="560" y="304" font-size="40" text-anchor="middle">🏰</text>'+
+  '<text x="560" y="352" font-size="17" font-weight="bold" fill="#6b4a10" text-anchor="middle">왕궁</text></g>';
+ /* 건물 */
+ BLD.forEach(function(b){
+  s+='<g class="bi v69z" data-cat="'+b.cat+'" data-bld="'+b.id+'" role="button" tabindex="0" aria-label="'+esc(b.nm)+' 열기">'+
+   '<circle cx="'+b.x+'" cy="'+b.y+'" r="20" fill="#fffdf6" stroke="#8fbf74" stroke-width="2.6"/>'+
+   '<text x="'+b.x+'" y="'+(b.y+8)+'" font-size="22" text-anchor="middle">'+b.ic+'</text>'+
+   '<text x="'+b.x+'" y="'+(b.y+36)+'" font-size="15" font-weight="bold" fill="#40603a" text-anchor="middle">'+esc(b.nm)+'</text></g>';
+ });
+ s+='</svg>';
+ return s;
+}
+
+/* ── 상태 ── */
+function mstate(){
+ var m=V.getJ(MK,{});
+ if(!m.sc||!isFinite(m.sc))m.sc=0.34;
+ if(!m.px||!isFinite(m.px))m.px=0;
+ if(!m.py||!isFinite(m.py))m.py=0;
+ if(!m.filters||typeof m.filters!=='object')m.filters={bld:1,res:1,prod:1,road:1,res2:1,spec:1};
+ if(typeof m.traffic!=='boolean')m.traffic=false;
+ return m;
+}
+function msave(m){V.setJ(MK,m);}
+var SC={min:0.26,max:2.2},cur=null,drag=null,pinch=null;
+
+function apply(fast){
+ var st=Q('v69MapWorld');if(!st||!cur)return;
+ st.style.transform='translate('+cur.px+'px,'+cur.py+'px) scale('+cur.sc+')';
+ st.classList.toggle('v69mp-drag',!!fast);
+ st.classList.toggle('v69-traffic',!!cur.traffic);
+}
+function clampPan(){
+ var st=Q('v69MapStage');if(!st||!cur)return;
+ var w=st.clientWidth,h=st.clientHeight;
+ var ww=1180*cur.sc,wh=900*cur.sc;
+ var minX=(ww>w)?(w-ww):(w-ww)/2, maxX=(ww>w)?0:(w-ww)/2;
+ var minY=(wh>h)?(h-wh):(h-wh)/2, maxY=(wh>h)?0:(h-wh)/2;
+ cur.px=Math.min(maxX,Math.max(minX,cur.px));
+ cur.py=Math.min(maxY,Math.max(minY,cur.py));
+}
+function fitAll(){
+ var st=Q('v69MapStage');if(!st)return;
+ var w=st.clientWidth||360,h=st.clientHeight||520;
+ /* 글자가 읽히도록 최소 배율을 둔다 (그 아래는 ＋/－로 내려가면 됨) */
+ cur.sc=Math.max(0.46,Math.min(w/1180,h/900)*0.98);
+ clampPan();
+ cur.px=(w-1180*cur.sc)/2;cur.py=(h-900*cur.sc)/2;
+ clampPan();
+ apply();msave(cur);
+}
+function centerOn(wx,wy,sc){
+ var st=Q('v69MapStage');if(!st)return;
+ var w=st.clientWidth,h=st.clientHeight;
+ if(sc)cur.sc=Math.min(SC.max,Math.max(SC.min,sc));
+ cur.px=w/2-wx*cur.sc;
+ cur.py=h/2-wy*cur.sc;
+ clampPan();apply();msave(cur);
+}
+
+/* ── 검색 ── */
+function findTarget(q){
+ q=String(q||'').replace(/\s+/g,'').toLowerCase();
+ if(!q)return null;
+ var hit=BLD.filter(function(b){
+  return b.nm.replace(/\s+/g,'').toLowerCase().indexOf(q)>=0 ||
+         b.id.indexOf(q)>=0 || String(b.al||'').replace(/\s+/g,'').indexOf(q)>=0;
+ })[0];
+ if(hit)return hit;
+ var al=ALIAS[q];
+ if(al)return bById(al);
+ return null;
+}
+function showPin(b){
+ var p=Q('v69MapPin');if(!p||!b)return;
+ var st=Q('v69MapStage');if(!st)return;
+ p.style.left=(cur.px+b.x*cur.sc)+'px';
+ p.style.top=(cur.py+b.y*cur.sc)+'px';
+ p.classList.add('on');
+ p.dataset.pin=b.id;
+ Q('v69MapPinLbl').textContent=b.nm;
+}
+var PRAISE=['{{호칭}}, 옷이 정말 잘 어울려요!','{{호칭}}, 왕관이 품격을 더해 주네요!','{{호칭}}, 머리에 꽂힌 꽃이 아주 예뻐요!','{{호칭}}, 발소리까지 왕답게 반짝반짝!','{{호칭}}, 오늘 정말 멋져요!'];
+var TRAFFIC=['{{호칭}}, 승객 여러분, 버스가 곧 도착합니다!','{{호칭}}, 이 기차가 {{호칭}}을 태우고 출발합니다!','{{호칭}}, 뱃머리에 웃음과 물결이 가득합니다!','{{호칭}}, 하늘로 날아오르는 모습입니다!'];
+var announced=0;
+function phrase(txt){
+ var box=Q('v69MapPhrase');if(!box)return;
+ box.innerHTML='<span>'+esc(fill(txt))+'</span>';
+}
+
+/* ── 구역 카드 ── */
+function zoneCard(id){
+ var z=zById(id),card=Q('v69MpZoneCard');if(!card)return;
+ if(!z){card.classList.remove('on');D.body.classList.remove('v69-zone-card');return;}
+ var kids=BLD.filter(function(b){return b.z===id;}).slice(0,6);
+ card.innerHTML='<h4>'+z.ic+' '+esc(z.nm)+'</h4><p>'+esc(z.desc)+'</p>'+
+  '<p style="color:#7a5c10;font-weight:900">💬 '+esc(fill(z.line))+'</p>'+
+  '<div class="row">'+kids.map(function(b){
+   return '<button type="button" data-v69gobld="'+b.id+'">'+b.ic+' '+esc(b.nm)+'</button>';
+  }).join('')+'<button type="button" class="pri" data-v69mapclose="1">지도 닫기</button></div>';
+ card.classList.add('on');D.body.classList.add('v69-zone-card');
+}
+
+/* ── 열기/닫기 ── */
+function ensureMap(){
+ var m=Q('v69Map');if(m)return m;
+ m=D.createElement('div');m.id='v69Map';m.hidden=true;m.setAttribute('role','dialog');
+ m.setAttribute('aria-modal','true');m.setAttribute('aria-label','검색용 7대 구역 지도');
+ m.innerHTML='<div class="v69mp-head">'+
+   '<div class="v69mp-title">🔍 검색용 지도 <small>7대 구역 · 교통 모드</small></div>'+
+   '<div class="v69mp-search"><input type="search" id="v69MapSearch" placeholder="내밭 · 금고 · 오락실 · 초리 · 항구 · 사주" aria-label="지도에서 찾기"><button type="button" id="v69MapGo">찾기</button></div>'+
+   '<div class="v69mp-chips">'+['내밭','금고','오락실','초리','항구','사주','도서관','기록관','왕궁','하늘공원'].map(function(x){
+     return '<button type="button" data-v69q="'+x+'">'+x+'</button>';}).join('')+'</div>'+
+   '<div class="v69mp-filters">'+
+    '<button type="button" class="on" data-v69f="bld">🏛️ 건물</button>'+
+    '<button type="button" class="on" data-v69f="res">🧑‍🌾 주민</button>'+
+    '<button type="button" class="on" data-v69f="prod">⚙️ 생산시설</button>'+
+    '<button type="button" class="on" data-v69f="road">🛣️ 도로·교통</button>'+
+    '<button type="button" class="on" data-v69f="res2">🪨 자원</button>'+
+    '<button type="button" class="on" data-v69f="spec">✨ 특별시설</button>'+
+    '<button type="button" class="tr" data-v69traffic="1">🚄 교통 모드</button>'+
+   '</div></div>'+
+  '<div class="v69mp-stage" id="v69MapStage">'+
+   '<div id="v69MapWorld">'+worldSvg()+'</div>'+
+   '<div class="v69mp-phrase" id="v69MapPhrase"></div>'+
+   '<div class="v69mp-pin" id="v69MapPin"><div class="pin"></div><div class="lbl" id="v69MapPinLbl"></div></div>'+
+   '<div class="v69mp-legend">🖐️ 한 손가락으로 밀고, 두 손가락으로 확대·축소<br>＋/－ 버튼도 돼요 · 핀을 누르면 바로 이동!</div>'+
+   '<div class="v69mp-zoom"><button type="button" data-v69zoom="in" aria-label="확대">＋</button>'+
+    '<button type="button" data-v69zoom="out" aria-label="축소">－</button>'+
+    '<button type="button" class="wide" data-v69zoom="fit" aria-label="전체보기">🎯</button></div>'+
+   '<div class="v69mp-zonecard" id="v69MpZoneCard"></div>'+
+  '</div>';
+ D.body.appendChild(m);
+ var st=Q('v69MapStage');
+ /* 드래그·핀치 */
+ st.addEventListener('pointerdown',function(e){
+  if(e.target.closest('.v69mp-zoom')||e.target.closest('.v69mp-zonecard'))return;
+  try{st.setPointerCapture(e.pointerId);}catch(err){}
+  if(!pinch)pinch={pts:{}};
+  pinch.pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(pinch.pts);
+  if(ids.length===1){drag={x:e.clientX,y:e.clientY,px:cur.px,py:cur.py};}
+  else if(ids.length===2){
+   var a=pinch.pts[ids[0]],b=pinch.pts[ids[1]];
+   pinch.d=Math.hypot(a.x-b.x,a.y-b.y);pinch.sc=cur.sc;drag=null;
+  }
+ });
+ st.addEventListener('pointermove',function(e){
+  if(!pinch||!pinch.pts[e.pointerId])return;
+  pinch.pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(pinch.pts);
+  if(ids.length===2&&pinch.d){
+   var a=pinch.pts[ids[0]],b=pinch.pts[ids[1]];
+   var d=Math.hypot(a.x-b.x,a.y-b.y);
+   var want=pinch.sc*(d/pinch.d);
+   cur.sc=Math.min(SC.max,Math.max(SC.min,want));
+   apply(true);return;
+  }
+  if(drag&&ids.length===1){
+   cur.px=drag.px+(e.clientX-drag.x);
+   cur.py=drag.py+(e.clientY-drag.y);
+   clampPan();apply(true);
+  }
+ });
+ function up(e){
+  if(pinch&&pinch.pts[e.pointerId]){
+   delete pinch.pts[e.pointerId];
+   if(!Object.keys(pinch.pts).length){pinch=null;drag=null;apply();msave(cur);}
+   else{drag=null;pinch.d=0;}
+  }
+ }
+ st.addEventListener('pointerup',up);
+ st.addEventListener('pointercancel',up);
+ st.addEventListener('pointerleave',up);
+ st.addEventListener('wheel',function(e){
+  e.preventDefault();
+  var k=e.deltaY>0?0.92:1.08;
+  cur.sc=Math.min(SC.max,Math.max(SC.min,cur.sc*k));
+  apply();msave(cur);
+ },{passive:false});
+ return m;
+}
+function mapOpen(){
+ ensureMap();
+ var m=Q('v69Map');m.hidden=false;
+ cur=mstate();
+ if(!cur.sc||cur.sc<=0)cur.sc=0.34;
+ D.body.classList.add('v69-map-open');
+ var st=Q('v69MapStage');
+ setTimeout(function(){
+  if(st&&!st.__v69fit){
+   st.__v69fit=1;
+   cur=mstate();
+   cur.sc=Math.max(0.62,Math.min(1,cur.sc||0.72));
+   centerOn(560,330,0.8);
+  }
+  else{apply();}
+ },30);
+ try{if(W.V65&&W.V65.sweepZ)W.V65.sweepZ();}catch(e){}
+}
+function mapClose(){
+ var m=Q('v69Map');if(m)m.hidden=true;
+ D.body.classList.remove('v69-map-open');
+ var p=Q('v69MapPin');if(p)p.classList.remove('on');
+ var c=Q('v69MpZoneCard');if(c)c.classList.remove('on');
+ D.body.classList.remove('v69-zone-card');
+}
+V.mapOpen=mapOpen;V.mapClose=mapClose;
+
+function goBld(b){
+ if(!b)return;
+ if(b.id==='chori'){mapClose();if(V.cabin&&V.cabin.open)V.cabin.open();else if(V.chori)V.chori.open();return;}
+ if(b.id==='welfare'){mapClose();V.goTab('v69care','farm');return;}
+ if(b.id==='history'||b.id==='park'){mapClose();V.goTab('v69history','legend');return;}
+ if(b.tab){mapClose();V.goTab(b.tab,b.catg||'kingdom');return;}
+ toast('🔒 아직 열리지 않은 건물이에요',2200);
+}
+
+/* ── 검색 실행 ── */
+function doSearch(q){
+ var b=findTarget(q);
+ var st=Q('v69MapStage');
+ if(!b){
+  var z=ZONES.filter(function(z){
+   return z.nm.replace(/\s+/g,'').indexOf(String(q||'').replace(/\s+/g,''))>=0;
+  })[0];
+  if(z){
+   centerOn(z.x+z.w/2,z.y+z.h/2,1.02);zoneCard(z.id);
+   toast('🗺️ '+z.nm+'으로 이동했어요',2200);
+   return;
+  }
+  toast('🔍 «'+q+'» 를 찾지 못했어요 — 건물 이름이나 별명(내밭·금고·사주)으로 찾아보세요',3000);
+  return;
+ }
+ centerOn(b.x,b.y,1.3);
+ setTimeout(function(){showPin(b);},420);
+ var card=Q('v69MpZoneCard');
+ if(card&&b.z){zoneCard(b.z);}
+ toast('📍 '+b.nm+' — 지도 가운데로 왔어요! 반짝 핀을 누르면 바로 이동해요',3000);
+}
+
+/* ── 클릭 위임 ── */
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('[data-v69mapopen]')||t.closest('#v69MapOpen')){e.preventDefault();mapOpen();return;}
+ if(t.closest('#v69Map')){
+  if(t.closest('[data-v69mapclose]')){mapClose();return;}
+  var q=t.closest('[data-v69q]');
+  if(q){var inp=Q('v69MapSearch');if(inp)inp.value=q.dataset.v69q;doSearch(q.dataset.v69q);return;}
+  var f=t.closest('[data-v69f]');
+  if(f){
+   var k=f.dataset.v69f;
+   var map={bld:'bld',res:'res',prod:'prod',road:'road',res2:'res',spec:'spec'};
+   cur=mstate();cur.filters[k]=cur.filters[k]?0:1;
+   msave(cur);
+   f.classList.toggle('on',!!cur.filters[k]);
+   paintFilters();
+   return;
+  }
+  if(t.closest('[data-v69traffic]')){
+   cur=mstate();cur.traffic=!cur.traffic;msave(cur);
+   var tb=t.closest('[data-v69traffic]');tb.classList.toggle('on',cur.traffic);
+   var st=Q('v69MapWorld');if(st)st.classList.toggle('v69-traffic',cur.traffic);
+   if(cur.traffic){announced=0;phrase(TRAFFIC[0]);toast('🚄 교통 모드 — 도로·철도·항구·공항 연결망이 나타났어요',3000);}
+   else toast('🚄 교통 모드를 껐어요',1800);
+   return;
+  }
+  var zb=t.closest('[data-v69zoom]');
+  if(zb){
+   var k2=zb.dataset.v69zoom;
+   if(k2==='fit'){fitAll();toast('🎯 전체보기',1500);}
+   else if(k2==='in'){cur=mstate();cur.sc=Math.min(SC.max,cur.sc*1.22);apply();msave(cur);}
+   else{cur=mstate();cur.sc=Math.max(SC.min,cur.sc/1.22);apply();msave(cur);}
+   return;
+  }
+  var gb=t.closest('[data-v69gobld]');
+  if(gb){goBld(bById(gb.dataset.v69gobld));return;}
+  var pin=t.closest('#v69MapPin');
+  if(pin&&pin.dataset.pin){goBld(bById(pin.dataset.pin));return;}
+  var bl=t.closest('[data-bld]');
+  if(bl){goBld(bById(bl.dataset.bld));return;}
+  var zz=t.closest('[data-zone]');
+  if(zz){
+   var z=zById(zz.dataset.zone);
+   if(z){
+    cur=mstate();centerOn(z.x+z.w/2,z.y+z.h/2,Math.max(cur.sc,1.02));
+    zoneCard(z.id);phrase(z.line);
+    try{V.choriFlag('visit',1);}catch(err){}
+   }
+   return;
+  }
+  if(t.closest('#v69MapGo')){var s=Q('v69MapSearch');doSearch(s?s.value:'');return;}
+  return;
+ }
+},false);
+D.addEventListener('keydown',function(e){
+ var m=Q('v69Map');if(!m||m.hidden)return;
+ if(e.key==='Enter'&&D.activeElement&&D.activeElement.id==='v69MapSearch'){doSearch(D.activeElement.value);}
+});
+function paintFilters(){
+ var st=Q('v69MapWorld');if(!st||!cur)return;
+ var f=cur.filters||{};
+ var map={bld:'bld',res:'res',prod:'prod',road:'road',res2:'res',spec:'spec'};
+ Array.prototype.forEach.call(st.querySelectorAll('.bi'),function(g){
+  var c=g.dataset.cat;var on=(c==='bld')?f.bld:(c==='res')?f.res:(c==='prod')?f.prod:(c==='spec')?f.spec:1;
+  g.classList.toggle('cat-hide',!on);
+ });
+}
+
+/* ── 버튼 달기(상단·지도 탭) ── */
+function buttonsEnsure(){
+ try{
+  var acts=D.querySelector('#v61Head .top-actions');
+  if(acts&&!Q('v69MapOpen')){
+   var b=D.createElement('button');b.type='button';b.id='v69MapOpen';
+   b.innerHTML='<span class="mb-ic">🔍</span> 검색 지도';b.title='7대 구역·교통 모드·검색 지도';
+   acts.insertBefore(b,acts.firstChild);
+  }
+ }catch(e){}
+}
+function tick(){
+ if(D.hidden)return;
+ try{buttonsEnsure();}catch(e){}
+ try{
+  var m=Q('v69Map');
+  if(m&&!m.hidden){
+   var pb=Q('v69MapPin');
+   if(pb&&pb.classList.contains('on')&&pb.dataset.pin){
+    var b=bById(pb.dataset.pin);
+    if(b){pb.style.left=(cur.px+b.x*cur.sc)+'px';pb.style.top=(cur.py+b.y*cur.sc)+'px';}
+   }
+   if(cur&&cur.traffic&&announced<0){}
+  }
+ }catch(e){}
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(buttonsEnsure,800);});
+else setTimeout(buttonsEnsure,800);
+setInterval(tick,1400);
+
+/* 칭찬 한마디 — 아바타를 바꾸면 초리가 칭찬해요 */
+var lastPraise=0;
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(!t.closest('#v68Profile'))return;
+ if(Date.now()-lastPraise<2600)return;
+ lastPraise=Date.now();
+ var line=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+ setTimeout(function(){toast('🧚 '+fill(line),2600);},400);
+},false);
+
+V.map={open:mapOpen,close:mapClose,find:findTarget,state:mstate,zones:ZONES,buildings:BLD};
+})();
+
+/* ── v69_p3.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v69 · p3 — 🚢✈️ 국제 무역 (항구 · 공항) 1~6번 핵심
+     · 별도 키 gd_trade_v1 · gd_trade_market_v1 · gd_trade_staff_v1 · gd_trade_fleet_v1
+     · 기존 창고·생산 데이터를 «직접» 읽고 씁니다(복제 금지)
+     · 수동 수출입 · 무역선/비행기 3단계 등급 · 국제시장 시세(-30%~+50%)
+     · 항해사·기장 고용 → 자동 무역(최소 재고 보호 · 오프라인 정산)
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V69=W.V69||{};
+var Q=V.Q, esc=V.esc, fmt=V.fmt, toast=V.toast, honor=V.honor;
+var K={st:'gd_trade_v1',mk:'gd_trade_market_v1',staff:'gd_trade_staff_v1',fl:'gd_trade_fleet_v1'};
+var TICK_MS=2000;
+
+/* ── 상품 목록 (내 창고·생산에 실제로 있는 것만) ── */
+function cropTypes(){
+ try{if(Array.isArray(W.cropTypes))return W.cropTypes;}catch(e){}
+ try{if(W.eval&&Array.isArray(W.eval('cropTypes')))return W.eval('cropTypes');}catch(e){}
+ return [];
+}
+function cropStock(){
+ var live=V.live('cropStock');
+ if(live&&typeof live==='object')return live;
+ var s=V.getJ('gdf_crop_stock',{});return (s&&typeof s==='object')?s:{};
+}
+function cropSave(){
+ try{if(W.cropStock)V.setJ('gdf_crop_stock',W.cropStock);}catch(e){}
+ try{V.setJ('gdf_crop_stock',cropStock());}catch(e){}
+ try{if(typeof W.save==='function')W.save();}catch(e){}
+}
+var LIVE={'우유':{ic:'🥛',p:90},'달걀':{ic:'🥚',p:70},'닭고기':{ic:'🍗',p:180},'한우고기':{ic:'🥩',p:420},
+ '양털':{ic:'🧶',p:150},'돼지고기':{ic:'🥓',p:260},'오리알':{ic:'🥚',p:75}};
+var CRAFT={'bread':{nm:'빵',ic:'🍞',p:120},'cake':{nm:'케이크',ic:'🍰',p:300},'cookie':{nm:'쿠키',ic:'🍪',p:90},
+ 'furniture':{nm:'원목 가구',ic:'🪑',p:650},'arrow':{nm:'화살',ic:'🏹',p:40}};
+var PHARM={'vitamin':{nm:'비타민',ic:'💊',p:260}};
+var FASHION={'dress':{nm:'드레스',ic:'👗',p:900},'coat':{nm:'코트',ic:'🧥',p:1200},'hat':{nm:'모자',ic:'👒',p:400},'bag':{nm:'가방',ic:'👜',p:800}};
+var IMPORT=[
+ {id:'sugar',nm:'원당',ic:'🍬',p:150},{id:'coffee',nm:'커피원두',ic:'☕',p:260},
+ {id:'cocoa',nm:'카카오',ic:'🍫',p:300},{id:'rubber',nm:'고무',ic:'🛞',p:180},
+ {id:'machine',nm:'기계부품',ic:'⚙️',p:520},{id:'timber',nm:'목재',ic:'🪵',p:210},
+ {id:'silk',nm:'실크',ic:'🧵',p:640},{id:'spice',nm:'향신료',ic:'🌶️',p:340},
+ {id:'wine',nm:'와인',ic:'🍷',p:720},{id:'oil',nm:'올리브유',ic:'🫒',p:390},
+ {id:'chip',nm:'전자부품',ic:'🔌',p:860},{id:'crystal',nm:'유리공예',ic:'🔮',p:940}
+];
+
+/* ── 저장값 ── */
+function tst(){
+ var s=V.getJ(K.st,{});if(!s||typeof s!=='object')s={};
+ if(typeof s.exported!=='number')s.exported=0;
+ if(typeof s.imported!=='number')s.imported=0;
+ if(typeof s.revenue!=='number')s.revenue=0;
+ if(typeof s.spent!=='number')s.spent=0;
+ if(!s.imports||typeof s.imports!=='object')s.imports={};
+ if(!Array.isArray(s.log))s.log=[];
+ if(!s.badge||typeof s.badge!=='object')s.badge={};
+ s.badge.port=!!s.badge.port;s.badge.air=!!s.badge.air;
+ return s;
+}
+function tsv(s){V.setJ(K.st,s);}
+function mstate(){
+ var m=V.getJ(K.mk,{});if(!m||typeof m!=='object')m={};
+ if(!m.mult||typeof m.mult!=='object')m.mult={};
+ if(!m.at||!isFinite(m.at))m.at=0;
+ return m;
+}
+function msav(m){V.setJ(K.mk,m);}
+function staf(){
+ var s=V.getJ(K.staff,{});if(!s||typeof s!=='object')s={};
+ s.sailor=Math.max(0,Math.min(3,Number(s.sailor)||0));
+ s.pilot=Math.max(0,Math.min(3,Number(s.pilot)||0));
+ if(!s.auto||typeof s.auto!=='object')s.auto={ship:0,plane:0};
+ s.auto.ship=s.auto.ship?1:0;s.auto.plane=s.auto.plane?1:0;
+ if(!s.lastAt||!isFinite(s.lastAt))s.lastAt=Date.now();
+ return s;
+}
+function stasv(s){V.setJ(K.staff,s);}
+var TIERS={
+ ship:[
+  {t:1,ic:'⛵',nm:'소형 범선',cap:20,cost:6000,ms:60000},
+  {t:2,ic:'🚢',nm:'중형 상선',cap:60,cost:24000,ms:150000},
+  {t:3,ic:'🛳️',nm:'대형 원양선',cap:200,cost:72000,ms:300000}
+ ],
+ plane:[
+  {t:1,ic:'🛩️',nm:'경비행기',cap:10,cost:16000,ms:40000},
+  {t:2,ic:'✈️',nm:'화물기',cap:40,cost:52000,ms:90000},
+  {t:3,ic:'🛫',nm:'대형 화물기',cap:120,cost:160000,ms:180000}
+ ]
+};
+function flt(){
+ var f=V.getJ(K.fl,{});if(!f||typeof f!=='object')f={};
+ if(!Array.isArray(f.ships))f.ships=[];
+ if(!Array.isArray(f.planes))f.planes=[];
+ if(!Array.isArray(f.trips))f.trips=[];
+ if(typeof f.seq!=='number')f.seq=1;
+ return f;
+}
+function flsv(f){V.setJ(K.fl,f);}
+
+/* ── 시세 (60초마다, -30% ~ +50%) ── */
+function allPriceKeys(){
+ var out=[];
+ Object.keys(LIVE).forEach(function(k){out.push('L:'+k);});
+ Object.keys(CRAFT).forEach(function(k){out.push('C:'+k);});
+ Object.keys(PHARM).forEach(function(k){out.push('P:'+k);});
+ Object.keys(FASHION).forEach(function(k){out.push('F:'+k);});
+ IMPORT.forEach(function(g){out.push('I:'+g.id);});
+ return out;
+}
+function marketRefresh(force){
+ var m=mstate(),now=Date.now();
+ if(!force&&m.at&&now-m.at<60000)return m;
+ var keys=allPriceKeys();
+ keys.forEach(function(k){
+  var cur=Number(m.mult[k]);
+  if(!isFinite(cur)||cur<0.7||cur>1.5)cur=1;
+  var step=(Math.random()-0.5)*0.22;
+  var nv=Math.max(0.7,Math.min(1.5,cur+step));
+  m.mult[k]=Math.round(nv*1000)/1000;
+ });
+ m.at=now;msav(m);
+ return m;
+}
+function priceMul(k){var m=marketRefresh();var v=Number(m.mult[k]);return (isFinite(v)&&v>0)?v:1;}
+function arrow(k){
+ var m=marketRefresh(),v=priceMul(k);
+ if(v>=1.08)return '<span class="v69tr-up">▲ '+Math.round((v-1)*100)+'%</span>';
+ if(v<=0.95)return '<span class="v69tr-down">▼ '+Math.round((1-v)*100)+'%</span>';
+ return '<span class="v69tr-flat">－ '+Math.round((v-1)*100)+'%</span>';
+}
+
+/* ── 실제 재고 읽기/쓰기 ── */
+function goods(){
+ var out=[],cs=cropStock(),ct=cropTypes();
+ ct.forEach(function(c){
+  var n=Number(cs[c.id])||0;
+  out.push({k:'L'+c.id,src:'crop',id:c.id,nm:c.name||c.id,ic:c.icon||'🌾',p:Number(c.price)||20,have:n,mk:'L:'+c.id});
+ });
+ var ls=V.getJ('gdf_livestock',{}).stock||{};
+ Object.keys(ls).forEach(function(nm){
+  var d=LIVE[nm]||{ic:'🥩',p:150};
+  out.push({k:'live:'+nm,src:'live',id:nm,nm:nm,ic:d.ic,p:d.p,have:Number(ls[nm])||0,mk:'L:'+nm});
+ });
+ var cr=V.getJ('gdf_crafted',{});
+ Object.keys(cr).forEach(function(id){
+  if(!(Number(cr[id])>0))return;
+  var d=CRAFT[id]||{nm:id,ic:'🎁',p:150};
+  out.push({k:'craft:'+id,src:'craft',id:id,nm:d.nm,ic:d.ic,p:d.p,have:Number(cr[id])||0,mk:'C:'+id});
+ });
+ var ph=(V.getJ('gdf_pharmacy',{}).stock)||{};
+ Object.keys(ph).forEach(function(id){
+  if(!(Number(ph[id])>0))return;
+  var d=PHARM[id]||{nm:id,ic:'💊',p:200};
+  out.push({k:'pharm:'+id,src:'pharm',id:id,nm:d.nm,ic:d.ic,p:d.p,have:Number(ph[id])||0,mk:'P:'+id});
+ });
+ var fs=(V.getJ('gdf_fashion',{}).stock)||{};
+ Object.keys(fs).forEach(function(id){
+  if(!(Number(fs[id])>0))return;
+  var d=FASHION[id]||{nm:id,ic:'👗',p:600};
+  out.push({k:'fash:'+id,src:'fashion',id:id,nm:d.nm,ic:d.ic,p:d.p,have:Number(fs[id])||0,mk:'F:'+id});
+ });
+ return out;
+}
+function takeStock(g,n){
+ n=Math.max(1,Math.floor(Number(n)||0));
+ if(g.src==='crop'){
+  var cs=cropStock();var have=Number(cs[g.id])||0;
+  if(have<n)return false;
+  cs[g.id]=have-n;cropSave();return true;
+ }
+ if(g.src==='live'){
+  var l=V.live('livestock')||V.getJ('gdf_livestock',{});if(!l.stock)l.stock={};
+  var h2=Number(l.stock[g.id])||0;if(h2<n)return false;
+  l.stock[g.id]=h2-n;V.persist('gdf_livestock',l);return true;
+ }
+ if(g.src==='craft'){
+  var c=V.live('crafted')||V.getJ('gdf_crafted',{});var h3=Number(c[g.id])||0;if(h3<n)return false;
+  c[g.id]=h3-n;V.persist('gdf_crafted',c);return true;
+ }
+ if(g.src==='pharm'){
+  var p=V.live('pharmacy')||V.getJ('gdf_pharmacy',{});if(!p.stock)p.stock={};
+  var h4=Number(p.stock[g.id])||0;if(h4<n)return false;
+  p.stock[g.id]=h4-n;V.persist('gdf_pharmacy',p);return true;
+ }
+ if(g.src==='fashion'){
+  var f=V.getJ('gdf_fashion',{});if(!f.stock)f.stock={};
+  var h5=Number(f.stock[g.id])||0;if(h5<n)return false;
+  f.stock[g.id]=h5-n;V.persist('gdf_fashion',f);return true;
+ }
+ return false;
+}
+
+/* ── 배/비행기 ── */
+function fleetOf(kind,tier){
+ var f=flt(),arr=(kind==='ship')?f.ships:f.planes;
+ return arr.filter(function(x){return Number(x.tier)===Number(tier);})[0]||null;
+}
+function capacity(kind){
+ var f=flt(),arr=(kind==='ship')?f.ships:f.planes;
+ return arr.reduce(function(s,x){var t=TIERS[kind].filter(function(y){return y.t===x.tier;})[0];return s+(t?t.cap:0);},0);
+}
+function busy(kind){
+ var f=flt();
+ return f.trips.filter(function(tr){return tr.kind===kind;});
+}
+function freeSlots(kind){
+ var f=flt(),arr=(kind==='ship')?f.ships:f.planes;
+ var used=busy(kind).length;
+ return Math.max(0,arr.length-used);
+}
+function buyTier(kind,tier){
+ var t=TIERS[kind].filter(function(x){return x.t===tier;})[0];if(!t)return;
+ var f=flt(),arr=(kind==='ship')?f.ships:f.planes;
+ var have=arr.filter(function(x){return x.tier===tier;}).length;
+ if(have>=2){toast('🚢 '+t.nm+'은(는) 등급별 2척까지예요',2400);return;}
+ if(!V.payCoins(t.cost)){toast('🪙 '+fmt(t.cost)+'코인이 모자라요',2400);return;}
+ arr.push({tier:tier,at:Date.now()});
+ flsv(f);toast('🎉 '+t.ic+' '+t.nm+' 취항! (적재 '+t.cap+')',3000);render();
+}
+
+/* ── 수출/수입 발송 ── */
+function dispatch(kind,gid,qty,dir,instant){
+ var g=goods().filter(function(x){return x.k===gid;})[0];
+ if(!g&&dir==='in'){
+  var id=String(gid||'').replace(/^I:/,'');
+  var imp=IMPORT.filter(function(x){return x.id===id;})[0];
+  if(imp)g={k:'I:'+imp.id,src:'import',id:imp.id,nm:imp.nm,ic:imp.ic,p:imp.p,have:0,mk:'I:'+imp.id};
+ }
+ if(!g){toast('📦 그 상품을 찾지 못했어요',2200);return;}
+ qty=Math.max(1,Math.floor(Number(qty)||0));
+ var f=flt();
+ var tiers=(kind==='ship')?f.ships:f.planes;
+ if(!tiers.length){toast('🚢 먼저 '+(kind==='ship'?'무역선':'비행기')+'을 구입해 주세요',2600);return;}
+ if(freeSlots(kind)<=0){toast('⏳ 지금 모든 '+(kind==='ship'?'배':'비행기')+'가 항해 중이에요',2600);return;}
+ var capT=capacity(kind)/Math.max(1,tiers.length);
+ if(qty>capT){toast('📦 한 번에 '+capT+'개까지 실을 수 있어요',2600);return;}
+ var mul=priceMul(g.mk);
+ if(dir==='out'){
+  if(g.have<qty){toast('📦 창고에 '+g.nm+'이(가) '+fmt(g.have)+'개뿐이에요',2600);return;}
+  if(!takeStock(g,qty)){toast('📦 재고를 빼지 못했어요',2400);return;}
+ }else{
+  var costUnit=g.p;var total=Math.round(costUnit*qty*mul);
+  if(!V.payCoins(total)){toast('🪙 수입 비용 '+fmt(total)+'코인이 모자라요',2600);return;}
+ }
+ var t=TIERS[kind].filter(function(x){return x.t===tiers[0].tier;})[0]||TIERS[kind][0];
+ var now=Date.now();
+ var tr={id:f.seq++,kind:kind,tier:t.t,good:g.k,nm:g.nm,ic:g.ic,qty:qty,dir:dir,unit:g.p,
+  mul:Math.round(mul*1000)/1000,start:now,end:now+t.ms,status:'sail'};
+ f.trips.push(tr);flsv(f);
+ if(instant){
+  var fee=Math.round(g.p*qty*mul*0.1);
+  if(!V.payCoins(fee)){toast('🪙 즉시 완료 비용 '+fmt(fee)+'코인이 모자라요',2400);return;}
+  tr.end=Date.now();flsv(f);settle();
+  return;
+ }
+ toast((dir==='out'?'🚢 ':'✈️ ')+g.nm+' '+qty+'개 '+(dir==='out'?'수출':'수입')+' 발송! '+Math.round(t.ms/60000*10)/10+'분 뒤 도착',3200);
+ render();
+}
+function settle(){
+ var f=flt(),s=tst(),now=Date.now(),done=[];
+ f.trips=f.trips.filter(function(tr){
+  if(Number(tr.end)>now)return true;
+  var unit=Number(tr.unit)||10,qty=Number(tr.qty)||0,mul=Number(tr.mul)||1;
+  if(tr.dir==='out'){
+   var income=Math.round(unit*qty*mul);
+   var got=V.addCoins(income);s.exported+=qty;s.revenue+=income;
+   if(tr.kind==='ship')s.badge.port=true;else s.badge.air=true;
+   done.push((tr.kind==='ship'?'🚢':'✈️')+' '+tr.nm+' '+qty+'개 수출 완료 · 🪙 +'+fmt(income));
+  }else{
+   s.imports[tr.good]=(Number(s.imports[tr.good])||0)+qty;
+   s.imported+=qty;s.spent+=Math.round(unit*qty*mul);
+   if(tr.kind==='ship')s.badge.port=true;else s.badge.air=true;
+   done.push('📦 '+tr.nm+' '+qty+'개 수입 완료 · 창고에 넣었어요');
+  }
+  return false;
+ });
+ if(done.length){
+  done.slice(0,6).forEach(function(l){s.log.unshift({t:Date.now(),t2:l});});
+  if(s.log.length>60)s.log=s.log.slice(0,60);
+  flsv(f);tsv(s);
+  done.forEach(function(l){toast(l,3000);});
+  try{V.choriFlag('visit',0);}catch(e){}
+ }
+ return done;
+}
+
+/* ── 자동 무역 (항해사·기장) ── */
+function autoTrade(){
+ var sf=staf(),s=tst();
+ var did=[];
+ ['ship','plane'].forEach(function(kind){
+  var staffN=(kind==='ship')?sf.sailor:sf.pilot;
+  if(!sf.auto[kind]||staffN<1)return;
+  if(freeSlots(kind)<=0)return;
+  var list=goods().filter(function(g){return g.have>0;});
+  if(!list.length)return;
+  var best=list.map(function(g){
+   var keep=Math.max(10,Math.round(g.have*0.2));
+   var surplus=g.have-keep;
+   return {g:g,surplus:surplus,score:g.p*priceMul(g.mk)};
+  }).filter(function(x){return x.surplus>0;}).sort(function(a,b){return b.score-a.score;})[0];
+  if(!best)return;
+  var cap=capacity(kind)/Math.max(1,((kind==='ship')?flt().ships:flt().planes).length);
+  var qty=Math.min(best.surplus,Math.floor(cap));
+  if(qty<=0)return;
+  dispatch(kind,best.g.k,qty,'out');
+  did.push(best.g.nm+' '+qty+'개');
+ });
+ if(did.length)sf.lastAt=Date.now();
+ stasv(sf);
+ return did;
+}
+function hire(kind){
+ var sf=staf();
+ if(kind==='ship'){
+  if(sf.sailor>=3){toast('🧭 항해사는 3명까지예요',2200);return;}
+  if(!V.payCoins(9000)){toast('🪙 고용비 9,000코인이 모자라요',2400);return;}
+  sf.sailor++;stasv(sf);toast('🧭 항해사 '+sf.sailor+'명 고용! 자동 무역을 켜면 알아서 수출해요',3000);
+ }else{
+  if(sf.pilot>=3){toast('👨‍✈️ 기장은 3명까지예요',2200);return;}
+  if(!V.payCoins(14000)){toast('🪙 고용비 14,000코인이 모자라요',2400);return;}
+  sf.pilot++;stasv(sf);toast('👨‍✈️ 기장 '+sf.pilot+'명 고용!',3000);
+ }
+ render();
+}
+
+/* ── 화면 ── */
+var TAB='port';
+function header(){
+ return '<div class="v69tr-tabs"><button type="button" class="'+(TAB==='port'?'on':'')+'" data-v69trtab="port">🚢 국제항구 (바다)</button>'+
+  '<button type="button" class="'+(TAB==='air'?'on':'')+'" data-v69trtab="air">✈️ 국제공항 (하늘)</button></div>'+
+  '<div id="v69TrBody"></div>';
+}
+function fleetHtml(kind){
+ var f=flt(),arr=(kind==='ship')?f.ships:f.planes;
+ var tiers=TIERS[kind],trips=busy(kind);
+ var own=tiers.map(function(t){
+  var have=arr.filter(function(x){return x.tier===t.t;}).length;
+  return '<div class="v69tr-sail"><div class="em">'+t.ic+'</div><b>'+esc(t.nm)+'</b>'+
+   '<small>적재 '+t.cap+' · '+Math.round(t.ms/60000*10)/10+'분</small>'+
+   '<small>'+fmt(have)+'/2'+(kind==='ship'?'척':'기')+'</small>'+
+   '<button type="button" data-v69buy="'+kind+':'+t.t+'"'+(have>=2?' disabled':'')+'>🪙'+fmt(t.cost)+'</button></div>';
+ }).join('');
+ var now=Date.now();
+ var list=trips.length?trips.map(function(tr){
+  var pct=Math.max(0,Math.min(100,Math.round((now-tr.start)/(tr.end-tr.start)*100)));
+  return '<div class="v69tr-sail" style="text-align:left"><b>'+(tr.kind==='ship'?'🚢':'✈️')+' '+esc(tr.ic)+' '+esc(tr.nm)+' '+tr.qty+'개</b>'+
+   '<small>'+(tr.dir==='out'?'수출':'수입')+' · '+pct+'%</small><div class="bar"><i style="width:'+pct+'%"></i></div>'+
+   '<button type="button" data-v69fast="'+tr.id+'">⏩ 즉시 완료</button></div>';
+ }).join(''):'<div class="v69mini">지금은 모두 왕국에 있어요 — 물건을 실어 보내 보세요!</div>';
+ return '<div style="margin:6px 0 2px;font-weight:900;font-size:12px;color:#2b4a2f">내 '+(kind==='ship'?'무역선':'비행기')+' 보유 '+arr.length+'대</div>'+
+  '<div class="v69tr-fleet">'+own+'</div>'+
+  '<div style="margin:8px 0 4px;font-weight:900;font-size:12px;color:#2b4a2f">'+(you(kind))+'</div>'+
+  '<div class="v69tr-fleet" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+list+'</div>';
+}
+function you(kind){return (kind==='ship'?'🧭 항해 중인 배':'🛫 운항 중인 비행기');}
+function staffHtml(kind){
+ var sf=staf();
+ var n=(kind==='ship')?sf.sailor:sf.pilot;
+ var on=(kind==='ship')?sf.auto.ship:sf.auto.plane;
+ var cost=(kind==='ship')?9000:14000;
+ var nm=(kind==='ship')?'항해사':'기장';
+ return '<div class="v69tr-card" style="margin-top:6px"><h5>'+(kind==='ship'?'🧭':'👨‍✈️')+' '+nm+' '+n+'명 고용 '+
+  '<button type="button" data-v69hire="'+kind+'" style="margin-left:6px">고용 '+fmt(cost)+'</button></h5>'+
+  '<small>고용하면 «자동 무역» 스위치가 열려요. 최소 재고(20%)를 남기고 넘치는 물건만 알아서 수출해요.</small>'+
+  '<div class="v69tr-row"><button type="button" class="'+(on?'pri':'')+'" data-v69auto="'+kind+'"'+(n<1?' disabled':'')+'>'+
+   (on?'🤖 자동 무역 ON':'🤖 자동 무역 OFF')+'</button>'+
+   '<button type="button" data-v69now="'+kind+'"'+(n<1?' disabled':'')+'>한 번 자동 수출</button></div></div>';
+}
+function listHtml(kind){
+ var gs=goods().filter(function(g){return g.have>0;}).sort(function(a,b){return b.p-a.p;});
+ var rows=gs.slice(0,14).map(function(g){
+  var unit=Math.round(g.p*priceMul(g.mk));
+  return '<div class="v69tr-card"><h5>'+esc(g.ic)+' '+esc(g.nm)+' <span class="qty">'+fmt(g.have)+'</span></h5>'+
+   '<small>기본 '+fmt(g.p)+' → 지금 <b>'+fmt(unit)+'</b> '+arrow(g.mk)+'</small>'+
+   '<div class="v69tr-row"><input type="number" min="1" value="'+Math.min(10,g.have)+'" id="v69q_'+g.k+'" aria-label="수량">'+
+   '<button type="button" data-v69sell="'+kind+':'+g.k+'">수출</button>'+
+   '<button type="button" data-v69selli="'+kind+':'+g.k+'">⏩ 즉시</button></div></div>';
+ }).join('');
+ var imp=IMPORT.map(function(g){
+  var unit=Math.round(g.p*priceMul('I:'+g.id));
+  return '<div class="v69tr-card"><h5>'+g.ic+' '+esc(g.nm)+' <span class="v69mini">수입품</span></h5>'+
+   '<small>지금 <b>'+fmt(unit)+'</b> '+arrow('I:'+g.id)+'</small>'+
+   '<div class="v69tr-row"><input type="number" min="1" value="5" id="v69qi_'+g.id+'" aria-label="수량">'+
+   '<button type="button" data-v69buyi="'+kind+':'+g.id+'">수입</button>'+
+   '<button type="button" data-v69buyii="'+kind+':'+g.id+'">⏩ 즉시</button></div></div>';
+ }).join('');
+ return '<div style="margin:8px 0 3px;font-weight:900;font-size:12px;color:#2b4a2f">📦 내 창고에서 실을 수 있는 물건 '+
+   gs.length+'종</div>'+(rows?'<div class="v69tr-grid">'+rows+'</div>':'<div class="v69mini">아직 창고가 비어 있어요 — 내 밭·축산에서 먼저 만들어 주세요.</div>')+
+  '<div style="margin:10px 0 3px;font-weight:900;font-size:12px;color:#2b4a2f">🌍 먼 나라에서 들여오는 물건</div>'+
+  '<div class="v69tr-grid">'+imp+'</div>';
+}
+function importStoreHtml(){
+ var s=tst();var keys=Object.keys(s.imports).filter(function(k){return Number(s.imports[k])>0;});
+ if(!keys.length)return '';
+ var chips=keys.map(function(k){
+  var g=IMPORT.filter(function(x){return 'I:'+x.id===k;})[0]||{nm:k,ic:'📦'};
+  return '<span>'+g.ic+' '+esc(g.nm)+' <b>'+fmt(s.imports[k])+'</b></span>';
+ }).join('');
+ return '<div class="v69tr-card" style="margin-top:6px"><h5>🏬 수입 창고</h5><div class="v69cb-chips" style="margin:3px 0 0">'+chips+'</div></div>';
+}
+function logHtml(){
+ var s=tst();
+ var rows=s.log.slice(0,12).map(function(x){return '<div>'+esc(x.t2||'')+'</div>';}).join('')||'<div>아직 무역 기록이 없어요</div>';
+ return '<div class="v69tr-card" style="margin-top:6px"><h5>📜 무역 일지</h5><div class="v69tr-log">'+rows+'</div>'+
+  '<div class="v69cb-chips" style="margin-top:4px"><span>수출 '+fmt(s.exported)+'개</span><span>수입 '+fmt(s.imported)+'개</span>'+
+  '<span>수입 🪙'+fmt(s.revenue)+'</span></div></div>';
+}
+function bodyHtml(){
+ var kind=(TAB==='port')?'ship':'plane';
+ return '<div class="v69tr-card"><h5>'+(TAB==='port'?'🚢 국제항구':'✈️ 국제공항')+'</h5>'+
+  '<small>'+(TAB==='port'?'바다 건너 먼 나라와 물건을 주고받아요. 창고의 실제 물건만 실을 수 있고 시세는 1분마다 움직여요.':'구름 위로 실어 나르는 빠른 무역이에요.')+'</small></div>'+
+  fleetHtml(kind)+staffHtml(kind)+listHtml(kind)+importStoreHtml()+logHtml();
+}
+function render(){
+ var sec=Q('v69trade');if(!sec||sec.hidden)return;
+ var host=Q('v69TrBody');if(!host)return;
+ host.innerHTML=bodyHtml();
+}
+function ensure(){
+ var s=Q('v69trade');
+ if(!s){
+  s=D.createElement('section');s.id='v69trade';s.className='panel';s.setAttribute('data-cat','city');s.hidden=true;
+  var h2='<h2>🚢 국제 무역 <span class="ver-badge v67-badge">v69</span></h2><div id="v69TrWrap">'+header()+'</div>';
+  s.innerHTML=h2;
+  var body=Q('gdfSheetBody');
+  if(body)body.appendChild(s);else D.body.appendChild(s);
+ }
+ if(!Q('v69TrWrap')){
+  var d=D.createElement('div');d.id='v69TrWrap';d.innerHTML=header();s.appendChild(d);
+ }
+ return s;
+}
+var V7=W.V67||{};
+
+/* 탭 등록 */
+try{
+ if(V7.registerTab)V7.registerTab('v69trade','🚢 국제 무역','city');
+ try{
+  var R=W.GDF_TAB_RENDER=W.GDF_TAB_RENDER||{};
+  if(!R.v69trade)R.v69trade=[];
+  if(R.v69trade.indexOf('v69TradeRender')<0)R.v69trade.push('v69TradeRender');
+ }catch(e){}
+ try{if(typeof GDF_MG_NAMES!=='undefined')GDF_MG_NAMES.v69trade='🚢 국제 무역';}catch(e){}
+}catch(e){}
+W.v69TradeRender=render;
+
+/* 클릭 */
+function numOf(id,def){var el=Q(id);var v=el?Number(el.value):def;return isFinite(v)?v:def;}
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var tb=t.closest('[data-v69trtab]');
+ if(tb){TAB=tb.dataset.v69trtab;render();return;}
+ var b=t.closest('[data-v69buy]');
+ if(b){var p=b.dataset.v69buy.split(':');buyTier(p[0],Number(p[1]));return;}
+ var h=t.closest('[data-v69hire]');
+ if(h){hire(h.dataset.v69hire);return;}
+ var a=t.closest('[data-v69auto]');
+ if(a){
+  var kind=a.dataset.v69auto,sf=staf();
+  if(kind==='ship')sf.auto.ship=sf.auto.ship?0:1;else sf.auto.plane=sf.auto.plane?0:1;
+  stasv(sf);toast((sf.auto[kind]?'🤖 자동 무역을 켰어요':'자동 무역을 껐어요'),2400);render();return;
+ }
+ var nw=t.closest('[data-v69now]');
+ if(nw){var did=autoTrade();if(!did.length)toast('🤖 지금은 실을 물건이 없어요',2400);render();return;}
+ var s1=t.closest('[data-v69sell]');
+ if(s1){var pp=s1.dataset.v69sell.split(':');dispatch(pp[0],pp[1],numOf('v69q_'+pp[1],1),'out',false);return;}
+ var s2=t.closest('[data-v69selli]');
+ if(s2){var p2=s2.dataset.v69selli.split(':');dispatch(p2[0],p2[1],numOf('v69q_'+p2[1],1),'out',true);return;}
+ var b1=t.closest('[data-v69buyi]');
+ if(b1){var p3=b1.dataset.v69buyi.split(':');var g=goods().filter(function(x){return x.k==='I:'+p3[1];})[0]||
+   {k:'I:'+p3[1],nm:p3[1],ic:'📦',p:(IMPORT.filter(function(x){return x.id===p3[1];})[0]||{p:100}).p,mk:'I:'+p3[1]};
+  dispatch(p3[0],g.k,numOf('v69qi_'+p3[1],5),'in',false);return;}
+ var b2=t.closest('[data-v69buyii]');
+ if(b2){var p4=b2.dataset.v69buyii.split(':');var g2=goods().filter(function(x){return x.k==='I:'+p4[1];})[0]||
+   {k:'I:'+p4[1],nm:p4[1],ic:'📦',p:(IMPORT.filter(function(x){return x.id===p4[1];})[0]||{p:100}).p,mk:'I:'+p4[1]};
+  dispatch(p4[0],g2.k,numOf('v69qi_'+p4[1],5),'in',true);return;}
+ var ft=t.closest('[data-v69fast]');
+ if(ft){
+  var f=flt(),id=Number(ft.dataset.v69fast);
+  var tr=f.trips.filter(function(x){return x.id===id;})[0];
+  if(!tr)return;
+  var fee=Math.round((Number(tr.unit)||10)*(Number(tr.qty)||1)*(Number(tr.mul)||1)*0.1);
+  if(!V.payCoins(fee)){toast('🪙 즉시 완료 비용 '+fmt(fee)+'코인이 모자라요',2400);return;}
+  tr.end=Date.now();flsv(f);settle();render();return;
+ }
+},false);
+
+/* 주기 — 도착 정산 · 자동 무역 · 화면 갱신 */
+function tick(){
+ if(D.hidden)return;
+ try{settle();}catch(e){}
+ try{
+  var sec=Q('v69trade');
+  if(sec&&!sec.hidden){
+   var sf=staf();
+   if((sf.auto.ship&&sf.sailor>0)||(sf.auto.plane&&sf.pilot>0)){
+    if(Date.now()-(sf.lastAt||0)>45000){autoTrade();}
+   }
+   render();
+  }
+ }catch(e){}
+}
+setInterval(tick,TICK_MS);
+setTimeout(function(){try{settle();}catch(e){}},1200);
+
+/* 기존 항구·공항 화면에 입구 카드 */
+function cards(){
+ ['harbor','airport','city'].forEach(function(tab){
+  try{
+   var sec=Q(tab);if(!sec||sec.hidden)return;
+   var id='v69TrCard_'+tab;if(Q(id))return;
+   var h2=sec.querySelector('h2');if(!h2)return;
+   var d=D.createElement('div');d.id=id;d.className='v69phrase-card';
+   d.innerHTML='<h4>🚢✈️ 국제 무역 <span class="v67-badge">v69</span></h4>'+
+    '<p class="v69mini">내 창고의 실제 물건을 배와 비행기에 실어 수출하고, 먼 나라 물건을 들여와요. 시세는 1분마다 -30%~+50%로 움직여요.</p>'+
+    '<div class="v69tr-row"><button type="button" class="pri" data-v69trgo="1">무역소 열기</button></div>';
+   h2.insertAdjacentElement('afterend',d);
+  }catch(e){}
+ });
+}
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('[data-v69trgo]')){V.goTab('v69trade','city');}
+},false);
+setInterval(function(){if(D.hidden)return;try{cards();}catch(e){}},3000);
+
+V.trade={open:function(){V.goTab('v69trade','city');},state:tst,market:marketRefresh,goods:goods,
+ dispatch:dispatch,settle:settle,staff:staf,fleet:flt,buy:buyTier,hire:hire,auto:autoTrade,price:priceMul,render:render};
+
+/* 첫 화면 준비 */
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{ensure();}catch(e){}},900);});
+else setTimeout(function(){try{ensure();}catch(e){}},900);
+})();
+
+/* ── v69_p4.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v69 · p4 — 🌳🏡 주민돌봄 7색 & 7대 복지
+     · 종합 돌봄 막대 7단계 색(빨강→주황→노랑→연두→녹색→청록+빛)
+     · 식사 돌봄 = 냉장고·창고 음식 «재고 우선» → 부족분만 코인 자동 대체
+     · 건강 돌봄 = 제약회사 약품 «재고 우선» → 부족분만 코인
+     · 7개 세부 복지(영양·건강·주거·교육·일자리·환경·행복) + ⚡1초 채우기 + 💬 주민 한마디
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V69=W.V69||{};
+var Q=V.Q, esc=V.esc, fmt=V.fmt, toast=V.toast, honor=V.honor;
+var CK='gdf_v66_care', WK='gdf_v69_care';
+
+var METRICS=[
+ {id:'meal',ic:'🍚',nm:'영양·식사',cost:1200,stock:'food',
+  low:'배가 고파요… 따뜻한 밥 한 그릇이면 힘이 나요!',mid:'오늘 밥은 든든했어요. 고맙습니다!',high:'든든한 밥상 덕분에 하루가 힘차요!'},
+ {id:'health',ic:'💊',nm:'건강·의료',cost:1500,stock:'med',
+  low:'머리가 지끈해요. 약 한 알이 있으면 좋겠어요.',mid:'몸은 괜찮아요. 조금만 쉬면 좋아질 거예요.',high:'몸도 마음도 가볍고 건강해요!'},
+ {id:'home',ic:'🏡',nm:'주거·생활',cost:8000,stock:'',
+  low:'비가 새는 지붕 아래서 자고 있어요…',mid:'집이 있어 마음이 놓여요.',high:'우리 집 창문으로 햇살이 가득해요!'},
+ {id:'edu',ic:'🏫',nm:'교육·문화',cost:6000,stock:'',
+  low:'아이들이 배우고 싶어 해요. 학교가 더 있으면 좋겠어요.',mid:'도서관에서 책을 빌려 읽었어요.',high:'배우는 재미에 하루가 짧아요!'},
+ {id:'job',ic:'💼',nm:'일자리·경제',cost:5000,stock:'',
+  low:'일할 곳을 찾고 있어요…',mid:'일자리가 있어 생활이 안정됐어요.',high:'일한 만큼 보람이 쌓여요!'},
+ {id:'env',ic:'🌿',nm:'환경·안전',cost:4000,stock:'',
+  low:'골목에 먼지가 많아요. 숨쉬기가 답답해요.',mid:'거리가 깨끗해서 걷기 좋아요.',high:'초록이 가득하고 밤길도 안전해요!'},
+ {id:'soc',ic:'💬',nm:'행복·소통',cost:1000,stock:'',
+  low:'요즘 사람들이랑 이야기할 일이 없어요.',mid:'이웃과 인사하며 지내요.',high:'웃음소리가 골목마다 번져요!'}
+];
+function cd(){return V.getJ(CK,{});}
+function csave(c){V.setJ(CK,c);}
+/* 실제 욕구 값을 직접 올려요 — careAdd(행복, 피로도)와 헷갈리지 않게 */
+function bumpNeed(k,n){
+ var c=cd();c[k]=Math.max(0,Math.min(100,(Number(c[k])||60)+n));csave(c);
+ try{if(typeof W.update==='function')W.update();}catch(e){}
+}
+function needs(){
+ var c=cd();
+ function n(v){v=Number(v);return isFinite(v)?Math.max(0,Math.min(100,Math.round(v))):60;}
+ return {hunger:n(c.hunger),energy:n(c.energy),happy:n(c.happy),health:n(c.health)};
+}
+function ws(){
+ var w=V.getJ(WK,{});if(!w||typeof w!=='object')w={};
+ METRICS.forEach(function(m){
+  var v=Number(w[m.id]);
+  if(!isFinite(v))v=defaultOf(m.id);
+  w[m.id]=Math.max(0,Math.min(100,Math.round(v)));
+ });
+ if(typeof w.lastTick!=='number')w.lastTick=Date.now();
+ if(!w.fed||typeof w.fed!=='object')w.fed={};
+ if(!w.paid||typeof w.paid!=='object')w.paid={};
+ if(!w.day||typeof w.day!=='string')w.day=V.todayKey();
+ return w;
+}
+function wsave(w){V.setJ(WK,w);}
+function defaultOf(id){
+ var n=needs(),city=V.getJ('gdf_v52',{}).city||{};
+ try{
+  if(id==='meal')return n.hunger;
+  if(id==='health')return n.health;
+  if(id==='home'){var h=city.h||{};return Math.min(100,40+((h.detached||0)+(h.villa||0)*2+(h.apart||0)*2+(h.tower||0)*3)*4);}
+  if(id==='edu'){var s=city.school||{};var b=s.b||{};return Math.min(100,35+((b.elem||0)+(b.midd||0)+(b.high||0)*2+(b.kinder||0))*6);}
+  if(id==='job')return Math.min(100,35+Math.round(V.lv()*0.6));
+  if(id==='env'){var eco=(city.eco||{});var cl=V.getJ('gdf_v53',{}).clean||{};return Math.min(100,40+((eco.solar||0)+(eco.wind||0)+(eco.hydro||0))*3+((cl.small||0)+(cl.big||0))*2);}
+  return n.happy;
+ }catch(e){return 60;}
+}
+function overall(){
+ var n=needs(),w=ws();
+ var vals=[n.hunger,n.energy,n.happy,n.health,w.meal,w.health,w.home,w.edu,w.job,w.env,w.soc];
+ var sum=vals.reduce(function(a,b){return a+b;},0);
+ return Math.round(sum/vals.length);
+}
+function wavg(){var w=ws();return Math.round(METRICS.reduce(function(a,m){return a+w[m.id];},0)/METRICS.length);}
+function colorFor(p){
+ if(p>=100)return {c:'linear-gradient(90deg,#4fd1b5,#2fbfa6)',t:'#0d7f6b',n:'청록',glow:true};
+ if(p>=80)return {c:'linear-gradient(90deg,#4caf50,#2f8a3c)',t:'#22662c',n:'녹색'};
+ if(p>=60)return {c:'linear-gradient(90deg,#a4d65e,#7cbf3f)',t:'#4d7a1c',n:'연두'};
+ if(p>=40)return {c:'linear-gradient(90deg,#f7d96b,#f2c14e)',t:'#8a6a09',n:'노랑'};
+ if(p>=20)return {c:'linear-gradient(90deg,#f7a35c,#f08a2a)',t:'#8a4a08',n:'주황'};
+ return {c:'linear-gradient(90deg,#ef7b6a,#d94b3b)',t:'#8f2318',n:'빨강'};
+}
+function barHtml(){
+ var p=overall(),w=ws(),co=colorFor(p);
+ var steps='';
+ for(var i=0;i<6;i++){steps+='<i class="'+(p>=(i+1)*19?'on':'')+'"></i>';}
+ return '<div id="v69CareBar">'+
+  '<h4>🌳 주민 돌봄 한눈에 <small style="font-size:10px;color:#7b8a6e">7단계 색</small><span class="pc" style="color:'+co.t+'">'+p+'% · '+co.n+'</span></h4>'+
+  '<div class="v69care-track"><div class="v69care-fill'+(co.glow?' glow':'')+'" style="width:'+p+'%;background:'+co.c+'"></div></div>'+
+  '<div class="v69care-steps">'+steps+'</div>'+
+  '<div class="v69cb-chips" style="margin:5px 0 0">'+
+   '<span>🍚 '+needs().hunger+'</span><span>😴 '+needs().energy+'</span><span>😊 '+needs().happy+'</span><span>❤️ '+needs().health+'</span>'+
+   '<span>🏡 복지 '+wavg()+'</span></div>'+
+  '<div class="row" style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">'+
+   '<button type="button" data-v69feed="1" style="min-height:34px;padding:0 10px;border-radius:10px;border:1.6px solid #cfe2c0;background:#f6fcef;color:#2f5c39;font-family:inherit;font-size:11.5px;font-weight:900">🍱 밥 주기 (재고 우선)</button>'+
+   '<button type="button" data-v69heal="1" style="min-height:34px;padding:0 10px;border-radius:10px;border:1.6px solid #cfe2c0;background:#f6fcef;color:#2f5c39;font-family:inherit;font-size:11.5px;font-weight:900">💊 건강 돌봄 (약 우선)</button>'+
+   '<button type="button" data-v69welfare="1" style="min-height:34px;padding:0 10px;border-radius:10px;border:1.6px solid #2d6436;background:linear-gradient(135deg,#2f7a43,#5fae62);color:#fff;font-family:inherit;font-size:11.5px;font-weight:900">🌳 7대 복지 열기</button>'+
+  '</div>'+
+  '<div class="v69soil" id="v69FoodChips">'+foodChips()+'</div>'+
+ '</div>';
+}
+function foodStock(){
+ var a=V.getJ('gdf_v66_appl',{}),f=a.fridge||{};
+ var live=(V.getJ('gdf_livestock',{}).stock)||{};
+ var crop=V.getJ('gdf_crop_stock',{});
+ return {
+  food:Number(f.food)||0,meat:Number(f.meat)||0,fish:Number(f.fish)||0,
+  rice:Number(crop.rice)||0,cabbage:Number(crop.cabbage)||0,napa:Number(crop.napa)||0,
+  pork:Number(live['돼지고기'])||0,beef:Number(live['한우고기'])||0,chicken:Number(live['닭고기'])||0,
+  egg:Number(live['달걀'])||0,milk:Number(live['우유'])||0
+ };
+}
+function medStock(){
+ var ph=V.getJ('gdf_pharmacy',{}).stock||{};
+ var n=0;Object.keys(ph).forEach(function(k){n+=Number(ph[k])||0;});
+ return n;
+}
+function foodChips(){
+ var fs=foodStock();
+ return '<span>🍱 냉장고 음식 '+(fs.food+fs.meat+fs.fish)+'</span><span>🍚 쌀 '+fmt(fs.rice)+'</span>'+
+  '<span>🥩 고기 '+(fs.pork+fs.beef+fs.chicken)+'</span><span>💊 약품 '+fmt(medStock())+'</span>';
+}
+/* 음식 1끼: 냉장고 → 창고 → 코인 */
+function takeFood(){
+ var a=V.getJ('gdf_v66_appl',{});
+ if(!a.fridge||typeof a.fridge!=='object')a.fridge={lv:1,meat:0,fish:0,food:0};
+ var f=a.fridge;
+ if(Number(f.food)>0){f.food=Number(f.food)-1;V.setJ('gdf_v66_appl',a);return {src:'냉장고 음식',cost:0};}
+ if(Number(f.meat)>0){f.meat=Number(f.meat)-1;V.setJ('gdf_v66_appl',a);return {src:'냉장고 고기',cost:0};}
+ if(Number(f.fish)>0){f.fish=Number(f.fish)-1;V.setJ('gdf_v66_appl',a);return {src:'냉장고 생선',cost:0};}
+ var live=V.live('livestock')||V.getJ('gdf_livestock',{});
+ if(!live.stock)live.stock={};
+ var order=['돼지고기','한우고기','닭고기','달걀','우유'];
+ for(var i=0;i<order.length;i++){
+  var k=order[i];
+  if(Number(live.stock[k])>0){live.stock[k]=Number(live.stock[k])-1;V.persist('gdf_livestock',live);return {src:k,cost:0};}
+ }
+ var crop=V.live('cropStock')||V.getJ('gdf_crop_stock',{});
+ var co=['rice','cabbage','napa','potato','carrot'];
+ for(var j=0;j<co.length;j++){
+  if(Number(crop[co[j]])>0){crop[co[j]]=Number(crop[co[j]])-1;V.persist('gdf_crop_stock',crop);
+   return {src:'창고 '+({rice:'쌀',cabbage:'배추',napa:'김장배추',potato:'감자',carrot:'당근'}[co[j]]||co[j]),cost:0};}
+ }
+ /* 재고가 없을 때만 코인 자동 대체 — 중복 차감 없음 */
+ if(!V.payCoins(300))return null;
+ return {src:'코인 자동 대체',cost:300};
+}
+function feed(){
+ var w=ws(),n=needs();
+ if(n.hunger>=100&&n.happy>=100){toast('🍚 주민들이 이미 배부르고 행복해 보여요!',2400);return;}
+ var r=takeFood();
+ if(!r){toast('🪙 밥값 300코인도 모자라요 — 내 밭을 먼저 수확해 주세요',2600);return;}
+ bumpNeed('hunger',20);
+ V.careAdd(4,0);V.satAdd(2);
+ w.meal=Math.min(100,w.meal+20);
+ w.fed[V.todayKey()]=(Number(w.fed[V.todayKey()])||0)+1;
+ wsave(w);
+ toast('🍱 주민들 식사 완료! ('+r.src+(r.cost?' 🪙-'+fmt(r.cost):' · 재고 0원')+') · 🍚 영양 +20',3400);
+ try{V.choriFlag('care',1);}catch(e){}
+ render();barRender();
+}
+var MED_ITEMS=['vitamin','cold','digest','pain'];
+function takeMed(){
+ var p=V.live('pharmacy')||V.getJ('gdf_pharmacy',{});
+ if(!p.stock)p.stock={};
+ for(var i=0;i<MED_ITEMS.length;i++){
+  if(Number(p.stock[MED_ITEMS[i]])>0){
+   p.stock[MED_ITEMS[i]]=Number(p.stock[MED_ITEMS[i]])-1;V.persist('gdf_pharmacy',p);
+   return {src:'제약회사 약품',cost:0};
+  }
+ }
+ if(!V.payCoins(500))return null;
+ return {src:'코인 자동 대체',cost:500};
+}
+function heal(){
+ var w=ws();
+ if(w.health>=100&&needs().health>=100){toast('💊 주민들이 모두 건강해 보여요!',2200);return;}
+ var r=takeMed();
+ if(!r){toast('🪙 진료비 500코인도 모자라요 — 제약회사에서 약을 먼저 만들어 주세요',2800);return;}
+ V.careAdd(0,0);
+ bumpNeed('health',16);
+ w.health=Math.min(100,w.health+18);wsave(w);
+ toast('💊 건강 돌봄 완료! ('+r.src+(r.cost?' 🪙-'+fmt(r.cost):' · 재고 0원')+') · ❤️ 건강 +16',3400);
+ render();barRender();
+}
+function fill(id){
+ var m=METRICS.filter(function(x){return x.id===id;})[0];if(!m)return;
+ var w=ws();
+ if(w[id]>=100){toast(m.ic+' '+m.nm+'은(는) 이미 100%예요!',2200);return;}
+ var useStock=false;
+ if(m.stock==='food'){var r=takeFood();if(r)useStock=(r.cost===0);else{toast('🍱 재고도 코인도 부족해요',2400);return;}}
+ if(m.stock==='med'){var r2=takeMed();if(r2)useStock=(r2.cost===0);else{toast('💊 재고도 코인도 부족해요',2400);return;}}
+ var cost=useStock?Math.round(m.cost*0.4):m.cost;
+ if(!V.payCoins(cost)){toast('🪙 '+fmt(cost)+'코인이 모자라요',2400);return;}
+ w[id]=100;w.paid[V.todayKey()+'_'+id]=1;wsave(w);
+ toast('⚡ '+m.ic+' '+m.nm+' <b>100%</b> — 1초 만에 채웠어요! (🪙-'+fmt(cost)+(useStock?' · 재고 사용':'')+')',3400);
+ try{V.careAdd(6,4);V.satAdd(1);}catch(e){}
+ render();barRender();
+}
+function metricCell(m){
+ var w=ws(),v=w[m.id],co=colorFor(v);
+ var line=v<40?m.low:(v<80?m.mid:m.high);
+ return '<div class="v69wf-cell"><b>'+m.ic+' '+esc(m.nm)+'<span class="v" style="color:'+co.t+'">'+v+'%</span></b>'+
+  '<div class="tr"><i style="width:'+v+'%;background:'+co.c+'"></i></div>'+
+  '<div class="bub">💬 '+esc(V.fill(line))+'</div>'+
+  '<button type="button" data-v69fill="'+m.id+'"'+(v>=100?' disabled':'')+'>'+(v>=100?'✅ 가득':'⚡ 1초 바로 채우기 · 🪙'+fmt(m.cost))+'</button></div>';
+}
+function sectionHtml(){
+ var w=ws(),p=overall(),co=colorFor(p);
+ return '<div class="v69cb-panel"><h4>🌳 종합 돌봄 <span class="bd" style="margin-left:auto">'+p+'% · '+co.n+'</span></h4>'+
+   '<div class="v69care-track"><div class="v69care-fill'+(co.glow?' glow':'')+'" style="width:'+p+'%;background:'+co.c+'"></div></div>'+
+   '<p style="margin:4px 0 0">7단계 색 — 0~19 빨강 · 20~39 주황 · 40~59 노랑 · 60~79 연두 · 80~99 녹색 · 100 청록+빛</p></div>'+
+  '<div class="v69cb-panel"><h4>🍱 밥 · 💊 건강 돌봄 <span class="bd" style="margin-left:auto">재고 우선</span></h4>'+
+   '<p>냉장고·창고 음식과 제약회사 약품을 먼저 쓰고, 모자랄 때만 코인으로 채워요(중복 차감 없음).</p>'+
+   '<div class="row"><button type="button" class="pri" data-v69feed="1">🍱 밥 주기</button>'+
+   '<button type="button" data-v69heal="1">💊 건강 돌봄</button>'+
+   '<button type="button" data-v69stockfill="1">⚡ 부족한 항목 모두 채우기</button></div>'+
+   '<div class="v69soil" id="v69FoodChips2">'+foodChips()+'</div>'+
+   '<div class="v69gift-wrap"><img src="food_rice.jpg" alt="따끈한 흰쌀밥" loading="lazy"></div></div>'+
+  '<div class="v69cb-panel"><h4>7대 복지 지표 <span class="bd" style="margin-left:auto">평균 '+wavg()+'%</span></h4>'+
+   '<div class="v69wf-grid">'+METRICS.map(metricCell).join('')+'</div>'+
+   '<p class="v69wf-note">평균 50% 이상이면 세금 +2%, 100%면 특별 칭호·명예 보너스가 붙어요(중복 누적 없음).</p></div>'+
+  '<div class="v69cb-panel"><h4>🖼️ 왕국 살림 그림</h4>'+
+   '<div class="v69cook-grid"><div class="v69cook"><img src="food_meat.jpg" alt="고기 도마"><b>고기</b><small>축산 재고</small></div>'+
+   '<div class="v69cook"><img src="food_bread.jpg" alt="빵"><b>빵</b><small>베이커리</small></div>'+
+   '<div class="v69cook"><img src="meds.jpg" alt="제약회사 약품"><b>약품</b><small>제약회사</small></div>'+
+   '<div class="v69cook"><img src="zone_farm.jpg" alt="농업구역"><b>농업구역</b><small>7대 구역</small></div></div></div>';
+}
+function render(){
+ var sec=Q('v69care');
+ if(sec&&!sec.hidden){var host=Q('v69CareBody');if(host)host.innerHTML=sectionHtml();}
+ try{var chips=Q('v69FoodChips');if(chips)chips.innerHTML=foodChips();}catch(e){}
+ try{var chips2=Q('v69FoodChips2');if(chips2)chips2.innerHTML=foodChips();}catch(e){}
+}
+function barRender(){
+ var host=Q('v69CareBarHost');
+ if(!host)return;
+ var tmp=D.createElement('div');tmp.innerHTML=barHtml();
+ var old=Q('v69CareBar');
+ if(old&&old.parentNode===host)old.parentNode.replaceChild(tmp.firstChild,old);
+ else host.appendChild(tmp.firstChild);
+}
+function ensure(){
+ var s=Q('v69care');
+ if(!s){
+  s=D.createElement('section');s.id='v69care';s.className='panel';s.setAttribute('data-cat','farm');s.hidden=true;
+  s.innerHTML='<h2>🌳 주민 돌봄 · 7대 복지 <span class="ver-badge v67-badge">v69</span></h2><div id="v69CareBody"></div>';
+  var body=Q('gdfSheetBody');if(body)body.appendChild(s);else D.body.appendChild(s);
+ }
+ if(!Q('v69CareBarHost')){
+  var host=D.createElement('div');host.id='v69CareBarHost';
+  var care=Q('v66CareBar');
+  if(care&&care.parentNode)care.parentNode.insertBefore(host,care.nextSibling);
+  else{
+   var hud=Q('v61Hud');
+   if(hud&&hud.parentNode)hud.parentNode.insertBefore(host,hud.nextSibling);
+  }
+  barRender();
+ }
+ return s;
+}
+try{
+ if(W.V67&&W.V67.registerTab)W.V67.registerTab('v69care','🌳 주민 돌봄·복지','farm');
+ try{
+  var R=W.GDF_TAB_RENDER=W.GDF_TAB_RENDER||{};
+  if(!R.v69care)R.v69care=[];
+  if(R.v69care.indexOf('v69CareRender')<0)R.v69care.push('v69CareRender');
+ }catch(e){}
+ try{if(typeof GDF_MG_NAMES!=='undefined')GDF_MG_NAMES.v69care='🌳 주민 돌봄·복지';}catch(e){}
+}catch(e){}
+W.v69CareRender=render;
+
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('[data-v69feed]')){feed();return;}
+ if(t.closest('[data-v69heal]')){heal();return;}
+ var f=t.closest('[data-v69fill]');
+ if(f){fill(f.dataset.v69fill);return;}
+ if(t.closest('[data-v69stockfill]')){
+  var low=METRICS.filter(function(m){return ws()[m.id]<100;});
+  if(!low.length){toast('🌳 모든 지표가 가득해요!',2200);return;}
+  var done=0;
+  low.slice(0,7).forEach(function(m){
+   if(V.coins()>=m.cost){fill(m.id);done++;}
+  });
+  if(!done)toast('🪙 코인이 모자라요 — 조금씩 모아서 채워요',2400);
+  return;
+ }
+ if(t.closest('[data-v69welfare]')){V.goTab('v69care','farm');return;}
+},false);
+
+/* 20초마다 조금씩 — 실제 게임처럼 서서히 줄어요(하루 0.4 정도) */
+function decay(){
+ var w=ws(),now=Date.now();
+ if(now-(w.lastTick||now)<1000*60*30)return;
+ var steps=Math.min(6,Math.floor((now-w.lastTick)/(1000*60*30)));
+ METRICS.forEach(function(m){w[m.id]=Math.max(0,w[m.id]-steps);});
+ w.lastTick=now;wsave(w);
+}
+function tick(){
+ if(D.hidden)return;
+ try{ensure();}catch(e){}
+ try{
+  var sec=Q('v69care');
+  if(sec&&!sec.hidden)render();
+  barRender();
+ }catch(e){}
+ try{decay();}catch(e){}
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(tick,800);});
+else setTimeout(tick,800);
+setInterval(tick,4000);
+
+V.welfare={state:ws,needs:needs,overall:overall,feed:feed,heal:heal,fill:fill,metrics:METRICS,render:render,
+ color:colorFor,avg:wavg};
+})();
+
+/* ── v69_p5.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v69 · p5 — 🧚🏠 초리의 수채화 오두막 방 & 6대 물건 인터랙션
+     · 지피가 그린 수채화 방(정지 일러스트) 히어로 + 솥 위에만 천천히 피어오르는 김
+     · ① 민트 냉장고 ② 마법의 솥 ③ 선반 약병·허브 ④ 벽난로 ⑤ 체크 침대 ⑥ 스툴 책
+     · 스툴 책 = 클로드 «초리의 비밀 일기 10편» · 체크 침대 = «초리의 낮잠 꿈 7편»
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V69=W.V69||{};
+var Q=V.Q, esc=V.esc, fmt=V.fmt, toast=V.toast, honor=V.honor;
+var CK='gdf_v69_cabin';
+
+var DIARY=[
+ {d:'🌿 일반 · 1',t:'마법의 솥 끓이던 날',p:'오늘은 마법의 솥에 별가루 한 스푼, 이슬 두 방울을 넣고 보글보글 끓였어! 그런데 갑자기 뽀옹~ 하고 분홍 거품이 터져서 오두막이 온통 달콤한 냄새로 가득해졌어요. 실패인 줄 알았는데, 맛보니까 대성공이었다? 헤헷, 이건 비밀 레시피로 간직할래요.'},
+ {d:'🌿 일반 · 2',t:'민트 냉장고 몰래 간식의 날',p:'쉿, 아무도 없지? 오늘 밤에 민트 냉장고를 살금살금 열고 이슬 젤리를 하나만, 딱 하나만 먹었어. 근데 하나가 두 개가 되고, 두 개가 세 개가 되었다는 건… 안 비밀이 아니라 진짜 비밀이에요! 🤫'},
+ {d:'🌿 일반 · 3',t:'여왕님이 오두막에 놀러 온 날',p:'세상에, 여왕님이 우리 오두막에 직접 놀러 오셨어요! 급하게 방석 먼지를 털고 차를 내렸는데, 여왕님이 "초리의 차는 왕국에서 제일 따뜻하구나" 하고 웃어주셨어. 나 오늘 하루 종일 둥둥 떠다니는 기분이었어요.'},
+ {d:'🌿 일반 · 4',t:'반딧불이 친구들과 수다 떤 날',p:'저녁에 반딧불이 친구들이 놀러 와서 밤새 수다를 떨었어! 누가 제일 반짝이는지 내기했는데, 결국 다 같이 반짝여서 무승부였지 뭐야. 오두막 천장이 작은 별하늘이 된 날이었어요.'},
+ {d:'🌿 일반 · 5',t:'버섯 지붕 수리한 날',p:'비가 새서 버섯 지붕을 고치려고 사다리에 올라갔는데, 발이 미끄러져서 폭신한 이끼 위로 데구르르~ 굴렀어요. 다친 데는 없고, 오히려 이끼 침대가 너무 포근해서 한참 누워 있었어. 지붕은… 내일 고칠게요, 헤헤.'},
+ {d:'🌿 일반 · 6',t:'도토리 시장에서 장 본 날',p:'오늘은 도토리 시장에 가서 꿀 열매랑 구름 설탕을 샀어. 상인 아저씨가 덤으로 반짝이 리본을 하나 얹어주셨는데, 이거 여왕님 선물 포장에 쓰면 딱이겠다! 벌써부터 마음이 콩닥콩닥해요.'},
+ {d:'🌿 일반 · 7',t:'새싹들을 돌본 날',p:'왕국 정원에서 아기 새싹들한테 물을 주고 자장가를 불러줬어. 그랬더니 새싹 하나가 쏘옥, 내 쪽으로 고개를 돌리는 거 있지? 내 노래를 들은 걸까? 오늘은 내가 세상에서 제일 뿌듯한 요정이에요 🌱'},
+ {d:'✨ 특별한 날 · 8',t:'눈 오는 밤',p:'창밖으로 하얀 눈이 사뿐사뿐 내리기 시작했어요. 오두막 굴뚝에선 모락모락 연기가 피어오르고, 나는 따뜻한 코코아를 두 손으로 꼭 감싸 쥐고 있었어. 눈송이 하나하나가 하늘이 보내는 작은 편지 같아서, 오늘 밤은 잠들기가 아까워요. 내일 아침엔 제일 먼저 눈사람 친구를 만들어줘야지!'},
+ {d:'✨ 특별한 날 · 9',t:'보름달 뜬 밤',p:'오늘은 보름달이 둥실 떠올라서 숲 전체가 은빛으로 물들었어. 달빛 아래에서 꽃들이 살며시 입을 열고 속삭이는 소리를 들었는데, 다들 "오늘은 소원을 빌기 좋은 밤이야" 하더라고요. 그래서 나도 두 손을 모으고 소원을 빌었어. 무슨 소원이냐고? 그건 달님이랑 나만 아는 비밀이에요, 쉿! 🌕'},
+ {d:'✨ 특별한 날 · 10',t:'여왕님 생신 (12월 22일)',p:'오늘은 우리 여왕님의 생신이에요! 새벽부터 일어나 구름 설탕으로 작은 케이크를 만들고, 반짝이 리본으로 예쁘게 묶었어. 케이크를 드리자 여왕님이 눈을 동그랗게 뜨고 활짝 웃으셨는데, 그 미소가 어떤 마법보다 환했답니다. 여왕님, 오래오래 행복하세요. 초리가 언제나 곁에서 따뜻한 차를 끓여드릴게요! 🎂'}
+];
+var DREAMS=[
+ {t:'구름 솜사탕 꿈',p:'초리는 하늘에 둥실 떠 있는 구름을 한 입 뜯어 먹었어요. 구름은 딸기 맛이었고, 먹을수록 초리의 날개가 솜사탕처럼 보송보송해졌답니다.'},
+ {t:'말하는 거대 딸기 꿈',p:'집채만 한 딸기가 "안녕, 초리야. 오늘 날씨 참 좋지?" 하고 다정하게 말을 걸었어요. 둘은 딸기 잎 그늘 아래에서 해가 질 때까지 수다를 떨었어요.'},
+ {t:'우주 열차 별 사탕 꿈',p:'여왕님과 함께 반짝반짝 우주 열차를 타고 은하수를 달렸어요. 창밖으로 손을 내밀어 별 사탕을 한 주머니 가득 땄고, 여왕님은 "이건 우리만의 비밀이야" 하고 윙크하셨지요.'},
+ {t:'도토리 모자 무도회 꿈',p:'숲속 친구들이 저마다 커다란 도토리 모자를 쓰고 무도회를 열었어요. 초리가 빙글빙글 춤을 추면 발자국마다 클로버꽃이 방긋 피어났답니다.'},
+ {t:'초콜릿 시냇물 꿈',p:'졸졸 흐르는 시냇물이 따끈한 코코아로 변해 있었어요. 초리는 나뭇잎 배를 타고 마시멜로 징검다리 사이를 천천히 둥둥 떠다녔어요.'},
+ {t:'거꾸로 내리는 눈꽃 꿈',p:'땅에서 하늘로 눈송이가 폭신폭신 올라가는 이상한 겨울이었어요. 초리가 눈송이 하나를 잡으니 작은 종소리가 딸랑 울리며 별빛 한 줌이 되었답니다.'},
+ {t:'체크 침대 속의 침대 꿈',p:'꿈속에서도 초리는 체크무늬 침대에서 쿨쿨 자고 있었어요. 그런데 그 침대 속에 또 작은 초리가 잠들어 있고, 그 안에 또 작은 초리가… 모두 한꺼번에 "음냐, 포근해" 하며 웃었답니다.'}
+];
+
+function cst(){
+ var s=V.getJ(CK,{});if(!s||typeof s!=='object')s={};
+ s.day=s.day||'';
+ ['snack','warm','nap','herb'].forEach(function(k){if(typeof s[k]!=='string')s[k]='';});
+ if(typeof s.dream!=='number')s.dream=0;
+ if(!s.diaryRead||typeof s.diaryRead!=='object')s.diaryRead={};
+ return s;
+}
+function csav(s){V.setJ(CK,s);}
+function fridge(){
+ var a=V.getJ('gdf_v66_appl',{});var f=a.fridge||{lv:1,meat:0,fish:0,food:0};
+ return {lv:Number(f.lv)||1,food:Number(f.food)||0,meat:Number(f.meat)||0,fish:Number(f.fish)||0,raw:a};
+}
+function potions(){
+ try{if(W.V68&&W.V68.potion&&W.V68.potion.counts)return W.V68.potion.counts();}catch(e){}
+ return {hw:0,luck:0,gold:0};
+}
+function today(){return V.todayKey();}
+
+/* ── 방 ── */
+function heroHtml(){
+ return '<div class="v69cb-hero">'+
+  '<img src="chori_room.jpg" alt="초리의 수채화 오두막 방 — 민트 냉장고·마법의 솥·선반 약병·벽난로·체크 침대·스툴 책">'+
+  '<div class="v69cb-steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'+
+  '<button type="button" class="v69cb-hot" data-v69cspot="fridge" style="left:11%;top:52%" aria-label="민트 냉장고">🧊<span>냉장고</span></button>'+
+  '<button type="button" class="v69cb-hot" data-v69cspot="cauldron" style="left:51%;top:66%" aria-label="마법의 솥">🪄<span>마법의 솥</span></button>'+
+  '<button type="button" class="v69cb-hot" data-v69cspot="shelf" style="left:32%;top:19%" aria-label="선반 약병">🧪<span>약병 선반</span></button>'+
+  '<button type="button" class="v69cb-hot" data-v69cspot="fire" style="left:34%;top:41%" aria-label="벽난로">🔥<span>벽난로</span></button>'+
+  '<button type="button" class="v69cb-hot" data-v69cspot="bed" style="left:76%;top:49%" aria-label="체크 침대">🛏️<span>체크 침대</span></button>'+
+  '<button type="button" class="v69cb-hot" data-v69cspot="books" style="left:86%;top:70%" aria-label="스툴 책">📖<span>비밀 일기</span></button>'+
+ '</div>'+
+ '<div class="v69cb-hintbar" role="group" aria-label="오두막 물건 바로 열기">'+
+  '<button type="button" data-v69cspot="fridge">🧊 냉장고</button>'+
+  '<button type="button" data-v69cspot="cauldron">🪄 마법의 솥</button>'+
+  '<button type="button" data-v69cspot="shelf">🧪 약병 선반</button>'+
+  '<button type="button" data-v69cspot="fire">🔥 벽난로</button>'+
+  '<button type="button" data-v69cspot="bed">🛏️ 체크 침대</button>'+
+  '<button type="button" data-v69cspot="books">📖 비밀 일기</button>'+
+ '</div>';
+}
+function panelHtml(kind){
+ var s=cst(),d=today();
+ if(kind==='fridge'){
+  var f=fridge();
+  return '<h4>🧊 민트 냉장고 <button type="button" class="x" data-v69cclose="1" aria-label="닫기">✕</button></h4>'+
+   '<p>요정 식료품 창고예요. 초리는 여기서 몰래 이슬 젤리를 꺼내 먹는대요.</p>'+
+   '<div class="v69cb-chips"><span>🍱 음식 '+fmt(f.food)+'</span><span>🥩 고기 '+fmt(f.meat)+'</span>'+
+   '<span>🐟 생선 '+fmt(f.fish)+'</span><span>칸 '+(f.food+f.meat+f.fish)+'/'+(12*f.lv)+'</span></div>'+
+   '<div class="row"><button type="button" class="pri" data-v69csnack="1">🥕 초리에게 간식 주기</button>'+
+   '<button type="button" data-v69croom="1">🛋️ 내 방 냉장고 열기</button></div>'+
+   '<p class="v69mini">'+(s.snack===d?'오늘 간식은 이미 나눴어요 — 내일 또 와요!':'하루 한 번, 간식을 주면 초리가 아주 좋아해요(행복 +2 · 🪙 보너스)')+'</p>';
+ }
+ if(kind==='cauldron'){
+  var po=potions();
+  return '<h4>🪄 마법의 솥 <button type="button" class="x" data-v69cclose="1" aria-label="닫기">✕</button></h4>'+
+   '<img class="art" src="chori_cauldron.jpg" alt="보글보글 끓는 마법의 솥" loading="lazy">'+
+   '<p>국자로 휘저으면 <b>행운·체력·황금 물약</b>이 만들어져요. 만든 물약은 내 방 냉장고에 보관돼요.</p>'+
+   '<div class="v69cb-chips"><span>🍀 행운 '+fmt(po.luck)+'</span><span>❤️ 체력 '+fmt(po.hw)+'</span><span>🥇 황금 '+fmt(po.gold)+'</span></div>'+
+   '<div class="row"><button type="button" class="pri" data-v69cstir="1">🥄 국자로 휘젓기 (🪙700)</button>'+
+   '<button type="button" data-v69cdrink="luck">🍀 마시기</button>'+
+   '<button type="button" data-v69cdrink="hw">❤️ 마시기</button>'+
+   '<button type="button" data-v69cdrink="gold">🥇 마시기</button></div>';
+ }
+ if(kind==='shelf'){
+  var po2=potions();
+  return '<h4>🧪 선반 약병·허브 <button type="button" class="x" data-v69cclose="1" aria-label="닫기">✕</button></h4>'+
+   '<img class="art" src="chori_shelf.jpg" alt="별가루 병과 허브가 놓인 선반" loading="lazy">'+
+   '<p>보유 물약과 말린 허브를 모아 두는 선반이에요. 하루 한 번 허브를 말리면 초리가 작은 선물을 줘요.</p>'+
+   '<div class="v69cb-chips"><span>🍀 '+fmt(po2.luck)+'</span><span>❤️ '+fmt(po2.hw)+'</span><span>🥇 '+fmt(po2.gold)+'</span>'+
+   '<span>🌿 허브 '+(s.herb===d?'오늘 말림':'말릴 수 있어요')+'</span></div>'+
+   '<div class="row"><button type="button" class="pri" data-v69cherb="1">🌿 허브 말리기</button></div>';
+ }
+ if(kind==='fire'){
+  return '<h4>🔥 벽난로 <button type="button" class="x" data-v69cclose="1" aria-label="닫기">✕</button></h4>'+
+   '<img class="art" src="chori_fire.jpg" alt="활활 타오르는 벽난로" loading="lazy">'+
+   '<p>몸을 녹이고 하루 한 번 «따뜻함 보너스»를 받아요(주민 행복 +2 · 🪙800 · ⭐30XP).</p>'+
+   '<div class="row"><button type="button" class="pri" data-v69cwarm="1"'+(s.warm===d?' disabled':'')+'>'+
+    (s.warm===d?'✅ 오늘은 이미 따뜻해요':'🔥 몸 녹이기')+'</button></div>';
+ }
+ if(kind==='bed'){
+  var dIdx=((Number(s.dream)||0)%DREAMS.length+DREAMS.length)%DREAMS.length;
+  var dm=DREAMS[dIdx];
+  return '<h4>🛏️ 체크 침대 <button type="button" class="x" data-v69cclose="1" aria-label="닫기">✕</button></h4>'+
+   '<p>포근한 체크 이불에서 낮잠을 자면 <b>초리의 낮잠 꿈</b>을 들려줘요. 하루 한 번 활력 보너스도 있어요.</p>'+
+   '<div class="v69cb-panel" style="margin:0 0 6px;padding:7px 9px;background:#fffaf0">'+
+    '<h4 style="font-size:12px">🌙 '+esc(dm.t)+'</h4><p style="margin:0">'+esc(dm.p)+'</p></div>'+
+   '<div class="v69cb-chips"><span>꿈 '+(dIdx+1)+'/'+DREAMS.length+'</span><span>'+(s.nap===d?'오늘 낮잠 완료':'아직 안 잤어요')+'</span></div>'+
+   '<div class="row"><button type="button" class="pri" data-v69cnap="1">😴 낮잠 자기</button>'+
+   '<button type="button" data-v69cdream="1">🔀 다음 꿈</button></div>';
+ }
+ /* books */
+ var list=DIARY.map(function(x,i){
+  var read=!!s.diaryRead[i];
+  return '<details'+(i===0&&!read?' open':'')+'><summary>'+(read?'📖 ':'🔖 ')+esc(x.t)+' <small style="font-size:10px;color:#8a7a45">'+esc(x.d)+'</small></summary>'+
+   '<p>'+esc(x.p)+'</p></details>';
+ }).join('');
+ return '<h4>📖 스툴 책 — 초리의 비밀 일기 <button type="button" class="x" data-v69cclose="1" aria-label="닫기">✕</button></h4>'+
+  '<p>클로드가 써 준 «초리의 비밀 일기 10편»이에요. 펼쳐 읽어 보세요(읽은 편은 📖로 남아요).</p>'+
+  '<div class="v69cb-list">'+list+'</div>';
+}
+function cabinBody(){
+ var s=cst(),f=fridge(),po=potions();
+ return '<div class="v69cb-wrap">'+
+  '<div class="v65-card" style="padding:10px 11px">'+
+   '<div class="v65-head"><h3 style="margin:0">🧚 초리의 포근한 오두막</h3>'+
+   '<button type="button" class="v65-x" data-v69cclose="1" aria-label="닫기">✕</button></div>'+
+   heroHtml()+
+   '<div class="v69cb-caption">그림 속 물건을 톡 누르거나 아래 작은 버튼을 눌러도 돼요 — <b>냉장고 · 솥 · 약병 선반 · 벽난로 · 침대 · 비밀 일기</b>.<br>'+
+    '솥 위에서만 김(수증기)이 은은하게 피어올라요. 🍀'+fmt(po.luck)+' ❤️'+fmt(po.hw)+' 🥇'+fmt(po.gold)+'</div>'+
+   '<div id="v69CabinPanel" class="v69cb-panel"><h4>🧚 오늘의 초리</h4>'+
+    '<p>어서 와요, '+esc(honor())+'! 오늘은 어떤 이야기를 들려드릴까요? 그림 속 물건을 눌러 보세요. 🌿</p>'+
+    '<div class="row"><button type="button" class="pri" data-v69cspot="books">📖 비밀 일기</button>'+
+    '<button type="button" data-v69cspot="bed">🛏️ 낮잠 꿈</button>'+
+    '<button type="button" data-v69cspot="cauldron">🪄 물약 만들기</button></div></div>'+
+   '<div class="v65-row"><button type="button" class="v65-btn" data-v69cclose="1">오두막 나가기</button></div>'+
+  '</div></div>';
+}
+function open(){
+ var m=Q('v69Cabin');
+ if(!m){
+  m=D.createElement('div');m.id='v69Cabin';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.setAttribute('aria-label','초리의 수채화 오두막 방');
+  D.body.appendChild(m);
+ }
+ m.innerHTML=cabinBody();m.hidden=false;
+ try{if(W.V65&&W.V65.sweepZ)W.V65.sweepZ();}catch(e){}
+}
+function close(){var m=Q('v69Cabin');if(m)m.hidden=true;}
+function spot(kind){
+ var p=Q('v69CabinPanel');if(!p)return;
+ p.innerHTML=panelHtml(kind);
+}
+V.cabin={open:open,close:close,spot:spot,state:cst,diary:DIARY,dreams:DREAMS};
+
+/* ── 동작 ── */
+function snack(){
+ var s=cst(),d=today(),f=fridge();
+ if(s.snack===d){toast('🥕 오늘 간식은 이미 나눴어요 — 내일 또 와요!',2400);return;}
+ var src='';
+ var a=f.raw;
+ if(!a.fridge||typeof a.fridge!=='object')a.fridge={lv:1,meat:0,fish:0,food:0};
+ if(Number(a.fridge.food)>0){a.fridge.food=Number(a.fridge.food)-1;V.setJ('gdf_v66_appl',a);src='냉장고 음식';}
+ else if(V.payCoins(120)){src='코인 120';}
+ else{toast('🧊 냉장고도 비었고 코인도 모자라요',2400);return;}
+ V.careAdd(4,2);V.satAdd(2);var c=V.addCoins(1200);
+ s.snack=d;csav(s);
+ toast('🥕 초리에게 간식을 줬어요! ('+src+') · 😊 행복 +2 · 🪙 +'+fmt(c),3400);
+ spot('fridge');
+}
+function stir(){
+ try{
+  if(W.V68&&W.V68.potion&&W.V68.potion.stir){W.V68.potion.stir();setTimeout(function(){spot('cauldron');},260);return;}
+ }catch(e){}
+ toast('🪄 솥이 아직 준비 중이에요',2200);
+}
+function drink(k){
+ try{if(W.V68&&W.V68.potion&&W.V68.potion.drink){W.V68.potion.drink(k);setTimeout(function(){spot('cauldron');},220);return;}}catch(e){}
+ toast('🧊 물약이 없어요 — 먼저 솥을 휘저어요!',2400);
+}
+function herb(){
+ var s=cst(),d=today();
+ if(s.herb===d){toast('🌿 오늘은 이미 허브를 말렸어요',2200);return;}
+ var c=V.addCoins(900);V.xp(20);s.herb=d;csav(s);
+ toast('🌿 허브를 말렸어요! 초리의 선물 🪙+'+fmt(c)+' · ⭐+20XP',3000);
+ spot('shelf');
+}
+function warm(){
+ var s=cst(),d=today();
+ if(s.warm===d){toast('🔥 오늘은 이미 몸을 녹였어요',2200);return;}
+ var c=V.addCoins(800);V.xp(30);V.careAdd(6,3);V.satAdd(2);s.warm=d;csav(s);
+ toast('🔥 벽난로 앞에서 몸을 녹였어요! 🪙+'+fmt(c)+' · ⭐+30XP · 😊+2',3200);
+ spot('fire');
+}
+function nap(){
+ var s=cst(),d=today();
+ V.careAdd(0,18);
+ var c=0,x=0;
+ if(s.nap!==d){c=V.addCoins(1500);x=V.xp(40);V.satAdd(1);s.nap=d;}
+ s.dream=((Number(s.dream)||0)+1)%DREAMS.length;csav(s);
+ try{if(V.badges&&V.badges.flag)V.badges.flag('sleep');}catch(e){}
+ toast('😴 초리와 함께 낮잠! 😴 피로도 +18'+(c?' · 🪙+'+fmt(c)+' · ⭐+'+x+'XP':''),3400);
+ spot('bed');
+}
+function nextDream(){
+ var s=cst();s.dream=((Number(s.dream)||0)+1)%DREAMS.length;csav(s);spot('bed');
+}
+
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('[data-v69cclose]')){var m=Q('v69Cabin');if(m)m.hidden=true;return;}
+ var sp=t.closest('[data-v69cspot]');
+ if(sp){e.preventDefault();spot(sp.dataset.v69cspot);return;}
+ if(t.closest('[data-v69csnack]')){snack();return;}
+ if(t.closest('[data-v69cstir]')){stir();return;}
+ var dr=t.closest('[data-v69cdrink]');
+ if(dr){drink(dr.dataset.v69cdrink);return;}
+ if(t.closest('[data-v69cherb]')){herb();return;}
+ if(t.closest('[data-v69cwarm]')){warm();return;}
+ if(t.closest('[data-v69cnap]')){nap();return;}
+ if(t.closest('[data-v69cdream]')){nextDream();return;}
+ if(t.closest('[data-v69croom]')){var cb=Q('v69Cabin');if(cb)cb.hidden=true;
+  try{if(W.V66&&W.V66.openAppliances)W.V66.openAppliances();else V.goTab('room','life');}catch(err){}return;}
+},false);
+
+/* 일기를 읽으면 표시 */
+D.addEventListener('toggle',function(e){
+ var d=e.target;
+ if(!d||!d.closest||!d.closest('#v69CabinPanel'))return;
+ try{
+  var all=Array.prototype.slice.call(D.querySelectorAll('#v69CabinPanel details'));
+  var idx=all.indexOf(d);
+  if(idx>=0&&d.open&&d.tagName==='DETAILS'){
+   var s=cst();s.diaryRead[idx]=1;csav(s);
+   var sm=d.querySelector('summary');
+   if(sm&&sm.textContent.indexOf('📖')<0)sm.textContent='📖 '+sm.textContent.replace('🔖 ','');
+  }
+ }catch(err){}
+},true);
+})();
+
+/* ── v69_p6.js ── */
+/* ══════════════════════════════════════════════════════════════════════
+   v69 · p6 — 📚 콘텐츠 탑재
+     · 🃏 화백 타로 2탄 4종(0·I·X·XXI) → 타로 뽑기 실물 카드 + 도감
+     · 🍲 화백 요리 8종 → 도서관 요리책 · 전통시장 · 5대 음식점 자리
+     · 🎵 왕립 뮤지컬 극장 수노(Suno) 특별곡 링크
+     · 🏮 전통시장·오일장 먹거리 10선(마누스 조사본)
+     · 🐶 왕립 유치원 노바 영어놀이 10선 + 🌙 클로드 잠자리 동화
+     · 📜 왕립 역사 기록관(건국 신화 4장) · 🌳 소원나무 · 🏅 배지 도감(6+1)
+     · 🗣️ 인사말 도감(359줄 중복 정리) · 🗞️ 왕국 소식 게시판
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V69=W.V69||{};
+var Q=V.Q, esc=V.esc, fmt=V.fmt, toast=V.toast, honor=V.honor, fill=V.fill;
+var BK='gdf_v69_badges', HK='gdf_v69_history', GK='gdf_v69_greet';
+
+/* ───────────── 🃏 타로 2탄 ───────────── */
+var TAROT=[
+ {n:0,nm:'바보',file:'tarot_fool.jpg',mean:'새로운 시작 · 가벼운 발걸음'},
+ {n:1,nm:'마법사',file:'tarot_magician.jpg',mean:'의지와 재능 · 손에 쥔 도구'},
+ {n:10,nm:'운명의 수레바퀴',file:'tarot_wheel.jpg',mean:'돌아오는 흐름 · 때를 기다림'},
+ {n:21,nm:'세계',file:'tarot_world.jpg',mean:'완성 · 한 바퀴를 다 돈 마음'}
+];
+function tarotArt(){
+ try{
+  var cur=W.__V66_TAROT_ART||{};
+  var add={};
+  TAROT.forEach(function(t){add[t.n]=t.file;});
+  var merged={};
+  Object.keys(cur).forEach(function(k){merged[k]=cur[k];});
+  Object.keys(add).forEach(function(k){merged[k]=add[k];});
+  W.__V66_TAROT_ART=merged;
+ }catch(e){}
+}
+tarotArt();
+
+/* ───────────── 🍲 요리 8종 ───────────── */
+var COOK=[
+ {id:'kimchi',nm:'김치찌개',ic:'🍲',file:'cook_kimchi.jpg',where:'한식당',tip:'김치를 먼저 볶아 신맛을 날리고, 두부는 마지막 5분에 넣어요.'},
+ {id:'cheonggukjang',nm:'청국장찌개',ic:'🥘',file:'cook_cheonggukjang.jpg',where:'한식당',tip:'청국장은 끓이면서 거품을 걷어야 구수한 맛이 살아요.'},
+ {id:'tangsuyuk',nm:'탕수육',ic:'🍖',file:'cook_tangsuyuk.jpg',where:'중국집',tip:'감자전분 반죽은 두 번 튀겨야 바삭하고, 소스는 따로 부어요.'},
+ {id:'donkatsu',nm:'돈카츠 정식',ic:'🍱',file:'cook_donkatsu.jpg',where:'일식집',tip:'고기는 두드려 펴고, 빵가루는 눌러 붙이지 말고 살짝 입혀요.'},
+ {id:'jjajang',nm:'짜장면',ic:'🍜',file:'cook_jjajang.jpg',where:'중국집',tip:'춘장을 기름에 볶아 쓴맛을 없앤 뒤 재료와 섞어요.'},
+ {id:'jjamppong',nm:'해물짬뽕',ic:'🦐',file:'cook_jjamppong.jpg',where:'중국집',tip:'해물을 먼저 볶아 불맛을 낸 뒤 육수를 부어요.'},
+ {id:'bunza',nm:'베트남 분짜',ic:'🍡',file:'cook_bunza.jpg',where:'베트남 쌀국수집',tip:'고기는 설탕·피시소스에 재워 굽고, 느억맘 소스에 당근을 절여요.'},
+ {id:'salmon',nm:'연어 초밥',ic:'🍣',file:'cook_salmon.jpg',where:'일식집',tip:'밥은 체온보다 살짝 따뜻할 때 쥐고, 연어는 결 반대로 썰어요.'}
+];
+function cookGrid(){
+ return '<div class="v69cook-grid">'+COOK.map(function(c){
+  return '<div class="v69cook"><img src="'+c.file+'" alt="'+esc(c.nm)+' 수채화" loading="lazy">'+
+   '<b>'+c.ic+' '+esc(c.nm)+'</b><small>'+esc(c.where)+'</small>'+
+   '<button type="button" data-v69cooktip="'+c.id+'">📖 만드는 법</button></div>';
+ }).join('')+'</div>';
+}
+function cookCard(){
+ return '<div class="v69phrase-card v69cookbook"><h4>🍲 왕실 실전 요리책 그림 도감 <span class="v67-badge">v69</span></h4>'+
+  '<p class="v69mini">화백이 그린 8그릇이에요. «만드는 법»을 누르면 정석 레시피 한 줄을 보여 줘요.</p>'+cookGrid()+'</div>';
+}
+
+/* ───────────── 🎵 수노 링크 ───────────── */
+var SUNO='https://suno.com/s/FXCwUu2OWhEUx0o8';
+function sunoCard(){
+ return '<div class="v69phrase-card" id="v69SunoCard"><h4>🎵 수노(Suno) 특별곡 — 초록꿈 왕국 (K-pop ver.)</h4>'+
+  '<p class="v69mini">여왕님이 수노에서 직접 만든 곡이에요. 게임 용량은 늘지 않고, 버튼을 누르면 감상 페이지로 열려요.</p>'+
+  '<div class="v69tr-row"><a href="'+SUNO+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:10px;border:1.6px solid #2d6436;background:linear-gradient(135deg,#2f7a43,#5fae62);color:#fff;font-size:12px;font-weight:900;text-decoration:none">🎧 수노에서 듣기</a></div></div>';
+}
+
+/* ───────────── 🏮 전통시장 먹거리 10선 ───────────── */
+var MFOOD=[
+ {nm:'찹쌀호떡',ic:'🥟',say:'갓 구워 따끈해요, 호호 불어 한입 먹어봐요!',sea:'찬바람 부는 겨울 장날'},
+ {nm:'뻥튀기',ic:'🍿',say:'뻥이요! 고소한 거 한 봉지 들고 가구려!',sea:'오일장 열린 날 사계절'},
+ {nm:'팥죽',ic:'🥣',say:'새알심 넉넉히 넣었어, 속 든든하게 먹고 가!',sea:'동지 무렵 겨울날'},
+ {nm:'수구레국밥',ic:'🍲',say:'장 구경하느라 추웠지? 뜨끈한 국밥 한 그릇 하시오!',sea:'찬바람 부는 겨울 오일장'},
+ {nm:'소머리국밥',ic:'🥩',say:'새벽부터 푹 고았어, 한 숟갈 뜨면 몸이 풀린다네!',sea:'이른 아침 장날'},
+ {nm:'손칼국수',ic:'🍜',say:'면은 방금 밀었어, 뜨거울 때 후루룩 들어요!',sea:'쌀쌀한 날 점심'},
+ {nm:'녹두빈대떡',ic:'🥞',say:'철판에서 바로 부쳤어, 가장자리 바삭할 때 드셔!',sea:'찬 날씨·명절 모임'},
+ {nm:'마늘 닭강정',ic:'🍗',say:'단양 마늘 향 제대로 입혔어, 한 조각 맛보셔!',sea:'가을 수확철·나들이'},
+ {nm:'메밀전병·빙떡',ic:'🫓',say:'메밀전 얇게 부쳐 무소 넣었어, 담백하게 맛보세요!',sea:'강원·제주 장터·겨울'},
+ {nm:'오메기떡',ic:'🍡',say:'제주 차조로 빚었수다, 쫀득한 맛 한번 보세요!',sea:'제주 장터·가을 곡식'}
+];
+function marketFoodCard(){
+ return '<div class="v69phrase-card" id="v69MarketFood"><h4>🏮 오일장 먹거리 10가지 <span class="v67-badge">v69</span></h4>'+
+  '<p class="v69mini">마누스가 조사한 전통시장 대표 먹거리와 상인 인사, 어울리는 계절이에요.</p>'+
+  '<div class="v69cb-list" style="max-height:none">'+MFOOD.map(function(f){
+   return '<div style="border-bottom:1px dashed #e2efd6;padding:5px 0">'+
+    '<b style="font-size:12px;color:#2b4a2f">'+f.ic+' '+esc(f.nm)+'</b>'+
+    '<div style="font-size:11px;color:#6b4a10;font-weight:800">“'+esc(f.say)+'”</div>'+
+    '<small style="font-size:10px;color:#7b8a6e;font-weight:800">🗓️ '+esc(f.sea)+'</small></div>';
+  }).join('')+'</div></div>';
+}
+
+/* ───────────── 🐶 노바 영어놀이 10 · 🌙 잠자리 동화 ───────────── */
+var NOVA=[
+ {ic:'🐶',en:'Dog',kr:'도그 · 강아지',p:'멍멍! 멍멍이처럼 씩씩하게 말했네! 최고예요!'},
+ {ic:'🐱',en:'Cat',kr:'캣 · 고양이',p:'야옹~ 우리 친구 목소리가 고양이처럼 너무 귀여워요!'},
+ {ic:'🐰',en:'Rabbit',kr:'래빗 · 토끼',p:'깡충깡충! 토끼처럼 튼튼하고 예쁜 대답이었어요!'},
+ {ic:'🐻',en:'Bear',kr:'베어 · 곰',p:'우와! 곰처럼 듬직하고 멋지게 말했네요, 잘했어요!'},
+ {ic:'🦁',en:'Lion',kr:'라이온 · 사자',p:'어흥! 사자처럼 자신감 넘치는 모습이 정말 멋져요!'},
+ {ic:'🐭',en:'Mouse',kr:'마우스 · 생쥐',p:'찍찍! 작은 생쥐처럼 귀엽게 잘 읽어줬어요, 최고!'},
+ {ic:'🐦',en:'Bird',kr:'버드 · 새',p:'짹짹! 새처럼 즐겁고 예쁜 목소리로 말해줘서 고마워요!'},
+ {ic:'🐘',en:'Elephant',kr:'엘리펀트 · 코끼리',p:'우와, 코끼리 단어도 척척! 우리 친구 정말 똑똑해요!'},
+ {ic:'🐷',en:'Pig',kr:'피그 · 돼지',p:'꿀꿀! 돼지처럼 복이 가득 들어올 것 같은 예쁜 목소리네요!'},
+ {ic:'🦒',en:'Giraffe',kr:'지라프 · 기린',p:'쭉쭉! 기린처럼 키도 마음도 쑥쑥 자라겠어요, 참 잘했어요!'}
+];
+var LULLABY=['아침 햇님이 방긋 떠오르자, 아기 몽글이는 눈을 비비며 "햇님, 안녕!" 하고 아장아장 마당으로 나갔어요.',
+ '낮에는 친구들과 팔랑팔랑 날아다니는 나비를 쫓아 콩콩 뛰어다녔지요.',
+ '그러다 데굴데굴, 으앗! 넘어졌지만 몽글이는 엉덩이를 툭툭 털고 "괜찮아!" 하며 다시 활짝 웃었어요.',
+ '해가 저물고 하늘에 별이 하나둘 반짝반짝 켜지자, 몽글이는 폭신폭신 별 이불을 턱 끝까지 덮었어요.',
+ '"내일 또 만나, 햇님." 몽글이는 쿨쿨, 포근한 꿈나라로 퐁당 빠져들었답니다. 🌟'];
+function kinderCard(){
+ return '<div class="v69phrase-card" id="v69KinderCard"><h4>🐶 노바 영어놀이 10 · 🌙 잠자리 동화 <span class="v67-badge">v69</span></h4>'+
+  '<p class="v69mini">단어를 누르면 몽글이 선생님이 읽어 줘요(소리는 이 기기에서만).</p>'+
+  '<div class="zz" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px">'+
+   NOVA.map(function(n,i){
+    return '<button type="button" data-v69nova="'+i+'" style="min-height:44px;border-radius:11px;border:1.6px solid #dcebcf;background:#f9fdf4;font-family:inherit;font-size:11px;font-weight:900;color:#33562f;text-align:left;padding:4px 8px">'+
+     n.ic+' <b>'+n.en+'</b><small style="display:block;font-size:9.5px;color:#7b8a6e">'+esc(n.kr)+'</small></button>';
+   }).join('')+'</div>'+
+  '<div style="margin-top:7px;border:1.6px solid #eadfbb;border-radius:12px;padding:7px 9px;background:#fffaf0">'+
+   '<b style="font-size:12px;color:#6b4a10">🌙 아기 몽글이의 하루</b>'+
+   LULLABY.map(function(l){return '<p style="margin:3px 0;font-size:11.5px;color:#50664a;font-weight:700;line-height:1.55">'+esc(l)+'</p>';}).join('')+
+   '<div class="v69tr-row"><button type="button" data-v69read="1">🔊 읽어주기</button></div></div></div>';
+}
+
+/* ───────────── 📜 역사 기록관 ───────────── */
+var MYTH=[
+ {t:'1장 · 초록 씨앗의 아침',lead:'쉿, 여기서부터 모든 이야기가 시작돼요. 작은 씨앗이 눈을 뜨는 소리가 들리나요? 🌱',
+  kid:'콩알 씨앗이 쏙! 눈을 떴어요. 같이 인사해 볼까요? "안녕, 씨앗아!" 🌱',
+  p:'아주 먼 옛날, 바람이 실어 온 초록 씨앗 하나가 빈 땅에 내려앉았어요. 여왕님이 맨발로 첫걸음을 내디뎌 그 씨앗에 물을 주자, 작은 밭이 사르르 깨어나 왕국의 첫 아침을 열었답니다.'},
+ {t:'2장 · 웃음이 피어난 마을',lead:'깔깔, 소곤소곤! 초리와 몽글이와 이웃들이 모여 사는 따뜻한 마을로 들어가요. 🏡',
+  kid:'집들이 하나둘 생겼어요. 웃음소리가 골목마다 퍼졌어요! 🏡',
+  p:'숲에서 요정 초리가 날아오고, 아기 몽글이가 아장아장 찾아오고, 이웃들이 하나둘 모여들었어요. 따뜻한 굴뚝 연기와 웃음소리가 골목마다 번져, 밭은 어느새 동화 같은 마을이 되었지요.'},
+ {t:'3장 · 바다 건너 불어온 인연',lead:'뿌우웅, 부르릉! 배와 비행기를 타고 먼 나라 친구들을 만나러 가 볼까요? ⛵✈️',
+  kid:'배는 둥실둥실, 비행기는 부웅! 먼 나라 친구들이 기다려요. ⛵✈️',
+  p:'마을 사람들은 튼튼한 배를 만들어 푸른 바다로 띄우고, 날개 달린 비행기로 구름 위를 가로질렀어요. 항구와 공항에는 먼 나라의 손님과 이야기가 찾아와, 왕국은 세상과 다정히 이어졌답니다.'},
+ {t:'4장 · 별빛 너머의 꿈',lead:'반짝반짝, 별빛이 길을 밝혀 줘요. 달과 화성을 지나 은하수 열차에 올라타요! 🚂✨',
+  kid:'달님, 안녕! 별님, 안녕! 은하수 열차 타고 출발해요! 🚂✨',
+  p:'어느 밤, 여왕님이 달을 올려다보며 "저 너머엔 무엇이 있을까?" 하고 속삭였어요. 그 꿈은 화성으로, 은하수를 달리는 열차로 이어져, 초록꿈 왕국은 오늘도 별빛 속으로 한 걸음씩 자라나고 있답니다. ✨'}
+];
+var CHRON=['초록꿈 왕국은 먼 옛날, 첫 별이 빛나는 밤에 건국되었다.',
+ '용기와 지혜를 모아 우주로 나아가 새로운 세계를 개척했다.',
+ '수많은 도전과 역경 속에서도 평화를 지켜온 우리 백성들의 뜻을 기록한다.',
+ '왕과 백성, 그리고 {{호칭}}이 함께한 따뜻한 시대를 영원히 기억한다.',
+ '앞으로도 초록꿈 왕국은 꿈과 희망이 살아 숨 쉬는 나라로 이어가리라.'];
+var WISHES=['올해 농사가 대풍년이 되길!','{{호칭}}이 늘 건강하시길!','우리 마을에 웃음이 가득하길!','아이들이 씩씩하게 자라길!',
+ '소원나무에 달린 별처럼 행복이 빛나길!','새해에는 모두가 따뜻한 겨울을 보내길!','산과 바다에 풍요와 평안이 함께하길!',
+ '{{호칭}}의 꿈이 이루어지길!','작은 소원 하나하나가 큰 기쁨이 되길!','사랑하는 사람들과 오래오래 함께하길!'];
+var BADGES=[
+ {id:'history',em:'🏅',nm:'꼬마 역사 탐험가',desc:'건국 이야기를 끝까지 따라온 용감한 탐험가',need:'기록관 4장 모두 읽기',check:function(h){return Object.keys(h.read||{}).length>=4;}},
+ {id:'star',em:'⭐',nm:'별 사탕 수집가',desc:'우주 열차를 타고 별 사탕을 모은 친구',need:'🚀 우주 제국 화면 한 번 둘러보기',check:function(){return !!(V.state&&V.state().visit['v67space']);}},
+ {id:'port',em:'⚓',nm:'항구 지킴이',desc:'바다 건너 손님을 따뜻하게 맞이한 친구',need:'🚢 배로 수출 1회 성공',check:function(){return !!(V.trade&&V.trade.state().badge.port);}},
+ {id:'air',em:'☁️',nm:'구름 비행사',desc:'구름 위를 누비며 친구를 이어 준 친구',need:'✈️ 비행기로 수출 1회 성공',check:function(){return !!(V.trade&&V.trade.state().badge.air);}},
+ {id:'farm',em:'🌱',nm:'초록 씨앗 농부',desc:'작은 밭을 정성껏 가꾼 마음 따뜻한 농부',need:'🌾 지금까지 수확 1회 이상',check:function(){
+   try{var q=V.getJ('gdf_quests',{});return Number((q.counters||{}).harvest||0)>0;}catch(e){return false;}}},
+ {id:'sleep',em:'🌙',nm:'포근 잠꾸러기',desc:'별 이불을 덮고 포근히 잠든 친구',need:'🛏️ 초리 오두막에서 낮잠 자기',check:function(){return !!(V.cabin&&V.cabin.state().nap);}}
+];
+var FINAL={em:'👑',nm:'초록꿈 왕국 명예 시민',
+ desc:'씨앗에서 별빛까지, 왕국의 모든 이야기를 함께 걸어온 친구에게 주는 가장 특별한 배지예요. 이제 당신은 초록꿈 왕국의 따뜻한 이웃이자, 여왕님이 아끼는 소중한 시민이에요.',
+ say:'“작은 씨앗이 이렇게 큰 꿈이 되었네요. 함께해 줘서 고마워요, 나의 소중한 시민님.” 🌱'};
+
+function hst(){
+ var s=V.getJ(HK,{});if(!s||typeof s!=='object')s={};
+ if(!s.read||typeof s.read!=='object')s.read={};
+ if(!s.wish||typeof s.wish!=='string')s.wish='';
+ if(typeof s.wishDay!=='string')s.wishDay='';
+ return s;
+}
+function hsv(s){V.setJ(HK,s);}
+function bst(){
+ var b=V.getJ(BK,{});if(!b||typeof b!=='object')b={};
+ if(!b.got||typeof b.got!=='object')b.got={};
+ if(!b.claimed||typeof b.claimed!=='object')b.claimed={};
+ return b;
+}
+function bsave(b){V.setJ(BK,b);}
+
+/* 방문 기록 (별 사탕 수집가) */
+var visits={};
+try{var vv=V.getJ('gdf_v69_visit',{});visits=(vv&&typeof vv==='object')?vv:{};}catch(e){}
+V.state=function(){return {visit:visits};};
+try{
+ var _go=V.goTab;
+ V.goTab=function(t,c){
+  try{visits[t]=1;V.setJ('gdf_v69_visit',visits);}catch(e){}
+  return _go(t,c);
+ };
+}catch(e){}
+function tabWatch(){
+ try{
+  var act=W.gdfActiveTab;
+  if(typeof act==='string'&&act){visits[act]=1;V.setJ('gdf_v69_visit',visits);}
+ }catch(e){}
+}
+
+/* ───────────── 화면 ───────────── */
+function histBody(){
+ var h=hst(),b=bst();
+ var done=Object.keys(h.read||{}).length;
+ var chaps=MYTH.map(function(m,i){
+  var read=!!h.read[i];
+  return '<div class="v69hist-chap"><h5>'+(read?'📖 ':'🔖 ')+esc(m.t)+
+   '<button type="button" data-v69chap="'+i+'" style="float:right;min-height:26px;padding:0 8px;border-radius:8px;border:1.4px solid #dcebcf;background:#f6fcef;color:#2f5c39;font-family:inherit;font-size:10px;font-weight:900">'+(read?'다시 읽기':'읽기')+'</button></h5>'+
+   '<div class="lead">'+esc(m.lead)+'</div>'+
+   (read?'<p>'+esc(m.p)+'</p>':'<p style="color:#93a08a">눌러서 이 장의 이야기를 펼쳐 보세요.</p>')+'</div>';
+ }).join('');
+ var badges=BADGES.map(function(x){
+  var got=!!b.got[x.id];
+  var can=false;try{can=x.check(h);}catch(e){}
+  return '<div class="v69badge '+(got?'got':'')+'"><div class="em">'+x.em+'</div><b>'+esc(x.nm)+'</b>'+
+   '<small>'+esc(x.desc)+'</small><small style="color:#8a7a45">'+esc(x.need)+'</small>'+
+   (got?'<span class="ok">✅ 획득</span>':'<button type="button" data-v69badge="'+x.id+'" style="margin-top:4px;min-height:28px;padding:0 8px;border-radius:8px;border:1.4px solid '+(can?'#f0c255':'#e2e0cd')+';background:'+(can?'#fff8e2':'#f4f4ec')+';color:'+(can?'#6b4a10':'#9aa393')+';font-family:inherit;font-size:10px;font-weight:900"'+(can?'':' disabled')+'>'+(can?'🎁 배지 받기':'아직 조건 전')+'</button>')+
+   '</div>';
+ }).join('');
+ var all6=BADGES.filter(function(x){return b.got[x.id];}).length>=6;
+ var final=bst();
+ var wishDiv=WISHES.map(function(w,i){
+  var mine=(h.wish||'')===fill(w);
+  return '<div'+(mine?' class="mine"':'')+'>🌳 '+esc(fill(w))+'</div>';
+ }).join('');
+ var greet=greetHtml();
+ return '<div class="v69hist-banner"><img src="kingdom_iso.jpg" alt="초록꿈 왕국 마을 전경" loading="lazy">'+
+   '<div class="cap">📜 한 알의 초록 씨앗이 별빛까지 닿은 이야기, 초록꿈 왕국의 기억이 이곳에 잠들어 있어요.</div></div>'+
+  '<div class="v69cb-panel"><h4>🚪 입구 인사말</h4><p>"어서 와요, 작은 탐험가님! 발소리는 살금살금, 마음은 활짝 열고 들어와요. 🌿"</p>'+
+   '<p class="v69mini">아이들 눈높이 — "안녕! 쉿, 살금살금 들어와서 옛날 옛적 이야기를 만나 보자! 🍀"</p></div>'+
+  '<div class="v69cb-panel"><h4>📜 초록꿈 왕국 건국 신화 <span class="bd" style="margin-left:auto">'+done+'/4장</span></h4>'+chaps+
+   '<p class="v69mini">'+(done>=4?'🎉 끝까지 다 봤어요! 오늘부터 '+esc(honor())+'은(는) 초록꿈 왕국의 꼬마 역사 탐험가예요. 🏅':'4장을 다 읽으면 «꼬마 역사 탐험가» 배지가 열려요.')+'</p></div>'+
+  '<div class="v69cb-panel"><h4>📖 왕립 역사 기록관 연대기</h4><ul class="v67-lines">'+
+   CHRON.map(function(l){return '<li>'+esc(fill(l))+'</li>';}).join('')+'</ul></div>'+
+  '<div class="v69cb-panel"><h4>🏅 왕국 탐험 배지 도감 <span class="bd" style="margin-left:auto">'+
+   BADGES.filter(function(x){return b.got[x.id];}).length+'/6</span></h4>'+
+   '<div class="v69badge-grid">'+badges+'</div>'+
+   '<div class="v69badge '+(final.claimed&&all6?'got':'')+'" style="margin-top:7px;text-align:left">'+
+    '<b>'+FINAL.em+' '+esc(FINAL.nm)+'</b><small>'+esc(FINAL.desc)+'</small>'+
+    (all6?(final.claimed?'<span class="ok">✅ 명예 시민이 되었어요!</span>':'<button type="button" data-v69final="1" style="margin-top:4px;min-height:30px;padding:0 10px;border-radius:9px;border:1.6px solid #f0c255;background:#fff8e2;color:#6b4a10;font-family:inherit;font-size:11px;font-weight:900">👑 명예 시민 배지 받기</button>'):'<small style="color:#8a7a45">6개 배지를 모두 모으면 열려요</small>')+
+    (final.claimed?'<p style="margin:4px 0 0;font-size:11.5px;color:#6b4a10;font-weight:800">'+esc(FINAL.say)+'</p>':'')+
+   '</div></div>'+
+  '<div class="v69hist-banner" style="margin-top:8px"><img src="wish_pastel.jpg" alt="소원나무와 성이 있는 파스텔 왕국" loading="lazy">'+
+   '<div class="cap">🌳 소원나무 — 소원을 달면 별빛이 되어 반짝여요</div></div>'+
+  '<div class="v69cb-panel"><h4>🌳 소원나무 <span class="bd" style="margin-left:auto">'+WISHES.length+'개 소원</span></h4>'+
+   '<div class="v69wish">'+wishDiv+'</div>'+
+   '<div class="v69tr-row" style="margin-top:6px"><input type="text" id="v69WishInput" placeholder="내 소원을 적어 보세요" style="flex:1;min-height:36px;border-radius:9px;border:1.6px solid #cfe2c0;padding:0 9px;font-family:inherit;font-size:12px">'+
+    '<button type="button" class="pri" data-v69wish="1">소원 달기</button></div>'+
+   (h.wish?'<p class="v69mini">🕯️ 내가 단 소원 — '+esc(h.wish)+'</p>':'')+'</div>'+
+  '<div class="v69phrase-card"><h4>🚪 출구 문패</h4><p style="margin:0;font-size:11.5px;color:#50664a;font-weight:700">"이야기는 여기서 잠시 쉬어요. 또 놀러 오면 새 이야기가 자라나 있을 거예요. 🌱"</p></div>'+
+  greet+
+  '<div class="v69phrase-card"><h4>🗞️ 왕국 소식 게시판</h4><div class="v69news" id="v69News">'+newsHtml()+'</div></div>';
+}
+function greetHtml(){
+ var G=W.__V69_GREET||{};
+ var cats=Object.keys(G);
+ var cur=W.__v69GreetCat||'전체';
+ var all=[];
+ cats.forEach(function(c){(G[c]||[]).forEach(function(l){all.push({c:c,l:l});});});
+ var list=(cur==='전체')?all:all.filter(function(x){return x.c===cur;});
+ var q=String(W.__v69GreetQ||'').trim();
+ if(q)list=list.filter(function(x){return x.l.indexOf(q)>=0;});
+ var fav=V.getJ(GK,{});if(!fav||typeof fav!=='object')fav={};
+ var shown=list.slice(0,40).map(function(x,i){
+  return '<div><p>'+esc(fill(x.l))+'</p>'+
+   '<button type="button" data-v69fav="'+esc(x.l).replace(/"/g,'&quot;')+'">'+(fav[x.l]?'★':'☆')+'</button>'+
+   '<button type="button" data-v69copy="'+esc(x.l).replace(/"/g,'&quot;')+'">복사</button></div>';
+ }).join('');
+ return '<div class="v69phrase-card"><h4>🗣️ 인사말 도감 <span class="v67-badge">'+all.length+'줄</span></h4>'+
+  '<p class="v69mini">검수용 359줄에서 중복을 걷어낸 인사말이에요. {{호칭}}은 자동으로 바뀌고, ★로 즐겨찾기해요.</p>'+
+  '<div class="v69mp-search" style="margin-bottom:4px"><input type="search" id="v69GreetQ" value="'+esc(q)+'" placeholder="인사말 검색 (예: 생일, 겨울)" aria-label="인사말 검색" style="min-height:36px"><button type="button" data-v69greetq="1">검색</button></div>'+
+  '<div class="v69chiprow"><button type="button" class="'+(cur==='전체'?'on':'')+'" data-v69gcat="전체">전체</button>'+
+   cats.map(function(c){return '<button type="button" class="'+(cur===c?'on':'')+'" data-v69gcat="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>'+
+  '<div class="v69greet-list">'+(shown||'<p class="v69mini">찾는 인사말이 없어요.</p>')+'</div></div>';
+}
+function newsHtml(){
+ var t=new Date(),m=t.getMonth()+1,d=t.getDate();
+ var lines=[];
+ lines.push('<div><b>👑 '+esc(honor())+'의 왕국</b> — 오늘도 평온해요. Lv.'+fmt(V.lv())+' · 🪙 '+fmt(V.coins())+'</div>');
+ try{
+  var tr=V.trade?V.trade.state():null;
+  if(tr)lines.push('<div><b>🚢 국제 무역</b> — 수출 '+fmt(tr.exported)+'개 · 수입 '+fmt(tr.imported)+'개 · 수입 🪙'+fmt(tr.revenue)+'</div>');
+ }catch(e){}
+ try{
+  var w=V.welfare?V.welfare.state():null;
+  if(w){lines.push('<div><b>🌳 주민 복지</b> — 평균 '+V.welfare.avg()+'% ('+V.welfare.color(V.welfare.avg()).n+')</div>');}
+ }catch(e){}
+ if(m===12&&d>=20)lines.push('<div><b>❄️ 동지·크리스마스</b> — 눈 내리는 왕국, 팥죽과 산타 선물이 준비돼요.</div>');
+ else if(m===12)lines.push('<div><b>🎄 12월</b> — 한 해를 마무리하는 왕국, 겨울 장날에 호떡이 구워져요.</div>');
+ if(m===12&&d===22)lines.push('<div><b>🎂 생신 축하</b> — 오늘은 '+esc(honor())+'의 생신! 초리가 구름 설탕 케이크를 만들었어요.</div>');
+ lines.push('<div><b>🏮 오일장</b> — 5일마다 장날. 희귀 씨앗 20% 특가와 시장 할머니 덤을 챙겨요.</div>');
+ lines.push('<div><b>🎭 뮤지컬 극장</b> — 오늘의 레퍼토리 3곡, 수노 특별곡도 감상할 수 있어요.</div>');
+ return lines.join('');
+}
+
+function sectionEnsure(){
+ var s=Q('v69history');
+ if(!s){
+  s=D.createElement('section');s.id='v69history';s.className='panel';s.setAttribute('data-cat','legend');s.hidden=true;
+  s.innerHTML='<h2>📜 왕립 역사 기록관 <span class="ver-badge v67-badge">v69</span></h2><div id="v69HistBody"></div>';
+  var body=Q('gdfSheetBody');if(body)body.appendChild(s);else D.body.appendChild(s);
+ }
+ return s;
+}
+function render(){
+ var sec=sectionEnsure();if(!sec||sec.hidden)return;
+ var host=Q('v69HistBody');if(!host)return;
+ var sig=JSON.stringify(hst())+'|'+JSON.stringify(bst())+'|'+V.lv()+'|'+String(W.__v69GreetCat||'')+'|'+String(W.__v69GreetQ||'');
+ if(host.__v69sig===sig)return;
+ host.__v69sig=sig;
+ host.innerHTML=histBody();
+}
+
+/* 클릭 */
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('[data-v69copyclose]')){var cb=Q('v69CopyBox');if(cb)cb.hidden=true;return;}
+ var ch=t.closest('[data-v69chap]');
+ if(ch){
+  var h=hst(),i=Number(ch.dataset.v69chap);
+  h.read[i]=Date.now();hsv(h);
+  toast('📖 '+MYTH[i].t+' — 읽었어요!',2400);
+  try{V.choriFlag('visit',1);}catch(err){}
+  render();return;
+ }
+ var bd=t.closest('[data-v69badge]');
+ if(bd){
+  var b=bst(),id=bd.dataset.v69badge;
+  var def=BADGES.filter(function(x){return x.id===id;})[0];
+  if(!def)return;
+  var can=false;try{can=def.check(hst());}catch(err){}
+  if(!can){toast('🔒 아직 조건을 못 채웠어요 — '+def.need,2600);return;}
+  b.got[id]=Date.now();bsave(b);
+  V.addCoins(3000);V.xp(80);
+  toast('🎉 짠! 새 배지가 생겼어요. '+def.em+' '+def.nm+'! 🪙+3,000 · ⭐+80XP',3400);
+  render();return;
+ }
+ if(t.closest('[data-v69final]')){
+  var b2=bst();if(Object.keys(b2.got||{}).length<6){toast('🔒 배지 6개를 먼저 모아 주세요',2400);return;}
+  b2.claimed.final=Date.now();bsave(b2);
+  V.addCoins(30000);V.xp(500);V.satAdd(8);
+  toast('👑 짜잔! 모든 배지를 모았어요. '+FINAL.em+' '+FINAL.nm+'! 🪙+30,000 · ⭐+500XP',4200);
+  render();return;
+ }
+ if(t.closest('[data-v69wish]')){
+  var inp=Q('v69WishInput');var txt=inp?String(inp.value||'').trim():'';
+  if(!txt){toast('🌳 소원을 한 줄 적어 주세요',2200);return;}
+  var h2=hst();h2.wish=fill(txt);h2.wishDay=V.todayKey();hsv(h2);
+  V.addCoins(500);V.satAdd(2);
+  toast('🌳 소원을 달았어요! 별빛이 반짝여요 · 🪙+500',3000);
+  render();return;
+ }
+ var g=t.closest('[data-v69gcat]');
+ if(g){W.__v69GreetCat=g.dataset.v69gcat;render();return;}
+ if(t.closest('[data-v69greetq]')){var q=Q('v69GreetQ');W.__v69GreetQ=q?q.value:'';render();return;}
+ var fv=t.closest('[data-v69fav]');
+ if(fv){
+  var fav=V.getJ(GK,{});var line=fv.dataset.v69fav;
+  if(fav[line])delete fav[line];else fav[line]=1;
+  V.setJ(GK,fav);render();return;
+ }
+ var cp=t.closest('[data-v69copy]');
+ if(cp){
+  var txt2=fill(cp.dataset.v69copy);
+  try{
+   if(W.navigator&&W.navigator.clipboard&&W.navigator.clipboard.writeText&&(function(){try{return !location||location.protocol!=='file:';}catch(e){return true;}})()){
+    W.navigator.clipboard.writeText(txt2);toast('📋 복사했어요 — 카톡에 붙여 넣으세요!',2600);return;
+   }
+  }catch(err){}
+  /* 앱 화면에서는 클립보드가 막혀 있어요 — 길게 눌러 복사할 수 있게 보여 줍니다 */
+  var box=Q('v69CopyBox');
+  if(!box){
+   box=D.createElement('div');box.id='v69CopyBox';box.className='v65modal';
+   box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+   D.body.appendChild(box);
+  }
+  box.innerHTML='<div class="v65-card"><div class="v65-head"><h3>📋 복사용 문구</h3>'+
+   '<button type="button" class="v65-x" data-v69copyclose="1" aria-label="닫기">✕</button></div>'+
+   '<p class="v69mini">아래 글을 길게 눌러 선택한 뒤 복사해 주세요.</p>'+
+   '<textarea readonly rows="5" style="width:100%;border-radius:10px;border:1.6px solid #cfe2c0;padding:8px;font-family:inherit;font-size:13px;line-height:1.5;background:#fffdf4;user-select:text;-webkit-user-select:text">'+esc(txt2)+'</textarea>'+
+   '<div class="v65-row"><button type="button" class="v65-btn" data-v69copyclose="1">닫기</button></div></div>';
+  box.hidden=false;
+  try{if(W.V65&&W.V65.sweepZ)W.V65.sweepZ();}catch(err){}
+  try{var ta0=box.querySelector('textarea');if(ta0)setTimeout(function(){ta0.focus();ta0.select();},120);}catch(err){}
+  return;
+ }
+ var ck=t.closest('[data-v69cooktip]'); if(ck){
+  var c=COOK.filter(function(x){return x.id===ck.dataset.v69cooktip;})[0];
+  if(c)toast(c.ic+' '+c.nm+' — '+c.tip,4200);
+  return;
+ }
+ var nv=t.closest('[data-v69nova]');
+ if(nv){
+  var n=NOVA[Number(nv.dataset.v69nova)];
+  if(n){
+   toast(n.ic+' '+n.en+' — 몽글이 선생님: '+n.p,4000);
+   try{
+    if(W.speechSynthesis){var u=new W.SpeechSynthesisUtterance(n.en+'. '+n.p);u.lang='ko-KR';W.speechSynthesis.cancel();W.speechSynthesis.speak(u);}
+   }catch(err){}
+  }
+  return;
+ }
+ if(t.closest('[data-v69read]')){
+  try{
+   if(W.speechSynthesis){
+    var u2=new W.SpeechSynthesisUtterance('아기 몽글이의 하루. '+LULLABY.join(' '));
+    u2.lang='ko-KR';W.speechSynthesis.cancel();W.speechSynthesis.speak(u2);
+    toast('🔊 몽글이 이야기를 읽어 줄게요',2600);
+   }else toast('🔇 이 기기에서는 소리를 낼 수 없어요',2400);
+  }catch(err){}
+  return;
+ }
+},false);
+
+/* 탭 등록 */
+try{
+ if(W.V67&&W.V67.registerTab)W.V67.registerTab('v69history','📜 역사 기록관·소원나무','legend');
+ try{
+  var R=W.GDF_TAB_RENDER=W.GDF_TAB_RENDER||{};
+  if(!R.v69history)R.v69history=[];
+  if(R.v69history.indexOf('v69HistRender')<0)R.v69history.push('v69HistRender');
+ }catch(e){}
+ try{if(typeof GDF_MG_NAMES!=='undefined')GDF_MG_NAMES.v69history='📜 역사 기록관·소원나무';}catch(e){}
+}catch(e){}
+W.v69HistRender=render;
+
+/* 기존 화면에 카드 넣기 */
+function injectCards(){
+ try{  /* 요리책 — 도서관·장독대·전통시장 */
+  ['library','jangdok','foodstreet','v67market'].forEach(function(tab){
+   try{
+    var sec=Q(tab);if(!sec||sec.hidden)return;
+    var id='v69Cook_'+tab;if(Q(id))return;
+    var h2=sec.querySelector('h2');if(!h2)return;
+    var d=D.createElement('div');d.id=id;d.innerHTML=cookCard();
+    h2.insertAdjacentElement('afterend',d);
+   }catch(e){}
+  });
+  /* 수노 링크 — 뮤지컬 극장 */
+  try{
+   var th=Q('v68theater');
+   if(th&&!Q('v69SunoCard')){
+    var bar=th.querySelector('#v68TheaterBody')||th.querySelector('h2');
+    var sd=D.createElement('div');sd.innerHTML=sunoCard();
+    if(bar&&bar.parentNode)bar.parentNode.insertBefore(sd.firstChild,bar.nextSibling);
+   }
+  }catch(e){}
+  /* 먹거리 10선 — 전통시장 */
+  try{
+   var mk=Q('v67market');
+   if(mk&&!Q('v69MarketFood')){
+    var anchor=mk.querySelector('h2');
+    var md=D.createElement('div');md.innerHTML=marketFoodCard();
+    if(anchor)anchor.insertAdjacentElement('afterend',md.firstChild);
+   }
+  }catch(e){}
+  /* 유치원 — 노바 영어놀이 + 잠자리 동화 */
+  try{
+   var sc=Q('v66school');
+   if(sc&&!Q('v69KinderCard')){
+    var sh=sc.querySelector('h2');
+    var kd=D.createElement('div');kd.innerHTML=kinderCard();
+    if(sh)sh.insertAdjacentElement('afterend',kd.firstChild);
+   }
+  }catch(e){}
+  /* 타로 2탄 — 타로 화면 */
+  try{
+   var tr=Q('tarot');
+   if(tr&&!Q('v69TarotCard')){
+    var th2=tr.querySelector('h2');
+    var td=D.createElement('div');td.id='v69TarotCard';td.className='v69phrase-card';
+    td.innerHTML='<h4>🃏 타로 2탄 실물 카드 4장 <span class="v67-badge">v69</span></h4>'+
+     '<p class="v69mini">화백이 그린 0 바보 · I 마법사 · X 운명의 수레바퀴 · XXI 세계 — 뽑기에서 이 카드들이 실제 그림으로 나와요.</p>'+
+     '<div class="v69tarot-grid">'+TAROT.map(function(x){
+      return '<div class="v69tarot"><img src="'+x.file+'" alt="'+esc(x.nm)+' 타로" loading="lazy"><b>'+x.n+' · '+esc(x.nm)+'</b></div>';
+     }).join('')+'</div><p class="v69mini">'+TAROT.map(function(x){return x.n+' '+x.nm+' — '+x.mean;}).join(' · ')+'</p>';
+    if(th2)th2.insertAdjacentElement('afterend',td);
+   }
+  }catch(e){}
+  /* 항구·해양 그림 */
+  try{
+   for(var i=0;i<1;i++){
+    var hb=Q('harbor');
+    if(hb&&!Q('v69CoastPic')){
+     var hh=hb.querySelector('h2');
+     var dd=D.createElement('div');dd.id='v69CoastPic';dd.className='v69gift-wrap';
+     dd.innerHTML='<img src="zone_coast.jpg" alt="풍차와 바닷가 수채화" loading="lazy">';
+     if(hh)hh.insertAdjacentElement('afterend',dd);
+    }
+   }
+  }catch(e){}
+ }catch(e){}
+}
+function tick(){
+ if(D.hidden)return;
+ try{tabWatch();}catch(e){}
+ try{injectCards();}catch(e){}
+ try{sectionEnsure();}catch(e){}
+ try{
+  var sec=Q('v69history');
+  if(sec&&!sec.hidden)render();
+ }catch(e){}
+ try{tarotArt();}catch(e){}
+}
+/* 탭을 열면 바로 카드를 넣어요 */
+try{
+ var _go3=V.goTab;
+ V.goTab=function(t,c){
+  var r=_go3(t,c);
+  setTimeout(function(){try{injectCards();}catch(e){}},140);
+  setTimeout(function(){try{injectCards();}catch(e){}},700);
+  return r;
+ };
+}catch(e){}
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('#subTabs button')||t.closest('#catTabs button')){
+  setTimeout(function(){try{injectCards();}catch(err){}},160);
+  setTimeout(function(){try{injectCards();}catch(err){}},650);
+ }
+},true);
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(tick,1000);});
+else setTimeout(tick,1000);
+setInterval(tick,3000);
+
+V.history={open:function(){V.goTab('v69history','legend');},render:render,badges:BADGES,myth:MYTH,wishes:WISHES,cook:COOK,greet:function(){return W.__V69_GREET||{};}};
+V.badges={state:bst,list:BADGES,final:FINAL,flag:function(id){try{var b=bst();if(!b.got[id]){b.got[id]=Date.now();bsave(b);}}catch(e){}}};
+})();
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   ⚡ v69 경량화 · 미니게임 지연 로더
+   · 무거운 미니게임 본체는 game_*.js 로 분리 — 오락실에서 그 게임을 처음 누를 때만 내려받아요.
+   · 이미 받은 게임은 다시 받지 않고, 실패하면 안내문을 띄운 뒤 다시 누르면 재시도합니다.
+   · 탭·잠금 해제·오락실 카드·이름은 app.js 쪽에 그대로 남아 있어 목록과 동작은 예전과 같습니다.
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var W=window, D=document;
+var G={
+ v645pubg:{f:'game_pack.js',   n:'🍗 초록배그 v1'},
+ v645snake:{f:'game_pack.js', n:'🐍 초록 뱀게임 v1'},
+ v645lol:{f:'game_pack.js',     n:'⚔️ 초록롤 v1'},
+ v66snow:{f:'game_pack.js',    n:'❄️ 눈송이 대작전 v1'},
+ v66pacman:{f:'game_pack.js',n:'🟡 초록팩맨 v1'},
+ v68gem:{f:'game_pack.js',      n:'💎 보석 퍼즐'},
+ v68kart:{f:'game_pack.js',    n:'🏎️ 왕국 카트레이싱'}
+};
+var ST={};      /* 0=없음 1=받는중 2=준비완료 3=실패 */
+var QS={};
+function note(m,ms){try{if(W.showToast)W.showToast(m,ms||2600);}catch(e){}}
+W.GDF_LITE_GAMES=G;
+W.GDF_LITE_READY=function(id){return ST[id]===2;};
+function load(id,cb){
+ var g=G[id];
+ if(!g){if(cb)cb(false);return;}
+ if(ST[id]===2){if(cb)cb(true);return;}
+ /* v70: 7종이 game_pack.js 한 파일 — 다른 게임이 받는 중이면 그 대기열에 합류해요 */
+ for(var k in G){if(G[k].f===g.f&&ST[k]===1){(G[k].q=G[k].q||[]).push(cb);return;}}
+ if(ST[id]===1){(g.q=g.q||[]).push(cb);return;}
+ ST[id]=1;g.q=[cb];
+ var s=D.createElement('script');
+ s.src=g.f;
+ s.onload=function(){for(var k2 in G){if(G[k2].f===g.f){ST[k2]=2;var q=G[k2].q||[];G[k2].q=[];for(var i=0;i<q.length;i++){try{if(q[i])q[i](true);}catch(e){}}}}};
+ s.onerror=function(){for(var k3 in G){if(G[k3].f===g.f){ST[k3]=3;var q2=G[k3].q||[];G[k3].q=[];for(var i=0;i<q2.length;i++){try{if(q2[i])q2[i](false);}catch(e){}}}}
+  note('게임 파일('+g.f+')을 불러오지 못했어요 — 잠시 뒤 다시 눌러 주세요.',4200);};
+ (D.head||D.documentElement).appendChild(s);
+}
+W.gdfLiteLoadGame=load;
+
+/* ① 탭 버튼을 직접 누른 경우 — 원래 onclick(gdfShowTab)보다 먼저 가로채서 파일부터 받아요 */
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var b=t.closest('#subTabs button[data-tab]');
+ if(!b)return;
+ var id=b.dataset.tab;
+ if(!G[id]||ST[id]===2)return;
+ e.preventDefault();e.stopPropagation();
+ note('🎮 '+G[id].n+' 불러오는 중…',1800);
+ load(id,function(ok){if(ok){try{W.gdfShowTab(id,'arcade');}catch(err){}}});
+},true);
+
+/* ② 프로그램이 여는 경우(V.goTab · 오락실 메뉴판 · 검색 지도 · 잠금 안내) — gdfShowTab을 감싸요 */
+(function(){
+ var orig=W.gdfShowTab;
+ if(typeof orig!=='function')return;
+ W.gdfShowTab=function(tab,cat){
+  if(G[tab]&&ST[tab]!==2){
+   note('🎮 '+G[tab].n+' 불러오는 중…',1800);
+   load(tab,function(ok){if(ok){try{orig.call(W,tab,cat);}catch(e){}}});
+   return;
+  }
+  return orig.apply(W,arguments);
+ };
+})();
+})();
+
+/* ══════════════════════════════════════════════════════════════════════
+   🎨 v69 2차 다듬기 — 접속 팝업은 «실제 새 소식·사건»이 있을 때만
+   · 오프라인 정산 수익(5분 이상 비운 동안 코인·경험치 증가)
+   · 적금 만기(받을 수 있는 예적금) · 기념일(오늘 날짜, 아직 안 챙김)
+   · 새 해금(레벨이 올라 새 시설·작물이 열림)
+   하나도 없으면 팝업 없이 조용히 지나가요.
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var W=window, V=W.V69||{};
+W.v69WelcomeWhy=function(gap){
+ var out=[];
+ try{
+  var LS=W.localStorage;
+  function gnum(k){var n=Number(LS.getItem(k));return isFinite(n)?n:0;}
+  /* ① 오프라인 정산 수익 — 5분 이상 자리를 비운 동안 코인·경험치가 쌓였을 때 */
+  if(gap>=5*60*1000){
+   var cNow=0,xNow=0;
+   try{cNow=Math.round(Number(W.eval('coins'))||0);}catch(e){}
+   try{xNow=Math.round(Number(W.eval('xp'))||0);}catch(e){}
+   if(!cNow&&V&&V.coins)cNow=Math.round(V.coins()||0);
+   var hasC=LS.getItem('gdf_last_seen_coins')!==null, hasX=LS.getItem('gdf_last_seen_xp')!==null;
+   var dC=hasC?Math.max(0,cNow-gnum('gdf_last_seen_coins')):0;
+   var dX=hasX?Math.max(0,xNow-gnum('gdf_last_seen_xp')):0;
+   if(dC>0||dX>0)out.push('💰 오프라인 정산 수익');
+  }
+  /* ② 적금 만기 */
+  try{
+   var f=JSON.parse(LS.getItem('gdf_v66_fin')||'{}');
+   if(f&&Array.isArray(f.savings)){
+    for(var i=0;i<f.savings.length;i++){
+     var it=f.savings[i];
+     if(it&&(Date.now()-Number(it.startAt)>=Number(it.days)*86400000)){out.push('🏦 적금 만기');break;}
+    }
+   }
+  }catch(e){}
+  /* ③ 기념일 (오늘 날짜가 왕국 기념일이고 아직 안 챙겼을 때) */
+  try{
+   if(W.V65&&W.V65.eventsOn){
+    var now=new Date(), y=now.getFullYear(), list=W.V65.eventsOn(now)||[];
+    var evs=JSON.parse(LS.getItem('gdf_v65_events')||'{}')||{};
+    var done=evs.done||{};
+    for(var j=0;j<list.length;j++){
+     if(!done[list[j].id+'_'+y]){out.push('🎉 기념일 '+list[j].nm);break;}
+    }
+   }
+  }catch(e){}
+  /* ④ 새 해금 — 레벨이 올랐을 때 */
+  try{
+   var lastLv=gnum('gdf_last_seen_level');
+   var lvNow=Number(V.lv?V.lv():(W.V60&&W.V60.lv?W.V60.lv():0))||0;
+   if(lastLv>0&&lvNow>lastLv)out.push('🔓 새 해금 Lv.'+lvNow);
+  }catch(e){}
+ }catch(e){}
+ return out;
+};
+})();
+
+;
+/* ═══ v70 world + core (merged) ═══ */
+/* ═══ v70 · 세계지도 통합(world70) + core ═══ */
+/* ══════════════════════════════════════════════════════════════════════
+   v70 · p1 — 🌌 세계지도 1개 통일 + 🌸 낙원성 · ✨ 광명성 · 🔥 지옥
+   · 기존 태양계(지구·달·태양·수금지화목토천해·명왕성)와 🌌 천년 은하는
+     하나도 지우지 않고 그대로 두고, 해왕성 너머 «심우주» 띠에 3곳을 잇습니다.
+   · 세계지도는 «#v58Atlas» 한 곳에서만 그려요 (중복 지도 0).
+   · 새 3곳은 누르면 안내 창(#v70RealmSheet)이 열립니다.
+   · 기존 저장 데이터·해금 조건은 손대지 않습니다.
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document,W=window;
+function Q(id){return D.getElementById(id);}
+
+/* ── 🌌 심우주 3곳 ── */
+var REALMS=[
+ {id:'paradise',ic:'🌸',nm:'낙원성',han:'樂園星',x:64,y:468,r:18,
+  tag:'영원한 봄 · 별빛 천국',
+  grad:['#fff2f9','#ffb6d9','#c95f95'],
+  title:'🌸 낙원성 (樂園星)',
+  lead:'해왕성 너머, 영원한 봄이 멈춰 있는 별빛 천국이에요.',
+  rows:[
+   ['🌷 나현이의 정원','나현이가 좋아할 꽃이 피는 자리예요. 꽃 한 송이와 짧은 글을 남기고, 보고 싶은 날엔 이 자리에서 잠시 쉬어 가요.'],
+   ['♨️ 별빛 온천','따뜻한 별빛 물에 몸을 담그면 굳어 있던 마음이 스르르 풀려요.'],
+   ['🌼 추억의 꽃밭','지나온 날들이 꽃으로 피어 있는 산책길이에요. 천천히 걸으며 오늘을 돌아봐요.']
+  ],
+  note:'정복도 전투도 페널티도 없는 순수 치유의 별이에요. v70에서 「🌷 나현이의 정원 · 별빛 온천 · 추억의 꽃밭」을 본격 개방할게요.',
+  badge:'v70 본격 개방 예고'},
+ {id:'light',ic:'✨',nm:'광명성',han:'光明星',x:171,y:472,r:17,
+  tag:'신들의 빛의 세계',
+  grad:['#fffdf0','#ffe08a','#d99b1f'],
+  title:'✨ 광명성 (光明星)',
+  lead:'신들이 살아가는 빛의 세계예요. 하늘과 땅이 가장 맑게 맞닿은 별이에요.',
+  rows:[
+   ['🌌 신계','하늘과 땅이 맞닿은 신들의 영역이에요. 왕국의 기도와 소원이 이곳으로 모여요.'],
+   ['🏯 신의 성','신들이 머무는 빛의 성이에요. 왕국의 문장과 신화가 벽화로 새겨져 있어요.'],
+   ['🌱 광명성 생명관','별에서 태어나는 생명을 기록하는 전시관이에요. 식물·동물·사람의 시작을 봐요.'],
+   ['📜 신화 도감','왕국에 전해 내려오는 신화와 전설을 모아 두는 도감이에요.']
+  ],
+  note:'지금은 별빛으로 자리만 비춰 두고, v70에서 「신계 · 신의 성 · 광명성 생명관 · 신화 도감」을 차례로 열 예정이에요.',
+  badge:'v70 개방 예정'},
+ {id:'hell',ic:'🔥',nm:'지옥',han:'地獄',x:278,y:468,r:16,
+  tag:'심판 · 속죄 · 회복',
+  grad:['#ffd9c4','#e0603f','#7a1f18'],
+  title:'🔥 지옥 (地獄)',
+  lead:'고문하는 곳간이 아니라, 사후에 심판하고 책임지고 속죄하고 다시 회복하는 차원이에요.',
+  rows:[
+   ['⚖️ 심판의 문','살아생전 한 일을 있는 그대로 비추는 거울의 문이에요. 숨길 것 없이 담담히 지나가요.'],
+   ['🕯️ 속죄의 길','잘못을 인정하면 누구나 지나갈 수 있는 길이에요. 벌이 아니라 회복의 시간이에요.'],
+   ['🌱 회복의 샘','지친 넋이 다시 일어나도록 돌보는 샘이에요.'],
+   ['🧾 책임의 기록','왕국을 다스린 책임을 한 줄씩 남기는 장부예요.']
+  ],
+  note:'무섭게 벌하는 곳이 아니에요. «정의와 회복의 공간» — 왕국을 지키는 마지막 규칙이 여기 있어요.',
+  badge:'정의와 회복의 공간'}
+];
+function realmById(id){for(var i=0;i<REALMS.length;i++)if(REALMS[i].id===id)return REALMS[i];if(id==='sun')return SUN;return null;}
+
+/* 기존 v62 지도에서 자리만 비어 있던 «☀️ 태양» 노드 — 심장을 채워 넣어요 (해금은 Lv.150 그대로) */
+var SUN={id:'sun',ic:'☀️',nm:'태양',han:'太陽',x:56,y:200,r:24,
+ tag:'태양광 · 빛의 심장',
+ title:'☀️ 태양 (太陽)',
+ lead:'왕국 태양계의 심장 — 모든 빛과 생명이 여기서 시작돼요.',
+ rows:[
+  ['☀️ 태양광 발전','햇빛을 모아 왕국 전체의 전력을 만드는 시설이에요.'],
+  ['🌻 태양의 정원','빛을 따라 피는 꽃들이 사는 따뜻한 정원이에요.'],
+  ['🔭 태양 관측소','태양의 움직임을 살펴 왕국의 날씨와 일진을 읽어요.']
+ ],
+ note:'',badge:'Lv.150 개방 예정'};
+function sunSvg(){
+ var s='<g class="v70realm" data-v70realm="sun" transform="translate('+SUN.x+','+SUN.y+')" role="button" tabindex="0" aria-label="태양 · Lv.150 해금">';
+ for(var j=0;j<16;j++){
+  var a=j*22.5*Math.PI/180;
+  s+='<line x1="'+(Math.cos(a)*(SUN.r+4)).toFixed(1)+'" y1="'+(Math.sin(a)*(SUN.r+4)).toFixed(1)+'" x2="'+(Math.cos(a)*(SUN.r+12)).toFixed(1)+'" y2="'+(Math.sin(a)*(SUN.r+12)).toFixed(1)+'" stroke="#ffe07a" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>';
+ }
+ s+='<circle cx="0" cy="0" r="'+(SUN.r+12)+'" fill="#ffd45c" opacity="0.12"/>';
+ s+='<circle cx="0" cy="0" r="'+SUN.r+'" fill="url(#v70g_sun)" stroke="#fffbe0" stroke-width="1.4"/>';
+ s+='<ellipse cx="'+(-SUN.r*0.3).toFixed(1)+'" cy="'+(-SUN.r*0.34).toFixed(1)+'" rx="'+(SUN.r*0.5).toFixed(1)+'" ry="'+(SUN.r*0.34).toFixed(1)+'" fill="#ffffff" opacity="0.4"/>';
+ s+='<text x="0" y="'+(SUN.r*0.42).toFixed(1)+'" text-anchor="middle" font-size="'+(SUN.r*0.9).toFixed(1)+'">☀️</text>';
+ s+='<text x="0" y="'+(SUN.r+15)+'" text-anchor="middle" font-size="10" font-weight="900" fill="#fff6d8" stroke="#2b2350" stroke-width="0.9" paint-order="stroke">☀️ 태양</text>';
+ s+='<text x="0" y="'+(SUN.r+25)+'" text-anchor="middle" font-size="8" font-weight="800" fill="#ffe9a8">🔒 Lv.150</text>';
+ s+='</g>';
+ return s;
+}
+
+/* ── 심우주 띠 그림(정적 마크업 · XML 안전) ── */
+function realmArt(r){
+ var s='<g class="v70realm" data-v70realm="'+r.id+'" transform="translate('+r.x+','+r.y+')" role="button" tabindex="0" aria-label="'+r.nm+' · '+r.tag+'">';
+ s+='<circle cx="0" cy="0" r="'+(r.r+13)+'" fill="'+r.grad[1]+'" opacity="0.16"/>';
+ if(r.id==='paradise'){
+  for(var k=0;k<5;k++){
+   var a=k*72*Math.PI/180;
+   s+='<ellipse cx="'+(Math.cos(a)*(r.r+4)).toFixed(1)+'" cy="'+(Math.sin(a)*(r.r+4)).toFixed(1)+'" rx="5.2" ry="3.4" fill="'+r.grad[1]+'" opacity="0.72" transform="rotate('+(k*72)+' '+(Math.cos(a)*(r.r+4)).toFixed(1)+' '+(Math.sin(a)*(r.r+4)).toFixed(1)+')"/>';
+  }
+ }else if(r.id==='light'){
+  for(var j=0;j<12;j++){
+   var b=j*30*Math.PI/180;
+   s+='<line x1="'+(Math.cos(b)*(r.r+5)).toFixed(1)+'" y1="'+(Math.sin(b)*(r.r+5)).toFixed(1)+'" x2="'+(Math.cos(b)*(r.r+11)).toFixed(1)+'" y2="'+(Math.sin(b)*(r.r+11)).toFixed(1)+'" stroke="#ffe9a8" stroke-width="2" stroke-linecap="round" opacity="0.85"/>';
+  }
+ }else{
+  s+='<path d="M-14 -8c4 6 10 6 14 1s9-4 13 4" stroke="#ffb08a" stroke-width="2" fill="none" opacity="0.55" stroke-linecap="round"/>';
+  s+='<path d="M-10 8c5-6 11-4 13 2" stroke="#ff8a63" stroke-width="1.6" fill="none" opacity="0.5" stroke-linecap="round"/>';
+ }
+ s+='<circle cx="0" cy="0" r="'+r.r+'" fill="url(#v70g_'+r.id+')" stroke="#ffffff" stroke-width="1.5" opacity="0.98"/>';
+ s+='<ellipse cx="'+(-r.r*0.3).toFixed(1)+'" cy="'+(-r.r*0.34).toFixed(1)+'" rx="'+(r.r*0.5).toFixed(1)+'" ry="'+(r.r*0.33).toFixed(1)+'" fill="#ffffff" opacity="0.34"/>';
+ s+='<text x="0" y="'+(r.r*0.42).toFixed(1)+'" text-anchor="middle" font-size="'+(r.r*0.92).toFixed(1)+'">'+r.ic+'</text>';
+ s+='<text x="0" y="'+(r.r+13)+'" text-anchor="middle" font-size="9.6" font-weight="900" fill="#fdf6ff" stroke="#2b2350" stroke-width="0.9" paint-order="stroke">'+r.ic+' '+r.nm+'</text>';
+ s+='<text x="0" y="'+(r.r+22)+'" text-anchor="middle" font-size="7.2" font-weight="800" fill="#e6d8ff">'+r.tag+'</text>';
+ s+='</g>';
+ return s;
+}
+function deepSvg(){
+ var s='<g id="v70Deep" pointer-events="bounding-box">';
+ s+=sunSvg();
+ /* 배경(심우주) */
+ s+='<rect x="0" y="414" width="340" height="106" fill="url(#v70deepSky)"/>';
+ /* 별 */
+ var j,st='';
+ for(j=0;j<40;j++){
+  var sx=(j*53+11)%332+4, sy=418+((j*37+19)%98);
+  st+='<circle cx="'+sx+'" cy="'+sy+'" r="'+(j%6===0?1.7:1)+'" fill="#ffffff" opacity="'+(0.22+(j%4)*0.17).toFixed(2)+'"/>';
+ }
+ s+=st;
+ /* 경계선 + 이름 */
+ s+='<path d="M14 414H326" stroke="#c9b3f5" stroke-width="1" stroke-dasharray="4 7" opacity="0.55"/>';
+ s+='<text x="170" y="430" text-anchor="middle" font-size="9" font-weight="900" fill="#e3d8ff" stroke="#2b2350" stroke-width="0.8" paint-order="stroke">🌌 천년 은하 너머 · 심우주</text>';
+ /* 3곳 */
+ REALMS.forEach(function(r){s+=realmArt(r);});
+ s+='</g>';
+ return s;
+}
+function deepDefs(){
+ var s='<defs><linearGradient id="v70deepSky" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#241d45"/><stop offset="0.6" stop-color="#1a1636"/><stop offset="1" stop-color="#120f26"/></linearGradient>';
+ REALMS.forEach(function(r){
+  s+='<radialGradient id="v70g_'+r.id+'" cx="0.36" cy="0.3" r="0.98"><stop offset="0" stop-color="'+r.grad[0]+'"/><stop offset="0.55" stop-color="'+r.grad[1]+'"/><stop offset="1" stop-color="'+r.grad[2]+'"/></radialGradient>';
+ });
+ s+='<radialGradient id="v70g_sun" cx="0.36" cy="0.3" r="0.98"><stop offset="0" stop-color="#fffbe0"/><stop offset="0.55" stop-color="#ffd24a"/><stop offset="1" stop-color="#e8890c"/></radialGradient>';
+ s+='</defs>';
+ return s;
+}
+
+/* ── 통합: #v58Atlas 안의 세계지도 svg 1개에 심우주 띠를 붙임 ── */
+function enhance(){
+ var host=Q('v58Atlas');if(!host)return false;
+ var svgs=host.querySelectorAll('svg');
+ if(!svgs.length)return false;
+ var svg=svgs[0];
+ if(svg.getAttribute('data-v70')==='1')return true;
+ if(svgs.length>1){for(var i=1;i<svgs.length;i++){try{svgs[i].remove();}catch(e){}}}
+ /* v62 바닥 안내문은 심우주 띠와 겹쳐서 걷어내요(장식 한 줄) */
+ Array.prototype.forEach.call(svg.children,function(c){
+  if(c.tagName&&c.tagName.toLowerCase()==='text'&&(c.getAttribute('y')==='508')){try{c.remove();}catch(e){}}
+ });
+ var doc;
+ try{doc=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+deepDefs()+deepSvg()+'</svg>','image/svg+xml');}
+ catch(e){return false;}
+ if(!doc||!doc.documentElement)return false;
+ var defs=doc.querySelector('defs'),deep=doc.getElementById('v70Deep');
+ if(!defs||!deep)return false;
+ svg.appendChild(D.importNode(defs,true));
+ svg.appendChild(D.importNode(deep,true));
+ svg.setAttribute('data-v70','1');
+ svg.setAttribute('aria-label','태양계·심우주 왕국 세계지도 — 지구·달·태양·수금지화목토천해·명왕성·천년 은하·낙원성·광명성·지옥');
+ return true;
+}
+
+/* ── 🔍 검색 지도 «은하 열차» → 🌌 세계지도로 바로 ── */
+function goWorldMap(){
+ try{if(W.V69&&W.V69.mapClose)W.V69.mapClose();}catch(e){}
+ var m=Q('v69Map');if(m)m.hidden=true;
+ D.body.classList.remove('v69-map-open');
+ try{if(W.V64&&W.V64.closeMap)W.V64.closeMap();}catch(e){}
+ try{W.gdfShowTab('worldatlas','kingdom');}catch(e){}
+ try{if(typeof W.gdfOpenSheet==='function')W.gdfOpenSheet();}catch(e){}
+ setTimeout(function(){try{enhance();}catch(e){}},60);
+}
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var pin=t.closest('#v69MapPin');
+ var hit=t.closest('[data-bld="galaxy"]');
+ if(pin&&pin.dataset.pin==='galaxy')hit=pin;
+ if(!hit)return;
+ e.preventDefault();e.stopPropagation();
+ goWorldMap();
+},true);
+
+/* ── 안내 창 ── */
+function sheet(){
+ var s=Q('v70RealmSheet');
+ if(!s){
+  s=D.createElement('div');s.id='v70RealmSheet';s.className='v61sheet';s.hidden=true;
+  s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','심우주 행성 안내');
+  try{s.style.zIndex='2147482000';}catch(e){}
+  D.body.appendChild(s);
+ }
+ return s;
+}
+function openRealm(id){
+ var r=realmById(id);if(!r)return;
+ var lvNow=1;try{lvNow=(W.V58CORE&&W.V58CORE.lv)?W.V58CORE.lv():1;}catch(e){}
+ var note=r.note||('Lv.150에서 열려요 — 지금 Lv.'+lvNow);
+ var s=sheet();
+ s.innerHTML='<div class="v61sheet-card"><div class="v61sh-head">'+
+  '<h3>'+r.title+'</h3><button type="button" class="x" data-v70rc="1" aria-label="닫기">✕</button></div>'+
+  '<p class="v61note" style="font-size:12.5px;font-weight:800;color:#2f5b39">'+r.lead+'</p>'+
+  '<div class="v61sec"><h4>'+r.badge+'</h4>'+
+   r.rows.map(function(kv){
+     return '<div class="v70rw"><b>'+kv[0]+'</b><span>'+kv[1]+'</span></div>';
+   }).join('')+
+  '</div>'+
+  '<p class="v61note">'+note+'</p>'+
+  '<button type="button" class="v61btn pri" data-v70rc="1" style="width:100%">🌌 세계지도로 돌아가기</button>'+
+  '</div>';
+ s.hidden=false;
+ if(W.showToast){try{W.showToast(r.ic+' '+r.nm+' — '+r.tag,2200);}catch(e){}}
+}
+function closeRealm(){
+ var s=Q('v70RealmSheet');if(s)s.hidden=true;
+}
+
+/* ── 클릭·키보드 ── */
+D.addEventListener('click',function(e){
+ var t=e.target;
+ if(!t||!t.closest)return;
+ var rc=t.closest('[data-v70rc]');
+ if(rc){e.preventDefault();closeRealm();return;}
+ var g=t.closest('[data-v70realm]');
+ if(g){
+  e.preventDefault();e.stopPropagation();
+  openRealm(g.dataset.v70realm);
+  return;
+ }
+ if(t.id==='v70RealmSheet'){closeRealm();return;}
+},true);
+D.addEventListener('keydown',function(e){
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ var g=e.target&&e.target.closest?e.target.closest('[data-v70realm]'):null;
+ if(!g)return;
+ e.preventDefault();openRealm(g.dataset.v70realm);
+},true);
+
+/* ── 🌌 세계지도 1개 통일 ──────────────────────────────────────────
+   ① 「월드맵」 화면(#worldmap)이 열리면 곧바로 세계지도(#worldatlas)로 넘겨요
+   ② 세계지도가 열릴 때 옛 전체화면 상세 지도(#v54MapFull)가 겹쳐 있으면 닫아요
+   ③ 어느 경로로 들어와도 지도 svg는 하나만 남깁니다                       */
+function toAtlas(){
+ var wm=Q('worldmap');if(wm)wm.hidden=true;   /* 먼저 감춰 두고 넘겨요(되돌이 방지) */
+ try{if(typeof W.gdfShowTab==='function')W.gdfShowTab('worldatlas','kingdom');}catch(e){}
+}
+function closeV54Full(){
+ var f=Q('v54MapFull');
+ if(f&&!f.hidden){try{f.hidden=true;D.body.style.overflow='';}catch(e){}}
+}
+function visible(el){
+ if(!el||el.hidden)return false;
+ try{var s=W.getComputedStyle(el);if(s.display==='none'||s.visibility==='hidden')return false;}catch(e){}
+ var r=el.getBoundingClientRect();return r.width>4&&r.height>4;
+}
+var lastGuard=0,guardTimer=null;
+function guardWorldmap(){
+ var wm=Q('worldmap');
+ if(wm&&visible(wm)){toAtlas();return;}
+ var at=Q('worldatlas');
+ if(at&&visible(at)){
+  closeV54Full();
+  /* 전체화면 지도가 떠 있는데 세계지도 탭이 열리면, 지도 팝업을 «세계» 탭으로 맞춰 한 장만 보이게 */
+  var mf=Q('v64MapFull'),stg=Q('v64MapStage');
+  if(mf&&mf.classList.contains('on')&&!mf.hidden&&stg&&!stg.querySelector('#v58Atlas')&&!stg.querySelector('#v70KBook')){
+   try{if(W.V64&&W.V64.setMapTab)W.V64.setMapTab('world');}catch(e){}
+  }
+  enhance();
+ }
+}
+function guardSoon(){
+ if(guardTimer)return;
+ guardTimer=setTimeout(function(){
+  guardTimer=null;
+  var now=Date.now();if(now-lastGuard<100)return;lastGuard=now;
+  try{guardWorldmap();}catch(e){}
+  try{enhance();}catch(e){}
+  setTimeout(function(){try{enhance();}catch(e){}},180);
+  setTimeout(function(){try{enhance();}catch(e){}},520);
+  setTimeout(function(){try{enhance();}catch(e){}},1100);
+ },60);
+}
+try{
+ new MutationObserver(guardSoon).observe(D.body,{attributes:true,attributeFilter:['hidden','class'],subtree:true});
+}catch(e){}
+try{
+ var host=Q('v58Atlas');
+ if(host)new MutationObserver(function(){try{enhance();}catch(e){}}).observe(host,{childList:true,subtree:true});
+}catch(e){}
+
+/* 지도 팝업의 세계 탭에서도 한 장으로 */
+try{
+ var vm=W.V64&&W.V64.openMap;
+ if(typeof vm==='function'&&!vm.__v70){
+  var wo=function(){try{closeV54Full();}catch(e){}var r=vm.apply(this,arguments);setTimeout(enhance,80);setTimeout(enhance,400);return r;};
+  wo.__v70=1;W.V64.openMap=wo;
+ }
+ var vs=W.V64&&W.V64.setMapTab;
+ if(typeof vs==='function'&&!vs.__v70){
+  var ws=function(){try{closeV54Full();}catch(e){}var r=vs.apply(this,arguments);setTimeout(enhance,80);return r;};
+  ws.__v70=1;W.V64.setMapTab=ws;
+ }
+}catch(e){}
+
+var tries=0;
+function boot(){
+ tries++;
+ enhance();guardWorldmap();
+ if(tries<40)setTimeout(boot,500);
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+setInterval(function(){try{enhance();}catch(e){}},1200);
+
+W.V70={enhance:enhance,openRealm:openRealm,closeRealm:closeRealm,REALMS:REALMS};
+})();
+
+;
+window.V70LINES={"nb_gb": ["🌤️ 오늘 밭에 물 듬뿍 주고 가요! 대풍년 기원합니다 🌱", "🌾 이웃 왕국 밭 3구역에 거름 듬뿍 얹고 왔어요. 서로 도와주는 마음이 든든해요!", "🐴 오늘 환타스틱 마차 태워 주시는 바람, 조금만 더 같이 타요!", "🎠 초대해 주신 서커스 공연, 오늘 꼭 다녀갑니다! 몸도 마음도 신나게! 🎪", "💧 작은 물꼬라도 같이 손 봐 주면 좋아서, 다음엔 꼭 밭으로도 가요 🌿", "🏡 옆집 울타리 살짝 손봐 주신 것, 잊지 않고 기억할게요. 고마워요, 이웃님!", "🌸 오늘 만난 이웃이 오늘 하루가 참 따뜻해졌어요. 다음에 또 인사 나누어요!", "🚲 빈 수레도 다독여 주는 마음, 오래 기억할게요. 오늘 하루도 평화롭기를 🌼"], "nb_thanks": ["와! 도와주셔서 생산량이 두 배가 됐어요! 답례 선물 보내요 🎁", "💚 이웃님 덕분에 밭이 두 배로 자라요. 이 마음, 꼭 되돌려 드릴게요!", "🎉 도와주신 덕분에 한 뼘씩만 더 자라요. 고마움을 담아 선물을 보냅니다!", "🌻 없는 것도 없습니다, 이웃님. 이번 덕분에 더 풍성해졌어요. 다음엔 제가 도울게요!", "🤝 따뜻한 손내밀기 덕에 왕국이 한층 든든해졌어요. 감사한 마음, 선물에 담았어요 🎉"], "brief": ["☀️ 여왕님 좋은 아침! 왕국도 현실도 오늘 하루 가볍게 출발해 봐요.", "🌸 왕국은 수레 고치고, 현실은 이불 정리하고. 둘 다 잘되면 좋겠습니다!", "🎠 오늘 왕국은 대관람차 먼저! 현실은 잠부터 살짝 깨우고요.", "🤖 직원들은 오늘 자동 운영 스위치 한 번 더 점검! 여왕님 꼭 확인해 주세요.", "💧 왕국 밭에 물 주기, 현실은 물 한 잔 챙기기. 작은 것들부터 같이 해요.", "🤝 오늘 도와줄 이웃 있으면 반갑게 손 흔들기! 왕국도 현실도 서로 챙기면 좋아요.", "🌙 오늘 하루도 천천히, 그러나 부지런히. 왕국과 현실 모두 행운이 가득하길 🌟"], "rpg_start": ["⚔️ 물약 챙겼고 도시락도 챙겼다! 오늘도 가볍게 보물 찾으러 출발해요", "🕯️ 촛불 하나, 따뜻한 담요 하나. 모험은 언제나 안전장비 챙기기부터", "🗺️ 지도엔 \"조금씩만 더\" 라고 적혀 있네요. 우리 그 글씨 잘 읽어요", "🐴 오늘도 발걸음 가볍게! 골목마다 작은 보물이 숨은 셈이에요", "🌟 한 걸음, 또 한 걸음. 초록꿈 왕국의 모험은 그렇게 시작돼요"], "rpg_monster": ["🫧 슬라임이 통통 튀어 나왔다! \"어, 나 물컹한데 밟지 마요~\"", "🦉 작은 부엉이 몬스터가 날개를 펼치며 인사해요. \"잘 부탁드려요~ 요정님!\"", "🐚 조개 괴물이 굴 속에서 홀짝홀짝, \"간식 뭐 있어요?\" 하고 물어볼 거예요", "🐰 토끼 동료가 재빨리 달려와 \"이놈은 도망가기 어려워요! 내가 가로챌게요!\"", "🎉 겁쟁이 주인공 미소가 \"괜찮아요~\" 하면, 몬스터도 금방 겁이 사라지는 마법"], "rpg_boss": ["🐗 황금 멧돼지 보스가 나타났다! 방망이 대신 왕관을 써 버렸다 🎩", "🔥 보스에게 물 한 모금, 주인공에게 용기 한 모금. 둘 다 잊지 말기!", "⚡ 마지막 일격! 황금 멧돼지가 \"고마워요, 요정님\" 하고 눈짓을 남기고 사라져요", "🎉 황금 멧돼지 보스 퇴치! 왕국 창고에 반짝이는 보물이 쏟아진다 🎉", "🌟 오늘의 모험, 주인공도 이웃 왕국도 함께 신나고 든든해지는 하루가 되었어요"], "tr_greet": ["🧀 [스위스 알프스] 치즈 냄새 따라오셨군요! 왕국 특산품 최고예요", "🥖 [프랑스] 빵 굽는 냄새에서 왕국까지, 지도엔 이 길밖에 없잖아요!", "🍝 [이탈리아] 파스타 한 그릇에 왕국 사과를 넣으면 이게 세계 최고 레시피예요", "🐻 [독일] 맥주 한 모금, 왕국 사과 한 컵. 둘 다 인증 받고 왔어요", "🦢 [네덜란드] 풍차 돌리며 떠나는 배가 참 로맨틱하네요. 배 키 좀 빌려주세요!", "🐬 [싱가포르] 열대 과일 쟁반, 오늘 첫 무역품이에요! 더워서 땀은 괜찮아요", "🐨 [호주] 캥거루 친구가 길을 비켜 주셨어요. 왕국까지 축복의 발자국이라네요"], "tr_weather": ["🌈 무지개 항로 발견! 오늘 무역선 도착 시간이 쑥 줄어들어요", "💨 순풍이 붑니다, 깃발이 쭉쭉 올라가요. 보따리 싸 들 준비 잘 하세요", "⛈️ 소나기가 지나가요! 잠깐 쉬는 동안 상인들과 인사 나누고 가세요", "🌙 맑은 별빛 밤하늘! 별을 세며 돌아오는 길, 오늘 밤은 특히 길어요", "☀️ 맑은 하늘은 약속이에요. 내일도 같은 하늘로 만나요!"], "tr_cert": ["🏅 우리 왕국 쌀이 세계 최고 특산품 인증을 받았어요! 주문이 밀려와요", "🍎 왕국 사과·빵·치즈 삼종 세트, 인증 마크를 달고 전 항구로 나갑니다", "🌟 첫 선적선을 띄워요! 오늘 하루는 상인들도 주인공이에요 🎉"], "fun_ride": ["🎢 롤러코스터 출발합니다! 모자 꼭 잡으세요, 소리는 크게 질러도 돼요", "🎠 회전목마 천천히 돌아갑니다. 가족이랑 한 줄로 앉아 보세요, 둥글둥글해요", "🎡 대관람차 첫 칸에 타세요! 왕국이 한눈에 다 보여요, 사진 찍기 딱이에요", "🚗 범퍼카 출동! 부딪쳐도 괜찮아요, 서로 목 만지지 않게만 해요 🤝", "🎡 안전벨트 꼭 확인! 놀이기구는 한 번 타면 두 번 타도 신나요, 경고합니다"], "fun_water": ["💦 첨벙! 파도풀에 시원한 웃음꽃이 터졌어요", "🏊 워터슬라이드 첫 칸은 천천히! 마지막 칸은 풀타임 신나는 구간이에요", "🛟 튜브 둥둥, 파도 넘어 산듯 돌아오기! 누구나 한 번은 성공해요", "🌊 파도가 출렁출렁, 손 흔들며 놀이하고 인사도 나눠요", "🧊 워터파크 꼭대기 전망대에서 하늘 보며 \"오늘 최고였다\" 한마디 남겨요"], "fun_review": ["🍭 솜사탕 하나 들고 대관람차 타니까 왕국이 한눈에 다 보여요!", "🐵 우리 아들은 이 정도면 인생 최고의 하루라고 확신해요", "🎡 회전목마는 원래 타는 사람이 어른 하나뿐이라 늘 아쉬웠어요. 이번에는 그 어른이 저였어요!", "🏊 워터슬라이드는 물에 닿는 순간부터 '좋아, 이 사람은 진짜 즐긴다' 싶었어요", "🚢 내일 아침에 또 온대요. 오늘 점심이랑 저녁이 전부 이렇게 맛있었다고 하니, 사장님 힘내세요!"], "pet_reborn": ["🐾✨ 기적이 일어났어요! 아끼던 강아지가 반짝이는 새 주민으로 다시 태어났대요", "🐈 고양이라면? 우리 집 냥이 친구, 이번엔 얼굴이 더 뾰족한 분으로 환생하셨어요", "🐕 \"내가 없어서 네가 아이야\"라고 하셨어요. 아니면 반대였을지도요, 사실은 비밀입니다", "🐾 환생한 주민은 누구보다 먼저 집을 나선다, 꼬리 대신 문을 두드리는 버릇이 생겼대요", "✨ 1%의 기적이 오늘, 우리 동네에서 세 번이나 울렸습니다. 축하합니다, 얘들아!"], "pet_bridge": ["🌈 무지개다리 너머에서 꼬리를 살랑살랑 흔들며 우리를 응원하고 있어요", "🦴 없으면 허전한 자리를, 이제는 따뜻한 말 한마디가 채워 준다니 참 좋은 일이에요", "🌷 정원 한 켠에는 이름표 대신 작은 의자 하나, 앉으면 가끔 바람 소리가 들려요", "🐾 \"오늘은 수고했어\" 그 한마디, 오래 듣고 싶어 하다가 결국 발소리가 울렸대요", "🌠 못 보낸 인사는 다음 생에 답장으로 옵니다, 그런대도 계속 기다리게 돼요"], "eco_news": ["☀️ 햇빛 모아서 전기 팡팡! 오늘 왕국 전기요금이 0원이 됐어요", "🌱 미생물 배양통에서 나온 비료로 밭이 스스로 자라고, 물병 하나로 씻는 나무도 늘었어요", "♻️ 버려진 플라스틱은 화분에서 다시 자라요, 잎과 뿌리가 그대로 이어져요", "🚗 놀이기구는 모두 태양광으로 움직이고, 에스컬레이터는 계단으로 바뀌었어요", "🌏 숲에서 새어 나온 탄소를 우리 왕국이 사흘 만에 다 들이마셨습니다 (칭찬입니다)"], "lib_unlock": ["📖 책 한 권을 끝까지 읽었어요! 이제 왕국 밭에 통통한 감자를 심을 수 있어요 🥔", "🌱 어제는 감자 씨앗을 모른 채 물만 주셨는데, 오늘은 종류별로 심어볼 수 있어요", "🐑 마을 옆 언덕에 병아리가 앉아 있는 걸, 읽기 전엔 그냥 참새인 줄 알았는데", "📚 글자 하나 읽고 한 알 심고, 그게 오늘 세 번까지 늘었어요", "🏆 레벨업은 없지만 해금은 해금이에요. 마을 회관 게시판에 새 종류가 줄줄이 붙어요"], "patent": ["🏅 1호 특허 등록 완료! 여왕님의 기발한 아이디어가 왕국 역사에 남았어요!", "🌾 비 오는 날에도 잘 자라는 씨앗, 통에 물을 넣으면 스스로 표시등이 켜져요", "🐟 작은 물그릇에 숨은 구멍이 반은 물고기용, 반은 벌레용 — 수생 생물들도 알아봅니다", "📜 특허 증서에 우리 마을 사람들이 자기 이름으로 이름을 하나 더 붙였어요", "✨ 등록 번호는 3번까지 갔고, 4번 준비 중입니다. 다들 조금만 더 기다려 주세요"], "court": ["⚖️ 오늘도 공정한 판결! 잘못한 주민도 반성하고 다시 친구가 됐어요 🤝", "🚫 손대기 전에는 단단히 잠그고, 한 번이면 다 열려요 — 이 세상 규칙입니다", "💚 벌주는 게 아니라, 잘못을 바로잡고 다시 잘 지내게 돕는 일이에요", "🛡️ 다친 손엔 붕대를, 깨진 마음엔 마당 놀이 한 판을 건네는 재판소예요", "🏡 판결문 마지막에 늘 같은 문장이 붙어 있어요 — \"오늘부터 다시 시작해 보세요\""], "job": ["💼 드디어 새 직장이 생겼어요! 오늘부터 태양광 발전소에서 멋지게 일해요 ☀️", "🌱 아침마다 미생물 배양통을 확인하고, 오늘 밭에 뿌릴 비료를 골라요", "💚 \"일꾼은 일개\"가 아니라 \"일은 이웃\"이라는 걸, 이걸로 배웠대요", "🌅 첫 출근 날엔 온실 불빛이 따라 비쳤대요. 이거 참 이상한 풍경이었죠", "🏆 월급날 아침, 가장 먼저 일터로 가는 습관이 몸에 배었다는 게 제일 뿌듯해 해요"], "sky": ["🌸 구름 정원 벤치에 앉아 쉬니 마음이 호수처럼 잔잔해져요", "🛁 별빛 온천에서 발을 담그면, 밤이 하늘처럼 번져요", "🌺 추억의 꽃밭을 거닐며 이름이 잊혀진 꽃들에게도 인사를 해요", "🏰 빛의 성은 낮엔 반짝이고 밤엔 초록이 번져요. 낮과 밤이 다 달라서 좋아요", "🚶 오늘도 한 바퀴 돌고 돌아왔는데, 돌아가야 함을 깨달았어요. 그런데 또 가고 싶네요"], "pc_hello": ["💻 와, 큰 화면으로 오셨군요! 여왕님의 왕국이 한눈에 쫙 펼쳐집니다 👑", "🖥️ 커튼을 열면 그대로 왕국 입구, 작으면 여권 발급소로 변신하는 마법이에요", "📱 손안에 들어온 왕국은 작은 왕국, 태블릿은 반만 펼쳐져 있는 왕국이에요", "🖥️ 키보드가 넓어서 사방을 쓸 수 있어요. 명령창도 넓어서 두루두루 쓸 수 있고요", "👀 창밖에 하늘공원까지 한 화면에 담았어요. 지금쯤 쉬고 계신 게 분명해요"]};
+/* ══════════════════════════════════════════════════════════════════════════
+   v70 · core — 👑 상단 2줄 · ☰ 서랍 한 화면 컴팩트 · 💻 PC 3단 와이드
+     · 「자주 쓰는 항목 맨 앞」 · 새 모듈(v70_maps/library/arcade/sky/rpg)은
+       필요할 때만 불러요 · 보상 적립 도우미 · 톡톡박사 대사 110줄(V70LINES)
+   · 기존 저장 키(gdf_v50~v69, gd_trade_*)는 하나도 건드리지 않아요.
+   · 새 저장값은 모두 gdf_v70_* 키에만 씁니다.
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V70=W.V70||{};
+var U=W.V69||{}, V8=W.V68||{}, V7=W.V67||{}, V6=W.V66||{};
+var VER='v70';
+
+function Q(id){return D.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmt(n){try{return Math.round(Number(n)||0).toLocaleString('ko-KR');}catch(e){return String(n||0);}}
+function toast(m,ms){try{if(U.toast)return U.toast(m,ms||3000);}catch(e){}try{if(W.showToast)return W.showToast(m,ms||3000);}catch(e){}}
+function honor(){try{if(U.honor)return U.honor();}catch(e){}return '여왕님';}
+function fill(s){try{if(U.fill)return U.fill(s);}catch(e){}return String(s==null?'':s).replace(/\{\{호칭\}\}/g,honor());}
+function getJ(k,def){try{var v=JSON.parse(W.localStorage.getItem(k)||'null');return (v&&typeof v==='object')?v:def;}catch(e){return def;}}
+function setJ(k,v){try{W.localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function lv(){try{if(U.lv)return Number(U.lv())||1;}catch(e){}return 1;}
+function coins(){try{if(U.coins)return Number(U.coins())||0;}catch(e){}return 0;}
+function addCoins(n){try{if(V8.addCoins)return V8.addCoins(n);if(U.addCoins)return U.addCoins(n);}catch(e){}return 0;}
+function addXp(n){try{if(U.xp)return U.xp(n);if(V8.xp)return V8.xp(n);}catch(e){}return 0;}
+function payCoins(n){try{if(V8.payCoins)return !!V8.payCoins(n);if(U.payCoins)return !!U.payCoins(n);}catch(e){}return false;}
+function careAdd(h,e){try{if(U.careAdd)return U.careAdd(h||0,e||0);}catch(e){}return 0;}
+function satAdd(n){try{if(U.satAdd)return U.satAdd(n);}catch(e){}}
+function goTab(t,c){try{if(U.goTab)U.goTab(t,c);else if(typeof W.gdfShowTab==='function')W.gdfShowTab(t,c);}catch(e){}}
+function todayKey(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+
+/* 탭 이동 — v69 goTab(closeOverlays) 뒤에도 패널 시트가 반드시 다시 보이게 */
+V.openTab=function(tab,cat){
+ try{V.goTab(tab,cat);}catch(e){}
+ setTimeout(function(){
+  try{
+   var sh=Q('gdfPanelSheet');
+   if(sh&&sh.hidden){
+    if(typeof W.gdfCloseSheet==='function')W.gdfCloseSheet();
+    if(typeof W.gdfOpenSheet==='function')W.gdfOpenSheet();
+   }
+  }catch(e){}
+ },40);
+};
+V.Q=Q;V.esc=esc;V.fmt=fmt;V.toast=toast;V.honor=honor;V.fill=fill;
+V.getJ=getJ;V.setJ=setJ;V.lv=lv;V.coins=coins;V.addCoins=addCoins;V.addXp=addXp;V.payCoins=payCoins;
+V.careAdd=careAdd;V.satAdd=satAdd;V.goTab=goTab;V.todayKey=todayKey;
+V.state=function(k,def){var v=getJ(k,def===undefined?{}:def);return v;};
+
+/* ── 톡톡박사 대사 110줄 (v70.js 안에 함께 들어 있어요) ── */
+var pick={};
+V.lines=function(key){var a=(W.V70LINES&&W.V70LINES[key])||[];return a;};
+V.line=function(key,idx){
+ var a=V.lines(key);if(!a.length)return '';
+ var i=(typeof idx==='number')?((idx%a.length)+a.length)%a.length:((pick[key]||0)%a.length);
+ if(typeof idx!=='number')pick[key]=(i+1)%a.length;
+ return fill(a[i]);
+};
+V.lineHtml=function(key,idx){return '<div class="v70line">'+esc(V.line(key,idx))+'</div>';};
+
+/* ── v70 쪽지 가방 (사료·특식·보석 — 새 키 gdf_v70_bag) ── */
+var BAGK='gdf_v70_bag';
+function bag(){
+ var b=getJ(BAGK,{});if(!b||typeof b!=='object')b={};
+ ['gem','feed','treat','patent','order'].forEach(function(k){if(typeof b[k]!=='number'||!isFinite(b[k]))b[k]=0;});
+ if(!b.patents||!Array.isArray(b.patents))b.patents=[];
+ if(!b.certs||!Array.isArray(b.certs))b.certs=[];
+ return b;
+}
+function bagSave(b){setJ(BAGK,b);}
+V.bag=bag;V.bagSave=bagSave;
+V.bagAdd=function(k,n){var b=bag();b[k]=(Number(b[k])||0)+(n||0);bagSave(b);return b[k];};
+
+/* ── 보상 적립 (인형뽑기·도서관·RPG·무역 등에서 실제 왕국 데이터에 반영) ── */
+function addPotion(kind,n){
+ kind=kind||'hw';n=Math.max(1,Math.floor(Number(n)||1));
+ try{
+  var k='gdf_v66_appl',a=getJ(k,{});
+  if(!a.fridge||typeof a.fridge!=='object')a.fridge={lv:1,meat:0,fish:0,food:0};
+  if(!a.fridge.potion||typeof a.fridge.potion!=='object')a.fridge.potion={hw:0,luck:0,gold:0};
+  a.fridge.potion[kind]=(Number(a.fridge.potion[kind])||0)+n;
+  setJ(k,a);
+  return a.fridge.potion[kind];
+ }catch(e){return 0;}
+}
+function addSeed(id,n){
+ id=id||'lettuce';n=Math.max(1,Math.floor(Number(n)||1));
+ try{
+  var cs=null;try{cs=W.eval('cropStock');}catch(e){}
+  if(!cs||typeof cs!=='object')cs=getJ('gdf_crop_stock',{});
+  cs[id]=(Number(cs[id])||0)+n;
+  setJ('gdf_crop_stock',cs);
+  try{if(typeof W.save==='function')W.save();}catch(e){}
+  return cs[id];
+ }catch(e){return 0;}
+}
+var POTNM={hw:{ic:'❤️',nm:'체력 물약'},luck:{ic:'🍀',nm:'행운 물약'},gold:{ic:'🥇',nm:'황금 물약'}};
+var SEEDNM={lettuce:'상추 씨앗 🥬',tomato:'토마토 씨앗 🍅',strawberry:'딸기 씨앗 🍓',corn:'옥수수 씨앗 🌽',carrot:'당근 씨앗 🥕',potato:'감자 씨앗 🥔',pepper:'고추 씨앗 🌶️',napa:'배추 씨앗 🥬',rice:'벼 씨앗 🌾',soybean:'콩 씨앗 🫘'};
+V.addPotion=addPotion;V.addSeed=addSeed;
+/* kind: coin | xp | potion(hw/luck/gold) | seed(작물 id) | care | feed | treat | gem */
+V.grant=function(kind,qty,opt){
+ opt=opt||{};qty=Math.max(1,Math.floor(Number(qty)||1));
+ if(kind==='coin'){var c=addCoins(qty);return '🪙 코인 +'+fmt(qty);}
+ if(kind==='xp'){addXp(qty);return '⭐ 경험치 +'+fmt(qty);}
+ if(kind==='gem'){V.bagAdd('gem',qty);return '💎 보석 +'+qty;}
+ if(kind==='feed'){V.bagAdd('feed',qty);return '🌾 동물 사료 +'+qty;}
+ if(kind==='treat'){V.bagAdd('treat',qty);return '🥕 영양 특식 +'+qty;}
+ if(kind==='potion'){var pk=opt.potion||'hw';addPotion(pk,qty);return (POTNM[pk]||POTNM.hw).ic+' '+(POTNM[pk]||POTNM.hw).nm+' +'+qty;}
+ if(kind==='seed'){var sid=opt.seed||'lettuce';addSeed(sid,qty);return '🌱 '+(SEEDNM[sid]||(sid+' 씨앗'))+' +'+qty;}
+ if(kind==='care'){careAdd(Math.max(2,qty*2),Math.max(3,qty*3));satAdd(1);return '💚 주민 돌봄(행복 +'+(qty*2)+' · 피로 +'+(qty*3)+')';}
+ return '';
+};
+
+/* ── 📦 필요할 때만 불러오는 모듈 ── */
+V.MODS=W.V70_MODULES=W.V70_MODULES||{};
+var MODFILE={maps:'v71_maps.js',library:'v70_play.js',arcade:'v70_play.js',sky:'v70_sky.js'};
+var queued={};
+V.ensure=function(name,cb){
+ if(V.MODS[name]){if(cb){try{cb();}catch(e){V.err(e);}}return;}
+ var q=queued[name]=queued[name]||[];
+ if(cb)q.push(cb);
+ if(q.__loading)return;
+ q.__loading=1;
+ var s=D.createElement('script');s.src=MODFILE[name]||(name+'.js');s.async=true;
+ s.onload=function(){V.MODS[name]=1;var arr=queued[name]||[];queued[name]=[];for(var i=0;i<arr.length;i++){try{arr[i]();}catch(e){V.err(e);}}};
+ s.onerror=function(){queued[name]=[];toast('📦 '+name+' 모듈을 불러오지 못했어요 — 잠시 뒤 다시 눌러 주세요',3200);};
+ (D.head||D.documentElement).appendChild(s);
+};
+V.loaded=function(name){return !!V.MODS[name];};
+V.err=function(e){try{W.__v70errs=(W.__v70errs||[]).concat([String(e&&e.stack||e).slice(0,300)]);}catch(x){}};
+
+/* ── 공용 시트(팝업) ── */
+V.sheet=function(id){
+ var s=Q(id);
+ if(!s){s=D.createElement('div');s.id=id;s.className='v61sheet v70sheet';s.hidden=true;
+  s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');D.body.appendChild(s);
+  s.addEventListener('click',function(e){
+   if(e.target===s){s.hidden=true;return;}
+   var x=e.target.closest&&e.target.closest('[data-v70x]');if(x){s.hidden=true;}
+  });}
+ return s;
+};
+V.openSheet=function(id){var s=V.sheet(id);s.hidden=false;return s;};
+V.closeSheet=function(id){var s=Q(id);if(s)s.hidden=true;};
+
+/* ═════════════ ① 상단 2줄 정갈 배치 ═════════════ */
+function topbar(){
+ D.body.classList.add('v70');
+ var hud=Q('v61Hud');if(!hud||Q('v70MenuBtn'))return;
+ var b=D.createElement('button');b.type='button';b.id='v70MenuBtn';
+ b.setAttribute('aria-label','전체 메뉴 열기');b.innerHTML='<span class="ic">📋</span> 전체 메뉴';
+ b.addEventListener('click',function(e){
+  e.preventDefault();e.stopPropagation();
+  var t=Q('v61MenuToggle');if(t)t.click();
+ });
+ hud.appendChild(b);
+}
+function syncMenuBtn(){
+ var b=Q('v70MenuBtn');if(!b)return;
+ var on=D.body.classList.contains('v61menu-open');
+ var want=on?'<span class="ic">✕</span> 메뉴 닫기':'<span class="ic">📋</span> 전체 메뉴';
+ if(b.__w!==want){b.__w=want;b.innerHTML=want;b.setAttribute('aria-label',on?'전체 메뉴 닫기':'전체 메뉴 열기');}
+}
+
+/* ═════════════ ② ☰ 서랍 한 화면 컴팩트 + 주민 돌봄 수납 ═════════════ */
+var drawerRefs={};
+function v70QuickHtml(){
+ var items=[
+  ['v70sky','🕊️','하늘공원','life'],
+  ['v70rpg','⚔️','모험 RPG','kingdom'],
+  ['v70brief','☀️','아침 브리핑','life'],
+  ['v70hub','🏘️','살림터','kingdom']
+ ];
+ return items.map(function(x){return '<button type="button" data-v70dw="go" data-tab="'+x[0]+'" data-cat="'+x[3]+'"><span>'+x[1]+'</span>'+x[2]+'</button>';}).join('');
+}
+function fixDrawer(){
+ var d=Q('v69Drawer');if(!d||d.getAttribute('data-v70')==='1')return;
+ d.setAttribute('data-v70','1');
+ var nav=d.querySelector('.v69dw-nav');
+ if(nav){
+  drawerRefs.home=nav.querySelector('[data-v69dw="home"]');
+  drawerRefs.xclose=nav.querySelector('[data-v69dw="xclose"]');
+  drawerRefs.back=nav.querySelector('[data-v69dw="back"]');
+  /* 화면에서만 감춰요(display:none) — 버튼의 클릭 처리는 v69.js 문서 리스너가 그대로 받아요 */
+  nav.style.display='none';nav.setAttribute('aria-hidden','true');
+ }
+ var head=d.querySelector('.v69dw-head');
+ if(head&&!head.querySelector('.v70dw-hbtns')){
+  var oc=head.querySelector('[data-v69dw="close"]');if(oc)oc.style.display='none';
+  var box=D.createElement('span');box.className='v70dw-hbtns';
+  box.innerHTML='<button type="button" data-v70dw="home" aria-label="홈으로" title="홈으로">🏠</button>'+
+    '<button type="button" data-v70dw="xclose" aria-label="열린 창 닫기" title="닫기">✕</button>';
+  head.appendChild(box);
+ }
+ Array.prototype.forEach.call(d.querySelectorAll('.v69dw-sec'),function(s){if(/새 소식/.test(s.textContent))s.remove();});
+ var foot=d.querySelector('.v69dw-foot');if(foot)foot.remove();
+ /* 중복 버튼 정리 — 주민 돌봄(카드로 수납) · 초리 오두막 · 홈(헤더 🏠)은 빼요 */
+ ['care','cabin','home'].forEach(function(k){var qb=d.querySelector('.v69dw-quick [data-v69dw="'+k+'"]');if(qb)qb.remove();});
+ var body=Q('v69DrawerBody');
+ if(body&&!Q('v70Quick')){
+  var sec=D.createElement('div');sec.className='v69dw-sec';sec.textContent='v70 새 곳';
+  var grid=D.createElement('div');grid.className='v69dw-quick';grid.id='v70Quick';
+  grid.innerHTML=v70QuickHtml();
+  body.appendChild(sec);body.appendChild(grid);
+ }
+ moveCare();
+}
+function moveCare(){
+ var d=Q('v69Drawer');if(!d)return;
+ var body=D.getElementById('v69DrawerBody')||d;
+ var box=Q('v70DrawerCare');
+ if(!box){
+  box=D.createElement('div');box.id='v70DrawerCare';
+  var sec=D.createElement('div');sec.className='v69dw-sec v70dcare-sec';sec.textContent='🌳 주민 돌봄 (첫 화면에서 서랍으로)';
+  body.appendChild(sec);body.appendChild(box);
+ }
+ var c66=Q('v66CareBar'),c69=Q('v69CareBarHost');
+ try{if(c66&&c66.parentNode!==box)box.appendChild(c66);}catch(e){}
+ try{if(c69&&c69.parentNode!==box)box.appendChild(c69);}catch(e){}
+}
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var b=t.closest('[data-v70dw]');
+ if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ var k=b.dataset.v70dw;
+ if(k==='home'){if(drawerRefs.home)drawerRefs.home.click();else if(V.home)V.home();}
+ else if(k==='xclose'){if(drawerRefs.xclose)drawerRefs.xclose.click();}
+ else if(k==='go'){
+  var tab=b.dataset.tab,cat=b.dataset.cat;
+  var sc=Q('v69Scrim');if(sc)sc.click();else{var cl=D.querySelector('#v69Drawer [data-v69dw="close"]');if(cl)cl.click();}
+  setTimeout(function(){V.openTab(tab,cat);},80);
+ }
+},true);
+
+/* ═════════════ ③ 💻 PC·노트북 3단 와이드 ═════════════ */
+var SIDE=[
+ ['🗺️','지도','mapopen','전체 지도 한눈에',1],
+ ['🌾','내 밭','farm','farm'],
+ ['📚','도서관','library','life'],
+ ['🕹️','오락실','arcadeHome','arcade'],
+ ['🚢','국제 무역','v69trade','city'],
+ ['🛒','초록꿈 마트','market','kingdom'],
+ ['🏘️','국제 품앗이','v69neighbor','city'],
+ ['🕊️','하늘공원','v70sky','life'],
+ ['⚔️','모험 RPG','v70rpg','kingdom'],
+ ['🏘️','살림터','v70hub','kingdom'],
+ ['☀️','아침 브리핑','v70brief','life'],
+ ['🔍','검색 지도','v69search','city']
+];
+var V70_NEIGHBOR_READY=false;
+function buildPcPanels(){
+ if(Q('v70Side'))return;
+ var s=D.createElement('aside');s.id='v70Side';s.setAttribute('aria-label','주요 메뉴');
+ var h='<div class="v70side-logo"><span style="font-size:19px">👑</span><span>초록꿈 왕국<small>PC 3단 · v70 고급형</small></span></div>'+
+  '<div class="v70side-sec">자주 쓰는 메뉴</div>';
+ SIDE.forEach(function(x){
+  h+='<button type="button" class="v70side-btn" data-v70side="'+x[2]+'" data-cat="'+x[3]+'"><span class="ic">'+x[0]+'</span><span>'+x[1]+'</span></button>';
+ });
+ s.innerHTML=h;
+ D.body.appendChild(s);
+ s.addEventListener('click',function(e){
+  var b=e.target.closest('[data-v70side]');if(!b)return;
+  var k=b.dataset.v70side,cat=b.dataset.cat;
+  if(k==='mapopen'){try{if(W.V64&&W.V64.openMap)W.V64.openMap('mine');else goTab('worldatlas','kingdom');}catch(err){}return;}
+  if(k==='v69search'){try{if(U.mapOpen)U.mapOpen();else goTab('v69map','city');}catch(err){}return;}
+  if(k==='v69neighbor'){try{if(W.V63&&W.V63.openNeighbor)W.V63.openNeighbor();else goTab('social','kingdom');}catch(err){}return;}
+  V.openTab(k,cat);
+ });
+
+ var r=D.createElement('aside');r.id='v70Right';r.setAttribute('aria-label','실시간 왕국 현황');
+ r.innerHTML='<div class="v70right-card" id="v70rFunds"><h4>🪙 자금<span>실시간</span></h4><div class="v70right-big" id="v70rCoins">—</div><div class="v70right-bar"><i id="v70rXpBar" style="width:0%"></i></div><div class="v70right-kv"><span>남은 경험치</span><b id="v70rXp">—</b></div><div class="v70right-kv"><span>레벨</span><b id="v70rLv">—</b></div></div>'+
+  '<div class="v70right-card" id="v70rProd"><h4>🌾 실시간 생산<span>창고 재고</span></h4><div id="v70rProdList"></div></div>'+
+  '<div class="v70right-card" id="v70rTrade"><h4>🚢 무역 현황<span>항구·공항</span></h4><div id="v70rTradeList"></div></div>'+
+  '<div class="v70right-card" id="v70rNews"><h4>📢 왕국 소식<span>자동</span></h4><ul class="v70right-news" id="v70rNewsList"></ul></div>';
+ D.body.appendChild(r);
+}
+function pcClass(){
+ var on=(W.innerWidth>=960);
+ D.body.classList.toggle('v70pc',on);
+ if(on)buildPcPanels();
+ return on;
+}
+function buildNews(){
+ var out=[];
+ try{ if(W.V67&&W.V67.phraseBlock) {} }catch(e){}
+ try{
+  var cat=(W.V69&&W.V69.state)?U.state():{};
+ }catch(e){}
+ try{
+  var kk=JSON.parse(W.localStorage.getItem('gdf_v60')||'{}');
+  if(kk&&kk.lastLv)out.push('🏅 왕국 Lv.'+fmt(lv())+' · '+honor()+'의 초록꿈 왕국이 오늘도 평화로워요');
+ }catch(e){}
+ out.push('🌾 밭·과수원이 1초 = 1일로 자라요');
+ out.push('🚢 국제 무역 · 7개국 항로가 열렸어요 (무역 Lv.'+(V.tradeLv?V.tradeLv():1)+')');
+ out.push('🕊️ 하늘공원 · 🌸 낙원성에서 언제든 쉬어 가요');
+ out.push('⚔️ 왕국 모험 RPG — 황금 멧돼지 보스를 잡아 보세요');
+ var s=(new Date());out.push('📅 오늘은 '+(s.getMonth()+1)+'월 '+s.getDate()+'일 · '+(V75weather?V75weather():'맑음'));
+ return out;
+}
+function V75weather(){
+ try{var c=JSON.parse(W.localStorage.getItem('gdf_climate')||'{}');if(c&&c.weather)return c.weather;}catch(e){}
+ return '맑음';
+}
+function refreshRight(){
+ if(!D.body.classList.contains('v70pc'))return;
+ var r=D.getElementById('v70Right');if(!r)return;
+ try{
+  var c=coins();var ce=D.getElementById('v70rCoins');if(ce)ce.textContent='🪙 '+fmt(c);
+  var lvEl=D.getElementById('v70rLv');if(lvEl)lvEl.textContent='Lv.'+fmt(lv());
+  var xpEl=D.getElementById('v70rXp');var bar=D.getElementById('v70rXpBar');
+  var ln=(Q('levelNext')||{}).textContent||'';
+  if(xpEl)xpEl.textContent=ln.replace('다음 레벨까지 ','')||'—';
+  try{
+   var p=V.xpPct?V.xpPct():null;
+   if(p==null){var mm=ln.match(/([\d,]+)\s*\/\s*([\d,]+)/);if(mm){p=Math.round(Number(mm[1].replace(/,/g,''))/Number(mm[2].replace(/,/g,''))*100);}}
+   if(bar&&p!=null)bar.style.width=Math.max(2,Math.min(100,p))+'%';
+  }catch(e){}
+ }catch(e){}
+ try{
+  var pl=D.getElementById('v70rProdList');
+  if(pl){
+   var cs=getJ('gdf_crop_stock',{});var arr=Object.keys(cs).map(function(k){return [k,Number(cs[k])||0];}).filter(function(x){return x[1]>0;}).sort(function(a,b){return b[1]-a[1];}).slice(0,5);
+   var live=getJ('gdf_livestock',{}).stock||{};var arr2=Object.keys(live).map(function(k){return [k,Number(live[k])||0];}).filter(function(x){return x[1]>0;}).sort(function(a,b){return b[1]-a[1];}).slice(0,3);
+   var h='';
+   if(!arr.length&&!arr2.length)h='<div class="v70right-kv"><span>창고가 비어 있어요 — 밭을 수확해 보세요</span></div>';
+   arr.concat(arr2).forEach(function(x){h+='<div class="v70right-kv"><span>'+esc(x[0])+'</span><b>'+fmt(x[1])+'</b></div>';});
+   pl.innerHTML=h;
+  }
+ }catch(e){}
+ try{
+  var tl=D.getElementById('v70rTradeList');
+  if(tl){
+   var t=getJ('gd_trade_v1',{});var f=getJ('gd_trade_fleet_v1',{});
+   var trips=(f.trips||[]).length;
+   tl.innerHTML='<div class="v70right-kv"><span>수출 누적</span><b>'+fmt(t.exported||0)+'</b></div>'+
+    '<div class="v70right-kv"><span>수입 누적</span><b>'+fmt(t.imported||0)+'</b></div>'+
+    '<div class="v70right-kv"><span>무역 수익</span><b>🪙 '+fmt(t.revenue||0)+'</b></div>'+
+    '<div class="v70right-kv"><span>항해 중</span><b>'+trips+'척</b></div>'+
+    '<div class="v70right-kv"><span>무역 레벨</span><b>Lv.'+(V.tradeLv?V.tradeLv():1)+' / 10</b></div>';
+  }
+ }catch(e){}
+ try{
+  var nl=D.getElementById('v70rNewsList');
+  if(nl){var nn=buildNews();nl.innerHTML=nn.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');}
+ }catch(e){}
+}
+V.refreshRight=refreshRight;
+
+/* ═════════════ 새 탭 등록 ═════════════ */
+var NEWTABS=[
+ ['v70sky','🕊️ 하늘공원·낙원성','life','<h2>🕊️ 초록꿈 하늘공원 & 낙원성 <span class="ver-badge">v70 신규</span></h2><div id="v70SkyBody"></div>'],
+ ['v70rpg','⚔️ 왕국 모험 RPG','kingdom','<h2>⚔️ 왕국 모험 RPG <span class="ver-badge">v70 신규</span></h2><div id="v70RpgBody"></div>'],
+ ['v70hub','🏘️ v70 살림터','kingdom','<h2>🏘️ v70 왕국 살림터 <span class="ver-badge">v70 신규</span></h2><div id="v70HubBody"></div>'],
+ ['v70brief','☀️ 아침 브리핑','life','<h2>☀️ 초리의 아침 브리핑 <span class="ver-badge">v70 신규</span></h2><div id="v70BriefBody"></div>']
+];
+function registerTabsV70(){
+ try{
+  NEWTABS.forEach(function(t){
+   try{if(V7.registerTab)V7.registerTab(t[0],t[1],t[2]);}catch(e){}
+   try{if(V7.secEnsure)V7.secEnsure(t[0],t[3],t[2]);}catch(e){}
+  });
+ }catch(e){V.err(e);}
+ try{
+  var R=W.GDF_TAB_RENDER=W.GDF_TAB_RENDER||{};
+  function add(t,fn){if(!R[t])R[t]=[];if(R[t].indexOf(fn)<0)R[t].push(fn);}
+  add('v70sky','v70SkyRender');add('v70rpg','v70RpgRender');add('v70hub','v70HubRender');add('v70brief','v70BriefRender');
+ }catch(e){}
+}
+W.v70SkyRender=function(){V.ensure('sky',function(){if(W.V70Sky&&W.V70Sky.render)W.V70Sky.render();});};
+W.v70RpgRender=function(){V.ensure('rpg',function(){if(W.V70Rpg&&W.V70Rpg.render)W.V70Rpg.render();});};
+W.v70HubRender=function(){try{if(W.V70Hub&&W.V70Hub.render)W.V70Hub.render();}catch(e){}};
+W.v70BriefRender=function(){try{if(W.V70Hub&&W.V70Hub.renderBrief)W.V70Hub.renderBrief();}catch(e){}};
+V.onTab=function(tab){
+ if(tab==='worldatlas'){V.ensure('maps',function(){try{if(V.spaceBook)V.spaceBook();}catch(e){}});}
+ else if(tab==='library'){V.ensure('library',function(){if(W.V70Library&&W.V70Library.onTab)W.V70Library.onTab();});}
+ else if(tab==='arcadeHome'){V.ensure('arcade',function(){if(W.V70Arcade&&W.V70Arcade.onTab)W.V70Arcade.onTab();});}
+ else if(tab==='v70sky'){V.ensure('sky',function(){if(W.V70Sky&&W.V70Sky.render)W.V70Sky.render();});}
+ else if(tab==='v70rpg'){V.ensure('rpg',function(){if(W.V70Rpg&&W.V70Rpg.render)W.V70Rpg.render();});}
+ else if(tab==='v70hub'){try{if(W.V70Hub&&W.V70Hub.render)W.V70Hub.render();}catch(e){}}
+ else if(tab==='v70brief'){try{if(W.V70Hub&&W.V70Hub.renderBrief)W.V70Hub.renderBrief();}catch(e){}}
+ try{syncSideActive(tab);}catch(e){}
+};
+function syncSideActive(tab){
+ Array.prototype.forEach.call(D.querySelectorAll('#v70Side .v70side-btn'),function(b){b.classList.toggle('on',b.dataset.v70side===tab);});
+}
+try{
+ var _show=W.gdfShowTab;
+ if(typeof _show==='function'&&!_show.__v70){
+  var shown=function(tab,cat){var r=_show.apply(this,arguments);try{V.onTab(tab);}catch(e){}return r;};
+  shown.__v70=1;W.gdfShowTab=shown;
+ }
+}catch(e){}
+
+/* ═════════════ 부팅 ═════════════ */
+var booted=false;
+function boot(){
+ if(booted)return;booted=true;
+ try{D.body.classList.add('v70');}catch(e){}
+ try{topbar();}catch(e){V.err(e);}
+ try{registerTabsV70();}catch(e){V.err(e);}
+ try{pcClass();}catch(e){V.err(e);}
+ try{
+  var mo=new MutationObserver(function(){
+   if(Q('v69Drawer')){try{fixDrawer();}catch(e){}}
+   if(Q('v66CareBar')||Q('v69CareBarHost')){try{moveCare();}catch(e){}}
+  });
+  mo.observe(D.body,{childList:true});
+ }catch(e){}
+ try{fixDrawer();}catch(e){}
+ try{moveCare();}catch(e){}
+ try{
+  W.addEventListener('resize',function(){try{pcClass();}catch(e){}});
+ }catch(e){}
+ setInterval(function(){try{syncMenuBtn();}catch(e){}try{refreshRight();}catch(e){}},1200);
+ setTimeout(function(){try{pcClass();refreshRight();}catch(e){}},600);
+ setTimeout(function(){try{pcClass();refreshRight();}catch(e){}},2200);
+ /* 🌷 매일 오후 2시(14:00~14:59) 접속하면 다정한 인사 — 그 시간에만 하늘 모듈을 조용히 불러와요 */
+ setTimeout(function(){
+  try{
+   if(new Date().getHours()===14){var ss=getJ('gdf_v70_sky',{});if(ss.greetDay!==todayKey())V.ensure('sky',function(){try{if(W.V70Sky&&W.V70Sky.greet2pm)W.V70Sky.greet2pm();}catch(e){}});}
+  }catch(e){}
+ },2600);
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+W.addEventListener('load',function(){try{boot();}catch(e){}});
+V.boot=boot;
+/* 그림책 지도 탭은 v70_maps.js 가 필요할 때 불러오기 전에도 눌리도록 안내 함수를 미리 세워 둬요 */
+if(!W.v70OpenBookMap){
+ W.v70OpenBookMap=function(){V.ensure('maps',function(){try{if(W.v70OpenBookMap&&W.v70OpenBookMap.__real)W.v70OpenBookMap();}catch(e){}});};
+}
+})();
+
+;
+/* ═══ v70 social (merged) ═══ */
+/* ══════════════════════════════════════════════════════════════════════════
+   v70 · social — 🏘️ 이웃 품앗이 · ☀️ 아침 브리핑 · 🚢 무역 7~10 확장 ·
+        🏘️ v70 살림터(🏅 특허청 · ⚖️ 재판소 · 💼 일자리 · 🎢 놀이동산/워터파크 ·
+        🐾 반려동물 환생·무지개다리 · ☀️ 친환경 뉴스) · 💻 PC 넓은 화면 인사
+   · 새 저장값: gdf_v70_nb · gdf_v70_brief · gdf_v70_trade · gdf_v70_hub · gdf_v70_pc
+   · 기존 저장값(gdf_v62_post 이웃 목록, gd_trade_*, gdf_crop_stock 등)은 그대로 쓰기만 해요.
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V70||(W.V70={});
+if(!V.Q){return;}
+var Q=V.Q, esc=V.esc, fmt=V.fmt, toast=V.toast, getJ=V.getJ, setJ=V.setJ;
+
+/* ══════════════════════════════ A) 🏘️ 이웃 품앗이 ══════════════════════════════ */
+var FK='gdf_v62_post', NBK='gdf_v70_nb';
+function post(){var p=getJ(FK,{});if(!Array.isArray(p.friends))p.friends=[];return p;}
+function friends(){return post().friends;}
+function nst(){
+ var s=getJ(NBK,{});if(!s||typeof s!=='object')s={};
+ if(!s.meta||typeof s.meta!=='object')s.meta={};
+ if(!s.tot||typeof s.tot!=='object')s.tot={cheer:0,water:0,fert:0,stamp:0};
+ return s;
+}
+function nsv(s){setJ(NBK,s);}
+function metaOf(s,name){
+ var tk=V.todayKey();var m=s.meta[name];
+ if(!m||typeof m!=='object'||m.day!==tk){m={day:tk,cheer:[],water:false,fert:false,stamp:''};s.meta[name]=m;}
+ if(!Array.isArray(m.cheer))m.cheer=[];
+ return m;
+}
+var AVS=['🐰','🐻','🐿️','🦊','🐼','🐥','🌻','🍀'];
+var CHEER_BUILD=[
+ {id:'palace',ic:'🏰',nm:'왕궁',rw:'왕국 품격 +1 · 🪙 800'},
+ {id:'homes',ic:'🏡',nm:'주민 마을',rw:'주민 돌봄 +3 · 🪙 700'},
+ {id:'field',ic:'🌾',nm:'밭',rw:'상추 씨앗 +1 · 🪙 600'},
+ {id:'ranch',ic:'🐮',nm:'동물농장',rw:'동물 사료 +1 · 🪙 600'},
+ {id:'market',ic:'🛒',nm:'시장',rw:'🪙 900'}
+];
+var nbFormOpen=false, nbAv='';
+function nbBarHtml(){
+ var fs=friends();
+ return '<div id="v70NbBar" class="v70nb-bar">'+
+  '<div class="v70nb-sec">🤝 품앗이 이웃 목록 <small>맨 앞 ➕로 간편 추가 · 얼굴을 누르면 이웃 왕국에 놀러 가요</small></div>'+
+  '<div class="v70nb-strip">'+
+   '<button type="button" class="v70nb-add" data-v70nbadd="1" aria-label="이웃 간편 추가" title="이웃 간편 추가">➕</button>'+
+   fs.map(function(f,i){return '<button type="button" class="v70nb-av" data-v70nbenter="'+i+'" aria-label="'+esc(f.name)+' 님의 왕국에 놀러 가기"><span>'+esc(f.av||'🐰')+'</span><small>'+esc(String(f.name||'이웃').slice(0,5))+'</small></button>';}).join('')+
+  '</div>'+
+  '<div id="v70NbForm" class="v70nb-form"'+(nbFormOpen?'':' hidden')+'>'+
+   '<input type="text" id="v70NbName" class="v62input" maxlength="12" placeholder="이웃 이름 (최대 12자)">'+
+   '<div class="v70nb-avs">'+AVS.map(function(a){return '<button type="button" data-v70nbav="'+a+'" class="'+(nbAv===a?'on':'')+'">'+a+'</button>';}).join('')+'</div>'+
+   '<button type="button" class="pri" data-v70nbaddok="1">➕ 이웃으로 추가</button>'+
+  '</div>'+
+  '<div id="v70NbVisitHost"></div></div>';
+}
+function nbBarEnsure(){
+ try{
+  var body=Q('v63NbBody');if(!body)return;
+  var sheet=Q('v63NbSheet');if(sheet&&sheet.hidden)return;
+  if(Q('v70NbBar'))return;
+  var tmp=D.createElement('div');tmp.innerHTML=nbBarHtml();
+  body.insertBefore(tmp.firstChild,body.firstChild);
+ }catch(e){}
+}
+function nbAdd(){
+ try{
+  var inp=Q('v70NbName');var name=String((inp&&inp.value)||'').trim();
+  if(!name){toast('➕ 이웃 이름을 먼저 적어 주세요',2200);return;}
+  var p=post();
+  if(p.friends.some(function(f){return f.name===name;})){toast('이미 이웃이에요 — '+name+' 님',2200);return;}
+  if(p.friends.length>=20){toast('이웃은 20명까지예요',2200);return;}
+  var av=nbAv||AVS[p.friends.length%AVS.length];
+  p.friends.push({name:name,av:av,heart:0,gift:0});
+  setJ(FK,p);
+  nbFormOpen=false;nbAv='';
+  toast('🤝 '+name+' 님이 이웃이 됐어요! 이제 이웃 왕국에 놀러 가요',3000);
+  try{if(W.V63&&W.V63.openNeighbor)W.V63.openNeighbor();}catch(e){}
+ }catch(e){}
+}
+function nbVisitHtml(i){
+ var fs=friends();var f=fs[i];if(!f)return '';
+ var s=nst();var m=metaOf(s,f.name);
+ var blds=CHEER_BUILD.map(function(b){
+  var on=m.cheer.indexOf(b.id)>=0;
+  return '<button type="button" class="v70nbv-bld'+(on?' on':'')+'" data-v70cheer="'+b.id+'"'+(on?' disabled':'')+'>'+
+   '<span class="ic">'+b.ic+'</span><b>'+b.nm+'</b><small>'+(on?'✅ 응원 완료':'응원 → '+b.rw)+'</small></button>';
+ }).join('');
+ var gb=V.lines?V.lines('nb_gb'):[];
+ var stamps=gb.map(function(l,k){return '<button type="button" class="v70nbv-stamp'+(m.stamp===l?' on':'')+'" data-v70stamp="'+k+'">'+esc(l)+'</button>';}).join('');
+ return '<div class="v70nbv-wrap">'+
+  '<div class="v70nbv-hero"><span class="av">'+esc(f.av||'🐰')+'</span><div><b>'+esc(f.name)+' 님의 왕국</b><small>❤️ 하트 '+fmt(f.heart||0)+' · 🎁 선물 '+fmt(f.gift||0)+' · 오늘 응원 '+m.cheer.length+'/5</small></div></div>'+
+  '<div class="v70nbv-sec">🏰 건물 5개 응원하기 <small>한 번 누르면 이웃 생산물 2배 + 나에게도 보상!</small></div>'+
+  '<div class="v70nbv-blds">'+blds+'</div>'+
+  '<div class="v70nbv-sec">🌾 이웃 밭 돌보기 <small>물·거름을 주면 이웃 밭 2배 수확 + 품앗이 씨앗·코인</small></div>'+
+  '<div class="v70nbv-field">'+
+   '<button type="button" data-v70nbwater="'+i+'"'+(m.water?' disabled':'')+'>💧 물 주기'+(m.water?' (완료)':'')+'</button>'+
+   '<button type="button" data-v70nbfert="'+i+'"'+(m.fert?' disabled':'')+'>🌾 거름 주기'+(m.fert?' (완료)':'')+'</button>'+
+  '</div>'+
+  '<div class="v70nbv-sec">✉️ 방명록 도장 <small>한 줄을 골라 도장을 찍으면 이웃이 답례를 보내요</small></div>'+
+  '<div class="v70nbv-stamps">'+stamps+'</div>'+
+  (m.stamp?'<div class="v70nbv-mystamp">✉️ 오늘 찍은 도장: '+esc(m.stamp)+'</div>':'')+
+ '</div>';
+}
+function nbVisitOpen(i){
+ var fs=friends();var f=fs[i];if(!f)return;
+ var s=V.openSheet('v70NbVisit');
+ s.innerHTML='<div class="v61sheet-card"><div class="v61sh-head"><h3>🏘️ '+esc(f.name)+' 님의 왕국</h3><button type="button" class="x" data-v70x="1" aria-label="닫기">✕</button></div>'+
+  nbVisitHtml(i)+'</div>';
+ s.setAttribute('data-idx',String(i));
+}
+function nbRefreshIfOpen(i){
+ var s=Q('v70NbVisit');if(!s||s.hidden)return;
+ var fs=friends();var f=fs[i];if(!f)return;
+ s.innerHTML='<div class="v61sheet-card"><div class="v61sh-head"><h3>🏘️ '+esc(f.name)+' 님의 왕국</h3><button type="button" class="x" data-v70x="1" aria-label="닫기">✕</button></div>'+nbVisitHtml(i)+'</div>';
+}
+
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('[data-v70nbadd]')){e.preventDefault();nbFormOpen=!nbFormOpen;var fm=Q('v70NbForm');if(fm)fm.hidden=!nbFormOpen;if(nbFormOpen){var inp=Q('v70NbName');if(inp)try{inp.focus();}catch(x){}}return;}
+ var av=t.closest('[data-v70nbav]');
+ if(av){e.preventDefault();nbAv=av.dataset.v70nbav;Array.prototype.forEach.call(D.querySelectorAll('[data-v70nbav]'),function(b){b.classList.toggle('on',b===av);});return;}
+ if(t.closest('[data-v70nbaddok]')){e.preventDefault();nbAdd();return;}
+ var en=t.closest('[data-v70nbenter]');
+ if(en){e.preventDefault();nbVisitOpen(Number(en.dataset.v70nbenter));return;}
+ var ch=t.closest('[data-v70cheer]');
+ if(ch){e.preventDefault();
+  var host=Q('v70NbVisit');var idx=host?Number(host.getAttribute('data-idx')):0;var f=friends()[idx];if(!f)return;
+  var s=nst();var m=metaOf(s,f.name);var bid=ch.dataset.v70cheer;
+  if(m.cheer.indexOf(bid)>=0){toast('오늘은 이미 응원했어요 — 내일 또 응원해요!',2200);return;}
+  m.cheer.push(bid);s.tot.cheer++;nsv(s);
+  var rw=0;
+  if(bid==='palace'){rw=800;V.satAdd(1);}
+  else if(bid==='homes'){rw=700;V.careAdd(3,3);}
+  else if(bid==='field'){rw=600;V.addSeed('lettuce',1);}
+  else if(bid==='ranch'){rw=600;V.bagAdd('feed',1);}
+  else {rw=900;}
+  V.addCoins(rw);V.addXp(12);
+  toast('🎉 '+f.name+' 님의 '+CHEER_BUILD.filter(function(b){return b.id===bid;})[0].nm+' 응원! 이웃 생산물 2배 · 나에게 🪙+'+fmt(rw),3400);
+  nbRefreshIfOpen(idx);return;}
+ var wt=t.closest('[data-v70nbwater]');
+ if(wt){e.preventDefault();var i=Number(wt.dataset.v70nbwater);var f2=friends()[i];if(!f2)return;
+  var s2=nst();var m2=metaOf(s2,f2.name);
+  if(m2.water){toast('💧 오늘은 이미 물을 줬어요',2200);return;}
+  m2.water=true;s2.tot.water++;nsv(s2);
+  V.addCoins(1500);V.addSeed('lettuce',1);V.addXp(10);
+  toast('💧 '+f2.name+' 님 밭에 물을 줬어요 — 이웃 밭 2배 수확 · 품앗이 상추 씨앗+1 · 🪙+1,500',3400);
+  nbRefreshIfOpen(i);return;}
+ var ft=t.closest('[data-v70nbfert]');
+ if(ft){e.preventDefault();var i3=Number(ft.dataset.v70nbfert);var f3=friends()[i3];if(!f3)return;
+  var s3=nst();var m3=metaOf(s3,f3.name);
+  if(m3.fert){toast('🌾 오늘은 이미 거름을 줬어요',2200);return;}
+  m3.fert=true;s3.tot.fert++;nsv(s3);
+  V.addCoins(1200);V.addSeed('tomato',1);V.addXp(10);
+  toast('🌾 '+f3.name+' 님 밭에 거름을 줬어요 — 이웃 밭 2배 수확 · 품앗이 토마토 씨앗+1 · 🪙+1,200',3400);
+  nbRefreshIfOpen(i3);return;}
+ var stp=t.closest('[data-v70stamp]');
+ if(stp){e.preventDefault();
+  var host2=Q('v70NbVisit');var idx2=host2?Number(host2.getAttribute('data-idx')):0;var f4=friends()[idx2];if(!f4)return;
+  var gb=V.lines('nb_gb');var line=gb[Number(stp.dataset.v70stamp)]||'';
+  var s4=nst();var m4=metaOf(s4,f4.name);
+  if(m4.stamp){toast('✉️ 오늘은 이미 도장을 찍었어요 — 내일 또 남겨요',2200);return;}
+  m4.stamp=line;s4.tot.stamp++;nsv(s4);
+  V.addCoins(1200);V.addXp(8);V.satAdd(2);
+  var th=V.line('nb_thanks');
+  toast('✉️ '+f4.name+' 님 방명록에 도장을 찍었어요 · 답례: '+th,4600);
+  nbRefreshIfOpen(idx2);return;}
+},false);
+setInterval(function(){try{nbBarEnsure();}catch(e){}},700);
+
+/* ══════════════════════════════ B) ☀️ 아침 브리핑 ══════════════════════════════ */
+var BRK='gdf_v70_brief';
+function brst(){
+ var s=getJ(BRK,{});if(!s||typeof s!=='object')s={};
+ var tk=V.todayKey();
+ if(s.day!==tk){s.day=tk;s.todos=[];s.reward=false;}
+ if(!Array.isArray(s.todos))s.todos=[];
+ return s;
+}
+function brsv(s){setJ(BRK,s);}
+var PRESETS=['💊 약 챙겨 먹기','🛒 장보기','📞 전화 한 통','🚶 산책 10분','🧹 이불 정리','💧 물 한 잔'];
+function kingdomSummary(){
+ var out=[];
+ try{out.push(['🏅 레벨','Lv.'+fmt(V.lv())]);}catch(e){}
+ try{out.push(['🪙 코인',fmt(V.coins())]);}catch(e){}
+ try{
+  var cl=getJ('gdf_climate',{});
+  out.push(['🌦️ 날씨',(cl.weather||'맑음')+' · '+(cl.day||1)+'일차']);
+ }catch(e){}
+ try{
+  var pl=W.eval('plots');if(Array.isArray(pl)){var ready=pl.filter(function(x){return x===2;}).length;out.push(['🌾 수확 준비','밭 '+ready+'칸']);}
+ }catch(e){}
+ try{var cs=getJ('gdf_crop_stock',{});var tot=0;Object.keys(cs).forEach(function(k){tot+=Number(cs[k])||0;});out.push(['🎒 씨앗·작물 재고',fmt(tot)+'개']);}catch(e){}
+ try{var c=getJ('gdf_v66_care',{});out.push(['💚 주민 돌봄',Math.round(((Number(c.hunger)||0)+(Number(c.energy)||0)+(Number(c.happy)||0)+(Number(c.health)||0))/4)+'%']);}catch(e){}
+ try{var tr=getJ('gd_trade_v1',{});
+  out.push(['🚢 무역 Lv.',(V.tradeLv?V.tradeLv():1)+' / 10 · 수출 '+fmt(tr.exported||0)]);
+ }catch(e){}
+ try{var nb=friends().length;out.push(['🏘️ 이웃',nb+'명']);}catch(e){}
+ return out;
+}
+function renderBrief(){
+ var body=Q('v70BriefBody');if(!body)return;
+ var s=brst();
+ var sum=kingdomSummary().map(function(kv){return '<div class="v70right-kv"><span>'+kv[0]+'</span><b>'+esc(String(kv[1]))+'</b></div>';}).join('');
+ var todos=s.todos.length? s.todos.map(function(t,i){
+   return '<button type="button" class="v70brief-todo'+(t.done?' done':'')+'" data-v70brtodo="'+i+'"><span class="ck">'+(t.done?'✅':'⬜')+'</span><span class="tx">'+esc(t.t)+'</span></button>';
+ }).join(''):'<p class="v70brief-empty">아직 오늘의 할 일이 없어요 — 아래에 적어 보세요.</p>';
+ var allDone=s.todos.length>0&&s.todos.every(function(t){return t.done;});
+ body.innerHTML='<div class="v70brief-wrap">'+
+  '<div class="v70brief-hero"><span class="ic">☀️</span><div><b>'+esc(V.honor?V.honor():'여왕님')+', 좋은 아침이에요!</b><small>'+esc(V.line('brief'))+'</small></div></div>'+
+  '<div class="v70brief-sec">📋 오늘의 현실 할 일 <small>눌러서 체크 · 직접 추가해요</small></div>'+
+  '<div class="v70brief-list">'+todos+'</div>'+
+  '<div class="v70brief-add"><input type="text" id="v70BrInput" class="v62input" maxlength="40" placeholder="예: 오후 3시 치과 예약 확인 / 약 먹기">'+
+  '<button type="button" data-v70bradd="1">➕ 추가</button></div>'+
+  '<div class="v70brief-presets">'+PRESETS.map(function(p){return '<button type="button" data-v70brpre="'+esc(p)+'">'+esc(p)+'</button>';}).join('')+'</div>'+
+  '<div class="v70brief-sec">🏰 오늘의 왕국 요약</div>'+
+  '<div class="v70brief-sum">'+sum+'</div>'+
+  (s.reward?'<div class="v70brief-done">🎁 오늘의 체크 완료 보상을 받았어요 — 수고했어요!</div>'
+   :(allDone?'<button type="button" class="v70brief-claim" data-v70brclaim="1">🎁 오늘의 체크 완료 보상 받기 (🪙+2,000 · ⭐+30)</button>'
+     :'<p class="v70brief-hint">할 일을 모두 체크하면 🎁 오늘의 체크 완료 보상을 드려요!</p>'))+
+ '</div>';
+}
+V.hubBrief={render:renderBrief};
+function briefAdd(txt){
+ var s=brst();txt=String(txt||'').trim();if(!txt)return;
+ if(s.todos.length>=12){toast('오늘의 할 일은 12개까지예요',2200);return;}
+ s.todos.push({t:txt.slice(0,40),done:false});brsv(s);renderBrief();
+}
+
+/* ══════════════════════════════ C) 🚢 무역 7~10 확장 ══════════════════════════════ */
+var TRK='gdf_v70_trade';
+function trst(){
+ var s=getJ(TRK,{});if(!s||typeof s!=='object')s={};
+ if(typeof s.xp!=='number')s.xp=0;
+ if(!Array.isArray(s.certs))s.certs=[];
+ if(!Array.isArray(s.orders))s.orders=[];
+ if(typeof s.ordersDay!=='string')s.ordersDay='';
+ if(typeof s.day!=='string')s.day='';
+ if(typeof s.lastExported!=='number')s.lastExported=0;
+ return s;
+}
+function trsv(s){setJ(TRK,s);}
+V.tradeLv=function(){var s=trst();return Math.min(10,1+Math.floor(s.xp/120));};
+var WEATHER=[
+ {ic:'🌈',nm:'무지개 항로',eff:'오늘 해외 주문 보상 +20%'},
+ {ic:'💨',nm:'순풍',eff:'오늘 해외 주문 경험치 +20%'},
+ {ic:'⛈️',nm:'소나기',eff:'오늘 특산품 인증 보상 +30%'},
+ {ic:'🌙',nm:'별빛 밤하늘',eff:'오늘 품앗이·주문 보너스 조금 더'},
+ {ic:'☀️',nm:'맑음',eff:'평온한 하루 — 보상 그대로'}
+];
+function dayWeather(){
+ var tk=V.todayKey();var h=0;for(var i=0;i<tk.length;i++)h=(h*31+tk.charCodeAt(i))%9973;
+ return h%WEATHER.length;
+}
+var COUNTRIES=[
+ {id:'swiss',ic:'🧀',nm:'스위스 알프스',lv:4,good:'치즈'},
+ {id:'fr',ic:'🥖',nm:'프랑스',lv:5,good:'바게트'},
+ {id:'it',ic:'🍝',nm:'이탈리아',lv:6,good:'파스타'},
+ {id:'de',ic:'🐻',nm:'독일',lv:7,good:'맥주'},
+ {id:'nl',ic:'🦢',nm:'네덜란드',lv:8,good:'풍차 치즈'},
+ {id:'sg',ic:'🐬',nm:'싱가포르',lv:9,good:'열대 과일'},
+ {id:'au',ic:'🐨',nm:'호주',lv:10,good:'캥거루 빵'}
+];
+var CERT_ITEMS=[{id:'rice',ic:'🌾',nm:'왕국 쌀',need:5},{id:'strawberry',ic:'🍓',nm:'왕국 딸기',need:5},{id:'tomato',ic:'🍅',nm:'왕국 토마토',need:5}];
+function cropName(id){
+ try{var ct=W.eval('cropTypes');if(ct){for(var i=0;i<ct.length;i++)if(ct[i].id===id)return ct[i];}}catch(e){}
+ return {id:id,name:id,icon:'🌾',price:20};
+}
+function cropStock(){try{var cs=W.eval('cropStock');if(cs&&typeof cs==='object')return cs;}catch(e){}return getJ('gdf_crop_stock',{});}
+function genOrders(){
+ var s=trst();var ids=['rice','lettuce','pepper','napa','carrot','corn','potato','tomato','strawberry','cabbage'];
+ var arr=[];var lv=V.tradeLv();
+ for(var i=0;i<3;i++){
+  var id=ids[Math.floor(Math.random()*ids.length)];var c=cropName(id);
+  var qty=3+Math.floor(Math.random()*5);var price=Number(c.price||20)||20;
+  var coin=Math.round(qty*price*(6+Math.random()*3));var xp=Math.round(24+qty*4);
+  var cc=COUNTRIES[Math.min(COUNTRIES.length-1,Math.max(0,lv-4+Math.floor(Math.random()*2)))];
+  arr.push({id:'o'+Date.now()+i,crop:id,ic:c.icon||'🌾',nm:c.name||id,qty:qty,coin:coin,xp:xp,country:cc.ic+' '+cc.nm,done:false});
+ }
+ s.orders=arr;s.ordersDay=V.todayKey();trsv(s);
+ return arr;
+}
+function tradeExtHtml(){
+ var s=trst();var tk=V.todayKey();
+ if(s.day!==tk){s.day=tk;}
+ if(s.ordersDay!==tk||!s.orders.length){try{genOrders();}catch(e){}s=trst();}
+ /* 기존 무역 수출량과 연동해 무역 경험치 적립 */
+ try{var tr=getJ('gd_trade_v1',{});var ex=Number(tr.exported)||0;if(ex>s.lastExported){s.xp+=Math.min(200,Math.round((ex-s.lastExported)*2));s.lastExported=ex;trsv(s);}}catch(e){}
+ var lv=Math.min(10,1+Math.floor(s.xp/120));
+ var w=WEATHER[dayWeather()];
+ var wl=V.lines('tr_weather')||[];
+ var cs=cropStock();
+ var countries=COUNTRIES.map(function(c){
+  var on=lv>=c.lv;
+  return '<div class="v70tr-country'+(on?' on':'')+'"><span class="e">'+c.ic+'</span><b>'+c.nm+'</b><small>'+(on?('개방 · '+c.good):('🔒 무역 Lv.'+c.lv+'에 개방'))+'</small></div>';
+ }).join('');
+ var certs=CERT_ITEMS.map(function(c){
+  var have=Number(cs[c.id])||0;var done=s.certs.indexOf(c.id)>=0;
+  return '<div class="v70tr-cert'+(done?' done':'')+'"><span class="e">'+c.ic+'</span><b>'+c.nm+'</b><small>'+(done?'🏅 인증 완료':('필요 '+have+'/'+c.need))+'</small>'+
+   (done?'':'<button type="button" data-v70cert="'+c.id+'"'+(have<c.need?' disabled':'')+'>🏅 인증 받기</button>')+'</div>';
+ }).join('');
+ var orders=s.orders.filter(function(o){return !o.done;}).map(function(o,i){
+  var have=Number(cs[o.crop])||0;var ok=have>=o.qty;
+  return '<div class="v70tr-order"><span class="e">'+o.ic+'</span><div class="t"><b>'+esc(o.nm)+' ×'+o.qty+'</b><small>'+esc(o.country)+' 해외 주문 · 🪙'+fmt(o.coin)+' · ⭐'+o.xp+' · 내 재고 '+have+'</small></div>'+
+   '<button type="button" data-v70order="'+o.id+'"'+(ok?'':' disabled')+'>'+(ok?'선적':'부족')+'</button></div>';
+ }).join('');
+ return '<div class="v70tr-wrap" id="v70TrExt">'+
+  '<div class="v70tr-head"><b>🌍 v70 세계 무역 확장</b><span class="lv">무역 Lv.'+lv+' / 10</span><div class="v70tr-prog"><i style="width:'+Math.min(100,Math.round((s.xp%120)/120*100))+'%"></i></div><small>수출할수록 무역 레벨이 올라 7개국이 차례로 열려요</small></div>'+
+  '<div class="v70tr-weather"><span class="ic">'+w.ic+'</span><div><b>오늘의 기상 이벤트 · '+w.nm+'</b><small>'+w.eff+' — '+esc(wl[dayWeather()%Math.max(1,wl.length)]||'')+'</small></div></div>'+
+  '<div class="v70tr-sec">🌐 해외 7개국 <small>스위스·프랑스·이탈리아·독일·네덜란드·싱가포르·호주</small></div>'+
+  '<div class="v70tr-countries">'+countries+'</div>'+
+  '<div class="v70tr-sec">🏅 왕국 특산품 인증 <small>창고 재고 5개로 인증서를 받아요</small></div>'+
+  '<div class="v70tr-certs">'+certs+'</div>'+
+  '<div class="v70tr-sec">📦 해외 주문 <small>물건을 실어 보내면 코인·경험치·무역 경험치</small></div>'+
+  '<div class="v70tr-orders">'+(orders||'<p class="v70tr-none">오늘의 주문을 모두 처리했어요 — 내일 새 주문이 와요!</p>')+'</div>'+
+ '</div>';
+}
+function tradeExtEnsure(){
+ try{
+  var sec=Q('v69trade');if(!sec)return;
+  if(sec.hidden)return;
+  var host=Q('v70TrExtHost');
+  if(!host){host=D.createElement('div');host.id='v70TrExtHost';sec.appendChild(host);}
+  host.innerHTML=tradeExtHtml();
+ }catch(e){}
+}
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var q=t.closest('[data-v70cert]');
+ if(q){e.preventDefault();
+  var id=q.dataset.v70cert;var item=CERT_ITEMS.filter(function(c){return c.id===id;})[0];if(!item)return;
+  var s=trst();if(s.certs.indexOf(id)>=0)return;
+  var cs=cropStock();var have=Number(cs[id])||0;
+  if(have<item.need){toast('🏅 '+item.nm+' '+item.need+'개가 필요해요 (지금 '+have+'개)',2200);return;}
+  cs[id]=have-item.need;setJ('gdf_crop_stock',cs);
+  s.certs.push(id);s.xp+=40;trsv(s);
+  var w=WEATHER[dayWeather()];var bonus=(w.nm==='소나기')?1.3:1;
+  var coin=Math.round(1500*bonus);
+  V.addCoins(coin);V.addXp(60);
+  toast('🏅 '+item.nm+' 세계 최고 특산품 인증! 🪙+'+fmt(coin)+' · ⭐+60 · 무역 Lv.'+V.tradeLv(),3600);
+  var ln=V.line('tr_cert');if(ln)setTimeout(function(){toast(ln,3600);},900);
+  tradeExtEnsure();return;}
+ var o=t.closest('[data-v70order]');
+ if(o){e.preventDefault();
+  var s2=trst();var ord=null;s2.orders.forEach(function(x){if(x.id===o.dataset.v70order)ord=x;});
+  if(!ord||ord.done)return;
+  var cs2=cropStock();var have2=Number(cs2[ord.crop])||0;
+  if(have2<ord.qty){toast('📦 '+ord.nm+' '+ord.qty+'개가 모자라요',2200);return;}
+  cs2[ord.crop]=have2-ord.qty;setJ('gdf_crop_stock',cs2);
+  var w2=WEATHER[dayWeather()];
+  var coin2=Math.round(ord.coin*(w2.nm==='무지개 항로'?1.2:1));
+  var xp2=Math.round(ord.xp*(w2.nm==='순풍'?1.2:1));
+  ord.done=true;s2.xp+=25;trsv(s2);
+  V.addCoins(coin2);V.addXp(xp2);
+  toast('🚢 '+ord.country+'로 '+ord.nm+' '+ord.qty+'개 선적! 🪙+'+fmt(coin2)+' · ⭐+'+xp2+' · 무역 Lv.'+V.tradeLv(),3400);
+  tradeExtEnsure();return;}
+},false);
+setInterval(function(){try{tradeExtEnsure();}catch(e){}},900);
+
+/* ══════════════════════════════ D) 🏘️ v70 살림터 (특허청·재판소·일자리·놀이동산·반려동물·친환경) ══════════════════════════════ */
+var HBK='gdf_v70_hub';
+function hbst(){
+ var s=getJ(HBK,{});if(!s||typeof s!=='object')s={};
+ if(!s.cases||typeof s.cases!=='object')s.cases={};
+ if(!s.jobs||typeof s.jobs!=='object')s.jobs={solar:0,micro:0};
+ if(!s.rides||typeof s.rides!=='object')s.rides={day:'',done:[]};
+ if(!s.pets||typeof s.pets!=='object')s.pets={triesDay:'',tries:0,reborn:[]};
+ if(!Array.isArray(s.bridge))s.bridge=[];
+ return s;
+}
+function hbsv(s){setJ(HBK,s);}
+var hubTab='patent';
+var HUBTABS=[['patent','🏅 특허청'],['court','⚖️ 재판소'],['job','💼 일자리'],['fun','🎢 놀이동산·워터파크'],['pet','🐾 반려동물'],['eco','☀️ 친환경 뉴스']];
+function hubTabsHtml(){return HUBTABS.map(function(t){return '<button type="button" class="'+(hubTab===t[0]?'on':'')+'" data-v70hubtab="'+t[0]+'">'+t[1]+'</button>';}).join('');}
+function hubPatentHtml(){
+ var bag=V.bag();var pats=bag.patents||[];
+ var list=pats.length?pats.map(function(p){return '<div class="v70hub-row"><span class="e">📜</span><span class="t"><b>'+p.no+'호 특허 · '+esc(p.name)+'</b><small>'+esc(p.at||'')+'</small></span></div>';}).join(''):'<p class="v70hub-empty">아직 등록된 특허가 없어요. 첫 특허를 등록해 보세요!</p>';
+ var ideas=['비 오는 날에도 잘 자라는 씨앗','반은 물고기용·반은 벌레용 물그릇','물을 넣으면 스스로 불이 켜지는 화분'];
+ return '<div class="v70hub-lead">'+esc(V.line('patent'))+'</div>'+
+  '<div class="v70hub-sec">📜 등록된 특허 <small>'+pats.length+'건</small></div>'+list+
+  '<div class="v70hub-sec">✍️ 새 발명 등록</div>'+
+  '<div class="v70hub-addrow"><input type="text" id="v70PatInput" class="v62input" maxlength="30" placeholder="발명 이름 (예: 스스로 자라는 씨앗 통)"><button type="button" data-v70patadd="1">🏅 등록</button></div>'+
+  '<div class="v70hub-chips">'+ideas.map(function(x){return '<button type="button" data-v70patidea="'+esc(x)+'">💡 '+esc(x)+'</button>';}).join('')+'</div>';
+}
+var CASES=[
+ {id:'bread',ic:'🍞',title:'빵집 빵 도난 사건',desc:'배고픈 주민이 빵집 빵 하나를 몰래 가져갔어요. 빵집 주인은 화가 났어요.',
+  ch:[{t:'벌금을 크게 물린다',fair:false,r:'💚 벌주는 게 아니라, 잘못을 바로잡고 다시 잘 지내게 돕는 일이에요. 주민은 더 움츠러들었어요.'},
+      {t:'함께 사과하고 빵을 나눠 먹게 한다',fair:true,r:'⚖️ 오늘도 공정한 판결! 잘못한 주민도 반성하고 다시 친구가 됐어요 🤝'},
+      {t:'그냥 모른 척한다',fair:false,r:'🚫 손대기 전에는 단단히 잠그고, 한 번이면 다 열려요 — 이 세상 규칙이에요.'}]},
+ {id:'water',ic:'🌾',title:'이웃 밭 물길 다툼',desc:'이웃 두 집이 논에 물을 대는 길을 두고 다퉜어요.',
+  ch:[{t:'이웃끼리 물길을 나눠 쓰게 중재한다',fair:true,r:'🤝 오늘도 공정한 판결! 두 이웃이 물길을 반씩 나누어 쓰기로 했어요.'},
+      {t:'한 집만 쓰게 한다',fair:false,r:'🛡️ 다친 손엔 붕대를, 깨진 마음엔 마당 놀이 한 판을 건네는 재판소예요.'},
+      {t:'물을 아예 막아 버린다',fair:false,r:'💚 벌주는 게 아니라, 다시 잘 지내게 돕는 일이 재판소의 일이에요.'}]},
+ {id:'sheep',ic:'🐑',title:'양 두 마리 다툼',desc:'누구네 양인지 모를 양 한 마리가 마을 광장에 와 있어요.',
+  ch:[{t:'양이 먼저 온 우리가 키운다',fair:false,r:'🏡 판결문 마지막에 늘 같은 문장이 붙어 있어요 — "오늘부터 다시 시작해 보세요".'},
+      {t:'마을 공동 양으로 모두가 돌본다',fair:true,r:'⚖️ 따뜻한 판결! 마을 양은 온 마을이 함께 돌보기로 했어요.'},
+      {t:'당장 몰수한다',fair:false,r:'💚 오늘은 공정하지 못했어요 — 다시 생각해 보아요.'}]}
+];
+function hubCourtHtml(){
+ var s=hbst();var tk=V.todayKey();
+ var h='<div class="v70hub-lead">'+esc(V.line('court'))+'</div>';
+ CASES.forEach(function(c){
+  var st=s.cases[c.id]||{};
+  var done=st.day===tk;
+  h+='<div class="v70hub-case'+(done?' done':'')+'"><b>'+c.ic+' '+c.title+'</b><p>'+esc(c.desc)+'</p>';
+  if(done){h+='<div class="v70hub-res">'+(st.fair?'✅':'📖')+' '+esc(st.r||'')+'</div>';}
+  else h+='<div class="v70hub-choices">'+c.ch.map(function(x,i){return '<button type="button" data-v70case="'+c.id+'" data-i="'+i+'">'+esc(x.t)+'</button>';}).join('')+'</div>';
+  h+='</div>';
+ });
+ return h;
+}
+function hubJobHtml(){
+ var s=hbst();var jobs=s.jobs;
+ var unemp=Math.max(0,5-(Number(jobs.solar)||0)-(Number(jobs.micro)||0));
+ return '<div class="v70hub-lead">'+esc(V.line('job'))+'</div>'+
+  '<div class="v70hub-stat"><span>💼 일자리를 찾는 주민 <b>'+unemp+'명</b></span><span>고용 <b>'+((Number(jobs.solar)||0)+(Number(jobs.micro)||0))+'명</b></span></div>'+
+  '<div class="v70hub-jobs">'+
+   '<div class="v70hub-job"><span class="e">☀️</span><div class="t"><b>태양광 발전소</b><small>1설비 = 실업자 1명 채용 · 채용비 🪙 3,000 · 고용 '+fmt(jobs.solar||0)+'명</small></div><button type="button" data-v70hire="solar"'+(unemp<=0?' disabled':'')+'>1:1 채용</button></div>'+
+   '<div class="v70hub-job"><span class="e">🌱</span><div class="t"><b>미생물 배양통</b><small>1통 = 실업자 1명 채용 · 채용비 🪙 2,500 · 고용 '+fmt(jobs.micro||0)+'명</small></div><button type="button" data-v70hire="micro"'+(unemp<=0?' disabled':'')+'>1:1 채용</button></div>'+
+  '</div>';
+}
+function hubFunHtml(){
+ var s=hbst();var tk=V.todayKey();
+ if(!s.rides||s.rides.day!==tk)s.rides={day:tk,done:[]};
+ var done=s.rides.done||[];
+ var rides=[['coaster','🎢','롤러코스터'],['carousel','🎠','회전목마'],['ferris','🎡','대관람차'],['bumper','🚗','범퍼카'],['wave','💦','파도풀'],['slide','🏊','워터슬라이드'],['tube','🛟','튜브 타기']];
+ return '<div class="v70hub-lead">'+esc(V.line('fun_ride'))+'</div>'+
+  '<div class="v70hub-rides">'+rides.map(function(r){
+   var on=done.indexOf(r[0])>=0;
+   return '<button type="button" class="v70hub-ride'+(on?' on':'')+'" data-v70ride="'+r[0]+'"'+(on?' disabled':'')+'><span>'+r[1]+'</span>'+r[2]+'</button>';
+  }).join('')+'</div>'+
+  '<div class="v70hub-cardline">'+esc(V.line('fun_water'))+'</div>'+
+  '<button type="button" class="v70hub-wide" data-v70review="1">📣 오늘 다녀간 주민들의 후기 듣기</button>'+
+  '<div class="v70hub-msg" id="v70FunMsg"></div>';
+}
+function hubPetHtml(){
+ var s=hbst();var pets=s.pets;
+ var tk=V.todayKey();
+ if(pets.triesDay!==tk){pets.triesDay=tk;pets.tries=0;}
+ var left=Math.max(0,3-(pets.tries||0));
+ var br=s.bridge.map(function(b){return '<div class="v70hub-row"><span class="e">🌈</span><span class="t"><b>'+esc(b.name)+'</b><small>'+esc(b.d||'')+' 무지개다리 정원에 이름표를 달았어요</small></span></div>';}).join('')||'<p class="v70hub-empty">아직 무지개다리 정원에 남긴 이름표가 없어요.</p>';
+ var reb=(pets.reborn||[]).map(function(r){return '<div class="v70hub-row"><span class="e">🐾</span><span class="t"><b>'+esc(r.nm)+'</b><small>'+esc(r.d||'')+' 새 주민으로 환생!</small></span></div>';}).join('');
+ return '<div class="v70hub-lead">'+esc(V.line('pet_reborn'))+'</div>'+
+  '<div class="v70hub-sec">🐾 반려견·반려묘 1% 기적 인간 환생 <small>하루 3번 도전 · 확률 1% 고정</small></div>'+
+  '<button type="button" class="v70hub-wide" data-v70rebirth="1"'+(left<=0?' disabled':'')+'>🎲 1% 기적의 환생 추첨'+(left<=0?' (오늘 완료)':' (남은 '+left+'번)')+'</button>'+
+  (reb?'<div class="v70hub-rows">'+reb+'</div>':'')+
+  '<div class="v70hub-msg" id="v70PetMsg"></div>'+
+  '<div class="v70hub-sec">🌈 무지개다리 정원 <small>'+esc(V.line('pet_bridge'))+'</small></div>'+
+  '<div class="v70hub-rows">'+br+'</div>'+
+  '<div class="v70hub-addrow"><input type="text" id="v70BridgeInput" class="v62input" maxlength="14" placeholder="정원에 남길 반려동물 이름"><button type="button" data-v70bridge="1">🌈 이름표 달기</button></div>';
+}
+function hubEcoHtml(){
+ var lines=V.lines('eco_news')||[];
+ return '<div class="v70hub-lead">☀️ 오늘의 왕국 친환경 뉴스 — 햇빛과 미생물로 왕국이 스스로 자라요</div>'+
+  '<div class="v70hub-news">'+lines.map(function(l){return '<div class="v70hub-newsrow">'+esc(l)+'</div>';}).join('')+'</div>';
+}
+function renderHub(){
+ var body=Q('v70HubBody');if(!body)return;
+ var pane='';
+ if(hubTab==='court')pane=hubCourtHtml();
+ else if(hubTab==='job')pane=hubJobHtml();
+ else if(hubTab==='fun')pane=hubFunHtml();
+ else if(hubTab==='pet')pane=hubPetHtml();
+ else if(hubTab==='eco')pane=hubEcoHtml();
+ else pane=hubPatentHtml();
+ body.innerHTML='<div class="v70hub-wrap"><div class="v70sky-tabs v70hub-tabs" role="tablist">'+hubTabsHtml()+'</div><div id="v70HubPane">'+pane+'</div></div>';
+}
+W.V70Hub=V.V70Hub={render:renderHub,renderBrief:renderBrief,setHubTab:function(k){hubTab=k;}};
+
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ /* 아침 브리핑 */
+ if(t.closest('[data-v70bradd]')){e.preventDefault();var inp=Q('v70BrInput');briefAdd(inp?inp.value:'');return;}
+ var pre=t.closest('[data-v70brpre]');
+ if(pre){e.preventDefault();briefAdd(pre.dataset.v70brpre);return;}
+ var td=t.closest('[data-v70brtodo]');
+ if(td){e.preventDefault();var s=brst();var i=Number(td.dataset.v70brtodo);if(s.todos[i]){s.todos[i].done=!s.todos[i].done;brsv(s);renderBrief();}return;}
+ if(t.closest('[data-v70brclaim]')){e.preventDefault();var s2=brst();
+  if(s2.reward||!s2.todos.length||!s2.todos.every(function(x){return x.done;}))return;
+  s2.reward=true;brsv(s2);V.addCoins(2000);V.addXp(30);
+  toast('🎁 오늘의 체크 완료 보상! 🪙+2,000 · ⭐+30 — 오늘 하루도 수고했어요',3600);
+  renderBrief();return;}
+ /* 살림터 탭 */
+ var hb=t.closest('[data-v70hubtab]');
+ if(hb){e.preventDefault();hubTab=hb.dataset.v70hubtab;renderHub();return;}
+ if(t.closest('[data-v70patadd]')){e.preventDefault();
+  var pi=Q('v70PatInput');var nm=String((pi&&pi.value)||'').trim();
+  if(!nm){toast('✍️ 발명 이름을 적어 주세요',2200);return;}
+  var bag=V.bag();bag.patents.unshift({no:(bag.patents.length+1),name:nm,at:V.todayKey()});V.bagSave(bag);
+  V.addCoins(500);V.addXp(25);
+  var ln=V.line('patent',bag.patents.length-1);
+  toast('🏅 '+bag.patents.length+'호 특허 등록 완료! '+ln,4200);
+  renderHub();return;}
+ var idea=t.closest('[data-v70patidea]');
+ if(idea){e.preventDefault();var pi2=Q('v70PatInput');if(pi2){pi2.value=idea.dataset.v70patidea;}return;}
+ var csb=t.closest('[data-v70case]');
+ if(csb){e.preventDefault();
+  var cid=csb.dataset.v70case;var ci=Number(csb.dataset.i);var c=CASES.filter(function(x){return x.id===cid;})[0];if(!c)return;
+  var ch=c.ch[ci];var s3=hbst();s3.cases[cid]={day:V.todayKey(),fair:!!ch.fair,r:ch.r};hbsv(s3);
+  if(ch.fair){V.addCoins(400);V.addXp(15);V.satAdd(2);toast('⚖️ 공정한 판결! 🪙+400 · ⭐+15 · 만족도 +2',3200);}
+  else toast('📖 '+ch.r,3600);
+  renderHub();return;}
+ var hr=t.closest('[data-v70hire]');
+ if(hr){e.preventDefault();
+  var s4=hbst();var k=hr.dataset.v70hire;var ones=5-((Number(s4.jobs.solar)||0)+(Number(s4.jobs.micro)||0));
+  if(ones<=0){toast('💼 일자리를 찾는 주민이 모두 일하고 있어요!',2400);return;}
+  var cost=(k==='solar')?3000:2500;
+  if(!V.payCoins||!V.payCoins(cost)){toast('🪙 코인이 모자라요 · '+fmt(cost),2200);return;}
+  s4.jobs[k]=(Number(s4.jobs[k])||0)+1;hbsv(s4);
+  V.addXp(20);V.satAdd(2);
+  toast('💼 '+((k==='solar')?'태양광 발전소':'미생물 배양통')+'에 주민 1명을 채용했어요! '+(V.line('job')||''),4000);
+  renderHub();return;}
+ var rd=t.closest('[data-v70ride]');
+ if(rd){e.preventDefault();
+  var s5=hbst();var tk=V.todayKey();if(s5.rides.day!==tk)s5.rides={day:tk,done:[]};
+  var rid=rd.dataset.v70ride;if(s5.rides.done.indexOf(rid)>=0)return;
+  s5.rides.done.push(rid);hbsv(s5);
+  V.addCoins(300);V.addXp(8);V.careAdd(2,2);
+  var rl=(rid==='wave'||rid==='slide'||rid==='tube')?V.line('fun_water'):V.line('fun_ride');
+  toast('🎢 '+rl+' (🪙+300 · ⭐+8)',4200);
+  renderHub();return;}
+ if(t.closest('[data-v70review]')){e.preventDefault();
+  var rv=V.line('fun_review');var mm=Q('v70FunMsg');if(mm)mm.textContent='🍭 '+rv;
+  toast('🍭 '+rv,3600);return;}
+ var rb=t.closest('[data-v70rebirth]');
+ if(rb){e.preventDefault();
+  var s6=hbst();var tk2=V.todayKey();if(s6.pets.triesDay!==tk2){s6.pets.triesDay=tk2;s6.pets.tries=0;}
+  if(s6.pets.tries>=3){toast('🐾 오늘의 1% 환생 추첨은 다 썼어요 — 내일 또 기적을 빌려요!',2600);return;}
+  s6.pets.tries++;hbsv(s6);
+  var mm2=Q('v70PetMsg');
+  if(Math.random()<0.01){
+   var nm2=['복실이','보리','몽글이','콩이','루비'][Math.floor(Math.random()*5)];
+   s6.pets.reborn.unshift({nm:nm2,d:V.todayKey()});hbsv(s6);
+   var pl=V.line('pet_reborn');
+   if(mm2)mm2.innerHTML='<span class="good">'+esc(pl)+'</span>';
+   toast('🐾✨ 1%의 기적! '+nm2+'가 반짝이는 새 주민으로 환생했어요!',5000);
+   V.addXp(50);V.satAdd(3);
+  }else{
+   if(mm2)mm2.textContent='🐾 오늘은 아직 기적이 오지 않았어요. 1%의 확률 — 내일 또 빌어 봐요. (남은 '+Math.max(0,3-s6.pets.tries)+'번)';
+  }
+  renderHub();return;}
+ var bg2=t.closest('[data-v70bridge]');
+ if(bg2){e.preventDefault();
+  var bi=Q('v70BridgeInput');var bn=String((bi&&bi.value)||'').trim();
+  if(!bn){toast('🌈 정원에 남길 반려동물 이름을 적어 주세요',2200);return;}
+  var s7=hbst();s7.bridge.unshift({name:bn,d:V.todayKey()});hbsv(s7);
+  toast('🌈 '+bn+'의 이름표를 무지개다리 정원에 달았어요. '+(V.line('pet_bridge')||''),4200);
+  renderHub();return;}
+},false);
+
+/* ══════════════════════════════ E) 💻 PC 넓은 화면 인사 ══════════════════════════════ */
+var PCK='gdf_v70_pc';
+function pcHello(){
+ try{
+  if(W.innerWidth<960)return;
+  var s=getJ(PCK,{});var tk=V.todayKey();if(s.day===tk)return;
+  s.day=tk;setJ(PCK,s);
+  var l=V.line('pc_hello',0);
+  if(l)toast(l,5200);
+ }catch(e){}
+}
+setTimeout(pcHello,3200);
+
+/* 탭이 열릴 때 바로 그리기 (core.onTab 이 V70Hub 를 부름) */
+V.social={friends:friends,weather:dayWeather,countries:COUNTRIES};
+})();
+
+;
+/* ═══ v70 rpg (merged) ═══ */
+/* ══════════════════════════════════════════════════════════════════════════
+   v70 · ⚔️ 왕국 모험 RPG — 던전 탐험 · 몬스터 · 🐗 황금 멧돼지 보스전 · 🤖 자동 사냥
+     · 기존 데이터 연동: 냉장고 물약(V68.potion · 자동으로 체력 물약을 마셔요)
+       · 냉장고 요리(🍱 도시락) · 주민 돌봄(gdf_v66_care → 응원 배율) · 창고(작물 드롭)
+     · 톡톡박사 대사 15줄(02_rpg_adventure) 반영
+     · 새 키 gdf_v70_rpg · 페널티 없음(쓰러져도 HP만 회복)
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V70||(W.V70={});
+var Q=V.Q||function(id){return D.getElementById(id);};
+var esc=V.esc||function(s){return String(s==null?'':s);};
+var fmt=V.fmt||function(n){return String(n);};
+var toast=V.toast||function(m){try{W.showToast&&W.showToast(m,2600);}catch(e){}};
+var getJ=V.getJ||function(k,d){try{var v=JSON.parse(W.localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:d;}catch(e){return d;}};
+var setJ=V.setJ||function(k,v){try{W.localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+(W.V70.MODS=W.V70.MODS||{}).rpg=1;
+
+var RK='gdf_v70_rpg';
+function st(){
+ var s=getJ(RK,{});if(!s||typeof s!=='object')s={};
+ if(typeof s.lv!=='number'||s.lv<1)s.lv=1;
+ ['xp','kills','boss','runs','wins'].forEach(function(k){if(typeof s[k]!=='number')s[k]=0;});
+ if(typeof s.hp!=='number'||!isFinite(s.hp))s.hp=-1;
+ s.auto=!!s.auto;
+ if(!Array.isArray(s.log))s.log=[];
+ return s;
+}
+function sv(s){setJ(RK,s);}
+
+var MONSTERS=[
+ {ic:'🫧',nm:'슬라임',hp:34,atk:6,coin:180,xp:22},
+ {ic:'🦉',nm:'작은 부엉이 몬스터',hp:46,atk:8,coin:240,xp:28},
+ {ic:'🐚',nm:'조개 괴물',hp:58,atk:10,coin:320,xp:36},
+ {ic:'🍄',nm:'버섯 몬스터',hp:44,atk:9,coin:260,xp:30},
+ {ic:'🕷️',nm:'작은 거미',hp:40,atk:9,coin:230,xp:26},
+ {ic:'🐗',nm:'멧돼지 새끼',hp:52,atk:9,coin:300,xp:32}
+];
+
+function careAvg(){
+ try{var c=getJ('gdf_v66_care',{});var a=['hunger','energy','happy','health'].map(function(k){return Number(c[k])||0;});
+  return Math.round(a.reduce(function(x,y){return x+y;},0)/4);}catch(e){return 0;}
+}
+function fridgeFood(){
+ try{var a=getJ('gdf_v66_appl',{}).fridge||{};return (Number(a.food)||0)+(Number(a.meat)||0)+(Number(a.fish)||0);}catch(e){return 0;}
+}
+function takeFood(){
+ try{var k='gdf_v66_appl';var a=getJ(k,{});var f=a.fridge||{};
+  if((Number(f.food)||0)>0){f.food--;}else if((Number(f.meat)||0)>0){f.meat--;}else if((Number(f.fish)||0)>0){f.fish--;}else return false;
+  setJ(k,a);return true;}catch(e){return false;}
+}
+function potionHw(){
+ try{return Number((W.V68&&W.V68.potion&&W.V68.potion.counts)?W.V68.potion.counts().hw:0)||0;}catch(e){return 0;}
+}
+function maxHp(){var s=st();return 80+s.lv*12+Math.round(careAvg()*0.4);}
+function heroAtk(){var s=st();var kl=1;try{kl=V.lv?V.lv():1;}catch(e){}return 14+s.lv*3+Math.round(careAvg()/12)+Math.floor(kl/8);}
+
+function pushLog(s,arr){
+ arr.forEach(function(x){s.log.unshift(x);});
+ if(s.log.length>40)s.log.length=40;
+}
+function monLine(){return V.line?V.line('rpg_monster'):'';}
+
+/* ── 한 판 전투 ── */
+function battle(kind){
+ var s=st();
+ if(s.hp<0||s.hp>maxHp())s.hp=maxHp();
+ /* 체력 물약 자동 연동 — HP가 35% 아래면 냉장고의 체력 물약을 한 병 마셔요 */
+ if(s.hp < maxHp()*0.35 && potionHw()>0){
+  try{if(W.V68&&W.V68.potion&&W.V68.potion.drink)W.V68.potion.drink('hw');}catch(e){}
+  s.hp=Math.min(maxHp(),s.hp+Math.round(maxHp()*0.3));
+  pushLog(s,['❤️ 냉장고의 체력 물약을 한 병 마셨어요 — HP가 회복됐어요!']);
+ }
+ var isBoss=(kind==='boss');
+ var m=isBoss?{ic:'🐗',nm:'황금 멧돼지 보스',hp:120+s.lv*30,atk:10+s.lv*2,coin:1600+s.lv*90,xp:120+s.lv*10}:MONSTERS[Math.floor(Math.random()*MONSTERS.length)];
+ var eat=false;
+ if(!isBoss){eat=takeFood();}
+ var atk=heroAtk()+(eat?6:0);
+ var lines=[];
+ lines.push(isBoss?(V.line('rpg_boss',0)||'🐗 황금 멧돼지 보스가 나타났다!'):(monLine()||(m.ic+' '+m.nm+' 등장!')));
+ if(eat)lines.push('🍱 냉장고 도시락을 챙겨 먹고 출발! 공격력 +6');
+ var mhp=Math.round(m.hp*(isBoss?1:1));
+ var turns=0;
+ while(s.hp>0&&mhp>0&&turns<30){
+  turns++;
+  var dmg=Math.max(1,atk+Math.floor(Math.random()*7)-3);
+  mhp-=dmg;
+  if(turns===1||isBoss)lines.push('⚔️ '+m.ic+' '+m.nm+'에게 '+dmg+' 피해!');
+  if(mhp<=0)break;
+  var md=Math.max(1,m.atk+Math.floor(Math.random()*5)-2);
+  s.hp-=md;
+  if(turns<=2||s.hp<=0)lines.push('💥 '+m.nm+'의 반격 — '+md+' 피해 (내 HP '+Math.max(0,s.hp)+')');
+ }
+ s.runs++;
+ if(mhp<=0){
+  s.kills++;if(isBoss)s.boss++;
+  s.wins++;
+  var coin=Math.round(m.coin*(1+(eat?0.15:0))),xpv=m.xp;
+  try{V.addCoins(coin);V.addXp(xpv);}catch(e){}
+  if(s.xp+xpv>=s.lv*100){s.xp+=xpv-s.lv*100;s.lv++;lines.push('🎉 레벨 업! 모험가 Lv.'+s.lv+' — 최대 HP·공격력이 올랐어요');}else s.xp+=xpv;
+  if(isBoss){
+   lines.push(V.line('rpg_boss',1)||'');
+   lines.push(V.line('rpg_boss',3)||'');
+   if(V.bagAdd)V.bagAdd('gem',2);
+   else lines.push('');
+  }else{
+   /* 창고 작물 드롭 — 기존 창고(gdf_crop_stock)에 실제로 들어가요 */
+   try{V.addSeed('lettuce',1);lines.push('🎁 창고에 상추 씨앗 +1 이 들어왔어요');}catch(e){}
+  }
+  lines.push('🪙 코인 +'+fmt(coin)+' · ⭐ 경험치 +'+fmt(xpv));
+ }else{
+  if(s.hp<0)s.hp=0;
+  lines.push('😅 쓰러졌어요 — 페널티는 없어요. 잠시 쉬고 다시 출발해요! (HP 40% 회복)');
+  s.hp=Math.max(1,Math.round(maxHp()*0.4));
+ }
+ s.log=[];
+ pushLog(s,lines.filter(Boolean).reverse());
+ sv(s);
+ return {win:mhp<=0,isBoss:isBoss,name:m.nm,ic:m.ic};
+}
+
+/* ── 자동 사냥 ── */
+var autoTimer=null;
+function visible(){try{var sec=Q('v70rpg');if(!sec)return false;if(sec.hidden)return false;if(!sec.closest('[hidden]')&&sec.offsetParent===null)return false;return true;}catch(e){return false;}}
+function autoStep(){
+ var s=st();if(!s.auto)return;
+ if(!visible())return;
+ var r=battle('normal');
+ render();
+}
+function setAuto(on){
+ var s=st();s.auto=!!on;sv(s);
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
+ if(on){autoTimer=setInterval(autoStep,1100);toast('🤖 자동 사냥 시작! — HP가 낮으면 냉장고 체력 물약을 스스로 마셔요',3000);}
+ else toast('⏸ 자동 사냥을 멈췄어요',2000);
+ render();
+}
+
+function logHtml(s){
+ if(!s.log.length)return '<p class="v70rpg-empty">⚔️ «탐험 시작»을 누르면 모험 기록이 여기에 쌓여요.</p>';
+ return s.log.slice(0,14).map(function(x){return '<div class="v70rpg-log">'+esc(x)+'</div>';}).join('');
+}
+function render(){
+ var body=Q('v70RpgBody');if(!body)return;
+ var s=st();
+ var mh=maxHp(),hp=(s.hp<0||s.hp>mh)?mh:s.hp;
+ var pct=Math.max(0,Math.min(100,Math.round(hp/mh*100)));
+ body.innerHTML='<div class="v70rpg-wrap">'+
+  '<div class="v70rpg-hero">'+
+   '<div class="v70rpg-av">🧝‍♀️</div>'+
+   '<div class="v70rpg-heroinfo"><b>초록꿈 모험가 <span class="lv">Lv.'+s.lv+'</span></b>'+
+    '<div class="v70rpg-bar"><i style="width:'+pct+'%"></i><span>HP '+fmt(hp)+' / '+fmt(mh)+'</span></div>'+
+    '<div class="v70rpg-sub">⚔️ 공격력 '+heroAtk()+' · ❤️ 최대 HP '+fmt(mh)+' · 💚 주민 응원 +'+Math.round(careAvg()/12)+'</div>'+
+   '</div></div>'+
+  '<div class="v70rpg-chips">'+
+   '<span>❤️ 체력 물약 <b>'+potionHw()+'</b></span>'+
+   '<span>🍱 냉장고 도시락 <b>'+fridgeFood()+'</b></span>'+
+   '<span>⚔️ 처치 <b>'+fmt(s.kills)+'</b></span>'+
+   '<span>🐗 보스 <b>'+fmt(s.boss)+'</b></span>'+
+   '<span>⭐ XP <b>'+fmt(s.xp)+'/'+fmt(s.lv*100)+'</b></span>'+
+  '</div>'+
+  '<div class="v70rpg-btns">'+
+   '<button type="button" class="pri" data-v70rpgfight="normal">⚔️ 탐험 시작</button>'+
+   '<button type="button" class="boss" data-v70rpgfight="boss">🐗 황금 멧돼지 보스전</button>'+
+   '<button type="button" class="auto'+(s.auto?' on':'')+'" data-v70rpgauto="'+(s.auto?'0':'1')+'">'+(s.auto?'⏸ 자동 사냥 멈추기':'🤖 자동 사냥')+'</button>'+
+  '</div>'+
+  '<div class="v70rpg-logbox">'+logHtml(s)+'</div>'+
+  '<p class="v70rpg-note">🍱 냉장고에 요리가 있으면 탐험할 때 하나 먹고 공격력 +6 · ❤️ HP가 35% 아래면 냉장고 체력 물약을 스스로 마셔요 · 🎁 이기면 코인·경험치와 창고 씨앗이 들어와요 · 페널티는 없어요.</p>'+
+ '</div>';
+}
+D.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var f=t.closest('[data-v70rpgfight]');
+ if(f){e.preventDefault();
+  var s=st();
+  if(s.auto){toast('🤖 자동 사냥 중이에요 — 멈추고 직접 해 보세요',2200);return;}
+  var kind=f.dataset.v70rpgfight;
+  if(kind==='normal'&&!st().runs){var l=V.line('rpg_start',0);if(l)toast(l,3000);}
+  battle(kind);render();return;}
+ var a=t.closest('[data-v70rpgauto]');
+ if(a){e.preventDefault();setAuto(a.dataset.v70rpgauto==='1');return;}
+},false);
+
+W.V70Rpg=V.V70Rpg={render:render,battle:battle,state:st,setAuto:setAuto,maxHp:maxHp,heroAtk:heroAtk};
+setInterval(function(){try{var s=st();if(s.auto&&autoTimer&&visible()){/* timer handles */}else if(s.auto&&!autoTimer){autoTimer=setInterval(autoStep,1100);} }catch(e){}},4000);
+})();
+
+;

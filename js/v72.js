@@ -3216,7 +3216,16 @@ function lotSt(){
 function lotSave(s){setJ(K,s);}
 function draws(){return LOT.draws;}
 function curDraw(round){var a=draws(); for(var i=0;i<a.length;i++)if(a[i].round===round)return a[i]; return null;}
-function curRound(){var a=draws(); return a[a.length-1].round;}
+/* v72 패치: 마지막 공식 추첨(1255회)은 «지난주 공식 당첨번호»로 두고, 새로 살 회차는 그 다음 회차(+1 = 1256회) */
+function nextDraw(){
+ var a=draws(); if(!a.length)return null;
+ var last=a[a.length-1]; var d=new Date(last.drawDate+'T12:00:00'); if(isNaN(d.getTime()))d=new Date();
+ d.setDate(d.getDate()+7);
+ var y=d.getFullYear(), m=('0'+(d.getMonth()+1)).slice(-2), dd=('0'+d.getDate()).slice(-2);
+ var wd=['일','월','화','수','목','금','토'][d.getDay()];
+ return {round:last.round+1, drawDate:y+'-'+m+'-'+dd, wd:wd, label:y+'-'+m+'-'+dd+'('+wd+')', md:Number(m)+'/'+Number(dd)+' '+wd+'요일'};
+}
+function curRound(){var n=nextDraw(); if(n)return n.round; var a=draws(); return a.length?a[a.length-1].round:0;}
 function elState(){try{return (W.gdfV50&&W.gdfV50.state)?W.gdfV50.state():null;}catch(e){return null;}}
 function elNow(){try{var s=elState(); if(s&&s.brass)return Number(s.brass.n)||0; if(typeof W.v50El==='function')return Number(W.v50El())||0;}catch(e){} return 0;}
 function elAdd(n){try{if(typeof W.gdfV50ElAdd==='function')return W.gdfV50ElAdd(n); var s=elState(); if(s&&s.brass){s.brass.n=(Number(s.brass.n)||0)+n; return n;}}catch(e){} return 0;}
@@ -3297,7 +3306,12 @@ function claim(id){
  if(!t)return {ok:false,msg:'없는 티켓이에요.'};
  if(t.claimed)return {ok:false,msg:'이미 당첨 확인을 마친 티켓이에요 — 중복 지급은 차단돼요.'};
  var dr=curDraw(t.round);
- if(!dr||dr.confirmed===false){return {ok:false,pending:true,msg:'📡 '+t.round+'회 공식 당첨번호가 아직 확인되지 않아 지급을 보류했어요.'};}
+ if(!dr){
+  var nx=nextDraw();
+  if(nx&&t.round===nx.round)return {ok:false,pending:true,future:true,msg:t.round+'회 추첨 전이에요 ('+nx.md+' 추첨 후 일요일 새벽 4시 자동 반영!)'};
+  return {ok:false,pending:true,msg:'📡 '+t.round+'회 공식 당첨번호가 아직 확인되지 않아 지급을 보류했어요.'};
+ }
+ if(dr.confirmed===false){return {ok:false,pending:true,msg:'📡 '+t.round+'회 공식 당첨번호가 아직 확인되지 않아 지급을 보류했어요.'};}
  var rank=judge(t.nums,dr); var gross=prizeFor(rank,dr); var net=rank?afterTax(gross):0;
  t.claimed=true; t.rank=rank; t.gross=gross; t.prize=net; t.claimedAt=Date.now();
  if(net>0)elAdd(net);
@@ -3363,17 +3377,21 @@ function ticketHtml(t){
  var dr=curDraw(t.round); var hit={};
  if(t.claimed&&dr)dr.numbers.forEach(function(n){hit[n]=1;});
  var nums=t.nums.map(function(n){return '<i class="'+(hit[n]?'hit':'')+'">'+n+'</i>';}).join('');
+ var nx=nextDraw(); var future=!t.claimed&&!dr&&nx&&t.round===nx.round;
  var st;
- if(t.claimed){st=t.rank?(t.rank+'등 · +'+fmt(t.prize)+'엽전'):'낙첨';}
- else{st=(dr&&dr.confirmed!==false)?'🎯 확인 가능':(t.round+'회 미확인 · 보류');}
- var btn=(!t.claimed&&(dr&&dr.confirmed!==false))?'<button type="button" data-v72lotoclaim="'+esc(t.id)+'">🎯 당첨 확인</button>':'';
+ if(t.claimed){st=t.round+'회 · '+(t.rank?(t.rank+'등 +'+fmt(t.prize)+'엽전'):'낙첨');}
+ else if(dr&&dr.confirmed!==false){st=t.round+'회 · 🎯 확인 가능';}
+ else if(future){st=t.round+'회 · ⏳ 추첨 대기';}
+ else{st=t.round+'회 미확인 · 보류';}
+ var btn=(!t.claimed&&((dr&&dr.confirmed!==false)||future))?'<button type="button" data-v72lotoclaim="'+esc(t.id)+'">🎯 당첨 확인</button>':'';
  return '<div class="v72loto-ticket" data-tid="'+esc(t.id)+'"><span class="nums">'+nums+'</span><span class="st">'+esc(st)+'</span>'+btn+'</div>';
 }
 
 function lottoHtml(){
- var s=lotSt(); var dr=draws()[draws().length-1]; var r=curRound();
+ var s=lotSt(); var dr=draws()[draws().length-1]; var nx=nextDraw(); var r=curRound();
  var open=unlocked(s);
  var html='<div class="v72loto-hero"><img src="'+V72.IMG.shop+'" alt="행운엽전방 한옥 내부 수채화"><div class="cap"><img src="'+V72.IMG.yeopjeon+'" alt="청동 엽전">🍀 행운엽전방 (로또방)<small>게임 전용 엽전 · 현금 0%</small></div></div>';
+ html+='<div class="v72loto-now">🎫 <b>'+r+'회 구매 진행 중</b> · 추첨일 '+esc(nx?nx.label:'')+'</div>';
  html+='<div class="v72loto-chips">'+
   '<span class="v72loto-chip">🪙 엽전 <b>'+fmt(elNow())+'</b></span>'+
   '<span class="v72loto-chip">🎁 무료 로또 티켓 <b>'+fmt(s.free)+'</b>장</span>'+
@@ -3389,7 +3407,7 @@ function lottoHtml(){
   return html;
  }
  // 번호 선택
- html+='<div class="v72loto-card"><h4>🎫 번호 고르기 — '+r+'회</h4>'+
+ html+='<div class="v72loto-card"><h4>🎫 번호 고르기 — '+r+'회 · 추첨일 '+esc(nx?nx.label:'')+'</h4>'+
   '<div class="v72loto-types">'+
    '<button type="button" data-v72lototype="auto" class="'+(selType==='auto'?'on':'')+'">🎲 자동</button>'+
    '<button type="button" data-v72lototype="manual" class="'+(selType==='manual'?'on':'')+'">✍️ 수동</button>'+
@@ -3411,9 +3429,11 @@ function lottoHtml(){
  html+='<div class="v72loto-card"><h4>📜 내 응모권 ('+mine.length+'장)</h4>';
  html+=mine.length?mine.slice(0,30).map(ticketHtml).join(''):'<p>아직 응모한 티켓이 없어요. 위에서 첫 행운을 뽑아 보세요! 🍀</p>';
  html+='</div>';
- // 공식 당첨번호
+ // 공식 당첨번호 (지난주 = 마지막 추첨 회차 그대로)
  if(dr){
-  html+='<div class="v72loto-card"><h4>📰 제'+dr.round+'회 공식 당첨번호 · '+esc(dr.drawDate)+'</h4>'+
+  var dwd=['일','월','화','수','목','금','토'][new Date(dr.drawDate+'T12:00:00').getDay()];
+  html+='<div class="v72loto-card"><h4>📰 지난주 공식 당첨번호 — 제'+dr.round+'회 · '+esc(dr.drawDate)+'('+dwd+')</h4>'+
+   '<p>지난주 제'+dr.round+'회 추첨 결과예요. 새로 사는 티켓은 <b>'+r+'회(추첨일 '+esc(nx?nx.label:'')+')</b> 응모예요.</p>'+
    '<div class="v72loto-draw">'+dr.numbers.map(function(n){return ball(n);}).join('')+'<span style="font-size:10px;font-weight:900;color:#7d8f79">+ 보너스</span>'+ball(dr.bonus,'bonus')+'</div>'+
    '<table class="v72loto-table"><tr><th>등수</th><th>당첨금(1인당)</th><th>세후 엽전</th></tr>'+
    [1,2,3,4,5].map(function(rk){var g=prizeFor(rk,dr); return '<tr><td>'+rk+'등'+(rk<=3&&dr.winners&&dr.winners[rk]?(' <small>('+dr.winners[rk]+'명)</small>'):'')+'</td><td>'+fmt(g)+'원</td><td>'+fmt(afterTax(g))+'엽전</td></tr>';}).join('')+
@@ -3438,8 +3458,8 @@ function renderLotto(force){
 
 /* ── 채팅 구매 카드 ── */
 function chatIntro(){
- var s=lotSt(); var r=curRound();
- return '🍀 행운엽전방 (로또 6/45 · '+r+'회) — 장당 '+fmt(LOT.price)+'엽전(게임 전용, 현금 0%). 💬 대화 구매는 회차당 최대 '+LOT.chatLimit+'장까지예요. (지금 남은 한도 '+remainChat(s)+'장 · 보유 엽전 '+fmt(elNow())+' · 무료 티켓 '+fmt(s.free)+'장)';
+ var s=lotSt(); var r=curRound(); var nx=nextDraw();
+ return '🍀 행운엽전방 (로또 6/45 · '+r+'회'+(nx?' · 추첨일 '+nx.label:'')+') — 장당 '+fmt(LOT.price)+'엽전(게임 전용, 현금 0%). 💬 대화 구매는 회차당 최대 '+LOT.chatLimit+'장까지예요. (지금 남은 한도 '+remainChat(s)+'장 · 보유 엽전 '+fmt(elNow())+' · 무료 티켓 '+fmt(s.free)+'장)';
 }
 function chatCardHtml(){
  var s=lotSt();
@@ -3518,7 +3538,7 @@ setTimeout(function(){try{renderLotto();}catch(e){}},600);
 V72.lotto={
  lotSt:lotSt, free:function(){return lotSt().free;}, addFree:addFree, randomDrop:randomDrop,
  buy:buy, buyFree:buyFree, claim:claim, judge:judge, taxOf:taxOf, afterTax:afterTax, prizeFor:prizeFor, tierOf:tierOf,
- exchange:exchange, trial:trial, unlocked:function(){return unlocked(lotSt());}, curRound:curRound, curDraw:curDraw,
+ exchange:exchange, trial:trial, unlocked:function(){return unlocked(lotSt());}, curRound:curRound, curDraw:curDraw, nextDraw:nextDraw,
  chatCardHtml:chatCardHtml, chatIntro:chatIntro, chatBuy:chatBuy, render:renderLotto, setSel:function(tp,ns){selType=tp;selNums=(ns||[]).slice();},
  remainChat:function(){return remainChat(lotSt());}, remainRoom:function(){return remainRoom(lotSt());},
  price:LOT.price, chatLimit:LOT.chatLimit, roomLimit:LOT.roomLimit

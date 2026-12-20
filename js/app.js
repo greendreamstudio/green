@@ -57880,7 +57880,7 @@ var V70_NEIGHBOR_READY=false;
 function buildPcPanels(){
  if(Q('v70Side'))return;
  var s=D.createElement('aside');s.id='v70Side';s.setAttribute('aria-label','주요 메뉴');
- var h='<div class="v70side-logo"><span style="font-size:19px">👑</span><span>초록꿈 왕국<small>PC 3단 · v70 고급형</small></span></div>'+
+ var h='<div class="v70side-logo"><span style="font-size:19px">👑</span><span>초록꿈 왕국<small>PC 3단 · v72 고급형</small></span></div>'+
   '<div class="v70side-sec">자주 쓰는 메뉴</div>';
  SIDE.forEach(function(x){
   h+='<button type="button" class="v70side-btn" data-v70side="'+x[2]+'" data-cat="'+x[3]+'"><span class="ic">'+x[0]+'</span><span>'+x[1]+'</span></button>';

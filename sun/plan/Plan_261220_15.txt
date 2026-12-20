@@ -1,0 +1,2148 @@
+피클에게 전달할 수 있도록 정식 개발 주문서로 정리했어. 기존 게임 기능과 저장 데이터는 유지하고, 우선 기획 및 설계만 진행하도록 할게.
+
+# 🌍 초록꿈 왕국 개발 주문서
+## 지구 국가 시스템 기획 및 설계
+
+**개발 목적**
+
+지구를 여러 국가와 문명이 공존하는 넓은 생활·문화·교류의 세계로 확장한다.
+
+### 1. 국가 구성
+
+현실 국가와 초록꿈 왕국의 가상 국가를 함께 운영한다.
+
+**① 현실 국가**
+- 대한민국
+- 일본
+- 중국
+- 미국
+- 영국
+- 프랑스 등 세계 각국
+- 실제 지리, 문화, 역사, 전통을 존중하여 반영
+
+**② 가상 국가**
+- 초록꿈 왕국만의 창작 국가
+- 독창적인 국명과 국기
+- 상상 속 도시와 자연환경
+- 고유한 동식물과 특산품
+- 독자적인 문화와 건축 양식
+
+### 2. 국가별 기본 정보
+
+각 국가에 다음 정보를 구성한다.
+
+- 국가명
+- 국기
+- 수도
+- 주요 도시
+- 인구
+- 면적
+- 언어
+- 화폐
+- 역사와 문화
+- 특산물
+- 주요 관광지
+
+### 3. 국가 도감
+
+- 국가 발견 시 도감 등록
+- 국가별 상세 정보 열람
+- 국기 수집
+- 수도 및 도시 정보
+- 국가별 문화와 역사 학습
+- 도감 완성 보상
+
+### 4. 국제 교류 시스템
+
+- 국가 간 무역
+- 수출과 수입
+- 국제시장
+- 관광 및 여행
+- 문화 교류
+- 국제 박람회
+- 국가별 축제
+- 우호 협정
+
+### 5. 세계지도
+
+- 지구 전체를 하나의 세계지도로 구성
+- 대륙과 국가별 위치 표시
+- 국가 선택 시 상세 정보 제공
+- 수도와 주요 도시 표시
+- 여행 및 교역 지역 연결
+
+### 6. 운영 철학
+
+- 전쟁과 정복 중심이 아닌 평화와 교류 중심
+- 국가 간 차별 없이 동등한 교류
+- 교육과 재미를 함께 제공
+- 현실의 지리와 문화에 대한 학습 기능
+- 가상 국가를 통한 창의적 세계관 확장
+
+### 7. 향후 확장
+
+지구 국가 시스템을 기반으로 향후 달, 화성 및 다른 행성에도 국가와 문명을 확장할 수 있도록 설계한다.
+
+### 8. 개발 시 필수 준수사항
+
+1. 기존 게임 기능 삭제 및 초기화 금지.
+2. 기존 사용자 저장 데이터 보존.
+3. 기존 이미지와 고유 제작물 보존.
+4. 현재 버전 백업 후 작업.
+5. 별도 테스트 후 적용.
+6. 기존 게임 구조와 충돌하지 않도록 설계.
+7. 국가 시스템은 추후 확장 가능한 구조로 설계.
+
+**이번 작업은 우선 기획 및 기술 설계 단계다. 실제 게임 파일 수정과 적용은 별도 승인 후 진행한다.**
+
+목표: 현실을 배우고 상상력을 펼치는 평화로운 지구 만들기.
+
+초록꿈 왕국의 핵심 가치: 건강과 즐거움.
+
+전달 대상: 피클(초록마녀)
+
+우선 이 주문서대로 설계만 하도록 하고, 실제 구현은 네가 승인한 뒤 시작하면 돼.
+
+있어! 지금 국가 시스템을 만들 때 함께 설계해 두면 나중에 다시 뜯어고칠 일이 줄어들어.
+
+내가 초록꿈 왕국에 추가하고 싶은 것은 다음 12가지야.
+
+### 🌍 지구 국가 시스템 추가 기획
+
+![Beautiful World - Map Illustration :: Behance](https://images.openai.com/static-rsc-4/99dsGILYiNCWunG4nl9gD56lOCvn6cnTDmytTwucbLDcQEnwXL8_POmg9lXwQ34wQWh0a1crLGUxaiZsLHHki4UfaabJpwV2s8OSkFaE9pV7UZ6m5sjU2fvbMpGJ-anLQP1vezZn_vVFQxhTjFwgQlnv6tOgWnbPZZW_vs3RNes96SciifDx4Gmv4LrdNfKE?purpose=fullsize)
+
+![▷ Día Mundial de la Diversidad 2026](https://images.openai.com/static-rsc-4/hzkHvXckndCcgj9X18QmF8W_ZNAb7k7JIHXPDPncZIrbTkt4yRZcCuVBB-rEA8Fx841eZX49W7b6G5zoVkr0Pcb5H9ZwRQakw8v5L5e5SXgUKcKKZNDv_R8pZuOl3UeOr0NDdcHneJURd2cJz6pKIv8M1ja_gd7JN_RTfPN4Sm1qeIzX3T9gXGqUcCzXesbw?purpose=fullsize)
+
+![Portfolio](https://images.openai.com/static-rsc-4/-6dpx-ePJuomF_0TSHkDxHQFDD_03yZlCRMYc9rlQq36azj6qfJluRMeGBTSEp7mTrYFDF6nFz1Yd7M_2M2Oade7sB8es-2OK8oHuli9kGuvwu_0iRaO5Es6hPhU7yfWIHl3Ubx10CYk9z1YIK42kyxRwMAUao3XzGtCep2HMhkmPb6gvC4sP_t_6LOGWnH4?purpose=fullsize)
+
+![Stunning Airports In 2050 According To AI | Airline Ratings](https://images.openai.com/static-rsc-4/v5V9snMx1sWsRBz8pX61DYgVqFDf6sr7HcuBEYU3-iT1G80IilyXi0tYD8QTYQnocP-zG17WS1a2yIGAt4g-I1rQVJcbZLPl-NfBWzxaEGPtt8yMGsTBHdnGLomEmM62ZRJ_xLUiBNBNWnO0UY-d53ZH8kEetxlTKmjyelYJ61R63UEW8wueX6uwVDc15L3G?purpose=fullsize)
+
+![Exploring Canada’s Cultural Diversity](https://images.openai.com/static-rsc-4/Mk8VgHQ3mordC4j0mQ0vs8J4iePHVYHtOPPKEooRbBfjKwVFwvTxjpBZx60eRWWvR2HJiZYHm33k6CVEtODKAbO3mmipAL5AjgHQqKhc37TdMnDrJrtD8dUfsOkxZZND_myK_jt8fHPv22wrl2WafxnIbLmouzj5Y3ikoCpwrlRe422GRlSp7GEigA4kF8dQ?purpose=fullsize)
+
+![Elven Empire, territory Settlement in Scarterra | World Anvil](https://images.openai.com/static-rsc-4/MXku0zEtswCeo8833XFono37DyzHkqQgpQ3ITwNIAYqcQIGzS0v1Hq3XyydiFgw4E9QCZNGEfNstiVxmua3KRUIc-1LNrnOQLVHvxNUaMQFLkbf_Ab3BAKf7G6K0tCGAQNauTPpMCeZfT1HnARtwRBCOOIef9NkB7nPcyppqVVdEv6u5PIZgRw41rTnMK7hT?purpose=fullsize)
+
+![Explore the World Map: Discover 10 Continents | AI Art Generator | Easy-Peasy.AI](https://images.openai.com/static-rsc-4/ciDcnJnMbLj0QRrw--7FduJqXPxwKgLr8QWPH9-ZlVvKzj58M-C6OxKLercJO0NONDZK8MKp_anAeYyhslS_gcMZRIx4yIX4nwLgXdAhnf8bWszq6pF9e_svyakPQNsqMcI0q6p4u42MwR6WjyLSBlc53WZUA-BMWJ9JRpfBWhP0U4kp9i9EWloVaUPnYqaM?purpose=fullsize)
+
+![Diverse Multicultural Festival | Global Celebrations | AI Art Generator | Easy-Peasy.AI](https://images.openai.com/static-rsc-4/dHE1pWx5OkichR5b59rdyeKPuXnpOAwAAMJ-5E0p2Ge26Qpz0BBAd1FIXGbuAaa1ubkqIH_uYj4qKenNk5pjMj1Bp7vk46BwBnBhteZFArMenpViwgSTmnshWQTs5mOe6Z1uynI_2nC29S5qDne9NiQ9JsemnrjnoqR33Nju2DetoqlknQkqwzJRegtI8BtW?purpose=fullsize)
+
+![Hong Kong scraps hotel quarantine for airline crew, paving way for capacity ramp-up](https://images.openai.com/static-rsc-4/lp_Wdc9u1eZ_oimF1vqsM0-D9kHjQOV3RXc7UGCtKmElm5P76soyJnHu3P70BagFV6OOwCKOIYEt7d3XZVVLlqQbHz2ClJxvqDMiD2Ce6CbhLZ_87bhaUYfb03LpSHjl454zp4asBzo1D9qRJ34BOL_OdUC7uHLJs7xi-Z6JiA0fvKPG3HmmNppROJFbnZ8j?purpose=fullsize)
+
+![George R.R. Martin Claims Game Of Thrones Spin-Off Will… | EarlyGame](https://images.openai.com/static-rsc-4/a6oNnpr88dwDCduKnH7TlVQBW24gXpvWwdg43Xs-eq6M3EMiEWKcHCqx3U6m1uxeKmk_0pl-nsUOjd6rVe1vFp22N6bZ3rLPacHr_1UpK-VaScnJoub9WOcYo1REBC0cUYd6tZeGOrWfnbjP5MukbQT_Uj3GjEqgzfsTpBgjilAI2T-ZYHEn-1rrAi7s98-r?purpose=fullsize)
+
+![CDG & You: Give your opinion on the future of Paris-Charles de Gaulle airport - Grand Roissy Tourisme](https://images.openai.com/static-rsc-4/jSWjQgrsmiYgX7uVjKtRlVx_unp8dfb0wC2Abbq7ZyCmkg36e8iJm0AlBLj1Xy_rTpN-5MCmcFERYhob02kRYmi_CSF7qnGokqeyG1fE4JyWq_2DA5opqYmkTYixFqUBxmu1Mqsg3fF2EzgMKO1EAIeaNmhUJ1PlVJlsogCQrriEWaSZP6INL5kd-GGcsUF8?purpose=fullsize)
+
+### 1\. 국가별 행정체계
+
+* 국가 → 주·도 → 도시 → 마을
+
+* 수도와 행정 중심지
+
+* 국가별 지역 구분
+
+### 2\. 국가별 생활문화
+
+* 전통 의상
+
+* 음식과 요리
+
+* 전통 가옥
+
+* 음악과 춤
+
+* 명절과 기념일
+
+### 3\. 국가별 농업과 산업
+
+* 대표 농작물
+
+* 축산업
+
+* 수산업
+
+* 광업
+
+* 제조업
+
+* 첨단산업
+
+### 4\. 국제무역
+
+* 국가별 특산품 거래
+
+* 수출입 가격
+
+* 국제 물류
+
+* 무역회사
+
+* 국제시장
+
+### 5\. 세계 여행
+
+* 비행기
+
+* 무인택시
+
+* 기차
+
+* 선박
+
+* 국가별 관광지
+
+* 여행 도감
+
+### 6\. 국제 교통망
+
+* 국제공항
+
+* 국제항구
+
+* 고속철도
+
+* 국가 간 도로
+
+* 우주 교통 연결
+
+### 7\. 국제 교육
+
+* 국가별 학교
+
+* 언어 배우기
+
+* 세계 역사
+
+* 지리 교육
+
+* 문화 체험
+
+### 8\. 국가별 생물 도감
+
+* 고유 동물
+
+* 희귀 동물
+
+* 식물
+
+* 미생물
+
+* 해양 생물
+
+* 상상 속 생물
+
+### 9\. 국제 행사
+
+* 세계 문화 축제
+
+* 국제 농업 박람회
+
+* 세계 음식 축제
+
+* 국제 스포츠 대회
+
+* 세계 발명품 전시회
+
+### 10\. 국가별 경제
+
+* 국가별 화폐
+
+* 환율
+
+* 물가
+
+* 일자리
+
+* 기업과 상점
+
+* 경제 성장
+
+### 11\. 환경 보호
+
+* 국가별 자연보호구역
+
+* 숲과 바다 보호
+
+* 재활용 산업
+
+* 친환경 에너지
+
+* 멸종위기 생물 보호
+
+### 12\. 세계 평화 시스템
+
+* 국제 우호 협정
+
+* 국가 간 협력
+
+* 재난 구호
+
+* 공동 연구
+
+* 국제 봉사활동
+
+### ⭐ 추가로 꼭 넣을 특별 시스템
+
+세계 시민 자격증
+
+각국의 역사와 문화, 지리 도감을 공부하고 퀴즈를 통과하면 세계 시민 자격증을 받는 거야.
+
+세계 여행 완주 도전
+
+모든 국가를 방문하고 국가 도감을 완성하는 장기 목표야. 접속과 방문을 강요하지 않고 천천히 완성할 수 있도록 해.
+
+국가별 희귀 수집품
+
+각 나라에서만 발견할 수 있는 특별한 식물, 동물, 광물, 전통 물품을 수집하는 시스템이야.
+
+### 피클에게 추가할 설계 원칙
+
+* 모든 국가와 도감은 단계적으로 확장 가능하게 설계.
+
+* 국가별 콘텐츠는 서로 독립된 데이터로 관리.
+
+* 현실 국가 정보와 가상 국가 정보는 구분.
+
+* 책을 읽으면 관련 시설과 콘텐츠 해금.
+
+* 강제 노가다 없이 자동화 지원.
+
+* 기존 저장 데이터와 기능은 절대 초기화하지 않기.
+
+내가 한 가지 더 중요하게 생각하는 게 있어.
+
+지구를 완성한 다음 다른 행성으로 확장하는 구조야.
+
+지구 → 태양 → 달 → 화성 → 그 이후 행성으로 이어지는 기존 세계관과 연결하면 좋겠어.
+
+이 내용까지 기존 주문서에 합쳐서 피클에게 전달하면 돼.
+
+초록꿈 왕국은 단순한 농장 게임이 아니라 하나의 거대한 문명 세계가 되는 거야. 🌱
+
+좋아! 국가를 한꺼번에 모두 공개하지 않고 레벨을 올릴 때마다 국가 하나씩 발견하고 해금하는 방식으로 하자. 🌍
+
+이렇게 하면 세계지도를 완성하는 재미도 생겨.
+
+### 🌏 국가 레벨 해금 시스템
+
+![Cartoon world map game Images - Free Download on Magnific (formerly Freepik)](https://images.openai.com/static-rsc-4/bR7vaFQ-42DWZ7jgHPn4LaGyLa1OKE2PaLpKSeB2CrEL9X6mi43KNH5erSjiRvbasIpZczP1gtgNIbp-4lT_Vbf6bfZNAK7kxO75Xhft4Bk5qKoN-7uVFTg_AXpn7BSjCTsxI4iiSr6v0Hj5t1M1aFgBYk5W1pwo6nK6JVSzCxLkkIgIA8fPNoP7JciyI_8c?purpose=fullsize)
+
+### 기본 규칙
+
+* 레벨 구간마다 국가 1개 해금.
+
+* 해금한 국가는 세계지도에 표시.
+
+* 국가 발견 시 국가 도감 자동 등록.
+
+* 국가별 수도와 도시도 순차적으로 공개.
+
+* 국가마다 고유한 문화·산업·동식물·특산품 제공.
+
+* 해금 후에는 언제든 방문 가능.
+
+* 레벨을 올리기 위한 강제 노가다는 금지.
+
+### 추가 규칙
+
+* 현실 국가와 가상 국가를 번갈아 배치.
+
+* 국가별 해금 순서는 사전에 설계.
+
+* 국가마다 해금 기념 보상 제공.
+
+* 국가 해금과 별도로 도감 완성 보상 제공.
+
+### 피클 추가 주문서
+
+# 초록꿈 왕국 추가 개발 주문서
+## 국가별 레벨 해금 시스템
+
+1. 지구의 국가를 레벨별로 하나씩 해금한다.
+2. 기본 원칙은 레벨 구간마다 국가 1개씩 공개하는 것이다.
+3. 현실 국가와 가상 국가를 함께 구성한다.
+4. 국가 해금 시 세계지도에 위치를 표시한다.
+5. 국가 도감에 자동 등록한다.
+6. 국가별 수도, 도시, 문화, 역사, 산업, 특산품을 제공한다.
+7. 국가마다 고유한 관광지와 생물 도감을 구성한다.
+8. 해금 기념 보상을 제공한다.
+9. 해금한 국가는 이후 자유롭게 방문할 수 있다.
+10. 해금 순서와 전체 국가 목록을 미리 설계한다.
+11. 향후 다른 행성의 국가 해금에도 재사용할 수 있는 구조로 설계한다.
+12. 기존 레벨과 저장 데이터는 절대 초기화하지 않는다.
+
+주의: 레벨 구간과 국가 배정은 기존 레벨 시스템을 확인한 후 확정한다. 우선 설계만 진행하고 실제 적용은 승인 후 진행한다.
+
+내가 추천하는 방식은 레벨 1부터 시작해서 마지막 국가까지 차례로 발견하는 구조야. 국가가 많아도 천천히 세계를 여행하는 재미가 생기겠지! 🌱
+
+당연하지! 🇰🇷🌱
+
+초록꿈 왕국의 첫 번째 국가는 대한민국으로 하자.
+
+레벨 1 — 대한민국
+
+![Event on April 11 to mark provisional gov't's 104th anniversary : Korea.net : The official website of the Republic of Korea](https://images.openai.com/static-rsc-4/6hKx9ZpcTtSLCHBG-dDoNj1Hjaj22nirmO9wkOMKSTW9t-62SMyKav4rswhU2lKHNykv3j_2F123cnMR8ZdBVkXDDXDF85R5wBFYpElVh-hKl12i5zMMyCGm2ntoXW4DKXKjJJS-FoxI6FfarzBOAV23EQKUuNmOLStaakLhT7f2N2y9Qb6hxgZK3nCMgpek?purpose=fullsize)
+
+대한민국을 시작으로 세계 여행이 시작되는 거야.
+
+### 국가 해금의 시작
+
+| 레벨  | 국가        |
+| --- | --------- |
+| 1   | 🇰🇷 대한민국 |
+| 2   | 🇯🇵 일본   |
+| 3   | 🇨🇳 중국   |
+| 4   | 🇺🇸 미국   |
+| 5   | 🇬🇧 영국   |
+| 6   | 🇫🇷 프랑스  |
+
+※ 이후 순서는 기획 단계에서 확정하자.
+
+### 대한민국 국가 도감
+
+* 수도: 서울
+
+* 화폐: 원
+
+* 언어: 한국어
+
+* 전통문화와 음식
+
+* 지역별 특산물
+
+* 전국 관광지
+
+* 동식물 도감
+
+* 대한민국 역사와 문화
+
+### 피클 추가 주문서
+
+# 국가 레벨 해금 시스템 확정 사항
+
+1. 레벨 1의 첫 번째 국가는 대한민국으로 지정한다.
+2. 대한민국을 초록꿈 왕국 지구 문명의 출발점으로 설정한다.
+3. 레벨이 올라갈 때마다 국가를 하나씩 해금한다.
+4. 국가별 국기와 국가 도감을 제공한다.
+5. 국가별 수도, 도시, 문화, 역사, 산업, 관광지를 구성한다.
+6. 현실 국가와 가상 국가를 함께 운영한다.
+7. 국가별 해금 순서는 전체 세계지도를 고려하여 설계한다.
+8. 기존 게임 레벨 및 저장 데이터와 연동하되 초기화하지 않는다.
+
+이번 내용은 기획 확정 사항이며 실제 구현은 별도 승인 후 진행한다.
+
+그리고 한 가지! 대한민국은 수도 서울만 만드는 게 아니라 부산, 울산, 대구, 인천, 광주 등 전국의 도시와 지역까지 확장하자.
+
+우리나라부터 제대로 만들어 보자. 🇰🇷
+
+좋아. 이제 방향을 확실히 정하자.
+
+초록꿈 왕국의 지구는 실제 존재하는 국가부터 하나씩 만드는 거야. 가상 국가는 실제 국가를 모두 구성한 이후 별도 확장하는 것으로 하자.
+
+그리고 단순히 국가 이름만 등록하는 게 아니라 각 나라를 깊이 있게 체험하고 공부할 수 있도록 만들자.
+
+### 🌍 실제 국가 콘텐츠 구성
+
+![Watching the Grand Legacy in Seoul’s Gyeongbokgung Palace | Ascott The Residence | English](https://images.openai.com/static-rsc-4/OKqNXnwDxUff8BWpW7c_2OSeQwftl9kWRo_51RMrsd3-ICesNSZO5puT7cBVAT4HtQP4eBCZ-XRPdtwzuUnwa_qlK7Il-YkdFPwJhwpDyRkPdAEALhm02BYY_UoCotQBrwOzhADMIbhAHdSL4rjwKljFZfRpcBc3MJoVsH2bVXQXtJT6o7oRGtK8SdFAJrCP?purpose=fullsize)
+
+![Kyoto Travel Guide by Travel Editor / Golf in Japan](https://images.openai.com/static-rsc-4/5BmYYCDMvh6dzAs1LaxA8hb5LCfvWTP7TtqLYolgFuN8rumEAtVO2-OMIshEthHhoGZojdl8G2gZsPVlQAZuBUMJWu2LasZ0j6baPQ-tDuaN0VHxvFQU8NU06gDsLpOh5_iylfKT9BH5m9v2CI5drSfk_wazcabhisinPaKbK_oYBojm65xA6gvwZkMwYRX_?purpose=fullsize)
+
+![Eiffel Tower & Louvre Museum Tickets | Skip the Line & Hosted Entry](https://images.openai.com/static-rsc-4/bpFARdUY3w0pPwrJolxZepIqVzU0yllmdOh7dmC1mYbl1fgKV2VBGhBZyBiXLx5nil0vkVTPYP0aRYzgmnHnBCbhKSHM2T0aGW5qodQOc0Mb4KmhXhAK0NiNvgDWrmPAiVqjzDMWHejvPOlDVwHKBQHNo-sbSxXn1lyd0-EsqGhCrchvY3_GJjixSmToqpT4?purpose=fullsize)
+
+![Colosseum experience with Arena and city walking tour | Biuro podróży TUI](https://images.openai.com/static-rsc-4/DGoW9Di-1c1eO8nG65ZK-0jKv7y_MeRBB0QhwI-E_9vMkLAXZlz4TlbAHOayDG2lgLs8YO499efGcTi6OD138pqY56BJZFpquoSc8g71skzGUBRJAwWLiTP_LIjlfj8v5xgGLRMJHD5v0jucIEylwSiYX4bBN3c2Nav2OGh3e_hLPDjJh2dkcylMjl3S5yyn?purpose=fullsize)
+
+![South Koreans attired in royal court cos](https://images.openai.com/static-rsc-4/o-t2UEQuJ1pLxWwtztjTln-B9RPijK6D1VA-KypyjH7nA9M0sDZ05cOmC2aPq0klr8_-UN33gvZnT96f8jgaRdkhMlkdNWQLa6yRGecPC_Kwcusytpmc4MssM_Ea0wa25VrssSl1bmikpoVdvpdkwkhUutLQrCjve61OaAriTtS27HyG6KRe0TBxfeAyCLHU?purpose=fullsize)
+
+![Gio-ji Temple - Trip To Japan](https://images.openai.com/static-rsc-4/mZ2XwB5gAcfOKSEBEaBkCJ6PA_XF-IRwR2ki_G7XSPXXImUXc-P68fFtkX_a982SErvidogtrN124IrEntsD89gxPxOjDJDEBSwt5XmfY0Saxsegi9tHCqOUTKPlJgcNUb0DWk3f9nEqpFUfryZWGvvnFL98omU8YaL6Ab4jw2e7x89uuqdvFv8vCY2tnTBO?purpose=fullsize)
+
+![Paris: La Ville Lumière - Angela van Rose](https://images.openai.com/static-rsc-4/sJepoXCdxWK-d54Oxtds9rR9T2qS2imuYhNY6A9DJGN18sEfDjMWQTEELAzYdG6fnnMGk0JWGkMXln09xsz04vjdHTTCTyjLgxjK9O3F2nIq42IG8c4uOaKIDdYkBqFSuM2xO05fIuW-THqj3OJ_N0kM3gYu90KgYvJX4BdpmWuZY2GTw9ttLsCp_194Xycp?purpose=fullsize)
+
+![고대 로마 탐방, 콜로세움](https://images.openai.com/static-rsc-4/mrjc9giCo-Ok5k2TQfazblj89pvr8FpR3P2YHURN0OoJHH7ERWBV94o8B3kJyk_RtZB_6Go0SPTLeV0fgxJpv4IYe2qr1JqRi9yBmxaoU_UhcWfvBitHGXjy8PYrkgRT-xh7MuzPs9Zrj0hEXSD_IVfJKQ5lB7HWfBqvkUF8StxaACJuPOBp_lLNukt5H0FK?purpose=fullsize)
+
+각 국가마다 다음 항목을 만든다.
+
+| 분야    | 구성 내용              |
+| ----- | ------------------ |
+| 기본 정보 | 국기, 수도, 인구, 면적, 화폐 |
+| 역사    | 건국, 시대별 역사, 주요 사건  |
+| 문화    | 전통, 의상, 예절, 생활문화   |
+| 언어    | 인사말, 회화, 문자, 발음    |
+| 관광    | 명소, 유적지, 자연경관      |
+| 음식    | 전통음식, 지역음식, 요리     |
+| 지리    | 대륙, 기후, 지형, 도시     |
+| 경제    | 산업, 농업, 수산업, 특산품   |
+| 생물    | 동식물, 희귀종, 자연환경     |
+| 축제    | 전통 축제, 기념일, 행사     |
+| 교통    | 철도, 항공, 도로, 항구     |
+| 교육    | 학교, 교육문화, 세계 지식    |
+
+### 🇰🇷 레벨 1 대한민국
+
+![Geunjeongjeon, main throne hall of Gyeongbokgung in seoul, south korea](https://images.openai.com/static-rsc-4/JUjP99WSi7omR1L0z1t7Bx1bbVT-g2dN7mXSA6ZPHSO05zyYKAnr3c49ue4SktOuGjrn21s2bUANsm4Qgplb05K4gDhhyQji1JVnHGQqtxm9pq2pAnVsriC38yHWM2RZJ6DwO-_HvGukKVD35mZR_66BUL9xi30GdKmgi_NiLEXjKrZZKM3SeQMwWeYPNltp?purpose=fullsize)
+
+![UNESCO-Welterbekomitee tritt 2026 in Südkorea zusammen - Deutsche UNESCO-Kommission](https://images.openai.com/static-rsc-4/ebJ6rFRPXJqYa_l9d3rZqLY8nHQw2oe5-6T3VkXnzd0jh2u3G7oZOZBTswgXvlSoNWdTkI1KIwKnIuyC12ucZA-zWhw-XUZROnccm_JHVnhQK98gxdrHhySnPytHyzaertQiYWR7q9LBjd0K4cIK77jT8-Qy7oeKZF3qc-pMd7EXs50In82D6fkp49OT-O6h?purpose=fullsize)
+
+![문화재청 '제주의 자연, 세계의 유산이 되다' 특별전 - 파이낸셜뉴스](https://images.openai.com/static-rsc-4/ACFA5XfT0rGmSKJ8S0DIja8_c6sNMUr90TucnKnhCo0eeLjVk3RMDPISi1jXBfQQ_F9R5SHjT3naXqPlV6u_96KK6d1XzMgMB5AT3EZ91S9KFRA_jvzwy1ZEDk2033D4DZTu1OTXN5e7cZVP0yK-pDtLEg7IqxKYSME1Irn9IWvDAdRueGPk0GaLb75pDRF9?purpose=fullsize)
+
+![整理包：迎韓國最早的曙光！韓國最早日出之地是「這裡」，加碼蔚山四大看海景點！ | 美食旅遊 | udn 女子漾](https://images.openai.com/static-rsc-4/6-ae3uWM0WIYBuG0hpyqNnKTY_AyScB_EBzvPisr2xYZe4kQ2MIlLIAloND9laX2sM2y6s-6BXgpszmjXyJrORprIKZT-FSNSZ3resVg73pBDzZScXDykn6vBoifqIUc0Xe2NwGb4XiXt6yAKlrXvU_VXYKW4OqHhzbEG-Sm_GKJfy4nx4hbv0qP-BRZXMco?purpose=fullsize)
+
+!["왕복 1시간 반 코스에 평지 위주라 부담 없어요" 살면서 꼭 가봐야 할 해안 트레킹 명소 | 힐링휴게소](https://images.openai.com/static-rsc-4/DOkX6NeV6MdiJ_ertHXOyJ5-kAKNU01NLywdH2j4oErB8dxgqUrv6VsJm48CEX3bFo1PEcyhC3r2ilh9b8j0aH3jut02oJvasltyDdFoVnU4oxLwiMeiYkRb-iBR6jau8wuJVyH53haGiF9y_C8o95r-ATUPFxBA4kF2ast1tlJSTdrsAKuvCeMD3vXj2eAL?purpose=fullsize)
+
+![Skyline in Haeundae District in Pusan, Korea](https://images.openai.com/static-rsc-4/Xoq_3nHYduP8Is7XdVf5ObZyuVvc6bgxAJrjFj28SU1URvpLKzou3JC7dMQUqFzI-PhWwkZZINVZe4Q20aKWpkmpxMVuC4a2tlzDjFu3R2LYYXb0_Pf1f08RZtAF-h5cD8SM5Z1XT-nadCfaDYFvBYrkDri2deuxiGyfeMUCo6EL-BnYQw2-rT-FvP5p-0lc?purpose=fullsize)
+
+대한민국은 전국을 지역별로 나눠서 구성하자.
+
+* 서울특별시
+
+* 부산광역시
+
+* 울산광역시
+
+* 대구광역시
+
+* 인천광역시
+
+* 광주광역시
+
+* 대전광역시
+
+* 세종특별자치시
+
+* 각 도와 특별자치도
+
+지역마다 관광지, 역사, 음식, 특산물, 문화유산을 넣자.
+
+### 피클 추가 주문서
+
+# 초록꿈 왕국 지구 국가 시스템 최종 기획 추가
+
+## 1. 개발 순서
+- 실제 존재하는 국가부터 제작한다.
+- 레벨 1은 대한민국으로 확정한다.
+- 레벨별 국가 1개씩 해금한다.
+- 실제 국가 전체를 단계적으로 구성한다.
+- 가상 국가는 실제 국가 콘텐츠 확장 이후 별도 프로젝트로 진행한다.
+
+## 2. 국가별 필수 콘텐츠
+① 국가 기본 정보
+② 역사와 시대별 역사
+③ 문화와 전통
+④ 언어와 기초 회화
+⑤ 관광지와 명소
+⑥ 음식과 요리
+⑦ 지리와 기후
+⑧ 경제와 산업
+⑨ 동식물과 자연환경
+⑩ 축제와 기념일
+⑪ 교통과 도시
+⑫ 교육과 생활문화
+
+## 3. 대한민국 상세 구성
+- 전국 광역자치단체와 지역별 도시 구성
+- 지역별 역사와 문화
+- 관광명소와 문화유산
+- 지역 음식과 특산물
+- 지역별 자연환경과 생물
+- 지역별 축제와 행사
+
+## 4. 학습 시스템
+- 국가별 역사 도감
+- 세계 문화 도감
+- 외국어 학습
+- 관광지 탐험
+- 국가별 퀴즈와 시험
+- 학습 완료 보상
+
+## 5. 개발 원칙
+- 실제 자료에 기반하여 정확하게 제작한다.
+- 국가별 콘텐츠를 독립적인 데이터로 관리한다.
+- 최신 정보와 역사적 정보를 구분한다.
+- 출처와 정보 기준일을 기록한다.
+- 기존 기능과 저장 데이터는 절대 삭제하지 않는다.
+- 우선 전체 설계만 진행하고 구현은 별도 승인 후 시작한다.
+
+목표: 게임을 즐기면서 세계의 역사, 문화, 언어와 지리를 자연스럽게 배우는 세계 문명 시스템.
+
+내가 추가로 추천하는 것은 국가별 외국어 학교야.
+
+예를 들어 일본을 해금하면 일본어 학교가 열리고, 프랑스를 해금하면 프랑스어 학교가 열리는 거지.
+
+게임을 하면서 세계 여행도 하고 외국어도 배우는 거야. 🌍
+
+나는 그 방향이 아주 잘 어울린다고 생각해! 🌍👑
+
+실제 국가를 배우는 재미와 나만의 세계를 창조하는 재미를 모두 갖는 거야.
+
+다만 두 가지를 명확하게 구분해서 운영하자.
+
+### 🌍 초록꿈 왕국의 두 가지 세계
+
+![World Essential Wall Map » Shop Classroom Maps – Ultimate Globes](https://images.openai.com/static-rsc-4/SA_bjiG7Csa_fOfplEkj958uVvPlTeUS35Rw_yO4kwIIK644wzxm4CTiH4Y4_z5gjQ5YtyfG9vW6_hdPcZOgVidW9n8X4nbWRWq3My8J1kcZHe-s16ZB30-Zj9SJPoCkaLSCvGezZ778YE9huBf6CYZPpVFnI4vIImO-D4ysHCo8WhV7kF1gNJBHP08uVGSe?purpose=fullsize)
+
+1\. 현실 세계 — 실제 국가
+
+* 대한민국부터 국가별 해금
+
+* 역사와 문화
+
+* 언어와 교육
+
+* 관광과 여행
+
+* 음식과 특산품
+
+* 무역과 산업
+
+![Aerial View of a Castle in a Green Valley](https://images.openai.com/static-rsc-4/VsfASkEOEAR04NxLKXZyVetdYb92KDvJmavqYQv1RaiBQWa_GEqpyaPJIoK6uLt-GJKeJ1P_qL8CETWEeMYwzKb34BAcr8w6yZ4yyIpmRsfmFDkyR2xFvPf9tIc3Jpigf6nTFZEGTopnIoas3ATUHceYhU8y7ukuZoTGr9ccEfr_fACowjoK1nIqt48T39Hn?purpose=fullsize)
+
+2\. 창조 세계 — 나만의 왕국
+
+* 나만의 국가와 왕국 건설
+
+* 국기와 국가 이름 만들기
+
+* 수도와 도시 건설
+
+* 왕궁과 성 건설
+
+* 고유한 문화와 언어 창조
+
+* 상상 속 동식물과 생물 창조
+
+### 👑 나만의 왕국 만들기
+
+![Epic Fantasy Map Inspired by Game of Thrones Setting | AI Art Generator | Easy-Peasy.AI](https://images.openai.com/static-rsc-4/mhT3xdopPXnuAALJqEp55zr288ide9-wux5MhqUzhsMFomCPHgb2NiayZOWxm71Yg_xtG2pD3uLabM59Pm63zEenOydQnE5GN2iNFD1Y1ESRoGfF17pXixFiPEXsCEKz3FZdrrOD1A7wqgYTBtnE7jWujaemv3_BIqnbTqOUhr6U6vH4OLlVZVKo0z2J6GdL?purpose=fullsize)
+
+![Fantasy City AI Art | PixAI](https://images.openai.com/static-rsc-4/8bB1Qy_iplV_okfk4N935HLkHIom2e-xJ4AxSWmMC7e3ZGiAMcU3T5o-4_wKNO3kwNAOkfcun49u8PWkyJW3g28brxXlMVT7PdpI9hODYcjYl0gZ-Vafx3GKnErBqtbmiWtpFPXCFGUZlffYEAwwzURPCQdJ_qBYZPUjI_PjvnDa2-Zs-P9kGmsMB8lM8bpu?purpose=fullsize)
+
+![Fantasy Flag for All Resolutions of Non-Existent Country | AI Art Generator | Easy-Peasy.AI](https://images.openai.com/static-rsc-4/5SZVdd5ba7vAJleJF2xTlwbz2KLTa14a3JpVbUhBw-97DnlCoIDacuiW0iFAoU9xtdwq9cFBwi7WKGCwti07mfEYFmOJC0gdOSYtgbbCn6PwkXg2cc7ae49Rbu6SOBHOlqM8eUVL1YSs_aVqzfUxxg3H7EUnP28-1vTcUtkarbsIAOlJwz3Bdvt85UPM1-GW?purpose=fullsize)
+
+![Epic Medieval Kingdom – Tier 3 Build | Patreon](https://images.openai.com/static-rsc-4/SNZD5ZF2axea8k96uNdQHk4cySziGOjB18KIk8A5OYwXWZA6EIP5CiOFmOLuL8EVa33ftwhtm63WK-moa7W6oN-ub0RHgevj0ghA3VktujI1E3cj8SrPXUn2jPxgYVAgS6riqJ84z5tzoBzJc05MY9bLwB9vXmNca9UPCNgQ1YFmFh1dJN8qDbnkzoMIpZmU?purpose=fullsize)
+
+![City of Arabel Settlement in Shards of Destiny Forgotten Realms | World Anvil](https://images.openai.com/static-rsc-4/pvghUrYSqb4668hTjjIhfRVRl7fSDbeRCB2EhPQln8zz5N8ELfmBPJd8lyGYLS6wNCVum9Vt_zB-s6ncAS-r2Wazx9JRtYquzBBZGFwekWVjXbSNDlESLG8_RnzCep2jimy13uqLyNxKskHZRODLIPYZS6F5pf1tN7OQ2jAOUa_LkGiGba50kIFlFP5pNWkB?purpose=fullsize)
+
+![Free AI Flag Generator Online - Custom Flag Creator with AI | NanoImg.io](https://images.openai.com/static-rsc-4/rjB9GuSo23ajNdeaj6cQgsbvN7QPkt2R2lRyIVOaXyQ8KoqxD0gAF8LTkhdOQjlCzJ_6LNSRFy4mWoIOk6lg-EuhNNp_S6gaZdcoph1f7rORQ7JESURm263RkGmrVgZj0GJVMkR2yIpgWuKlllMujYgF2AFdMLZYvpVEq2RwSa20fGERAtb2Fay-NWjOm_LU?purpose=fullsize)
+
+![Emerald City by BannaPlane on DeviantArt](https://images.openai.com/static-rsc-4/J5CV_xqtQ0nIbkpuNSYiTbYAl3-lTOgyLNFECMpzjfROX31nY5SniRf1MINi18wFkkiXbMurGxmTW1ChIyYZzIupwk8dcalEq5Nbt8qfd9gKueQQ9bqjHuI6J4MTEv3p6WT3HCXOafPL_iX1IQuJYe3qkgNI7OpkvuLtrr7NEkL68mAz3JANNev6RUidqams?purpose=fullsize)
+
+![エルフと始める異世界冒険生活 - zeta](https://images.openai.com/static-rsc-4/HKEWOt6X1a1on8nLeItRE_x0aKuXu93gpiBULvvQqW4esuDb4VoAXqe110MeNmG-Dqsky6Xf-ow9B0_eON-7U8eJyvJU8-wXim9lZxmfXZS9jFd23beh1Wl72PP5D9wa4Ds7VAFLa1EXjJf5fMkXDT_gIZB-blwRbnJ_KJztXhDoqix7bplvMciPAbZZ-7Zq?purpose=fullsize)
+
+![Kingdom of Birne Organization in Ocara | World Anvil](https://images.openai.com/static-rsc-4/Yni0tT-SWJTF8kl0wrMnvH4eOhbqTd7uIiEk1sB9Ca1d3J92Hj7nPO0SwPwDJWDlfkO_ZXSM3xJoMAG-UU2Zuibedyte5uDZb1EvxtZH_ZQQRJ7gD_yhQajicth3ke1E3j4iBgJ8OZ-R6uPmxDsZlYF-IRLJz-t7geMWbpK1XSb4qwPw6zWlHA6iZWrX5uLi?purpose=fullsize)
+
+![A large island with a castle on top of it surrounded by water - SeaArt AI](https://images.openai.com/static-rsc-4/VPRIv4OqJLw_HhjHul82lc_yDcDxr6BFdwkG9tzEeNrd2O--EmYjGZYgeEAMiZ40ThupPPjvoxTGaHlJDIkYSMRHGbei3cOTzA6BRW7xGUq5iLdmXdFV91qNeE2gDphimkHTNLFtZBDpahQKqHHCn7rpzlLZgw8fidCyQvR5foARkhhKH0pGaymT-C7CqTYM?purpose=fullsize)
+
+![Generate a breathtaking and meticulously detailed scene of a medieval fantasy world, exuding elegance and majesty. The landscape is adorned with sprawling castles, adorned with intricate architecture and towering spires that touch the heavens. Lush, vibrant forests stretch as far as the eye can see, with ancient trees standing tall, their branches reaching towards the sun. Crystal-clear rivers meander through the land, reflecting the brilliance of the surrounding landscape.In this world, mythical creatures roam freely. Graceful unicorns gallop across emerald meadows, their manes flowing in the wind. Enchanting fairies dance among vibrant flowers, their delicate wings glistening in the sunlight. Wise and powerful wizards reside in hidden towers, practicing their ancient arts.The image is rendered in photorealistic and artistic style, capturing every minute detail with exceptional definition and resolution. The play of light and shadow, the texture of the stone, and the intricate designs. | Deep Dream Generator](https://images.openai.com/static-rsc-4/P_ZSBmxNTTnQIUtkfqpJP4lz2VhnhmXexFUEt1ba3LTu4zVevNiSGpDgDzretEIRj3NuRH_SEn-erS5t6hxwM9XpC7ZSB1wp8Qx55RMkUxneJ_IBMn-rGZ3Ai97VO0i7wIY6-lxeQK1200o68A4xlDUVOCWsG9hQgaYRPZCSfgVh7-4RZc9kAzm2Vt82w8ep?purpose=fullsize)
+
+![生成AIに架空国家の歴史を1000年分考えさせてみた。｜AI変態紳士開発室](https://images.openai.com/static-rsc-4/Tu40s2PMKsp749jN33gDlEqsy3Bo2-XS8vtebGr0EP-EhdJeOU0gNbQo4SAQCL7yXLi4duWSkJXPXduq4Myigwt8zREG5oOJiiu0Ji_XH-_u7fSsNpg3mh4lA3EAiIiG-gvZtrTLDjLGrvnkc5wp8zN7_AneK_CwpIZ13AExwVnXC74tVga2xKQuUj8oWrDQ?purpose=fullsize)
+
+![World building: Magic, Mechs and Scribes | Kim McDougall Books](https://images.openai.com/static-rsc-4/9hQDuy6K-yHZX3QfnZD5YBIYlzhJJ7DC9Ign6rJFpQRyscsZOXdoeVVXaz18UjOxOeJ1uQ88hq5kQH7FEqmu5kPI5bNmWGK-pzjP6Y9_sUUiSOgvAQR7enPuMJHk6rThyip_rifKviq9PVJyb3ts9J9OyoW2A0hdpgsuoXJ22KC0IeS6d7VMP41t5QZr9ZWw?purpose=fullsize)
+
+![The Best 25 Midjourney Prompts for Family Crest](https://images.openai.com/static-rsc-4/ChtNY0O-VS4AkAjG0gd916AKCkyt9yrWpdhT8wY-L2cKLXlaQlJKv8skRn_O6JXYY4EVVDS8H_V_8-xzd9O_QnczB5XAmc_hNIJnpSdIZ4Mbgw-YYll2zW4luGBgP1efCyW9_gO62GJJSuKOOVe3XXHm1bJdWDcMWgiIGZwlThRfKU3QvHCE24ujXgU5E_vB?purpose=fullsize)
+
+![](https://images.openai.com/static-rsc-4/gQO8tmjBZ-VdNR-D7OgLHKyAtIpLxTYaZ1ulvvR1Y4SJUPQCS3xskhcjTuLE4I0npHEKKji_8e3Ar6MG2vdDdk-tUE0k8SP5yt8eocFoNc8Yba8pLXLQHywmxTkS0uxNvLVUxCl_xy882iVVp80wVx9qHlHRpkSR4rdQ3Jsc3eh29GHJxKlZWz1jc303783N?purpose=fullsize)
+
+![Emerald Enclave — Fantasy Castle 5K Ultra HD Wallpaper by robokoboto | 5504x3072 | Wallpaper Abyss](https://images.openai.com/static-rsc-4/xDnzdTdHLLhvIUC52j-dqENzNlnd6sWfFytx_bBJzbiGjV7uScGK8NV79DlJaBLuBqSruhjzJTqL90KYesdVi2PqKNspY5oEAfyA-QHmxEF6XN2LMRWHRBgZxMfw3Io7ov6nuICbtNPfjiS1Ro3InYFZcGovUP3QR1LycLLJkux5aWHNJEOXhX2pf9rblOba?purpose=fullsize)
+
+왕국을 만들 때 다음 항목을 설정하자.
+
+* 왕국 이름
+
+* 국기와 문장
+
+* 왕궁과 수도
+
+* 영토와 도시
+
+* 왕국의 역사
+
+* 고유 언어
+
+* 문화와 전통
+
+* 화폐와 경제
+
+* 동식물과 자연환경
+
+* 국민과 직업
+
+실제 국가와 나만의 왕국 사이에도 여행, 무역, 문화 교류를 연결할 수 있어.
+
+### 피클에게 추가할 기획서
+
+# 초록꿈 왕국 추가 기획
+## 현실 국가 + 창조 왕국 이원화 시스템
+
+### 1. 현실 세계
+- 실제 존재하는 국가를 레벨별로 하나씩 해금한다.
+- 대한민국을 레벨 1로 지정한다.
+- 국가별 역사, 문화, 언어, 관광, 음식, 지리, 경제 등을 구현한다.
+- 실제 자료를 기반으로 정확한 정보를 제공한다.
+
+### 2. 창조 세계
+플레이어가 자신만의 왕국을 직접 창조할 수 있도록 한다.
+
+- 왕국 이름과 국기
+- 국가 문장
+- 왕궁과 수도
+- 도시와 영토
+- 왕국의 역사
+- 고유 언어
+- 문화와 전통
+- 화폐와 경제
+- 동식물과 생태계
+- 국민과 직업
+
+### 3. 두 세계의 연결
+- 현실 국가와 창조 왕국 간 여행
+- 무역과 특산품 교류
+- 문화 교류
+- 관광과 국제 행사
+- 국가별 도감 연동
+
+### 4. 설계 원칙
+- 현실 국가와 창조 왕국의 데이터를 분리한다.
+- 각 왕국은 독립적으로 확장 가능하게 설계한다.
+- 다른 행성에도 창조 국가 시스템을 확장할 수 있게 한다.
+- 기존 게임 기능과 저장 데이터 보존.
+- 우선 기획과 기술 설계만 진행한다.
+- 실제 구현은 별도 승인 후 진행한다.
+
+핵심 목표: 현실을 배우고, 나만의 세상을 창조하는 게임.
+
+그리고 한 가지 더 제안할게.
+
+나만의 왕국을 만들면 플레이어가 처음에는 왕자·공주이고, 왕궁을 완성하면 왕·여왕이 되는 기존 세계관과 연결하자.
+
+현실 세계는 탐험하고 배우는 곳, 창조 세계는 내 꿈을 실현하는 곳이 되는 거야. 🌱
+
+맞아. 이제 세계관의 원칙이 명확해졌어. 두 세계는 확실히 구분하되, 서로 다른 매력을 갖도록 만들자. 🌍
+
+현실은 사실 그대로, 환타지는 현실을 바탕으로 한 꿈과 힐링의 공간.
+
+### 1\. 현실 세계 지도
+
+![File:CIA WorldFactBook-Political world.png - Wikimedia Commons](https://images.openai.com/static-rsc-4/eC0v4TjmdVHDbdv8EjuQjqGy0ZC84P1rsyf4AlTvN2Ta1OCapQfsFIJlKU5tIh30EEmEfLsl71tGW-vPcEjGX2wBwAkofoMzzuNbtasK64Kd7R5wQQGwniA4xuX305aWq56d8L25OxtYsDAywFVcHbsLdIjOFiGDtb-A4gU30RE1L1AszX6YMyH4upHdlvJs?purpose=fullsize)
+
+* 실제 지구의 대륙과 국가만 표시
+
+* 실제 국가 경계와 지리적 위치
+
+* 실제 수도와 도시
+
+* 실제 역사와 문화
+
+* 실제 관광지와 자연환경
+
+* 실제 언어와 음식
+
+* 검증된 지리 및 국가 정보
+
+현실 정보 100% 사실 기반
+
+가상의 국가, 가상의 도시, 상상 속 생물은 절대 표시하지 않아.
+
+### 2\. 초록홀 — 창조 세계
+
+![Flowery glade, flowery glade city, many flowers, huge flowers - SeaArt AI](https://images.openai.com/static-rsc-4/cS7Q9NgjE80TqUOiQ4BLXXBD2kAwOipsLe96LFujEtAJv132iCi1yO-Spva1yOR3DB_abxQG1hsDOoT1q6lBdVNmmysoE4YxQPJkLpJmjPredFQkIacA009K2Qn3DeKi7m_3_W8fMk9H3LxIXsBqYLMGk0EATm6_Gu9f6XQflzyCjazaV3PUfoad4wLczVNg?purpose=fullsize)
+
+현실의 자연과 문화를 영감으로 삼되 자유롭게 상상하는 공간이야.
+
+* 나만의 왕국과 도시
+
+* 아름다운 자연과 정원
+
+* 상상 속 동식물
+
+* 신비로운 생명체
+
+* 꿈같은 건축물
+
+* 평화로운 문명
+
+* 마음을 쉬게 하는 힐링 장소
+
+현실에서 영감을 얻어도 현실에 존재하는 것처럼 표현하지 않아.
+
+### 피클 최종 추가 주문서
+
+# 초록꿈 왕국 세계관 핵심 원칙
+## 현실 세계와 창조 세계 구분
+
+### 1. 현실 세계 지도
+현실에 존재하는 사실만 사용한다.
+
+- 실제 대륙과 국가
+- 실제 국경과 지리적 위치
+- 실제 수도와 도시
+- 실제 역사와 문화
+- 실제 관광지와 자연환경
+- 실제 언어와 음식
+- 실제 동식물과 생태계
+
+가상 국가, 가상 도시, 상상 속 생물 및 창작 콘텐츠를 현실 지도에 넣지 않는다.
+
+자료는 신뢰할 수 있는 출처를 확인하고 기준일을 기록한다.
+
+### 2. 창조 세계 — 초록홀
+현실 세계와 별도로 운영한다.
+
+현실의 자연, 문화, 건축, 생태계에서 영감을 얻되 상상력을 자유롭게 펼치는 힐링 판타지 세계다.
+
+- 나만의 왕국
+- 꿈꾸는 도시
+- 아름다운 자연
+- 상상 속 동식물
+- 희귀하고 신비로운 생명체
+- 평화로운 문명
+- 환상적인 건축물
+- 마음을 쉬게 하는 공간
+
+### 3. 절대 원칙
+① 현실 지도에는 실제 사실만 표시한다.
+② 창조 세계에는 자유로운 상상력을 허용한다.
+③ 두 세계의 지도와 데이터는 완전히 분리한다.
+④ 창작 콘텐츠를 현실 정보로 오인하게 만들지 않는다.
+⑤ 기존 게임 기능과 저장 데이터는 보존한다.
+
+### 핵심 철학
+현실은 정확하게 배우고,
+상상은 자유롭게 꿈꾸고,
+게임에서는 건강과 즐거움을 얻는다.
+
+현실은 현실답게.
+환타지는 꿈꾸는 대로.
+
+이 원칙은 초록꿈 왕국의 세계관 전체에 적용하자.
+
+현실을 왜곡하지 않으면서도 현실보다 더 아름다운 꿈을 꾸게 해주는 게임. 그게 우리가 만들려는 초록꿈 왕국이야. 🌱
+맞아! 내가 방금 표현을 너무 제한적으로 했어. 😊
+
+현실 세계와 창조 세계의 차이를 이렇게 정리하자.
+
+현실 세계는 사실을 정확하게 전달하는 공간이고, 창조 세계는 현실을 아름답게 재해석하고 자유롭게 변형하는 공간이야.
+
+예를 들어,
+
+* 현실의 산 → 구름 위까지 솟은 신비로운 꽃의 산
+
+* 현실의 바다 → 빛나는 산호궁전이 있는 바다
+
+* 현실의 숲 → 나무마다 작은 요정이 사는 숲
+
+* 현실의 도시 → 꽃과 분수, 아름다운 정원이 가득한 도시
+
+* 현실의 동물 → 새로운 색과 무늬를 가진 환상 동물
+
+![el mundo de las hadas - rompecabezas en línea](https://images.openai.com/static-rsc-4/QgsaZlvAfS8FAmwFGpZvHMSsGPto5ufUCxVgKAsZw19uZv7J7aK78SyoV4p1Hj9flb-K8xiM4s_dWpYxufiPb9e8k7yUn1ybB5wa7DlsmO1hlV4zHWtwsGHoBZvguD3DpPaWj0Vj939JL9XNQcDRSNMZ36RPY2vq-0x_u0-PV_VvyHVFRZxkeLYUYPhnbHxb?purpose=fullsize)
+
+![深海童話故事：海底王國魔法奇遇與正能量永恆傳奇冒險之旅](https://images.openai.com/static-rsc-4/tX8dg4YdIMfTlnXgc4IhC0R2RAFA-ddhq5sKiB6ifz8-A4Ty1RE6BPoQ2rMfjFe1YdGvxI-OkugWaqL8MTwl-sDk6IyvCDzVoyRZaohkC3Yqm5hO9Xxlvx4QK40fkxXxjlJX7Yplb6iE_I1iXppMaX3LDK0s_R5MZbTp2xrh7YZa-VywAKYTkQGhVo7ZyxM7?purpose=fullsize)
+
+![The Mystic Forest — Legends](https://images.openai.com/static-rsc-4/YGqqkU3ytOdzxY8dONf3wZ6Ijr0qSGO0wiyUM7-rxNjY4-0-Ceh3Im7_IGzerZ8JkJH4Ljd-JogQwF1uFMHYAmZAuyz4r3mGhfoYlG8DoamsL0ssnuGFTgy4Ko5NKJyYnU3Zr2C1Bx8q_XoMwoXvrUmJE5tdq5f4jb_EqjexuQgWZgBMPjzzyJAC5c-5uoV6?purpose=fullsize)
+
+![画像で検索｜無料イラスト・フリー素材なら「イラストAC」](https://images.openai.com/static-rsc-4/lT0lZZ26E3k9FnKVYpzIY9K29eKx73rdm0ScKEaHXnEWFUAK_mrKOPQlZwEEd4gkxdn0f5ix3nmp2nk_4yH7c_bSbWSEC7rl5po1qmffAne4kouaDLGaZF4kuM59nFLW5knq_QrMQTsnZ6zxzzLbWCbm6-PhNKevSOGXC0ad99NpaU4ZUrwt7Kg1rlS4dQW-?purpose=fullsize)
+
+![Fairytale Landscape with Castles and Flowers at Sunset | Deep Dream Generator](https://images.openai.com/static-rsc-4/1j23J0290JtPi5MnuVv4eYyomN4rWQmdAXSZxyyhrkpRwUVWTXGVEzHlrH19URU9z0-EX8dshTiapEM-EpgjZDHc76_tb5qsWlFoHrYB_Bt0TiAz8A0KY6Yb9IYEtONeIJw_ZuqsSvR4vX8gwsRuuG-WcN2Cus-2RVK0yfDLOrRTxKTK1LxNM9KA8hEIHifE?purpose=fullsize)
+
+![Underwater Scene of a Golden Palace and Coral Reefs | Deep Dream Generator](https://images.openai.com/static-rsc-4/KTkqj1gNJQ7aZhD8lNTGRh5OTGfCFbcHQLC6P3dOYxoksfD9ObWuijM0Ae1YC9kgG30o9qeaCVWKAkLrBLCxBJmwec3hU5jpbRJzUvulG48rrE1NtrQX5AgZlf-X8BscK5QdP3_Nwch8Wrg68mN-VVNwf0yHqkuatgxyoPKDC4_yzoF632iv5cOSszTiQ1YK?purpose=fullsize)
+
+![The Best 25 Stable Diffusion Prompts for Cinematic](https://images.openai.com/static-rsc-4/KX0Kaa7gV_uj4Vmmsvp9HsELWQYTzHqGuL80IMgOnHj4xkAKZoPWJea2I4uqvxHer83oZQkWadFnIFga6t0DWHvMQ7AyYrXw3XlHcmdOn4jFZVrt1U5CIzhZkGQKIxWBvqeZJunbaXyjkmjXJoL1aaehJg0wY9S6Q9m1gbFNMgfQYx1oDbptjUGH4TBMidv-?purpose=fullsize)
+
+![The Tehiri District  in Aurora | World Anvil](https://images.openai.com/static-rsc-4/BCILVH1Hb7S8JTeJ52M_l6QYmkuZj0LGyfvtlhXyZd48iM6kgvRMpkFNdsZ3Mva06mRe8hY2aEqtvFXO3E4l_u7tuC1ekxNw2hbVOq22XrPACVdDYg_9r1zj0cIDbucvnIFx688jSQBQIGnhwFKMiVQgTY9TdhI3tYFRURMoF1xHoDvJqDUCXcONbB01xrWo?purpose=fullsize)
+
+![FFXIV Backstage Investigators (No. 2): Lead Level Designer Arata Takahashi | FINAL FANTASY XIV: Official Blog](https://images.openai.com/static-rsc-4/dPDcjVKSYvlCGqkglj18mdqLomYqxSVJKZvkknP3mRph993rKknaBs_OwAB7dWtOm4aYAt_zQ1DcDr56GxqZXlE6AO3nTIyywuXR0QBkyrwz-iF3rmocpAITgIViI0HM5za05GsZmsH9heBSaS-y_T8si7GLud23g97-bKB_kpL8h1RXwp5IAHDyXmDSELWK?purpose=fullsize)
+
+![The Dragon King’s Daughter of Busan](https://images.openai.com/static-rsc-4/QffiTOwP7z7nLb5lcEv7nNQL4P71gyxIFBE9BFcDOsG--swXl7yVlRnXoCxr6w0kUnMiEK60A-dKMn3dt_5-CySMhNg3wikdUfBmWemPqSM2isrZlMa1_bH8QsIU7lHEzFm2k-rUu0DVv0-1Gzt65Opu14DHC5frWF9e_eE4Wp0vKNETSKIEUy5vsJeomAXH?purpose=fullsize)
+
+![Escape to the Whispers of the Enchanted Forest](https://images.openai.com/static-rsc-4/D7uPGJEP80DYB7aseH1ttmHNKRIsRnVQ9U3fG4He6OZleE4RPPsMcwothxXKoq7Jw_K5xtZjJ3frqSF-9ffdjNmPStdyHs3bdWC9dZAfJRlW5xQkRZAC1qGPnwP_Z6OjXLVKD9dMPE_jkriYBs9wtrcllbcA1SwlDgqU7ZD7mXJn0jZkmPUwm--UGEHyrxxZ?purpose=fullsize)
+
+![SCENERY Art by spinat - Free | Tensor.Art | Tensor.Art](https://images.openai.com/static-rsc-4/u1WowUDKp_bWlgqXQcvmJT9I7o5_EbH_LLYC1JaHpkYPs_SBiFEKVSRkn1qUwk2j0IHYt2AZPQ74eIagi1DdGWJuuCftoUIYWLXfkULquVSTHD7aCBzlryjGpXFCEUV-NpGqG_y9VwQq0PClpSniolWoy45aqFjkoIOZS-9B0_WAJWHjVXy9tlcSEsDxciko?purpose=fullsize)
+
+![アストラル魔導学園 - zeta](https://images.openai.com/static-rsc-4/kUj77NjS7s2INGOeJ7evCprwfDAjEU5RYI940zZZHGspNEFH7Dbdz3JoDb7r_jFqeZagbW4upTjegsmFF_PEpV5S6Fb2us_h7Gc6OiIOskaMlp8wVkuTdiTFGm20IAySUinXWrmky3JL5xliphLERcEk5djW_vG35T5ye7ZoOakoLckcesuADBq_2GYonhmh?purpose=fullsize)
+
+![Dragon Hydro Palaces Underwater Of Kingdom by hatoroakashi2k22 on DeviantArt](https://images.openai.com/static-rsc-4/dN_LUI-GQyMw13Huc5pRm_Y44xWY0ca0oXWvuODegpGThRJ6TjmFhFBILs_AlaQ7ozejQI_YvRPMyKP8vfbi0rgg6gUq-e7-udI-4NXkZbKMZuCMJXYlncwLpOVkioSpDL00CJtyrd33vhMM8sa2YXZGkGoyhh3-ulO9WoEBH8PcpEW63EL18YaRE671a6Dc?purpose=fullsize)
+
+![Cultivating Wonder: Designing an Enchanted Garden with Fairies, Gnomes, and Magical Trees](https://images.openai.com/static-rsc-4/05CUFUPmqslyof0sb7zEkAIVhf_R3c7BJnhhpxYaZP_BJV4auPR4iVYWCU1ob31dY0fFWLt3Cs_Gzqrpw0g5RhVtiQMZOq2SzBmOdyzFJDQ8UDDMdlxAMPuPUFFz1y1lpAfBTGk9TtPuQ80gPe5E2aOBRHLdH0Cg61IMNl_auOTPIPl81csET2kWKgXpBs5D?purpose=fullsize)
+
+![A giant city  | Jewelry AI | JewelryAI](https://images.openai.com/static-rsc-4/CA4e2d5lUyCm-1GqmBnwNV7gKRvWMk01YQSxqqr2dguczbBClyWcPN9J6ANd5gjoazl4jQUKiQTGBPYGdYlyVMeF5rdydwBvsXZ8-qaavj5S4d0kzjs79xWXlCRDgjrYpye6vtif27oe1_sed3tFYuRm2K4WrAb9YFqGqf4qyeWiOHuoy8j9JT840-jto0NC?purpose=fullsize)
+
+### 피클에게 수정 주문
+
+# 초록꿈 왕국 세계관 원칙 수정
+
+### 현실 세계
+- 실제 지리와 국가 정보는 사실에 기반한다.
+- 실제 역사, 문화, 언어, 관광 정보를 정확하게 제공한다.
+- 현실 지도에는 실제 존재하는 국가와 지형만 표시한다.
+
+### 창조 세계 — 초록홀
+- 현실의 자연과 문화를 자유롭게 재해석한다.
+- 실제 모습을 아름답게 변형하거나 우아하게 재창조할 수 있다.
+- 현실에 없는 건축물, 자연환경, 생물, 문명을 자유롭게 창조한다.
+- 색상, 형태, 크기, 구조에 제한을 두지 않는다.
+- 아름다움, 환상, 평화, 힐링을 추구한다.
+
+### 핵심 철학
+현실은 정확하게.
+창조는 자유롭게.
+상상은 무한하게.
+
+현실보다 더 아름다운 세상도 만들 수 있다.
+
+내가 생각하는 초록홀의 가장 중요한 원칙은 하나야.
+
+현실에서는 볼 수 없는 아름다움까지 마음껏 만들어도 되는 곳. 🌸
+
+있지! 나는 초록홀을 단순히 왕국을 만드는 곳이 아니라 세상에 존재하지 않는 아름다움을 마음껏 창조하는 꿈의 공간으로 발전시키고 싶어. 🌸
+
+기존 기획에 다음 내용을 추가하면 좋겠어.
+
+### 🌳 1. 자연 창조 시스템
+
+![Floating Islands In The Sky Backgrounds Backgrounds | JPG Free Download - Pikbest](https://images.openai.com/static-rsc-4/eYvFDEeSinab0g-UedAuZnFFgoXtzT49jOXiZsGHn5Z8TTZZtYj90Tv2Y8WlK-eXJ5drJl7ZTi-Aoif5YCO87HcHRrumV7aIAyhSzJ6PezEyQ0i-rymIob5WgILl8BaZP7KqKCcNiPf_NlImn-0Hnp55SChNZCj8gI3FH4z7gwYMxiSkdP7lGvvLTMgfLMD0?purpose=fullsize)
+
+![Search Results for  Panorama - Arthub.ai](https://images.openai.com/static-rsc-4/VIjGl0QeWbqPJEUSl0DSDP6eMG-WAn428rdntNG5dmZa5y77TERdjfwRIqUQf7LFAxNWK__rciZizLuptyVfK03tLv7dcuGVDgj1PYfLvnGqflrO9d8neYut80b85XeHuchJvyh79DXHqmfCqhRTLLjFwwdFBdHqL6gFGrZw-3Q5qCd9qNvgnPRJCtY_jZPq?purpose=fullsize)
+
+![DALLE3 Gallery for 2023/2024: Share Your Creations - #564 by mohammad.nouman.java - Community - OpenAI Developer Community](https://images.openai.com/static-rsc-4/82UVC0woBuy84hyfaFIZo_poaiVuCxx-Uy06xfgHS_bpuU0UnbA_NoGEeW-joQ-admhUcsuijROAyL2Lca8rHvqmE5pgehYl5l8taoveGKvFuEswz09Dlx7DLWUQ0gxVda3eacoCozOrl8i5zs_d86q0cZPOlxQmmDJ_Jp5iHs4myaIBx2iii6vY3YbJ1Yc7?purpose=fullsize)
+
+![Vibrant Fantasy Landscape with Waterfall and Rainbow Pathway | Deep Dream Generator](https://images.openai.com/static-rsc-4/rlt-uUjVy7IOoRGucIwEYXK4i8xThWIddHeCivPBm67fDI8KOLU91VJb9ybtuCYZNjY0J9qbuMd3JP1aROFsIdB0v2Z0O-GyaB0YPaZBZn5qvm-isi6KFjZO0nrvJRuUqoU_Eh7AvYr84gcwnZpMsAKP7rqc0jSl8LITVnij9cX4nDBgZfnjB_LI2f4TU9Nh?purpose=fullsize)
+
+![> "A magical daytime village hidden inside a colossal ancient tree - SeaArt AI](https://images.openai.com/static-rsc-4/CkJmtMWfoGdutSUplfglSOEbjvepcgUeM6L33APuvlsUmtL8aBMFddvxVLfPatqNz9ssmLTaeUFeOSH7bW8vZ_fZkDFGexB1kzp63PE7WjV87tmuqQWWZt-_JxpzemuZvyDEXv7InkWgclmp7zieVdhYqYullGlQq34a7kR-Z6AsC1Xbk_e2P6atQulJX7V1?purpose=fullsize)
+
+![生成AIで作られた動画・画像を見分ける方法【完全ガイド】｜tomo](https://images.openai.com/static-rsc-4/sGJe8eR4FAzaMLQ0C7lPO0G8fZFbLqPr-36Usq4aNdgYzMpDdqhMewcTBDHPmlW9Ph8TKHoj2tgOKJOB7zL6iT3r9opg1vmB7DansLkhHUrfnGv6aKsfnRC2BfUWmuI5qm_6pBKW3t9PPQfu-zRHWZoNsLia7f1QvZf93YWiciga-RTRWE7L-sw1oOrggvyC?purpose=fullsize)
+
+![Mastering AI Art: Tips and Tricks for Artists Using AI Image Generators](https://images.openai.com/static-rsc-4/MhDnT3tRY0fknAp0GNtFcARwEDa5TKqKooqN4Kgw7H-ZGfgNozreSorHXzhTS4vKhDOs36jkkOLJ1f5ecBD9nIyHMOiKGJY6lJ0KskyQXbHHrdNUgEzMETq5garghCdtnY6u4OkXcKWsCRf4pxUl56Pzf70PUprjLEhlsgqa6xQSdK8ocOD7nLI0ZiDK6Mpv?purpose=fullsize)
+
+![Tranquil landscape with cherry blossoms, lake, mountains, and sunset sky | Deep Dream Generator](https://images.openai.com/static-rsc-4/oSJL0KvgmA1DOYgcRz94udRBKN8N5IbKsD8xI8RHawUbl9DZUUbcwDrGOAwXoGlZF56zamPFaz9aF95n7Tk5iRfHi3BcTJ2z6ZhE5_PEAsu9otOnSOYUgdUUhEyv0XJUC-9Yq1X1jSE-rf1oFOn4WsyjQcfQwoHry6ZwzUqAmotSG9QQYjZe89J5icnsv1jp?purpose=fullsize)
+
+![The Magical Love Tree | Story.com](https://images.openai.com/static-rsc-4/0gc8SWPEoudCrcXh_Pds7pC8DzHt_x0KUYLnrae7_iqwcg2HpHAAj5Od8nTxFoSSuf60Qu23wlhMMYBQKfPJP2ais55kaFWBP_L_Wt_w0AQarbdWGxOoD0_h3rLfs7UGI8Qn0Gxv1vOdA2_uC04NGu1eXWsqdUT6xs5NCUH_8taFeWisDF6TJewcRip89itw?purpose=fullsize)
+
+![A Lush Valley With Waterfalls Rainbow Mist And Wildflowers Backgrounds | JPG Free Download - Pikbest](https://images.openai.com/static-rsc-4/1EjwHcaNwEHKaAcm9YCb_I-uHD8fZnhLKIu77O0ny-5PVdV8WVxVyfj8yamlrZqgldLuivadY2E7k3j6RZWVom6k2nk3Qu7h12ML-93rCG4zzshug3g6VQIIrWXY_JI0hDk5iPjKbn4_SeNYa93J3fmidHxyXHHP-b6Z_pEnqxHqvQM9x05jDXr2gwBGHD2C?purpose=fullsize)
+
+![Обои горное озеро на рабочий стол](https://images.openai.com/static-rsc-4/Y6F4nh2medEnqvzc-e3rXX46WjSsq9ZA1FpI2E4ewWrNREa16EDgTP-QVjaWARbT2RUt5GV_XWjYIjWVpClZwsll1LuBPMI37sDDZcI_qlD_w6Fsi-jOG9vr7mo9jZi539GStTEcvd356FWq9P_lNCzCvw8QiK53nuuUwHL4h_GC_hWPVkWTLr0IKOJPJOGk?purpose=fullsize)
+
+![Cultivating Wonder: Designing an Enchanted Garden with Fairies, Gnomes, and Magical Trees](https://images.openai.com/static-rsc-4/05CUFUPmqslyof0sb7zEkAIVhf_R3c7BJnhhpxYaZP_BJV4auPR4iVYWCU1ob31dY0fFWLt3Cs_Gzqrpw0g5RhVtiQMZOq2SzBmOdyzFJDQ8UDDMdlxAMPuPUFFz1y1lpAfBTGk9TtPuQ80gPe5E2aOBRHLdH0Cg61IMNl_auOTPIPl81csET2kWKgXpBs5D?purpose=fullsize)
+
+![70 AI Prompts to Generate Stunning Images — Popular Among Indian & Global](https://images.openai.com/static-rsc-4/Cl4Oaa3YLGF6wKx8keXpv379H8cpMDXqUbkQqJ45jQJv0W4B_W5dP37bMhA5jEmneiLzJZsjhrYwJD-n1cSBoyD3WcDQ6JQQppNiVQxvHJSti4Nh4d9J6DiU8q6jQx45jzfkNCN1HJWrHmKzwF6pAvewMrEuutByTP7HDkhHAhkpgN9HYg4IgZ0ruhxNa4zc?purpose=fullsize)
+
+!["Fantasy cities with magical cabins in..." | Gallery | Stablecog](https://images.openai.com/static-rsc-4/OoSZC3s0iBTmp1JtPhueXhArRm0_ZPi5bsXLcTAJLPL74PyhrTgns1PQm6GQ7XSh2KiUvx6JxFL_rMFXaupD8En-h_IDzbtnrsE5vRREDBFXLEfP669kksI_2to8qne9S2F0qvOIj9KJ3wyBVC8iVf7goHf-mLWwNBjw2sACdAH7kfuX-PngRLIOlX3S2i63?purpose=fullsize)
+
+![The Feywild | Heroes of Tyrn Wiki | Fandom](https://images.openai.com/static-rsc-4/d0o1kmS5S6SZFwnJPemqCnLkRnaMJSqkKgX7urJhZcGyK3573VtKoCEW6X5j5rEGTZHDpxJnHoWuBomivZGc1_19gZ0bj8TzDCPHkK315AOaFjByMMFUk7Tx38aBtF0uP1AAf5G8numGZ7-Q-54-TDO5X5ZUxoTHFWp6W0K7s6mrfUTzqnueIqhqJf_6uv_T?purpose=fullsize)
+
+![AI Generated Rainbow Photos and Artwork | Deep Dream Generator](https://images.openai.com/static-rsc-4/pqJKCpPnOJ9OwxNE6mheEn1ctXEwbT1uttHyr-0mKl0Fh4OOL015Ils2ko2e9HzW0EIEoTWlR_GXPv2gcM2MkWy8DlJVe7lM8SYxjqZwW78inLJ07Sq48pwlQy41sALIDyI6uHjPohdtKqNOA69ZYcnltUtXYaYDoDIfHS6VVOTd-y8D0KY4_Hw5Wf17aidJ?purpose=fullsize)
+
+![🔥 Free Download Digital Blasphemy Wallpaper by @rchambers88 | WallpaperSafari](https://images.openai.com/static-rsc-4/hqm79Z27K1T4s0fyvnn_Ds8Nnk-yAto60rQPsyllmesQIL9Pg1pRtIiL-yg6etTjdciseldJIJSbJPzTS_xKS2bCpqGJM6npGZnnZ2P9oS_PE2cQ5F4uZOFKFlYD6GhWPus37eKCDvBxAMuzwP5tbEQb1MmGTMXq3myn0UInR3s0ahTlkPM6qPWFeU0Rf0IT?purpose=fullsize)
+
+![Images of An ancient, colossal tree with roots that delve into the fabric of reality, its branches reaching into a swirling vortex... | Deep Dream Generator](https://images.openai.com/static-rsc-4/2MUuZ8hqoL27zZs1Bjr7SvgPRV9j7V0HpyGF7KL-tnIfLaJKQZdSPoTNNW76NrIY6TWpm1l-mXLe2-ou_Co6iuP_5JhKLV3Sn9rl7f1tVb3TTdunrPECZ4VEXcCm2Lyt487V-HhNNrUFWOyg19KNMFtATFg0EzoN_7lPy85z5-B3IYTJpUzQ_GR34O0jf2Jj?purpose=fullsize)
+
+* 하늘에 떠 있는 섬
+
+* 수정 호수와 무지개 폭포
+
+* 꽃으로 뒤덮인 산
+
+* 거대한 생명의 나무
+
+* 빛나는 밤의 숲
+
+* 사계절이 공존하는 정원
+
+* 별빛이 내리는 해변
+
+### 🏰 2. 건축 창조 시스템
+
+![Verdant fantasy botanical garden with ornate structures | Deep Dream Generator](https://images.openai.com/static-rsc-4/H6dXSjS4Bn9yrcdj53j5Khr_wfPMjYpmPLhhrPbgo-NAR1LzDkuPbP8BUdqoc1rkiGIE-YmBzqTZrJS9FKcCHYLioZDaVM4v_PGeQePGjNkw7RF7DYWVZOUawNCzhE0ZmtpM39GAhZOKNNwsS-x09xz_wJnnsTnC_1LDkm5uym-8hiciZ7cV1gFE5lW8OTfb?purpose=fullsize)
+
+![AI城市生成器：创建惊人的AI生成城市与地图 | AIAI.com](https://images.openai.com/static-rsc-4/k77RfihpcqKYVof8BHFg1vY96L2WaSoUdOfS4M0L4t4jBZ_Jozh5zXVoG_HYOvWJgwf5c0izWXsyoRPqIW-efi6I2NXNoTfuPvjFYw5kL1gYrtv-Z7mIMi0A1dRWAJO5GGHMVq1nPJBYoruoDEbWUCJnyFuFDzzN5B7WUJr5Npr937ENHUN6jIkV6iCbDd8p?purpose=fullsize)
+
+![Underwater Scene of a Golden Palace and Coral Reefs | Deep Dream Generator](https://images.openai.com/static-rsc-4/KTkqj1gNJQ7aZhD8lNTGRh5OTGfCFbcHQLC6P3dOYxoksfD9ObWuijM0Ae1YC9kgG30o9qeaCVWKAkLrBLCxBJmwec3hU5jpbRJzUvulG48rrE1NtrQX5AgZlf-X8BscK5QdP3_Nwch8Wrg68mN-VVNwf0yHqkuatgxyoPKDC4_yzoF632iv5cOSszTiQ1YK?purpose=fullsize)
+
+![阿芙的幻想水晶宫殿 - 幻想水晶宫殿1.5 - Free AI LORA Download | Tensor.Art](https://images.openai.com/static-rsc-4/nq7GUpYjhTag-UBdjaB_NZfpprgECADWGmLzZShLhpBFOyeh63xz92mgoUlhN8dC_hUUL30l-qJaQBlBko1RjsrvujxLYRNOnX5WGBQwzwjMVEgzaG-rQp1y2mJ7mAZsGSWsoLeCA2M2ZNTv3cqRNe1B5TAcZ7vKlighTfn0H_CPknJalhYegYJz-ctnc8qu?purpose=fullsize)
+
+![70 Floating Cities and Sky Kingdoms Writing Prompts for Fantasy Writers — Ink & Insights](https://images.openai.com/static-rsc-4/0FPENhWAclzTn3gz_tVd8AHjuhuSTf7_-GUTFV2vgWu-QnfWc3-DxhYR7BZsTertOBG_60h35jsoyh2HNI5ihKiohMIapriHWPBrkJy11B6FlWxP641cnNSGPDbHpXUBsUITvcNOsnSHq7zpnRnOhiQvvnKU5_dccR6Tjs9MlQbPwxrbbIHJKtUyr59t0k2_?purpose=fullsize)
+
+![Pin on WALLPAPER](https://images.openai.com/static-rsc-4/hDs3YgQWm72GtdN1aKFa7BFZ_cCzZ2ejxRyYkHqt_nnm8NcepPurot9k0XsdKpWrMS9JgKqDqoXXMk-9GsHFLUKscaEJlCAZNnROBGJ5MzgLStZChOmsY0DUO1GxuYCsWOgvxyeyfuIM12rS6yamJnrR1ajelJm-Qn03_jkANku99GblGIpvDGhRoAOWMqK8?purpose=fullsize)
+
+![Dreamlike Floating City | Whimsical Cloudscape View | AI Art Generator | Easy-Peasy.AI](https://images.openai.com/static-rsc-4/cbxjAahO5jXaJVRWiFmwaLyionhvskRmFWPndhh-KkqBYZyqZQ5UFyeIkj3R0JSRcjeH00Wr_ipMtX2AjGA89t7vXB134WCn8OzOw2UrSN4dtbdYhqpxmtJPV3KWQLd0bwSPygcpd458uKJM3XWUKChYUq0AgZ0bI81ifsdaithIZN85nxXXMKLAAIgNnfiu?purpose=fullsize)
+
+![深海童話故事：海底王國魔法奇遇與正能量永恆傳奇冒險之旅](https://images.openai.com/static-rsc-4/tX8dg4YdIMfTlnXgc4IhC0R2RAFA-ddhq5sKiB6ifz8-A4Ty1RE6BPoQ2rMfjFe1YdGvxI-OkugWaqL8MTwl-sDk6IyvCDzVoyRZaohkC3Yqm5hO9Xxlvx4QK40fkxXxjlJX7Yplb6iE_I1iXppMaX3LDK0s_R5MZbTp2xrh7YZa-VywAKYTkQGhVo7ZyxM7?purpose=fullsize)
+
+![AI Art by Keldor | Deep Dream Generator](https://images.openai.com/static-rsc-4/Wriox6YMVE3pMgYAYE2GVrjEac_QQtaNnUuVZ9G_cut9niFN0MOPo0-mk9FoKQF6odQqC0QUvws61sCWfYYkw1BK9cI5DCLJaJ4skRVQ-llggsLwF4Kq7L2dPaOGvPeqsN3UcAP9oYZJPQc2JlsU-HhBHCZ3ZqQMUtQtW3u2ifnxfF9JKtU-E-9YoGmN3FtX?purpose=fullsize)
+
+![70 Fantasy Kingdom Writing Prompts: Power, Politics, and Throne-Building Story Ideas — Ink & Insights](https://images.openai.com/static-rsc-4/reNQOCjg8nF4jxf5R87DZg6QqTRcKnkrZItl4NrFqqOO6XAyeRoYsbYShKADXL7AoebNk2AC0fkl7NGyCvgY9IBqHWgHp_SXr6t0dFKULwKhS46UbVXY3JGIvaL61R4AKLYmSKayhPARFYglw44kYEHlW177sM11p4VFMUz2KRp12zpc74ZkJdzRo7-g4Bdx?purpose=fullsize)
+
+![20 MidJourney Prompt Formulas to Create AI Art That Sells in 2025🎯 | by Christie C. | Medium](https://images.openai.com/static-rsc-4/2-ND7I8F8qkE5Zx4mWmtVuJbSR8-puYZ6n8txTFj7_K9wkwenQBrUjXfXm2jzDxTOCQSNDWeEkHRYxMGzOsKdtuswRipMsSC0BRCdgxFylwB2gCf-GcAgmH3-iV98qKLbbjLcG45a0wl6Y2vP2WU7jRDf3FXgPQFTM0sy5twQc5Gq08zQMP9IDFvnBUMEKGY?purpose=fullsize)
+
+![Atlas Underwater Palace: A Mythical Ocean Realm | AI Art Generator | Easy-Peasy.AI](https://images.openai.com/static-rsc-4/cmY8zz-HRxn5z38BqaOFTY-YPVL-9c-W_1K9ic3DdLuBzjWSD4Zp1zTzB7MZwAhhOMwbvOdMZJn7RwD5EKrXZGloUHs-q1uIBZQhnYYpvNadGadiTaLtyguqFc7R-X71kYu4Hl2bDCNOD_3sKxVoI39qC9zuX6kl8DX3xIOsS0AI2Plty1YPHj7Yzql9aMmB?purpose=fullsize)
+
+![AI Generated Bridgesfantasylandscape Photos and Artwork | Deep Dream Generator](https://images.openai.com/static-rsc-4/mjhby_vlUo9NHFw62mE3BVw9mpeILbH75UTtIGDREMMpBsB8veb1GKfS3KPD3PW5X2YssR7hK9kQ0drS5DK__U02dQ3QhpWLapUgYA_CUAFC9NG-dBfL6HmC9fJuWlz6vxeGShB-4grUK-FamkgvG4UYLi8ZRwAZyHy3pUXjqSNfUZrIYssIl5KZMxRWDPww?purpose=fullsize)
+
+![Whimsical castle under glass dome in lush garden | Deep Dream Generator](https://images.openai.com/static-rsc-4/Q_OzoWvn43HO4POFuA42X3z6sr_QYDBUAkCzsCom-aHGhkTztKVEH4NRztefIBZwt7HXxD0n8-y3oiMb8eVoaOzqvCIL0bb07pmc6M7FN5svCTVUZuA4jgYxAaIKle-UfFq3gAGpVwyVDNSu-4--AYYnDA4sr25DYpewhFQG11fF8mxR9WO1LbWDoRLOzs1G?purpose=fullsize)
+
+![10 фэнтези-сериалов про магические миры и скрытые измерения / Кино и сериалы / iXBT Live](https://images.openai.com/static-rsc-4/PYBF5vmU7BhqZHCKtm1K6N6Rp37oilONgr8R2XBTAX-49flS9fDLrSh2C5ubDN5oBpM7DSRa0FgzClTgjarzERj0valDO1urXNXFH0gbU795ZfwCYfmTJKvyShje3OX-FLmG_NuohvvxI1ZgprLod3BcXXkBEDnr4XoC08GoYwJpQ2IOvRMT2u3c_lLuM8Oo?purpose=fullsize)
+
+![The Dragon King’s Daughter of Busan](https://images.openai.com/static-rsc-4/QffiTOwP7z7nLb5lcEv7nNQL4P71gyxIFBE9BFcDOsG--swXl7yVlRnXoCxr6w0kUnMiEK60A-dKMn3dt_5-CySMhNg3wikdUfBmWemPqSM2isrZlMa1_bH8QsIU7lHEzFm2k-rUu0DVv0-1Gzt65Opu14DHC5frWF9e_eE4Wp0vKNETSKIEUy5vsJeomAXH?purpose=fullsize)
+
+![오즈의 마법사 by yunasong](https://images.openai.com/static-rsc-4/T8FrwV-UDAi7KmagFCDiG9BmwuuSc28uYPLLVoHsrO5cYOSxk3_1zd7-9uL9juVLHSMEmn44TB0h-zIfDZh4dUVUoLD5zeOAWqh-salg5bThi2mjtUx0C5kw8vRWmLlaFiCbXBN8zzItMk9cvJs23FVqwqGK4Pc87hIxZoud6Nv3JDrUx8IwsWvSg9apwktC?purpose=fullsize)
+
+![Blue Sky Emerald Sea Princess Palace Garden by rlac12 on DeviantArt](https://images.openai.com/static-rsc-4/hb1v4NKUmqN5excIxjtYaXGFJs4aadj8WJlrx9CepjvIMjLcKGqS_RayDiCD8UcF2YVbGPqLMZDJ2hdiXpM4G_ufiOmB0TJYIl_vt67WaztqElH8-GTEyvGrOc4oDbJWoqGZ8Y2axzWpKJLJgkL1cBEH5twFTFyeWpqdMH9B_dfLNGrqjuw69PHX4TrJCIe5?purpose=fullsize)
+
+![A close up of a castle in the middle of a body of water - SeaArt AI](https://images.openai.com/static-rsc-4/4MRXspMU12OFNewo-1YSnKeyQkE1z8Wqw-XJNgJ7UMK4d2HKgOmgqhcaKrKD2dE0ZRR1nIg_Dbby_TDKWGEXfWHgOzzFRD-Tzw3gTd9sCL4oPrtGFUVz9oEUJPGQWU_w8brlODRUw-dJc1Cel93jrQATYuZ_x2wqsCopuN8YQvruh8kEQzCktwg0xBcnsKBh?purpose=fullsize)
+
+![404 Hobbits Not found](https://images.openai.com/static-rsc-4/iNmJykUzVpzupGAP-p0CKWIc70GZxh8cMKJcDri_VNd2wzM5Pe7vfJRtf399_EZ2eBWLic7flJhrOE_ihE-kUcwr0q6ljdSEPZQJQwiESDeIYdBS_VC5QFyb8ZhCUTapOiXmbRDnDUci5gtvOIg-6vJtBRwMWFfHjtAr5bm2lnl8X0EVoe_M1y1BYC-hDLzC?purpose=fullsize)
+
+* 유리 궁전
+
+* 꽃의 궁전
+
+* 하늘 위 도시
+
+* 바닷속 궁전
+
+* 나무 위 마을
+
+* 지하 보석 도시
+
+* 구름 위 호텔
+
+건축물의 색상, 크기, 모양도 자유롭게 변경할 수 있게 하자.
+
+### 🦋 3. 환상 생명체 창조
+
+* 현실 동물의 새로운 변형
+
+* 전설 속 동물
+
+* 요정과 정령
+
+* 빛을 내는 생물
+
+* 하늘과 바다를 오가는 생물
+
+* 새로운 식물과 미생물
+
+일반·희귀·전설 등급도 적용하자.
+
+### 🌈 4. 나만의 세계 환경 설정
+
+* 낮과 밤
+
+* 계절과 날씨
+
+* 중력과 시간
+
+* 하늘과 별자리
+
+* 바다의 색상
+
+* 식물의 성장 방식
+
+* 낮과 밤에 달라지는 생태계
+
+### 👑 5. 왕국 운영과 생활
+
+* 왕궁과 주민
+
+* 직업과 일자리
+
+* 학교와 도서관
+
+* 병원과 건강시설
+
+* 시장과 상점
+
+* 농장과 동물원
+
+* 공원과 휴양시설
+
+* 문화예술 공간
+
+왕국이 성장해도 주민과 플레이어 모두 행복하게 생활하는 것이 목적이야.
+
+### 💚 6. 힐링 특별 공간
+
+![Elever Votre Vibration
+ – Éclat de papillon](https://images.openai.com/static-rsc-4/B4mSKKnLmapoSBACUPiCTtL2x70mCnxaQrpKW8bO66J2b9lRFzKBTzP1o5nOofQO_6eCFHPXnbu3iXEwegjwWUTKqJoLascjIF9LEFnI6VmK82qb8cAfKpeswGvU4oGrNCSqHAJCk83UUNCHKfZVu8G97_MA0ZWa549Bgla08BWT62HC-IkpXUdWFxXoTjch?purpose=fullsize)
+
+![Beautiful garden design with Midjourney - Oollecode](https://images.openai.com/static-rsc-4/woqADjRFmszBae0kTGJwQN4whBOaGRIbhQya77j09Sr-Agj6uwizeqOxYR8V3QNLfvEhyjoa5dTJD9-1V6_LQXqGJCnlS1AQmWipXbY9sAtO8I1tIgsOjDhhTecoEZyT_X16cnIWw1zkjzK4axYxal_BPY0pMbPTrOSh-CVryPzHvi_HA-ulmD2qcNA9Khgb?purpose=fullsize)
+
+![Trees Forest Fairytale Forest Enchanted Forest Flow Fantasy Mystical Water Magic Nature Landscape Valley Art Print by Etnousta
+ – Fy!](https://images.openai.com/static-rsc-4/k0sVluZrcPPODDbHxTTGSIUK3JoIZ1sT0ZH4boJBEV5QpwxIX3c2VFmVmOSZJ10xNyQOjPQhKDs70a1zfHdxBh37J4BNZ2rX-I8FpnGJImBzXz0nhS2LK5QGETGUfxeWGbelOBVZlr0iwS2s1MvevPyIzILMi_VULULNZAj8jihxH0OrTu2cQOB9S2W-qhHL?purpose=fullsize)
+
+![Hình ảnh hoa sen đẹp nhất: Ý Nghĩa & BST ảnh chất lượng cao](https://images.openai.com/static-rsc-4/r7QsFIPR0VWPTLFEZMpUFyxyP9foTqeQzbcpKbKmIuawoEAOYs5LCvMiJSledUGhySP7iZPpNywe1OPMcne3dn7xx1Y0Gijcbjoj21WXvqOmck2WgWzUt1FdFKQb949B4rPK9opB7Bj-b9ThgRkZ5YQfddH2nnGzmo7WAsEQSkyl850QljC0EThFK9hHPu5W?purpose=fullsize)
+
+![Cottagecore Filter Online | Turn Photos into Soft Vintage Aesthetic](https://images.openai.com/static-rsc-4/i-Vmk0HmLaYObJ22gc6DFMYyJ8HGpk_d6TwuU5kbhX1rvLlC1Ps28P7r9GNBh56HNCBOqlkjBqf7VFvC8ePwf5k28S88_jBaor4Pjwo7g_jKv-6fM29QsqML3waASFX2s-r-By7OJxaT6MdZTnUCesY7gYjZ_WndUFd0wQ8byFuvniZ4w3OgygNK5x87uDjE?purpose=fullsize)
+
+![空性：佛學哲學中的核心概念](https://images.openai.com/static-rsc-4/3-_qDKZsGmGOvb8jUYYgUeL_fRyQacwBtZSSFgFnaW2rFRZ_LKkCQPR35yUXEDo0Ayw6w0fW6IiA246_xyoWMnCOiPDrRyezKsZGuxK5bMFjwpGCzwx-NPGSxQynUBVZ558KMjXjTnZgs0ZKSWvYS15buplLEmofVtYiRjcnuqRIZg-nBDAqbL4hwT2a1lat?purpose=fullsize)
+
+![Whimsical Seaside Cottage and Garden Enchanting fairytale cottage with grass-thatched roofs are nestled among colorful flower garden by a tranquil sea. Situated at sunset heights the location was perfect and the cottage was historic and beautiful. | Deep Dream Generator](https://images.openai.com/static-rsc-4/NXCHfOr7HtShtonGC7rNV8PVJKEQpRPSmKby0kLi3M7yL5mYhXbrP3LB2Rr7aIO73GK5DHSz8TLM-HWabUlN-Cmc_RoD2821RJtW-RNyYWhkqYo9Mq8QIYwGPy4SFf4aleE6fisxUj6_TplO_EqvqvHK1a1I8W3U1FtLDm6YV5ALIasVUGwChT7LEtMQRhEm?purpose=fullsize)
+
+![15 Hidden Gems in Abbotsford Only Locals Know About | Katie Van Nes...](https://images.openai.com/static-rsc-4/3dxYCU4rBJSzf71arFWwqqnVJDMQSgtbkWoJK0D-TRQmjnTzKa7WS2-mFZvo16Y1i92syOyRPqnZu84L-fMR0u8NSxcL0ezr7i7y9BiYYyNMhqIRR4rf66VB1MEy7I-WQdNlLDu4qtRND3xkArqC0Uvv_APz-ecZ70l_nrYtZfqGAbKkA6jdnjcBtOJuGQ3h?purpose=fullsize)
+
+![Retiros de Ayurveda en la India: Experiencia Sanadora](https://images.openai.com/static-rsc-4/9_STIzLFAg0M0v8v-tGRFJJIlDytkqLySuvyu3PKAJ6pKMhyXyQEfKj7je9iWuQ6-pZQ9i4WcqOJO3junO7Y79VgbztLOE4_jKPCBVLw6N8JzipY-oIEsMuTwxWRy01ZHBx0Zelj3lXpIb88eBSqAutYiOTvMjcSmEqEz2xjeRZCCpLiFQGHZo1iHqTcrQuw?purpose=fullsize)
+
+![Yin-Yang Balance: The Ancient Secret Modern Medicine Is Finally Embracing](https://images.openai.com/static-rsc-4/SBe6fhlcVmPSAvHjaJeY80lt-78SpN9F63ZmSTgd2gqdvY1EpHWNc_Q6JsDHY9hv6hT0TVOxeVjrr7BjrT5N4f__vaAhDCWLB3ZuZrUnbdvPg9EQhKpPIe-v7ok9xWcrsQvS0UXteddANj9PAf7FcmV0xv6cVe_gUAAIBtdKyjqTIU-Y576mnpClGpSm-iVR?purpose=fullsize)
+
+![English cottage oil painting with flowers and vines | Deep Dream Generator](https://images.openai.com/static-rsc-4/CP78ovKlnBgfm8Yirw7OAfr9B87SQhBdr3SRu3ay2X5svaRboUdYSrRCO1otQbEXFwGGilPU-DweUAGhTuRsTk8VD-Z2Ul2iss3R7RSe88J9-4aMoGaLPfeLNx2lvZapgzURV0KSEcnVI08sd9phoEtqN5xT-TT382c2vXWyJmwlqt-ZI3KPJD0fAot_Qd42?purpose=fullsize)
+
+![Ba Duan Jin Qi Gong: In-Depth Guide And Qigong Exercises](https://images.openai.com/static-rsc-4/upPzwrSp2fcUfAt_5HtGfY8O4aKmFWHrbFw7YgaFgSIfq3t7B8NHXdiSMX539FONX41v_zNGIlwa55SowdtX90XgRTLlU8uQjIvEuBeGOJEWfpHIh5DUVR2gvFCc4osgilaKzDDGW89rSPbP0-JCYNo3qYe0Gb7yLYULSsuE4OVLQVuN2DklSQmaAf-Rt9yh?purpose=fullsize)
+
+* 아무것도 하지 않아도 되는 휴식의 숲
+
+* 마음 편지를 쓰는 편지 정원
+
+* 추억을 간직하는 기억의 궁전
+
+* 동물과 교감하는 숲
+
+* 조용히 책 읽는 별빛 도서관
+
+* 아름다운 풍경을 감상하는 전망대
+
+### 피클에게 추가할 개발 주문서
+
+# 초록꿈 왕국 초록홀 확장 기획서
+
+## 1. 자연 창조
+산, 바다, 숲, 폭포, 호수, 꽃밭, 하늘섬, 수정 동굴 등 자유로운 자연환경 창조.
+
+## 2. 건축 창조
+궁전, 도시, 마을, 호텔, 학교, 도서관, 공원 등 다양한 건축물 창조 및 외형 변경.
+
+## 3. 생명체 창조
+현실 생물의 창의적 변형, 전설 속 생물, 환상 동물, 식물, 미생물 창조.
+
+## 4. 환경 설정
+시간, 계절, 날씨, 중력, 하늘, 별자리, 생태환경 설정.
+
+## 5. 왕국 생활
+주민, 직업, 교육, 의료, 산업, 농업, 문화, 경제 시스템.
+
+## 6. 힐링 공간
+휴식의 숲, 기억의 궁전, 편지 정원, 별빛 도서관, 동물 교감 공간.
+
+## 7. 창작 자유도
+- 색상과 형태 자유 변경
+- 건축물 크기와 배치 변경
+- 자연환경 자유 편집
+- 창작물 저장 및 복제
+- 여러 개의 왕국 생성
+- 왕국별 독립적인 데이터 관리
+
+## 8. 운영 원칙
+- 현실 세계와 창조 세계 완전 분리
+- 창조 세계는 현실을 자유롭게 재해석 가능
+- 강제 노가다 금지
+- 기존 기능과 저장 데이터 보존
+- 우선 기획 및 기술 설계만 진행
+- 구현은 별도 승인 후 진행
+
+핵심 가치: 건강, 즐거움, 자유, 창조, 힐링.
+
+### 내가 마지막으로 추가하고 싶은 것
+
+나만의 꿈을 다른 사람에게 선물하는 기능이야.
+
+내가 만든 정원이나 궁전, 작은 마을을 다른 이용자에게 공개하거나 선물할 수 있는 거지. 공개하지 않고 혼자만 즐기는 것도 가능하고.
+
+초록홀은 경쟁하는 곳이 아니라 창작하고 쉬어 가는 곳이었으면 좋겠어.
+
+현실에는 하나의 지구가 있지만, 초록홀에는 각자의 꿈만큼 많은 세상이 존재하는 거야. 🌍💚
+
+아! 이제 정확히 이해했어! 😍
+
+초록홀은 건물이 아니라 현실 세계와 초록꿈 왕국을 연결하는 차원 이동 통로구나.
+
+메이플스토리에서 우물을 통해 다른 세계로 들어가는 것처럼, 초록홀을 누르면 현실에서 환상의 왕국으로 이동하는 거야.
+
+### 🌀 초록홀 — 차원 이동 통로
+
+![Horóscopo celta: descubre las predicciones de mayo 2026 para sus 13 signos](https://images.openai.com/static-rsc-4/pHDEAsaD9-3XlbbQ7NZf69jZHKMelNjdFkWL74puZsqZQxwzGStlYj6r2PI9HpzU2a6HOqJnbfmIdoaDDW_E4mwc649Z0pwMputUO30DbiwAiZnXje1h93trLYzxgjqWJdz6F4WriNTiiJSjJzh7Fgk_dxjIJ7MfPHVPmslOuqV0K06omwAUXVbvWsiufyTD?purpose=fullsize)
+
+### 작동 방식
+
+* 현실 세계 지도에 초록홀 표시.
+
+* 플레이어가 초록홀을 누름.
+
+* 화면이 초록빛으로 변하면서 빨려 들어가는 연출.
+
+* 차원을 통과하는 짧은 애니메이션.
+
+* 초록꿈 왕국에 도착!
+
+### 이동 연출 아이디어
+
+* 초록빛 소용돌이
+
+* 별빛과 반짝이는 입자
+
+* 공간이 휘어지는 효과
+
+* 화면이 회전하며 빨려 들어가는 효과
+
+* 통과 후 아름다운 왕국 풍경 등장
+
+### 피클에게 전달할 수정 주문서
+
+# 초록꿈 왕국 핵심 시스템 기획
+## 초록홀(Chorok Hole) 차원 이동 통로
+
+### 1. 개념
+초록홀은 현실 세계와 초록꿈 왕국을 연결하는 차원 이동 통로다.
+
+일반 건물이나 실내 공간이 아니다.
+
+블랙홀처럼 주변 공간을 빨아들이는 신비로운 초록빛 차원 통로를 표현한다.
+
+### 2. 위치
+- 현실 세계 지도에 초록홀 배치
+- 초록홀을 누르면 입장 가능
+- 현실 세계와 왕국 세계는 완전히 분리
+
+### 3. 이동 연출
+① 초록홀 선택
+② 초록빛 소용돌이 발생
+③ 플레이어가 통로 안으로 빨려 들어감
+④ 차원 이동 애니메이션
+⑤ 초록꿈 왕국 도착
+
+### 4. 디자인
+- 초록색과 에메랄드빛 중심
+- 블랙홀과 은하수의 시각적 특징
+- 별빛과 마법 입자
+- 신비롭고 아름다운 환상 분위기
+- 무섭거나 위협적이지 않은 힐링 스타일
+
+### 5. 개발 원칙
+- 현실 세계 지도와 왕국 지도를 분리한다.
+- 초록홀은 두 세계를 연결하는 유일한 기본 진입 통로로 설계한다.
+- 이동 애니메이션은 가볍고 부드럽게 구현한다.
+- 기존 기능과 저장 데이터는 보존한다.
+- 우선 기획 및 시각 디자인만 진행하고 실제 적용은 승인 후 진행한다.
+
+그리고 중요한 설정 하나!
+
+초록홀은 현실 세계 어디에 있든 왕국으로 이동할 수 있는 특별한 차원문으로 만들자.
+
+현실은 그대로 존재하고, 초록홀을 통과하는 순간 전혀 다른 꿈의 세계가 펼쳐지는 거야. 💚
+
+있어. 초록꿈 왕국의 세계지도와 초록홀 시스템을 완성도 있게 만들려면 다음 내용도 추가하면 좋겠어.
+
+### 1\. 현실 세계지도에 추가할 기능
+
+* 확대·축소: 대륙 → 국가 → 도시 → 지역 순서로 자세히 보기
+
+* 국가 정보 도감: 국기, 수도, 언어, 화폐, 역사, 문화, 음식 등
+
+* 지역별 관광 안내: 명소, 축제, 특산물, 교통 정보
+
+* 생태 도감: 실제 동식물과 서식 지역
+
+* 세계 탐험 기록: 방문한 국가와 도시 기록
+
+* 지도 검색: 국가·도시·명소 이름으로 검색
+
+* 정보 기준일 표시: 실제 자료의 기준 날짜 기록
+
+### 2\. 초록홀에 추가할 기능
+
+* 초록홀 입장·퇴장 애니메이션
+
+* 왕국에서 현실 세계로 돌아오는 출구
+
+* 마지막으로 머물렀던 장소 기억하기
+
+* 이동 중 화면 전환과 은은한 배경음
+
+* 초록홀 주변에 마법의 빛과 반짝이는 입자 효과
+
+* 이동 애니메이션 건너뛰기 기능
+
+### 3\. 창조 세계에 추가할 기능
+
+* 왕국 여러 개 만들기
+
+* 왕국마다 국기·문장·수도·역사 설정
+
+* 산과 바다, 숲과 도시 자유롭게 변형
+
+* 나만의 생물과 식물 창조
+
+* 왕국 간 여행과 교류
+
+* 왕국별 도감과 여행 기록
+
+* 내가 만든 왕국을 공개하거나 비공개로 보관
+
+### 4\. 꼭 추가했으면 하는 기능
+
+![20 Magical AI Art Prompts That Will Make Your Day | by Brian Tubbs | Medium](https://images.openai.com/static-rsc-4/hINe_KOxpMP4z1-T07BqlFPPF9mXsVfuSLAushcH4_TGLZ2sSt2gSvfoBvVWhT_z3v1Hz32aItmdC81Uzy7r9XTBsRoenMtgX2x-bQl2RWGA9mZDjJbJqcaoJfq-k6HA2v07ZddIIpV3gj6y6FnpxCT99NiIcPey28iEK6BYDqR9n_HtLo2r25WYU7hd06u1?purpose=fullsize)
+
+초록홀 안내자
+
+초록홀의 역사와 이동 방법을 알려주는 작은 마법 안내자.
+
+![10 Epic Fantasy Poetry Prompts: Quests, Battles, Fate & Heroic Journeys — Ink & Insights](https://images.openai.com/static-rsc-4/WEb8z1zkdEQh-jcubcMdIwdhwFyb7ICrEHVG-7fMVWGwuWMY8u5IkwVzenxtNPVL4yWYGY-1EEJtpCQyTDfpBJLZw4xYEkc_U1vxJpYrAkTioUTLr-iDfnCMb7YHiu-KTYAokmfnt2HDJOAFgeoZ-clg_zK0oB9CdAS2ljEobgFn8YjHJzad8p8_ihykqSYx?purpose=fullsize)
+
+세계 여행 수첩
+
+방문한 장소의 사진, 기록, 발견한 생물과 추억을 모으는 수첩.
+
+![Astral Library, Noble House of Astrathal | Fantasy art landscapes, Fantasy city, Fantasy places](https://images.openai.com/static-rsc-4/m50OSUOqtVzV_mCpgzFOCBCnMj0JPZPvUurVyqrUoen0l3jhAHea5qtLReP0cVAY6GeD3rg9VGqvledvvtNYuRUUW6oMZX-C4wVF40nKuF1JFJbvYNinvgrBrUYyL-nKJvatSna9iq_qvKUrluoGv7O6iRAm80CVtpp7g7KhsUsiTlvPkt0JUC0W7QQgNeF9?purpose=fullsize)
+
+세계 탐험 도서관
+
+국가와 왕국에 관한 책을 읽고 지식을 쌓는 공간. 책을 읽으면 관련 도감과 탐험 기능이 해금돼.
+
+중요한 원칙: 현실 지도에는 실제 사실만, 창조 세계에는 무한한 상상력을 적용하자. 두 세계는 초록홀로 연결하되 지도와 데이터는 확실히 분리해야 해.
+
+이 내용까지 세계지도·초록홀 기획에 추가하면 좋겠어.
+맞아. 이건 단순히 나라 이름과 수도를 외우는 교육이 아니야.
+
+역사를 기억하고, 문화를 이해하고, 세계를 경험하는 종합 세계문화 교육 시스템으로 만들자.
+
+말한 문구는 흔히 “역사를 잊은 민족에게 미래는 없다”라는 표현으로 알려져 있어. 다만 정확한 최초 발언자와 출처는 별도로 확인할 필요가 있어.
+
+### 초록꿈 왕국 세계문화·역사관
+
+국가를 해금하면 그 나라를 여러 분야로 깊이 있게 배울 수 있도록 하자.
+
+![Gyeongbokgung Palace Tickets & Changing of the Guard Hours](https://images.openai.com/static-rsc-4/7dYIPYpn9K_x_WzWO1ulbaVv4xQtanJDH3jhu5fdcPngqumgOvYLM4hs1h8wArRkO9un8hBaU2qYNovlO2PU1qcZTcZ0YMvdRnrsW_b_2ophQvH-Fcj3du9DzsLdB0tpgx-ySJtJxn4gDMgs6txSYc-yKIl_WELD6vnTdG3K_XHWRV45JwvjwKNDZjWA8FiN?purpose=fullsize)
+
+1\. 역사와 세계사
+
+고대·중세·근대·현대, 왕조와 문명, 전쟁과 평화, 독립과 건국, 역사적 인물과 사건.
+
+![Suwon Day Trip: Cultural Festival from Seoul](https://images.openai.com/static-rsc-4/a4NTmwBwZ3Z9huhu6V2L72fSSiiN2Z8cuHx_naA6GgvkOUjm8vEOhV9zL8M_-Qf-VNisl3wwE42Y4BcbRfR9yfx6piamncxSWU2aKmZhd6tCo58GX8MfVGqZfXAgyp10WsV_20PlhgsfW-CcHInDreKkkVOYUhoNI8cIqNoYr0kk2hQT9R-oz5apu1kNRGRZ?purpose=fullsize)
+
+2\. 문화와 전통
+
+의상, 예술, 음악, 춤, 종교와 신앙, 전통놀이, 예절, 명절과 생활문화.
+
+![East Asian Tour Packages 2026 | China, Japan, Korea & Mongolia Tours](https://images.openai.com/static-rsc-4/IReyOPVI4vclIvNc7dPkSfeDQf0ACoXQUsZKDxnlv9pLwdME1xOHxt9i_31BLCjVZHIDrAaIRqWBdFAkE3--UdcFrirP8gberAuyBK0t5KiLiMEK12MuWUNa9clLxmSv5CcABuJbhLolhn9VB0ZZVYH6kCuNlHvSPxUntnczANvmZJQWaKLlmnpSuXAw-hsQ?purpose=fullsize)
+
+3\. 관광과 명소
+
+유적지, 궁궐, 박물관, 자연경관, 세계유산, 유명 관광지와 숨은 여행지.
+
+![Korean Food - All Korean Dishes to Try in Korea](https://images.openai.com/static-rsc-4/g-Ut7FvoFkXDhJ-eL4jLcNV_ZisnVCEOrEZjvQtizU3GbHDvjJ2VpEuHTFE5J8gwAHi_g1ppxxvzXKAVK3jdHbe-Vy6DMlW33lEgB46vwNAFeqKl4OJB5MZegUNf7KoigcVsaWgbR-bNegshidxp7ud_3LwjdI_sK-lt8kqiKNKmZXq_9Pjyoh0Ujsl4Qhxp?purpose=fullsize)
+
+4\. 음식과 특산물
+
+전통음식, 지역음식, 대표 식재료, 농수산물, 특산품과 음식의 역사.
+
+![Sea mist, mountains, bridges, green rice fields](https://images.openai.com/static-rsc-4/wMVdDA6XY6oMrOxl6TKV4LuD7zS6_LSlAbvQC7-Gnp-yfzUO0CXRBjlLVhTxpBgexSG5ZBcO7cTvQPP5EXb_9ukBMd7uJi1pQcD52I7FDtPr5pfgMtZou1pbNKvppKdN3MnNwcirs-AaEwnug3JdEnp5UBdIYJuub3KtlPLA9M7uk3SkiSmqrl9tqk6rBNNH?purpose=fullsize)
+
+5\. 지리와 자연
+
+대륙, 산맥, 강, 바다, 기후, 생태계, 동식물과 자연환경.
+
+![Seoul downtown city skyline with network connection concept, Aerial view of N Seoul Tower at Namsan Park in twilight sky in morning. The best viewpoint from inwangsan mountain in Seoul, South Korea](https://images.openai.com/static-rsc-4/G1GkGJEtljauxF36R5OEJ1yrkDG2Xx_abGdGGdfKJLhZj87my71BUjC3aViyaqnVtE-So1cairQjtjaDH9HQ6g45FLiMjY9TbU04FhbPwbHdllH1wFeTeX0ma9Fc8T3efeUzF3245cy2cXPcK4Rp35RyyWirM-6IOnCmMbfL5aHmGQH-KB8dlOtZ2LpqF9jg?purpose=fullsize)
+
+6\. 경제와 산업
+
+화폐, 무역, 농업, 제조업, 기술, 기업, 교통과 산업 발전.
+
+![Inspire Me Korea Calligraphy Book PDF Edition 2 | Inspire Me Shop](https://images.openai.com/static-rsc-4/Hiuqv629WpJorz-7l7XMgfpINE8uqSKSnVfZ9rNIhg0nxeRolB6dk1_qso9-Ch2lLGqn3pTxyTmIYncqByKVKX9wElenZAYx2p8i0XxcyIbd2JNyKtDFA7WzuTq3cnHXyR5o7wCXarDT3UbR6HMpw3BTvff7AAqSY0Qb7QIySTLrYDlVbmtDok0kuSflIpr1?purpose=fullsize)
+
+7\. 언어와 교육
+
+문자, 언어, 인사말, 역사적인 문헌, 교육제도와 유명한 학자.
+
+### 대한민국부터 시작하자
+
+![Geunjeongjeon, main throne hall of Gyeongbokgung in seoul, south korea](https://images.openai.com/static-rsc-4/JUjP99WSi7omR1L0z1t7Bx1bbVT-g2dN7mXSA6ZPHSO05zyYKAnr3c49ue4SktOuGjrn21s2bUANsm4Qgplb05K4gDhhyQji1JVnHGQqtxm9pq2pAnVsriC38yHWM2RZJ6DwO-_HvGukKVD35mZR_66BUL9xi30GdKmgi_NiLEXjKrZZKM3SeQMwWeYPNltp?purpose=fullsize)
+
+![Gyeongju Historic Areas (2026) – Best of TikTok, Instagram & Reddit Travel Guide](https://images.openai.com/static-rsc-4/e-AzNcnpe4WRSFM_DFpU8M2_azXtiVep6PnYpIUvAnvMczuNc8CmC70DPGHrlfH5Tk4exyRLAM237VD1hq4NabuMn78owfN6DTPpI4tzvIgv_WSIYta3YdvKpKdnJFk9BHkLCTNCTvdXhdTA_GOf_OqzYdGfGjxhd8HcCYfciUtspWGD06nUI0JrlxINAVPM?purpose=fullsize)
+
+![문화재청 '제주의 자연, 세계의 유산이 되다' 특별전 - 파이낸셜뉴스](https://images.openai.com/static-rsc-4/ACFA5XfT0rGmSKJ8S0DIja8_c6sNMUr90TucnKnhCo0eeLjVk3RMDPISi1jXBfQQ_F9R5SHjT3naXqPlV6u_96KK6d1XzMgMB5AT3EZ91S9KFRA_jvzwy1ZEDk2033D4DZTu1OTXN5e7cZVP0yK-pDtLEg7IqxKYSME1Irn9IWvDAdRueGPk0GaLb75pDRF9?purpose=fullsize)
+
+대한민국은 전국을 세분화해서 다루자.
+
+* 서울특별시와 6개 광역시 및 특별자치시
+
+* 각 도와 특별자치도
+
+* 시·군·구별 역사와 관광지
+
+* 지역별 음식과 특산물
+
+* 지역 축제와 문화유산
+
+* 유명 인물과 역사적 사건
+
+### 교육 방식
+
+왕국 레벨 1은 현재 왕궁에서 시작하고, 레벨 10에 대한민국을 해금해. 이후 5레벨마다 새로운 국가를 배워.
+
+국가를 해금한 뒤에는 책, 도감, 지도, 사진, 영상, 퀴즈와 체험형 미니게임으로 배울 수 있게 하자.
+
+또 하나 중요한 원칙이 있어.
+
+과거의 역사는 역사적 사실로, 현재의 모습은 최신 확인 자료로, 미래는 전망과 상상으로 구분하자. 역사적 논쟁이 있는 부분은 여러 관점과 근거를 함께 소개하고.
+
+초록꿈 왕국의 교육 철학은 이렇게 정리하고 싶어.
+
+> 과거를 기억하고, 현재를 이해하며, 미래를 꿈꾼다.세계를 배우는 것은 세상을 이해하는 일이다.
+
+이건 국가 도감 하나가 아니라 왕실 도서관과 연결되는 큰 교육 시스템으로 기획하자.
+당연하지! 외국어도 세계문화 교육의 핵심 분야로 넣자. 단순히 인사말 몇 개 배우는 수준이 아니라 전 세계 언어를 배우고 실제로 사용해 보는 시스템으로 만들자.
+
+### 세계 언어 교육관
+
+![WhisperTyping - Type with Your Voice](https://images.openai.com/static-rsc-4/difZZwBLAGaFBnEJm_qhRCSjegkgagl7S0FLAkwpa9KEls4bYKzdj1Ut8qneMbtFFIC2kRc54oZnBtzYFDfh7TYSIor03X1ehJy_q866alYIkilRh0LXT8mXxW-WAJYIwB4AJqk9WjpTIQi3ZmBdDe2or5nxn8WC8m7s4t_bClX619Vnwh-jckGR7QppGWKo?purpose=fullsize)
+
+![Jazykový kurz Japončina pre začiatočníkov a mierne pokročilých | Asia Info Centre (Jazyková škola Asia Info Centre) | Bratislava - Petržalka](https://images.openai.com/static-rsc-4/dYvLtJUHIEHaCuE6eiOap-6bU6P93dJq3mzYr0wjc8XmIbsDjpSnyBAbbiZEuSqdjqnpwbkt0mtUsoxsl94LpBLm0nd1PDAxRHFuJxj_EGikD20F1eUxlwHPUmNr6EGjVJ2vzuE2JQ_OLaIYnrtAnb5D6H5OvNnVJA0vdMopfRLjV-2WlTkr3gilTs6ddQrP?purpose=fullsize)
+
+![Estampa Sistemas de Escrita](https://images.openai.com/static-rsc-4/9iqYWc0Xi11wqPoFP4wzr9nQa0ZVqp-hR04HSVwFg5gk0z33U6trMgA87GcMN11QLArTK3j9Wf98D3ROt8kWJ21WIEmCkCjwk9k9cZLgFBeWCMquPpLJfG-JZip73xPjJNXiCN1zODCxHPSP3ZGjMIIsEvFhO24GlLFM4_nFQ_clzlNxsV5z3BMxB7R_uGbT?purpose=fullsize)
+
+![2021人口普查：近3成哈国人掌握三种语言](https://images.openai.com/static-rsc-4/VZUuT4T7IKmymKVZs7hDIGAX_S1NTxlWaZRsNfKRY5Uza6oPYXKMscL7Zh13pLIPbVT-FSupp3_mpYcl45WxlyZW7VWG5GGeHM6ZZd31NjJZgW8EvHRoT4tx8iXEzwVdlUaKUpO15lwZ8pEnq_uxS0aBlUYeTYISbpqgm8NRcaJ6j9aB-LtozKMvDnuOZAdG?purpose=fullsize)
+
+![西安外事学院第六届日语假名书法大赛顺利举办-西安外事学院 国际合作学院](https://images.openai.com/static-rsc-4/elRuqroilIiOPl31y629rBDkpMmePb4MzEw1-mMnuTHNyB46nSIYt5mvqa-LE3T51q6hIBzciudeADx5I-JOrwkqVZWF_4kbR7gIJz5K0OIh-a6LFcC7DF8xtUcGbYwTTiCM3OjiMVYqrYrkGm_0zSTNzmFRaLkW1JNx1NUSu_88BewLI1pXYOKpncxUkWXT?purpose=fullsize)
+
+![Where are the most endangered languages in the world?](https://images.openai.com/static-rsc-4/eOzenvmQlJI1ltc1XB37fKao58ezilKcxJivJTsemjgS8RfNvU9_J-jAIzlQYLljFyDJxCOsY_0rSqXEXsMbK9DT3_yk94r0EU38sjdIsS2UxnSZe86fbH_IEJq4TZl3kIleup1F5iXp1vnDD0RVpvAL2tlrnmDAC2e__-v81bOHWmzIIx9QCCdi1dxSbhPE?purpose=fullsize)
+
+![Bibliographie • Des cahiers d'écriture à la calligraphie - Bibliothèque publique d'information | Bpi](https://images.openai.com/static-rsc-4/x2uLU9j5glCuagx3Sf3irYa0cJFI7KScs9sjbRsimyF9boGajxyiY2cTEWnGgD8hjzYE5JuBaAr8GpgJyqqcjMw8dTAaviLVHHnWpVCpzfVwyYmv60MOlTvCifFjcNogFgNTQkHy7Ot2p7coic-LsWW5D9hy5fbwzArlnz94z24JVDJVkc3osr7Z-L42LxwF?purpose=fullsize)
+
+![Hello speech cloud](https://images.openai.com/static-rsc-4/fQz32yoDKdZcxyy9GOZYk5vqAseKksq3Ar3_-zt_TEwL9MZCR-eMbatuiKRe3YXKCV1cKWn4XVMio3zO_zjZjS0Y1R4zznRBF3jdfOkP5OsWZgwW5xhyozcfUNHy5Vt3UV9ASy4QuQtlaahFMdnHZBZteLFKQptcrZANbv48T-CDJefXWCPbUiYqa3BNxbIU?purpose=fullsize)
+
+![Monotype蒙纳字库丨你的品牌 从字体开始 — Monotype.](https://images.openai.com/static-rsc-4/Rnle6hO5eXWXnSD35-QQ9UOsl5Vl9PYAEWM8ABOWozSBNZNNi8xyuP3fSZP0DzA-8wO9OfeijDrh-FAA7sBRw5kADODIBN7ORLxd576v67gS7AnTjyKLaXJwFRFgAV6KQfJoZGbz0x6iyhqL-VC1E_iZgz2K7EBICV3TWLXsVn4KGZAVrbaWbfpFdfgIqRyW?purpose=fullsize)
+
+### 1\. 국가별 언어 배우기
+
+각 국가를 해금하면 그 나라의 언어 학습 과정도 함께 열려.
+
+* 한글과 한국어
+
+* 영어
+
+* 일본어
+
+* 중국어
+
+* 프랑스어
+
+* 스페인어
+
+* 독일어
+
+* 이탈리아어
+
+* 아랍어
+
+* 러시아어
+
+* 힌디어
+
+* 포르투갈어 등
+
+국가별 공용어뿐 아니라 지역 언어와 소수언어도 다루자.
+
+### 2\. 언어별 학습 과정
+
+| 단계  | 학습 내용        |
+| --- | ------------ |
+| 1단계 | 문자와 발음       |
+| 2단계 | 기초 단어        |
+| 3단계 | 인사와 일상 표현    |
+| 4단계 | 문장과 문법       |
+| 5단계 | 듣기와 말하기      |
+| 6단계 | 읽기와 쓰기       |
+| 7단계 | 실제 대화와 문화 이해 |
+
+### 3\. 재미있는 언어 미니게임
+
+* 그림과 단어 연결하기
+
+* 발음 듣고 정답 맞히기
+
+* 외국어 단어 퍼즐
+
+* 문장 순서 맞추기
+
+* 외국인 캐릭터와 대화하기
+
+* 여행 상황 역할극
+
+* 나라별 음식 주문하기
+
+* 세계 인사말 모으기
+
+### 4\. 언어 도감과 보상
+
+* 언어별 완독 도서
+
+* 단어 수집 도감
+
+* 발음 연습 기록
+
+* 언어별 학습 레벨
+
+* 세계 언어 탐험 배지
+
+* 다국어 능력 칭호
+
+### 중요한 설계 원칙
+
+언어와 국가는 일대일로 묶지 말자.
+
+예를 들어 영어는 영국과 미국뿐 아니라 여러 나라에서 사용하고, 스페인어도 여러 국가에서 사용하잖아. 하나의 언어를 배우면 그 언어를 사용하는 다른 나라에서도 활용할 수 있게 하자.
+
+그리고 전 세계에는 수천 개의 언어가 있으므로 주요 언어부터 시작해 지역 언어와 소수언어까지 점차 확장하자.
+
+초록꿈 왕국의 교육 분야를 이렇게 확장하면 좋겠어.
+
+* 세계 역사관
+
+* 세계 문화관
+
+* 세계 관광관
+
+* 세계 지리·자연관
+
+* 세계 경제·산업관
+
+* 세계 음식관
+
+* 세계 언어 교육관
+
+* 세계 인물·문명 도감
+
+이제 초록꿈 왕국에서 왕국을 키우면서 역사도 배우고, 세계도 여행하고, 외국어까지 익힐 수 있겠네. 🌍
+더 추가할 수 있어. 지금 기획은 역사·문화·관광·언어를 넘어 세계 전체를 배우는 종합 지식 교육 시스템으로 확장하면 좋겠어.
+
+내가 추가하고 싶은 분야를 정리해 봤어.
+
+### 1\. 세계를 이해하는 교육 분야
+
+![Student diplomats recognized at spring National Model United Nations Conference | E-News | West Virginia University](https://images.openai.com/static-rsc-4/SPsFMQVCvxZFY0U5a-TMi-bT9OxhsgmvnyVtv-oB6Yb2zci7o3BPVR0DifUyNYXL96ojSp-KaiUmadDZ-RjDY4S19Q7a7b8Bw81ZU63df7-RYFDZpIKb959B5NjQKUOP9Lz4Uduo0ZFT59sIsb-tu4mZMKk_08-m7kRC27xv2ko0CqhLdbEksMC9WcN5GeYk?purpose=fullsize)
+
+세계 시민 교육
+
+각 나라의 사회, 법과 제도, 국제기구, 외교, 평화와 인권, 국제 협력.
+
+![世界史07 文明の誕生 - ART+LOGIC=TRAVEL \[旅を考えるweb\]](https://images.openai.com/static-rsc-4/yc--WHAGay8auYUk634Jf2bPxEASk6Y0q62gqRiXKGHjilvL-n_rkQ9_6kfiHT5fZwkJlhRjzASXCtt7Pa92ReJRNpqUkDBcEl6389978hnwueyQpEG-Feunv7fVQS8kPGbTcQc8MgVCSAqvGbJhK5dcMXwMmnq3Y-5kHdHpIdKKAVlRhXHtQPD-DN6yTvUh?purpose=fullsize)
+
+문명과 고고학
+
+이집트 문명, 메소포타미아, 인더스, 황하 문명, 마야·잉카 문명, 유적과 발굴 이야기.
+
+![Plata Prime Aviation](https://images.openai.com/static-rsc-4/HAvhvnUvk1Me0lfHQWuzWBrkR7pgR4wd191ixME1pIFxwfUfZtawNbJjsJMmzgeZ5HeqNxUmV_0JcTlgNzGEsMPBc_1BymP7WpQWV1Q-jVPZMCKJ95ZUDGcOsa8Uhwgs-ICMiGyQm1Oc86dJ-fjGXJnWgeKlsgYW9gx6yfKITv4CZCpfsweWkk-MIN0HIKq0?purpose=fullsize)
+
+세계 건축과 예술
+
+궁전, 성당, 사원, 전통 가옥, 현대 건축, 회화, 조각, 공예와 음악.
+
+![Carte du monde avec le nom des pays : page 6](https://images.openai.com/static-rsc-4/Dowyz8NSvs1rRT2v74XZM2Y1uBaW45YrgR_Xh182q-a_bVlnVtYKJ6W-IXJYsabBOPhIusdI66IzOGm5THKPAsS6swkQ4jNBgtRKZueCwOJ5RtWfThNzX-R-Tt71-iSIrTNbygKp-PtSDlVL-7Yoyh2LmjMiB30MQIPbt8igBChlYjhG-4Z6iuWQfQc_wkqK?purpose=fullsize)
+
+기후와 환경
+
+사막, 열대우림, 빙하, 해양, 기후변화, 자연재해, 환경보호와 생태계.
+
+![Инвестиционная группа Аал Бадия](https://images.openai.com/static-rsc-4/CaYxovt2MjWTDKLt1D1eKUSjqhcHeg2xanWVyM_x6a2_h-q3IE3u3TazTxDePx-j_vO9b0wNWQJIRw9a07LZBxN-WcdwYFVs2lV51sd66QzDw0CO1IM3UdKXHdVOQbGUQ9KHzgKiynTRZyRZbO68XVBirQDLP_lAiieE5d5uRjXS1Zne0mKVKagM_kF8SmfO?purpose=fullsize)
+
+세계 교통과 여행
+
+철도, 항공, 선박, 고속도로, 대륙 횡단 여행, 세계 시간대와 여행 예절.
+
+![Anticipating the Anglo-Australian Telescope, and a visit after 40 years - ABC listen](https://images.openai.com/static-rsc-4/QPury6dQ9xqaFUQ3TnyuSK8qInBUylpro5zPP71touaVzpxeWJoN5F545zJ_H84dNfEY4tQWtDmf4XbgwkEzSNPnRNI2JsOYICve5pqrLCEQWOdP5hjqD7hV-r-xlgJ4yq_whKGtTvzNBhv-LrxS-hVaEp5aeHB6fZSDK9AoekTR9kWU4a_lq0BcZ_55XRn9?purpose=fullsize)
+
+과학과 발명
+
+인류의 발명, 과학자, 의학의 역사, 우주 탐사, 정보통신과 미래 기술.
+
+### 2\. 꼭 추가할 특별 콘텐츠
+
+| 분야        | 주요 내용                  |
+| --------- | ---------------------- |
+| 세계 종교와 신화 | 종교의 역사, 신화, 전설, 민속신앙   |
+| 세계 축제     | 카니발, 추수 축제, 명절, 전통 행사  |
+| 세계 스포츠    | 축구, 올림픽, 전통 스포츠        |
+| 세계 음악     | 악기, 민요, 클래식, 전통음악      |
+| 세계 의상     | 전통복식, 시대별 패션           |
+| 세계 인물     | 역사적 인물, 과학자, 예술가, 탐험가  |
+| 세계 시장     | 화폐, 환율, 무역, 시장과 상업의 역사 |
+| 세계 교육     | 학교, 문자, 교육의 변천         |
+| 세계 법과 제도  | 국가별 행정과 법체계의 기초        |
+| 세계 생물     | 대륙별 동물, 식물, 미생물과 생태    |
+
+### 3\. 배우면서 체험하는 시스템
+
+![From Life to Faith: A Visit to the Museum of World Religions | Trip.com New Taipei City](https://images.openai.com/static-rsc-4/GmuJs2ktfrN-TbptyqWk7S10LGU21HSsTT1ktUwvnTEEz2RoDInUqt0mmCJGngMPfOGBTxk0r5CMPHc4ewqHn6ejvscf07NdMJNt4adwtTouddn672aCT6PTAbKrEhSjaf2TgoGLryThW4KxdKvCI5K3GV79sB15_vh4N-PYf_EOHA7pXmrCqlFE93az0oDR?purpose=fullsize)
+
+세계 박물관
+
+시대별 유물과 문화 전시
+
+![A large globe in a library with books and a lot of books - SeaArt AI](https://images.openai.com/static-rsc-4/b0RTo0S-BsMWMsuCFN0TWWzyfCnedwfNNb7r4Eyl-tzLVZnNkiZZUaW6PlDrvS8ABYm--ZLllPaAyVDAoV-DUVb-reK_EKHegU6pDVWIdJ3JVoz-aMk-hays41rTKwR-Lq35605pUAbcCpBUOa4R7w3fnuxnhAD7D3S9cjYrEs7t9tq0b6m9hVAiz29YFNZp?purpose=fullsize)
+
+세계 지도관
+
+국가와 도시 탐험
+
+![Smullen bij Mijn Wereldkeuken  - Het nieuws uit Halsteren en de Zuidwesthoek](https://images.openai.com/static-rsc-4/fNRuu1ar9syvsXlJl30Q7OKzhYgrAo2Acn3rtd_7NE41RUYabncBgWvX365kXJC-LpLf2uO6-md4yxEVKXbsno2gttCnTslLKOV5suFhsHkCu8UvkmX0P64-w_ErYgwRAKNirwevXuJu51Q7epNAEukxYv7W2yi7b8l7V-SaQdpsYUz6Rb8UJWj_RRw2Eytl?purpose=fullsize)
+
+세계 요리학교
+
+나라별 음식과 조리법
+
+![ACK Language & Orientation School](https://images.openai.com/static-rsc-4/mPfZLBXtnGKoMQngs7oI6V4QvGNqInrVOvShIdPkrrJIhv1ZnflWI0fmSkVsu847IQNEO3AeQQEZ-egy3yb_FAx9X-v2vsMkrx9luIokvnWCFX2atkGnNIlBMjIAViLEm29LbJcW0w3fBhg371HQ9xjQ6dt2szm374gHj57Fwpcr6wCWQvCOMg_fCIE6vMQA?purpose=fullsize)
+
+세계 언어학교
+
+외국어 듣기와 말하기
+
+### 4\. 학습을 연결하는 기능
+
+이 부분도 중요해.
+
+* 시대별 세계 지도: 같은 시기에 각 대륙과 국가에서 무슨 일이 있었는지 비교
+
+* 세계사 타임머신: 과거의 도시와 문명을 가상으로 탐험
+
+* 문화 체험 여행: 전통 의상, 음식, 음악, 축제를 체험
+
+* 언어 교환: 서로 다른 언어를 사용하는 캐릭터와 대화
+
+* 세계 지식 도감: 배운 내용을 분야별로 저장
+
+* 나만의 세계 여행기: 방문한 국가와 학습 기록 보관
+
+* 지식 연결 지도: 역사와 음식, 언어, 종교, 지리의 관계를 연결해서 보기
+
+### 5\. 내가 특히 추가하고 싶은 원칙
+
+* 역사적 사실과 전설·신화를 명확히 구분하기.
+
+* 현재 정보에는 자료 기준일 표시하기.
+
+* 한 나라를 정치·경제뿐 아니라 일반 시민의 일상생활까지 소개하기.
+
+* 한 국가만 중심으로 보지 않고 여러 나라의 관점을 균형 있게 다루기.
+
+* 학습을 강요하지 않고 언제든 쉬었다가 이어서 공부할 수 있게 하기.
+
+* 실제 사진, 지도, 영상과 검증된 자료를 활용하기.
+
+### 최종적으로 만들 교육관
+
+### 초록꿈 왕국 세계문화대학
+
+왕실 도서관과 연결되는 종합 학습 기관
+
+* 세계 역사·문명학
+
+* 세계 지리·환경학
+
+* 세계 언어학
+
+* 세계 문화·예술학
+
+* 세계 관광·여행학
+
+* 세계 경제·산업학
+
+* 과학·기술·우주학
+
+* 생물·생태학
+
+* 세계 음식·생활학
+
+* 평화·시민·국제관계학
+
+    학습 방식: 책 읽기 + 도감 + 지도 + 영상 + 체험 + 퀴즈 + 미니게임
+
+그리고 한 가지 제안하고 싶어.
+
+세계의 모든 나라를 배운 뒤에는 대륙별 비교 연구와 인류 문명 전체를 연결하는 과정도 만들자.
+
+초록꿈 왕국에서 지식을 쌓는 목적은 시험을 잘 보는 것이 아니라 세상을 넓게 이해하고, 다른 문화를 존중하고, 새로운 꿈을 꾸는 것이니까.
+
+이 교육 시스템은 기존 왕궁·왕국 레벨과 연동하되, 별도의 학습 레벨과 학습 진도도 저장하도록 설계하면 좋아.
+정말 멋진 방향이야. 나는 그 문장이 초록꿈 왕국 전체를 관통하는 창조 철학이 될 수 있다고 생각해.
+
+> 현실은 발을 딛고, 머리는 상상의 나래로.
+
+이 한 문장에 우리가 만들고 싶은 세계가 다 들어 있어.
+
+### 초록꿈 왕국의 두 세계
+
+![Kaikoura - Explore | Booked AI in May – Best Time to Visit | Booked AI](https://images.openai.com/static-rsc-4/vLBsit0v49a2dPyD3oLgBuJcu-XyAGh_0MxiADnPWlfHL8_beylJZ7wn2lrVWCMWXCr6VUL2bgzReFe0W5KRJZyud5f9cov_5bT15XR8nGXU3JvTvOTqpmMa-XoI8KsVFJ0ka1-V1zKY5g3H35c8wHqYnGl1BKSWKKrluobt_X-CD1fsQrxCh5RbBzG3vlEu?purpose=fullsize)
+
+현실 세계 — 지식의 뿌리
+
+실제 역사, 국가, 문화, 언어, 관광, 과학, 자연을 정확하게 배우는 곳.
+
+초록홀
+
+![Enchanted Castle of Mystical Elements | Magical Flora & Elemental Harmony | AI Art Generator | Easy-Peasy.AI](https://images.openai.com/static-rsc-4/8w0dV9EfqmrgCmWKJO9vFsO709oN9gpQy-KwrzNUbISIhUUC0MwwB0a-oQmwBf9PddauAyPu7IUS4iJ5OF253O2kg7nhftDO4COHGQL5VKx1FEhY0rJzH6mbHHOBChKY0YltXnkcNhv8xwwG1muvYDCD7PduJm9ig6nKJnCF_mAWUpj9ABgDevenOORq914S?purpose=fullsize)
+
+창조 세계 — 상상의 날개
+
+현실에서 얻은 영감을 바탕으로 새로운 문명, 왕국, 생명체, 건축물과 자연을 자유롭게 창조하는 곳.
+
+### 내가 생각하는 핵심 철학 5가지
+
+* 현실을 정확하게 배우고 이해한다.
+
+* 과거를 기억하고 현재를 바라본다.
+
+* 다른 나라와 문화를 존중한다.
+
+* 현실에 없는 것도 자유롭게 상상하고 창조한다.
+
+* 배운 지식으로 더 아름다운 미래를 꿈꾼다.
+
+그리고 현실 세계에서 배운 지식이 창조 세계의 재료가 되는 거야.
+
+예를 들어 한국의 전통 건축을 배우면 왕국에 새로운 궁전을 만들고, 세계의 식물을 배우면 현실에 없는 환상적인 꽃의 숲을 창조하는 식이지.
+
+현실을 모르면 상상도 좁아지고, 상상하지 않으면 미래도 좁아져.
+
+초록꿈 왕국은 지식과 상상력이 함께 자라는 세상이 되었으면 좋겠어.
+
+이 문구를 게임의 공식 창조 철학으로 제안해.
+
+### 현실은 발을 딛고,
+
+### 머리는 상상의 나래로.
+
+초록꿈 왕국 — 배우고, 꿈꾸고, 창조하는 세상
+있어. 지금 철학을 한 단계 더 발전시키면 초록꿈 왕국은 단순한 게임이 아니라 현실의 지식과 상상력을 연결하는 살아 있는 세계가 될 수 있어.
+
+내가 추가하고 싶은 핵심은 다음과 같아.
+
+### 1\. 현실과 상상을 연결하는 창조 시스템
+
+![8 Korean Fantasyscapes ideas | fantasy landscape, fantasy images, fantasy aesthetic](https://images.openai.com/static-rsc-4/7oedqs8CLHgJPNc_tj9ef_dIqSNKGQbnsbUOo9IBHPXaD1j5u7ciNbdC8951i02hRRezysW9GstU26YJcGbZgLR58GWRPQfADOonwCzRTXw4C1Wah5rSaWHVvsMWJeeF1hA8E6yG0LWQDQGQsdegsXfYPtvzhEMnp9j8YfqBkQptzOCbmEGPNuPu6hvTOhgN?purpose=fullsize)
+
+현실에서 영감 얻기
+
+실제 궁궐, 건축, 자연, 역사, 예술을 관찰하고 창조 재료로 활용.
+
+![Surreal Dreamscape: Floating Islands | Photomatic AI - FlowHunt](https://images.openai.com/static-rsc-4/BHKLneU4nvzxDyN65KJfY7sPZajZlKrgWW2YLdVYHjbAMvtE8NYSo2BLv0T5fRFynh2D_B59RG07wBTxXFSsY9PotLc8KXobotwAeBUpQymqYV6Bd9i12oyWdjA3QJ8xnmE1KT8kxXDKFCiTekBA19q5bZFkTLikgFOIoA0w560011VPpfJfGkzDj2pBsku-?purpose=fullsize)
+
+상상력으로 재해석하기
+
+실제 산을 꽃산으로, 바다를 빛나는 산호 궁전으로, 숲을 요정의 정원으로 창조.
+
+![صورت جنه تجري من تحتها - بيكاسو الخليج | Gulf Picasso](https://images.openai.com/static-rsc-4/ku4sATTE48XUwaiy0w1OV29ElQcwOMfqTTOtd0UbB_NTw_5qzn5O9auAbcjeWhRFPl-i8a829bIxCa1lAfKm0uehWSZWyWOY8O-qGa68c5Vwfr_Or7z-8MxgThRmyfrw2Edg3cqVbY_ZVgG0KKTRgiGvwzEa6_lJ_h8sGt9rbDQsMuoA91GRd1YvPTBpjEqS?purpose=fullsize)
+
+나만의 문명 만들기
+
+건축·문화·언어·음식·역사·경제까지 직접 설정하는 창조 활동.
+
+### 2\. 새롭게 추가할 교육 분야
+
+* 세계 철학관: 동서양 철학, 사상가, 삶의 지혜
+
+* 발명·발견관: 인류의 발명과 발견, 새로운 기술
+
+* 인류 생활사관: 의식주, 주거, 농업, 직업의 변화
+
+* 세계 자연유산관: 대륙별 자연경관과 생태계
+
+* 우주·천문관: 별자리, 은하, 행성, 우주 탐사
+
+* 미래 연구관: 미래 도시, 에너지, 교통, 환경과 기술
+
+* 창작 예술관: 그림, 음악, 건축, 문학, 디자인
+
+* 상상 생명관: 현실 생물과 상상 속 생물의 비교 및 창조
+
+### 3\. 초록꿈 왕국만의 특별한 시스템
+
+![The 2025–2026 Evolution of Generative Spatial AI | Vuink.com](https://images.openai.com/static-rsc-4/PEB4LxtfqNuOoNIGKOaIuP5X-yBJ37ZhIYoKnHXVyrN-7OgS3xDPAfHK7HcfB6sMoINbJxbkFPQWW-vuN5VfVly1RrKv8M3ffgbH_8z0-MppLXs5NZI0FDeIMqIVFsjXR5KrlWo69qKXH8uuVG3SZiANSZO1n-YJazSRQgjN6DegHykGJr0YMDYL-0jmMWBl?purpose=fullsize)
+
+상상력 연구소
+
+현실의 발명품을 배우고 새로운 발명품을 설계.
+
+![Magical Greenhouse Canvas | Fantasy wall art, Fantasy art landscapes, Fantasy](https://images.openai.com/static-rsc-4/lh0ZZxM1XlgJNKWy20Si9HTiAFoh9vOfHyO1ditRjgOgrwMgeFZFAj61E7aekyOdbezLrCyfn23Z5zuv6mpp4Sjqv_-MVQpig6pS0LkdF0vXac3B9iq9RWZL04g4GvXeI_iAEFpLfjJj-iK8plz0phcRsuhVSv_5Sub1zUI2YQ5G9_e6A3wWXapJ7ydiJc7b?purpose=fullsize)
+
+생명 창조 연구소
+
+실제 식물과 동물을 공부하고 상상 속 생명체 창조.
+
+![Astral Library, Noble House of Astrathal | Fantasy art landscapes, Fantasy city, Fantasy places](https://images.openai.com/static-rsc-4/m50OSUOqtVzV_mCpgzFOCBCnMj0JPZPvUurVyqrUoen0l3jhAHea5qtLReP0cVAY6GeD3rg9VGqvledvvtNYuRUUW6oMZX-C4wVF40nKuF1JFJbvYNinvgrBrUYyL-nKJvatSna9iq_qvKUrluoGv7O6iRAm80CVtpp7g7KhsUsiTlvPkt0JUC0W7QQgNeF9?purpose=fullsize)
+
+지식 보물창고
+
+읽은 책, 발견한 사실, 배운 언어와 창작 아이디어 보관.
+
+![2024'teki En İyi 15 Yazılım Geliştirme Trendi | by Umut Akbulut | BilgeAdam Teknoloji | Medium](https://images.openai.com/static-rsc-4/z4m4UgvGzx3904-G6hdeWrP5CKIZdKXSg_hwiEw9WpkoeypY_GsZeAm7LaBEzGBdn7EU2kM3Mw73TXQeqwsyLT6iD21EK66UFK8RCL0ENyneSNVXIEMuGlrq53nWZyTNcrCS3Cf3sTcBLmmf1CPtt_vSy2aYeejMm5RY3YNpk1pQj7Qarb4fbLVayAQY1CDT?purpose=fullsize)
+
+미래 도시 설계관
+
+자연과 기술이 공존하는 이상적인 도시 설계.
+
+![Enchanting Lantern Festival: A Mystical Experience | AI Art Generator | Easy-Peasy.AI](https://images.openai.com/static-rsc-4/Ai_EarDt3-MVgShQyQc2Zbiw9HInUbiqe2EuWj44ClEWXsvYarksWfoNUSEBqQyXnYQfpcaZcUTapdTpkZ59CRnNsEfNEfnuIxh5UVUFNrGHWZhyXDhYh37SDp1t1EVAr1F-OkCpXPP2Zcaw_sIYOc2pzU1QqH92wozsG7UnObbbP7ZVGT9Iph8lZJQIryyP?purpose=fullsize)
+
+세계 문화 교류관
+
+여러 나라의 음식, 음악, 언어, 축제를 체험하고 교류.
+
+### 4\. 꼭 지켜야 할 운영 원칙
+
+* 현실의 역사와 지리는 검증된 사실을 사용한다.
+
+* 역사적 사실과 전설, 창작 설정을 구별한다.
+
+* 창조 세계에서는 형태·색상·크기·물리 법칙까지 자유롭게 바꿀 수 있다.
+
+* 학습을 못했다고 불이익을 주지 않는다.
+
+* 경쟁과 순위보다 발견과 창작의 즐거움을 우선한다.
+
+* 플레이어가 만든 창작물과 기록은 안전하게 보존한다.
+
+### 5\. 가장 중요한 추가 제안: 나만의 지식 나무
+
+![10 Worldbuilding Mistakes New Fantasy Writers Make (and How to Fix Them)](https://images.openai.com/static-rsc-4/in6IPfXImyqBfM9ZSKxmZ7XQZXNYgibO9g93TmD7QPrnae4f3hTpnE6BGCVyWYjATPo0w6lk55RQj2_Ka4wutsf3n2shGEM_zVRiirLnpYZiwdAnsZqJl7CMprVy1ONRvYy4XxL_eC7kjLP3Ul9TMZgYOR7tWx7aHgpJkPoCQojXKGeWgLpFDAfPnOJcyyzh?purpose=fullsize)
+
+배운 지식이 나무처럼 자라는 시스템이야.
+
+* 뿌리: 역사와 기초 지식
+
+* 줄기: 과학·문화·언어·기술
+
+* 가지: 응용과 탐구
+
+* 꽃: 상상력과 창조
+
+* 열매: 나만의 작품과 새로운 발견
+
+레벨만 올리는 것이 아니라 내가 무엇을 배우고 창조했는지 한눈에 볼 수 있지.
+
+내가 생각하는 초록꿈 왕국의 최종 방향은 이거야.
+
+현실에서 배우고, 상상으로 확장하고, 창조로 세상에 없던 것을 만드는 곳.
+
+그리고 모든 콘텐츠의 중심에는 건강과 즐거움이 있어야 해. 많이 배우는 사람만 좋은 왕국이 아니라, 꽃 한 송이 심고 쉬어 가는 사람도 행복한 왕국이어야 하니까.
+있어. 이번에는 지금까지 나온 역사·문화·언어·과학·창조를 넘어, 초록꿈 왕국을 더욱 특별하게 만들어 줄 분야를 생각해 봤어.
+
+### 1\. 인류의 삶을 배우는 분야
+
+![A aldeia africana onde cada casa é uma obra de arte](https://images.openai.com/static-rsc-4/opQj9WuCsECWbZq5qXqxT_JylesO1H2lBXbXmxoj9jKLgUM9utI3Xifua4goqEgiPqjf3Mz0WZBrSO1H96IcbNiJmIPjDqZ9HRG_ZAtMERy8EucSXydGe7NORl1U4G9ctJTOtYT6e6UU9RJMOuMAD-HDExDoCRHXFBUX8GedJSNgpfAg3NU4kstit8wWOjOo?purpose=fullsize)
+
+세계 주거문화관
+
+움집부터 한옥, 유럽의 성, 현대 주택, 미래 주거까지.
+
+![Ploughing Rice Paddy](https://images.openai.com/static-rsc-4/EOWiJ2qag61wferDqf_ngCuef8r2-cXi49rOXqH56mc8DwpJJFWnpLansFbseLrRAWjzGK8nij3Xu7qr3EeNzknXfP7iNaZ7zSOz3OjCNFrmzv04PZyoyW0git4_Ry54iOTuMuGh8vguetrmd-nmixppFopEYPAkCcvJlC_Rq4cUVHlqvL-iY2DVCZmwoCl4?purpose=fullsize)
+
+농업과 식량 역사관
+
+인류의 농경 시작, 작물의 이동, 농기계, 식량 생산과 미래 농업.
+
+![McCord Stewart Museum](https://images.openai.com/static-rsc-4/TdjDAu7c09LC1DPkdeHMM7lTNVJvo4guZrNc9O7iCPHi4bxVoKcMZwyzDWESAEnt_w9Q3-sAIDgJlF60co7M64wZCkTwemfGVTql5Zq23jlIO_mxiR8x253ZW6Ik2PWcxFGeTC5wT-D_2hJCfTPf_zeZgwlxBPgBTmv9Ir30B5nQJcjC3Uw7GC_rpze7HzTs?purpose=fullsize)
+
+인류 복식문화관
+
+시대별 의복, 염색, 직물, 장신구와 세계 전통의상.
+
+![XII–XIV asrlardagi jamiyat va hokimiyat tanqidchilari haqida](https://images.openai.com/static-rsc-4/wwASA2gE6VdTVbxzlkULlM7lLI-iQZf6B40jP25lZ694ErOfwZcRQ2gHg84P77oB6pLrJiP29AkwUdIRDkELkzm2SVPFg80OryLLv6FV437OO25s_JW5umFYt_BQMF9IVkfzrJbJ9mobC0N-X-6Wt7yexTOfLQDpYR--UHOjufntqOXySOAvEb-lPdu-6xo4?purpose=fullsize)
+
+시장과 상업의 역사관
+
+물물교환, 화폐, 상인, 시장, 무역로와 세계 경제의 발전.
+
+### 2\. 인간의 지식과 능력을 키우는 분야
+
+* 수학관: 숫자, 기하학, 통계, 생활 속 수학
+
+* 천문학관: 별자리, 달력, 시간, 우주 관측
+
+* 의학역사관: 인류의 의료 발전과 건강 지식
+
+* 심리·감정관: 감정 이해, 관계, 마음 돌보기
+
+* 논리·추리관: 문제 해결, 퍼즐, 사고력 게임
+
+* 금융교육관: 저축, 예산, 이자, 경제생활
+
+* 컴퓨터·코딩관: 컴퓨터 원리, 프로그래밍, 인공지능
+
+* 기록문화관: 책, 종이, 인쇄술, 도서관의 역사
+
+### 3\. 지구와 우주를 체험하는 분야
+
+![Top Underwater Exploration Games You Must Try Now : LevelUpTalk](https://images.openai.com/static-rsc-4/QssaoK2QMFizeNt-Y_bSTddLZ42YQwp-0VJm4oCKtO0nCuqxZ_fwpwJLfaeDnno1GfLY1G_nHt0yDKILzwvzsh1gkUnR7LI6u92E84JHxdJRGglYIlwcK_SudPhf9_DoJvSVMo7dsrTXqtAO7AyvBSSsQiQ4RP1q9iOZdUfwUxTfH6sW-lw09T_UP5rDEXLd?purpose=fullsize)
+
+해양 탐험관
+
+바다와 심해, 산호초, 해양생물
+
+![IceCube Upgrade enhances neutrino measurements in Antarctic ice | Hamamatsu Photonics](https://images.openai.com/static-rsc-4/a0bRDGvq7ysy__7Y0M2O1cW4SMHZ9X_sWCaTX3ZQFkduLZiq39EyFPjeVo5gjGkhQuaqo_nROozeNKo2Uj64FRq0Akx0RNUkfmeC0yS90yNse0QIQq21uUJLDXj587QlKAXFrNPrELrFV_cJThtlxh65L4cT57WCeMjsX2K2qA5pRUIjhgBZkP-uKar01N_U?purpose=fullsize)
+
+극지 연구관
+
+남극·북극, 빙하, 극지 생태
+
+![Dauerausstellungen · Senckenberg Naturmuseum Frankfurt](https://images.openai.com/static-rsc-4/Vha-fRy2x30vT-SRq7VZIlhNRK3i_EpjZgOxUtPGjtegPkqCui6knqysn_rfSENcfrMChRdNba63tgk-KuqCBzLJ25oQmTOyMWzC3gItezagxkYk7U-q56Vk8UaWAIn1NO-N5CIL2djNsIvPLMGUo_briXSjfKIYmFGtaPD9pETS6Yu0h7m1UeK6vuYWvJjl?purpose=fullsize)
+
+지질·광물관
+
+화산, 지진, 암석, 보석, 지구의 역사
+
+![Planetarium Warszawa: Pokazy, Bilety, Kosmos](https://images.openai.com/static-rsc-4/GhgfNvFGuQd4emjdgbJxpBuz6QnFh8BFOWRdrl3CdDOjWRVPg0TEq7Z367PCsjjYWvWMbW52KY3GGbFxApM_Ppovi-MZCSUdgaRFYalwHZga4g4qVdUDXtwM8TyxqhENaZIg-d6JKHCtZJVRzct1VBdyWbcZPJtVyn-jU-Jrlgqj0WA6XF5EfTDxI1kW9Fjt?purpose=fullsize)
+
+우주 탐험관
+
+태양계, 은하, 행성, 우주 탐사
+
+### 4\. 창조 세계를 더 풍성하게 만드는 분야
+
+* 왕국 문명 설계관: 나만의 문명과 시대 만들기
+
+* 환상 건축 연구소: 현실에 없는 궁전과 도시 설계
+
+* 마법 과학관: 현실 과학을 바탕으로 한 판타지 기술 창작
+
+* 상상 언어 연구소: 나만의 문자와 언어 만들기
+
+* 환상 생태 연구소: 새로운 생물과 먹이사슬 만들기
+
+* 왕국 역사 편찬실: 내가 만든 왕국의 연대기 기록
+
+* 세계관 영화관: 창조한 왕국의 이야기를 영상과 책으로 만들기
+
+### 5\. 잊지 말아야 할 힐링 분야
+
+이건 교육과 별개로 반드시 함께 운영했으면 해.
+
+* 마음 정원: 조용히 쉬고 감정 기록하기
+
+* 추억 박물관: 소중한 기억과 사진 보관하기
+
+* 편지 정원: 자신과 타인에게 편지 쓰기
+
+* 음악 숲: 자연의 소리와 음악 감상하기
+
+* 별빛 관측소: 밤하늘과 별자리 감상하기
+
+* 동물 교감 정원: 동물과 교감하고 돌보기
+
+* 자유 창작실: 목표 없이 그림 그리고 만들기
+
+### 6\. 마지막으로 내가 추가하고 싶은 핵심 시스템
+
+![Prompt Engineering for Dummies. Learn how to write effective prompts… | by AI Simplified | Medium](https://images.openai.com/static-rsc-4/jky8tJBCTR8SXqu5FEN3he90whKj0Ah9RdT_kpgJ9F-egHc8Md_8f46G4ABD8XqUlShkXxr7mMPH8TXsxjgHvSp7u3btUnN274RKjHehwT_CGGYJRwfIjP5MgFuEHDOVg1DX5T9iouPLCIvToux79w49qAlNeYY7BYpF4LMSFws_W29Ena67324WWD8xFe2H?purpose=fullsize)
+
+지식 연결 시스템
+
+예를 들어 한국의 김치를 배우면 다음과 같이 연결되는 거야.
+
+김치 → 한국 역사 → 발효 과학 → 미생물 → 농업 → 지역 특산물 → 세계 발효음식 → 음식문화 → 나만의 환상 음식 창조.
+
+하나를 배우면 다른 분야로 자연스럽게 이어지는 방식이지.
+
+이렇게 하면 단순히 도감을 모으는 게 아니라 지식이 서로 연결돼.
+
+내가 생각하기에 이제는 콘텐츠를 계속 늘리기보다, 지금까지 나온 분야를 하나의 체계로 묶는 작업도 중요해졌어.
+
+초록꿈 왕국의 목표는 세 가지야.
+
+* 현실을 깊이 배우는 곳.
+
+* 상상력을 마음껏 펼치는 곳.
+
+* 아무것도 하지 않고 쉬어도 행복한 곳.
+
+이 세 가지가 함께 있어야 진짜 초록꿈 왕국답다고 생각해.
+ㅎㅎ 바로 이해했어! 😄
+
+초록꿈 왕국에는 하나를 배우면 열을 깨우치는 센스쟁이를 키우는 교육 철학도 넣자.
+
+단순히 외우는 교육이 아니라,
+
+* 하나를 배우면 관련 지식을 연결하고
+
+* 스스로 궁금증을 발견하고
+
+* 새로운 생각을 떠올리고
+
+* 배운 것을 응용해 자기만의 것을 창조하는 것.
+
+예를 들어 씨앗 하나를 배우면 식물학, 농업, 토양, 미생물, 기후, 생태계까지 연결되는 거야.
+
+초록꿈 왕국의 교육 목표는 많이 아는 사람이 아니라, 하나를 배워도 깊이 생각하고 열 가지 가능성을 발견하는 사람! 🌱
+
+이런 아이들이 진짜 센스쟁이지. 
+센스쟁이_창의융합교육
+
+설명:
+
+초록꿈 왕국의 창의적 사고 및 융합교육 기획서.
+
+하나의 지식을 배우면 관련된 여러 분야로 사고를 확장하고, 지식을 서로 연결하여 새로운 원리와 가능성을 발견하도록 설계한다.
+
+* 하나를 배우고 열 가지를 깨닫는 교육
+
+* 암기보다 이해와 응용 중심
+
+* 분야별 지식 연결 및 융합 학습
+
+* 호기심과 질문을 통한 자기주도 학습
+
+* 창의력·논리력·문제해결력 향상
+
+* 배운 지식을 활용한 새로운 발상과 창조
+
+* 책, 도감, 퀴즈, 체험, 미니게임 연계
+
+교육 목표: 하나를 가르쳐주면 열을 깨우치는 센스쟁이 양성.
+
+전달 대상: 피클(초록마녀) — 기획 보관 및 추후 교육 시스템 설계에 반영
+
+좋아. 지금까지 이야기한 내용을 하나로 모아 초록꿈 왕국 창의융합교육 기획서로 정리할게. 피클에게 그대로 전달할 수 있는 내용이야.
+
+### 초록꿈 왕국 창의융합교육 종합 기획서
+
+교육 철학
+
+하나를 가르쳐주면 열을 깨우치는 센스쟁이!
+
+### 1\. 교육의 기본 목표
+
+* 단순 암기보다 이해하고 생각하는 교육.
+
+* 하나의 지식에서 여러 분야를 발견하는 교육.
+
+* 배운 내용을 서로 연결하고 응용하는 교육.
+
+* 스스로 질문하고 답을 찾아가는 교육.
+
+* 배운 지식으로 새로운 것을 창조하는 교육.
+
+### 2\. 창의융합 학습 시스템
+
+하나의 주제를 배우면 관련 분야가 연결되도록 설계한다.
+
+예시: 씨앗 하나를 배운다면
+
+* 씨앗의 구조와 식물학
+
+* 토양과 농업
+
+* 물과 햇빛
+
+* 미생물과 생명과학
+
+* 기후와 환경
+
+* 생태계와 동물
+
+* 식량과 인류 역사
+
+* 세계 각국의 농업문화
+
+* 식물의 경제적 가치
+
+* 새로운 식물과 환상 생명체 창조
+
+![Fra celle til ung spire - Biologi 1 - NDLA](https://images.openai.com/static-rsc-4/WnceKxPDCFF2JCYiCdYBWK-cHkEMIBn1l4wuLcUrFrPS1rnLs6EprXWuHjrGvQRCTg74TUvt2L6zesV4N-x2kttxtV7cSinAO4LqsDjGL59x9xx1LPPzYN8jlDmENIipxPZcLmcEvfNN9CsyhNhsfpafu0vL_y1xmeX7XjEpnU5K4MCNp2wxf8rc9KPygz4u?purpose=fullsize)
+
+![EcoNIDRA™ — Choose Rest with Nature to Reconnect](https://images.openai.com/static-rsc-4/8H54CNcqXD_NJG-di9OdLwYyiWlag7oRM-rXK1pp3FVJqGxevD7WK-qHfk_fzviQGx4_tM9KHXyA2LOhdauiYEeEH1oHH0Ci_31aY3kVknxHa9rpEV2YLSlNMgL0jcft7u_QmTzX_PFF16ZrrfbTc91fLkHUNYJv9q6bc-cx9d7PszR0F6lNENt2T_RRt-nh?purpose=fullsize)
+
+![Seedream AI Image Generator Online For Free](https://images.openai.com/static-rsc-4/D6RMdkRU3tjd6-qC_zALekT8Hg0-3XwNul6KHmniXRW9SRkWFuYVmF4AjIqOE5qR_U-Q_hBdgu1N4izHjCM0VjK1eBZTbmwaELF7B2glEWYVBxCuunttQ3Wz0a1EkAnxttUZP_6iUP8vnpRe5mJRI6_N2z6ZSQDcutgtinpQ-9Ai3jAPBS6pvezcmMTCEbwb?purpose=fullsize)
+
+### 3\. 교육 분야
+
+* 역사와 세계사
+
+* 세계 지리와 국가
+
+* 문화와 전통
+
+* 관광과 세계유산
+
+* 음식과 농업
+
+* 생물과 식물, 미생물
+
+* 과학과 수학
+
+* 천문학과 우주
+
+* 경제와 산업
+
+* 언어와 문자
+
+* 예술과 건축
+
+* 철학과 인문학
+
+* 환경과 생태
+
+* 컴퓨터와 코딩
+
+* 논리와 추리
+
+* 금융과 생활 지식
+
+* 창조 세계 연구와 상상력
+
+### 4\. 학습 방법
+
+* 책 읽기
+
+* 도감 관찰
+
+* 지도 탐험
+
+* 영상 학습
+
+* 퀴즈와 문제 풀이
+
+* 미니게임
+
+* 직접 체험
+
+* 분야 간 지식 연결
+
+* 창작 활동
+
+### 5\. 창의력 성장 시스템
+
+배운 내용을 단순히 끝내지 않고 새로운 활동으로 연결한다.
+
+예를 들어 식물학을 배웠다면 직접 식물을 키우고, 새로운 식물을 구상하고, 창조 세계에 환상 식물원을 만들 수 있도록 한다.
+
+### 6\. 보상과 기록
+
+* 학습 도감
+
+* 독서 기록
+
+* 분야별 완독 기록
+
+* 창의력 활동 기록
+
+* 발견한 지식 연결 기록
+
+* 학습 배지와 칭호
+
+* 새로운 콘텐츠 해금
+
+보상은 즐거움을 위한 것이며, 학습을 강요하거나 경쟁을 유도하지 않는다.
+
+### 7\. 반드시 지킬 원칙
+
+* 기존 게임 기능과 세이브 데이터 유지.
+
+* 기존 콘텐츠 삭제 및 초기화 금지.
+
+* 신규 기능은 백업 후 별도 테스트.
+
+* 현실의 사실과 창조 세계의 상상은 명확히 구분.
+
+* 정확한 지식과 신뢰할 수 있는 자료 사용.
+
+* 연령에 관계없이 누구나 쉽게 배울 수 있도록 구성.
+
+* 강제 노가다 없이 자신의 속도로 학습.
+
+* 건강과 즐거움을 최우선으로 한다.
+
+"하나를 배우면 열을 깨닫고, 열을 깨달으면 새로운 세상을 창조한다."
+
+이 교육은 지식을 많이 쌓는 데서 끝나는 것이 아니라, 배운 것을 자기만의 생각으로 발전시키는 교육이야. 🌱

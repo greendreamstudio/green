@@ -2464,14 +2464,26 @@ function openMsgMenu(id){
  mm.classList.add('on');
 }
 function closeMsgMenu(){menuId=null; var mm=Q('v72MsgMenu'); if(mm)mm.classList.remove('on');}
+function ensureCopySheet(){
+ var el=Q('v72CopySheet');
+ if(!el){ el=D.createElement('div'); el.id='v72CopySheet';
+  el.innerHTML='<div class="v72cs-card"><b>📋 복사할 문장</b><p class="v72cs-tip">글자를 길게 눌러서 «복사»를 골라 주세요</p><textarea id="v72CopyTa" readonly rows="4" aria-label="복사할 문장"></textarea><div class="v72cs-btns"><button type="button" data-v72csclose>닫기</button></div></div>';
+  D.body.appendChild(el);
+  el.addEventListener('click',function(e){ if(e.target===el||(e.target.closest&&e.target.closest('[data-v72csclose]'))) el.classList.remove('on'); });
+ }
+ return el;
+}
 function copyText(t){
  lastCopied=String(t||''); V72.lastCopied=lastCopied;
- try{ if(W.navigator&&navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(lastCopied).catch(function(){}); }catch(e){}
+ var ok=false;
+ try{ if(W.navigator&&navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(lastCopied).catch(function(){}); ok=true; } }catch(e){}
+ if(!ok){ var el=ensureCopySheet(); var ta=Q('v72CopyTa'); if(ta){ta.value=lastCopied;} el.classList.add('on'); try{if(ta){ta.focus();ta.select();}}catch(e){} return false; }
+ return true;
 }
 function msgById(id){return chatSt().msgs.filter(function(x){return x.id===id;})[0]||null;}
 function doMsgMenu(k){
  var m=menuByIdOrReply(); if(!m){closeMsgMenu();return;}
- if(k==='copy'){copyText(m.text||m.stk||''); addSys('📋 복사했어요'); closeMsgMenu(); return;}
+ if(k==='copy'){var auto=copyText(m.text||m.stk||''); addSys(auto?'📋 복사했어요':'📋 복사할 문장을 열었어요 — 길게 눌러서 복사해 주세요'); closeMsgMenu(); return;}
  if(k==='reply'){replyTarget=m; var rb=Q('v72ReplyBar'),rt=Q('v72ReplyTx'); if(rb&&rt){rt.textContent='↩ 답장: '+String(m.text||m.stk||'').slice(0,46); rb.hidden=false;} closeMsgMenu(); var inp=Q('v72ChatInput'); if(inp)inp.focus(); return;}
  if(k==='react'){var s=chatSt(); s.msgs.forEach(function(x){if(x.id===m.id)x.react=x.react==='❤️'?'':'❤️';}); chatSave(s); renderMsgs(); closeMsgMenu(); return;}
  if(k==='save'){saveMsg(m); closeMsgMenu(); return;}

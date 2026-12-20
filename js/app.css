@@ -6900,3 +6900,13 @@ body.v72-drawer-open #v72Drawer{transform:none}
  .v72bub{font-size:13.5px}
 }
 @media (min-width:960px){body.v72-shell{--v72top:68px;--v72tab:60px}}
+
+/* 복사 시트 (미니앱 화면엔 navigator.clipboard 가 없어서 길게 눌러 복사) */
+#v72CopySheet{position:fixed;inset:0;z-index:2147483500;display:none;align-items:flex-end;justify-content:center;background:#0a160e99;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px))}
+#v72CopySheet.on{display:flex}
+#v72CopySheet .v72cs-card{width:100%;max-width:430px;background:#fffdf4;border:2px solid #cfe2c2;border-radius:18px;padding:12px 12px 10px;box-shadow:0 14px 34px #0a160e55}
+#v72CopySheet b{display:block;font-size:13.5px;color:#24532d;margin-bottom:3px}
+#v72CopySheet .v72cs-tip{margin:0 0 6px;font-size:11px;color:#6d7f69;font-weight:800}
+#v72CopyTa{width:100%;box-sizing:border-box;min-height:88px;border:1.5px solid #bfd6b3;border-radius:12px;padding:8px 9px;font-size:14px;line-height:1.5;color:#1e3524;background:#fff;font-family:inherit;resize:none;-webkit-user-select:text;user-select:text}
+#v72CopySheet .v72cs-btns{display:flex;justify-content:flex-end;margin-top:8px}
+#v72CopySheet .v72cs-btns button{min-height:38px;padding:0 16px;border-radius:11px;border:1.5px solid #2f6b3c;background:#2f6b3c;color:#fff;font-size:12.5px;font-weight:900;font-family:inherit;cursor:pointer}

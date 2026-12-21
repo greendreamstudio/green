@@ -142,7 +142,7 @@ function openQuiz(id,ctx){
  sf.innerHTML='<div class="v70li-sheet-card">'+
   '<div class="v70li-sh-head"><h3>📝 도감 한 줄 퀴즈 · '+b.emoji+' '+esc(b.name)+'</h3><button type="button" class="x" data-v70x="1" aria-label="닫기">✕</button></div>'+
   '<div class="v70li-q">'+esc(b.quiz.q)+'</div>'+
-  (solved?'<div class="v70li-kbanner">✅ 이미 맞혔어요! 정답: '+esc(b.quiz.a)+'</div>':
+  (solved?'<div class="v70li-kbanner">✅ 정답을 맞힌 문제예요! 정답: '+esc(b.quiz.a)+'</div>':
    '<div class="v70li-qrow"><input type="text" id="v70DexAns" class="v70inp" placeholder="정답을 적어 보세요" autocomplete="off" maxlength="40">'+
    '<button type="button" class="pri" data-v70dexsend="'+id+'">확인</button></div>')+
   '<div id="v70DexMsg" class="v70li-msg">'+(bookSheetMsg||'')+'</div>'+
@@ -164,7 +164,8 @@ function submitAnswer(id){
   if(first){s.know[id]=Date.now();}
   sv(s);
   var line=V.line?V.line('lib_unlock'):'';
-  bookSheetMsg='<div class="v70li-kbanner">🎉 정답! <b>'+esc(b.quiz.a)+'</b><br>💡 '+esc(b.name)+' 지식 해금!'+(line?'<div class="v70line">'+esc(line)+'</div>':'')+'</div>';
+  var _qr=(W.V73&&V73.quizCorrect)?V73.quizCorrect('dex'):{react:'정답!'};
+  bookSheetMsg='<div class="v70li-kbanner">🎉 '+esc(_qr.react)+'<br>정답: <b>'+esc(b.quiz.a)+'</b> — 💡 '+esc(b.name)+' 지식 해금!'+(line?'<div class="v70line">'+esc(line)+'</div>':'')+'</div>';
   if(first){
    try{V.grant('xp',30);}catch(e){}
    try{V.grant('coin',1200);}catch(e){}
@@ -173,6 +174,7 @@ function submitAnswer(id){
   refreshChips();renderPane();
   openQuiz(id);
  }else{
+  try{if(W.V73&&V73.quizWrong)V73.quizWrong('dex');}catch(e){}
   bookSheetMsg='<span class="bad">🤔 아직이에요 — 책의 «'+ (b.quiz.hint||'핵심 낱말') +'» 부분을 다시 찾아보세요!</span>';
   openQuiz(id);
  }
@@ -1617,7 +1619,7 @@ function startSnake(){
  var d=addPlay('snake');var pl=Q('v645SnPlays');if(pl)pl.textContent=fmt(d.snake.plays);
  sMsg('🍎 사과를 먹으면 길어져요! 벽과 자기 몸을 조심하세요.');
  drawSnakeGame();updateSnakeHud();
- S.interval=setInterval(snakeStep,120);
+ S.interval=setInterval(snakeStep,(W.V73&&V73.mgMs)?V73.mgMs('v645snake',120):120);
 }
 
 function snakeStop(silent){
@@ -1644,7 +1646,7 @@ function resumeSnake(){
  S.paused=false;S.run=true;
  drawSnakeGame();updateSnakeHud();
  sMsg('▶ 이어서 출발!');
- S.interval=setInterval(snakeStep,120);
+ S.interval=setInterval(snakeStep,(W.V73&&V73.mgMs)?V73.mgMs('v645snake',120):120);
 }
 
 function setDir(d){
@@ -1675,6 +1677,7 @@ function snakeStep(){
 
 function endSnake(){
  if(S.gameOver)return;
+ try{if(W.V73&&V73.mgWin)V73.mgWin('v645snake', S.score>0);}catch(e){}
  S.gameOver=true;S.run=false;
  clearSnakeTimer();
  drawSnakeGame();  /* 게임오버 화면 확실히 그림 */
@@ -2714,7 +2717,7 @@ function startSnow(){
  if(autoOn())claimCocoa(true);
  snowMsg('❄️ 눈송이가 내려요! ◀ ▶ · 키보드 ← → · 화면 쓸어넘기기로 받아요.');
  snowDraw();
- SN.interval=setInterval(snowStep,60);
+ SN.interval=setInterval(snowStep,(W.V73&&V73.mgMs)?V73.mgMs('v66snow',60):60);
 }
 function snowStop(silent){
  if(!SN.started)return;
@@ -2724,6 +2727,7 @@ function snowStop(silent){
 }
 function endSnow(win){
  if(SN.gameOver)return;
+ try{if(W.V73&&V73.mgWin)V73.mgWin('v66snow', SN.score>0||!!win);}catch(e){}
  SN.gameOver=true;SN.run=false;clearSnowTimer();
  snowDraw();
  var coins=Math.round(500+SN.score*120);
@@ -3146,7 +3150,7 @@ function startPac(){
  var d=gst();d.pacman.plays++;gsave(d);pacHud();
  pacMsg('🟡 방향키·터치로 점을 모두 먹으면 클리어! ⚡ 파워 알약을 먹으면 유령을 잡을 수 있어요.');
  pacDraw();
- PM.interval=setInterval(pacStep,150);
+ PM.interval=setInterval(pacStep,(W.V73&&V73.mgMs)?V73.mgMs('v66pacman',150):150);
 }
 function pacStop(silent){
  if(!PM.started)return;
@@ -3155,6 +3159,7 @@ function pacStop(silent){
 }
 function endPac(win){
  if(PM.gameOver)return;
+ try{if(W.V73&&V73.mgWin)V73.mgWin('v66pacman', !!win);}catch(e){}
  PM.gameOver=true;PM.win=!!win;PM.run=false;clearPacTimer();
  pacDraw();
  var coins=Math.round(600+PM.score*0.9);

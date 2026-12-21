@@ -4539,7 +4539,7 @@ function moleSpawn(){
   const idx=free.splice(j,1)[0];
   const r=Math.random();
   const type=r<0.08?'golden':(r<0.24?'rock':'mole');
-  moleCells[idx]={type:type,face:Math.random()<0.55?'🐹':'🐛',until:Date.now()+MOLE_STAY_MIN+Math.floor(Math.random()*MOLE_STAY_SPAN)};
+  moleCells[idx]={type:type,face:Math.random()<0.55?'🐹':'🐛',until:Date.now()+Math.round((MOLE_STAY_MIN+Math.floor(Math.random()*MOLE_STAY_SPAN))*(W.V73&&V73.mgSlow?V73.mgSlow('mole'):1))};
  }
  moleRender();
 }
@@ -4555,7 +4555,8 @@ function moleLoop(){
 function moleStopTimers(){if(moleTickTimer){clearInterval(moleTickTimer);moleTickTimer=null;}if(moleSpawnTimer){clearInterval(moleSpawnTimer);moleSpawnTimer=null;}}
 function moleFinish(){
  if(!moleRunning)return '';
- moleRunning=false;moleStopTimers();moleCells=Array(9).fill(null);moleRender();
+ moleRunning=false;moleStopTimers();
+ try{if(W.V73&&V73.mgWin)V73.mgWin('mole', moleScore>0);}catch(e){}moleCells=Array(9).fill(null);moleRender();
  if($('moleStart'))$('moleStart').disabled=false;
  const coinGain=Math.max(0,moleScore);
  const wheatGain=Math.min(4,Math.floor(moleHits/3));
@@ -4581,8 +4582,8 @@ function moleStart(){
  if($('moleStart'))$('moleStart').disabled=true;
  moleMessage('두더지를 잡아라! 🐹·🐛 +5점 · ✨🐹 +15점 · 🚫 🪨 바위는 함정! 누르지 마세요 (-10점)');
  update();
- moleSpawnTimer=setInterval(moleSpawn,MOLE_SPAWN_MS);
- moleTickTimer=setInterval(moleLoop,100);
+ moleSpawnTimer=setInterval(moleSpawn,(W.V73&&V73.mgMs)?V73.mgMs('mole',MOLE_SPAWN_MS):MOLE_SPAWN_MS);
+ moleTickTimer=setInterval(moleLoop,(W.V73&&V73.mgMs)?V73.mgMs('mole',100):100);
  moleSpawn();
 }
 if($('moleBoard'))$('moleBoard').onclick=function(e){
@@ -4673,7 +4674,7 @@ function catchSpawnItem(){
  if(!catchRunning)return;
  const sky=$('catchSky');if(!sky)return;
  const def=catchPickItem();
- const it={id:++catchSeq,lane:Math.floor(Math.random()*CATCH_LANES),y:-6,speed:52+Math.random()*26,def:def};
+ const it={id:++catchSeq,lane:Math.floor(Math.random()*CATCH_LANES),y:-6,speed:(52+Math.random()*26)*(W.V73&&V73.mgFactor?V73.mgFactor('catch'):1),def:def};
  const el=document.createElement('span');
  el.className='catch-item catch-'+def.type;
  el.textContent=def.icon;
@@ -4715,6 +4716,7 @@ function catchStopTimers(){if(catchTickTimer){clearInterval(catchTickTimer);catc
 function catchFinish(){
  if(!catchRunning)return '';
  catchRunning=false;catchStopTimers();
+ try{if(W.V73&&V73.mgWin)V73.mgWin('catch', catchScore>0);}catch(e){}
  const coinGain=Math.max(0,catchScore);
  const ticketGain=Math.min(6,catchTickets+(catchScore>=80?1:0));
  const xpGain=catchCaught*2;
@@ -4739,7 +4741,7 @@ function catchStart(){
  if($('catchStart'))$('catchStart').disabled=true;
  catchMessage('보물을 받아라! 🪙 +5 · 🍎 +10 · 🎟️ 티켓 · 🚫 💣 폭탄은 -10점');
  update();
- catchSpawnTimer=setInterval(catchSpawnItem,620);
+ catchSpawnTimer=setInterval(catchSpawnItem,(W.V73&&V73.mgMs)?V73.mgMs('catch',620):620);
  catchTickTimer=setInterval(catchTick,40);
  catchSpawnItem();
 }

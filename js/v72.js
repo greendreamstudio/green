@@ -472,7 +472,7 @@ function openQuiz71(id){
   '<div class="v70li-sh-head"><h3>📝 한 줄 퀴즈 · '+b.emoji+' '+esc(b.name)+'</h3><button type="button" class="x" data-v71x="1" aria-label="닫기">✕</button></div>'+
   '<div class="v71author">✍️ 지은이: '+esc(b.author||'')+'</div>'+
   '<div class="v70li-q">'+esc(b.quiz.q)+'</div>'+
-  (solved?'<div class="v70li-kbanner">✅ 이미 맞혔어요! 정답: '+esc(b.quiz.a)+'</div>':
+  (solved?'<div class="v70li-kbanner">✅ 정답을 맞힌 문제예요! 정답: '+esc(b.quiz.a)+'</div>':
    '<div class="v70li-qrow"><input type="text" id="v71QuizAns" class="v70inp" placeholder="정답을 적어 보세요" autocomplete="off" maxlength="40">'+
    '<button type="button" class="pri" data-v71quizsend="'+esc(id)+'">확인</button></div>')+
   '<div id="v71QuizMsg" class="v70li-msg">'+(quizMsg71||'')+'</div>'+
@@ -490,11 +490,13 @@ function submitQuiz71(id){
   s.read[id]=s.read[id]||{};s.read[id].quiz=true;s.read[id].done=true;
   if(first)s.know[id]=Date.now();
   libSave(s);
-  quizMsg71='<div class="v70li-kbanner">🎉 정답! <b>'+esc(b.quiz.a)+'</b><br>💡 '+esc(b.name)+' 지식 해금!'+(first?'<br>⭐+30XP · 🪙+1,200 · 🍬 별사탕 +1':'')+'</div>';
+  var _q71=(W.V73&&V73.quizCorrect)?V73.quizCorrect('lib'):{react:'정답!'};
+  quizMsg71='<div class="v70li-kbanner">🎉 '+esc(_q71.react)+'<br>정답: <b>'+esc(b.quiz.a)+'</b> — 💡 '+esc(b.name)+' 지식 해금!'+(first?'<br>⭐+30XP · 🪙+1,200 · 🍬 별사탕 +1':'')+'</div>';
   if(first){try{V.grant('xp',30);V.grant('coin',1200);}catch(e){}addCandy(1);}
   if(first)onBookDone71(b);
   renderLibPane(true);openQuiz71(id);
  }else{
+  try{if(W.V73&&V73.quizWrong)V73.quizWrong('lib');}catch(e){}
   quizMsg71='<span class="bad">🤔 아직이에요 — 힌트: '+esc((b.quiz&&b.quiz.hint)||'책 속 낱말')+' 부분을 다시 찾아보세요!</span>';
   openQuiz71(id);
  }
@@ -2299,7 +2301,10 @@ function fillLine(s){return String(s==null?'':s).replace(/\{\{호칭\}\}/g,honor
 var QUOTES=[
  '실수는 경험치다! 레벨업을 위한 나의 소중한 경험.',
  '실수해도 경험치는 깎이지 않는다!',
- '오히려 나의 경험은 피가 되고 살이 돼서 나를 더욱 단단하게 할 뿐!'
+ '오히려 나의 경험은 피가 되고 살이 돼서 나를 더욱 단단하게 할 뿐!',
+ '농사짓는 것도 중요하고(몸), 책을 읽는 것도 중요하고(마음).',
+ '그리고 스트레스 없는 게 중요해. 몸에 좋은 거보다 나쁜 거 안 먹고 안 하는 게 더 좋고.',
+ '실수나 실패는 경험치를 높여 주는 짠한 보상이지, 인생 레벨업하는 성공으로 가는 경험치야.'
 ];
 V72.QUOTES=QUOTES;
 
@@ -2359,14 +2364,22 @@ function walletRows(){
   ['🍀','로또 티켓','행운엽전방 무료 응모권 1장', fmt(lottoFreeNow())]
  ];
 }
+function walletXpBlock(){
+ var lvEl=Q('level'); var lv=lvEl?lvEl.textContent:'1';
+ var nx=Q('levelNext'); var txt=nx?String(nx.textContent||'').trim():'다음 레벨까지 — XP';
+ var pct=0;
+ if(nx){var m=/진행\s*([\d,.]+)\s*\/\s*([\d,.]+)/.exec(nx.title||''); if(m){var a=Number(m[1].replace(/,/g,'')),b=Number(m[2].replace(/,/g,'')); if(b>0)pct=Math.max(0,Math.min(100,Math.round(a/b*100)));}}
+ var xpN=''; try{var xe=Q('xp'); if(xe)xpN=xe.textContent;}catch(e){}
+ return '<div class="v73wal-lv"><span class="badge">🏅 Lv.'+esc(lv)+'</span><span class="goal">'+esc(txt)+'</span></div>'+'<i class="v73wal-bar"><b style="width:'+pct+'"></b></i>'+'<small>① 현재 레벨 & 다음 레벨까지 XP 진행바'+(xpN?(' · 현재 '+esc(xpN)+' XP'):'')+' · ② 아래 7종 자산</small>';
+}
 function renderWallet(){
  var box=Q('v72WalRows'); if(!box)return;
  var rows=walletRows();
  box.innerHTML=rows.map(function(r){return '<div class="v72wal-row" data-v72walrow="1"><span class="ic">'+r[0]+'</span><div><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></div><strong>'+esc(r[3])+'</strong></div>';}).join('');
- var sub=Q('v72CoinChip'); if(sub)sub.classList.add('on');
+ var xp=Q('v73WalXp'); if(xp)xp.innerHTML=walletXpBlock();
 }
-function walletOpen(){var w=Q('v72Wallet'); if(!w)return; renderWallet(); w.hidden=false; var c=Q('v72CoinChip'); if(c){c.classList.add('on');c.setAttribute('aria-expanded','true');}}
-function walletClose(){var w=Q('v72Wallet'); if(w)w.hidden=true; var c=Q('v72CoinChip'); if(c){c.classList.remove('on');c.setAttribute('aria-expanded','false');}}
+function walletOpen(){var w=Q('v72Wallet'); if(!w)return; renderWallet(); w.hidden=false; var sc=Q('v73WalScrim'); if(sc){sc.hidden=false;sc.classList.add('on');} D.body.classList.add('v73-wallet-open');}
+function walletClose(){var w=Q('v72Wallet'); if(w)w.hidden=true; var sc=Q('v73WalScrim'); if(sc){sc.hidden=true;sc.classList.remove('on');} D.body.classList.remove('v73-wallet-open');}
 function walletToggle(){var w=Q('v72Wallet'); if(!w)return; if(w.hidden)walletOpen(); else walletClose();}
 
 /* ── 3탭 전환 ── */
@@ -2429,8 +2442,11 @@ function renderMsgs(){
    var inner='';
    if(m.quote)inner+='<div class="v72quote">↩ '+esc(m.quote)+'</div>';
    inner+=esc(m.text||'');
+   var _jmp=''; try{ _jmp=m.jump||((m.who==='her'&&W.V73&&V73.jumpOf&&!m.stk&&!m.stkImg)?V73.jumpOf(m.text||''):''); }catch(e){}
+   if(m.jump)_jmp=m.jump;
+   if(_jmp)inner+='<div class="v73jumphint">👉 눌러서 바로 가기</div>';
    if(m.card)inner+='<div class="v72cmd">'+m.card+'</div>';
-   html+='<div class="v72bub" data-v72bub="1">'+inner+'</div>';
+   html+='<div class="v72bub" data-v72bub="1"'+(_jmp?' data-v73jump="'+esc(_jmp)+'"':'')+'>'+inner+'</div>';
   }
   if(m.react)html+='<div class="meta"><span class="react">'+esc(m.react)+'</span></div>';
   else if(m.who==='me'&&m.at){html+='<div class="meta">'+esc(hhmm(m.at))+'</div>';}
@@ -2447,7 +2463,7 @@ function addMsg(who,text,opt){
  opt=opt||{};
  var s=chatSt();
  var m={id:newId(),who:who,text:String(text==null?'':text),at:Date.now()};
- if(opt.quote)m.quote=opt.quote; if(opt.card)m.card=opt.card; if(opt.stk)m.stk=opt.stk; if(opt.stkImg)m.stkImg=opt.stkImg;
+ if(opt.quote)m.quote=opt.quote; if(opt.card)m.card=opt.card; if(opt.stk)m.stk=opt.stk; if(opt.stkImg)m.stkImg=opt.stkImg; if(opt.jump)m.jump=opt.jump;
  s.msgs.push(m);
  if(s.msgs.length>200)s.msgs=s.msgs.slice(-200);
  chatSave(s);
@@ -2924,6 +2940,7 @@ function renderVault(){
  if(vTab==='saved')box.innerHTML=vaultSavedHtml();
  else if(vTab==='quotes')box.innerHTML=vaultQuotesHtml();
  else if(vTab==='fav')box.innerHTML=vaultFavHtml();
+ else if(vTab==='v73')box.innerHTML=(W.V73&&V73.vaultExtraHtml)?V73.vaultExtraHtml():'';
  else box.innerHTML=vaultTvHtml();
 }
 function vaultSavedHtml(){
@@ -2966,7 +2983,7 @@ function archiveHtml(msgs){
 }
 function vaultQuotesHtml(){
  var mind=mindSt();
- var html='<div class="v72v-card"><h4>💎 여왕님 3대 명언 보석함</h4><small>실수·오답·실패할 때마다 초록공주가 살며시 꺼내 드려요</small>';
+ var html='<div class="v72v-card"><h4>💎 여왕님의 명언 보석함</h4><small>실수·오답·실패할 때마다 초록공주가 살며시 꺼내 드려요</small>';
  QUOTES.forEach(function(q,i){var liked=!!mind.likes['q'+i]; html+='<div class="v72q-card" style="margin-bottom:5px"><p class="q">'+esc(q)+'</p><div class="v72v-row"><button type="button" data-v72like="q'+i+'" class="'+(liked?'on':'')+'">'+(liked?'❤️ 보석함에 담김':'🤍 보석함에 담기')+'</button></div></div>';});
  html+='</div>';
  html+='<div class="v72v-card"><h4>🫧 마음 응원 보석함</h4><small>«힘들어·피곤해·속상해·고마워·사랑해»에 초록공주가 건넨 응원 한마디</small>';
@@ -3019,7 +3036,15 @@ function ensureKHome(){
   ];
   var d=D.createElement('div'); d.id='v72KHome';
   d.innerHTML='<div class="v72k-head"><b>👑 초록꿈 왕국</b><small>자주 찾는 곳을 큼직하게!</small><button type="button" data-v72tab="chat">💬 초록공주와 대화</button></div>'+
-   '<div class="v72k-grid">'+cards.map(function(c){return '<button type="button" class="v72k-card '+c[3]+'" data-v72k="'+c[0]+'"><em>'+c[1]+'</em>'+c[2]+'</button>';}).join('')+'</div>';
+   '<div class="v72k-grid">'+cards.map(function(c){return '<button type="button" class="v72k-card '+c[3]+'" data-v72k="'+c[0]+'"><em>'+c[1]+'</em>'+c[2]+'</button>';}).join('')+'</div>'+
+   '<button type="button" id="v73MenuToggle" aria-expanded="false">📋 메뉴 ▾ <small>전체 메뉴 펼치기</small></button>'+
+   '<div class="v73k-row">'+
+    '<button type="button" data-v73go="v73eye">👁️ 눈 건강 정원</button>'+
+    '<button type="button" data-v73go="v73world">🌍 세계 카드 도감</button>'+
+    '<button type="button" data-v73go="v73sports">🏃 스포츠센터</button>'+
+    '<button type="button" data-v73go="v73lifeuni">🎓 생활지식대 입구</button>'+
+    '<button type="button" data-v73go="v73quiz">📝 도감·초성 퀴즈</button>'+
+   '</div>';
   var head=Q('v61Head'); if(head&&head.nextSibling)wrap.insertBefore(d,head.nextSibling); else wrap.insertBefore(d,wrap.firstChild);
  }catch(e){}
 }
@@ -3080,21 +3105,15 @@ function bind(){
    if(t.closest('[data-v72jewel]')||t.closest('.v72cmd button'))return;
    var mid=el.getAttribute('data-v72mid');
    if(selMode){ if(selSet[mid])delete selSet[mid]; else selSet[mid]=1; renderMsgs(); return; }
+   if(t.closest('[data-v73jump]')){e.preventDefault(); try{if(W.V73&&V73.jumpTo)V73.jumpTo(t.closest('[data-v73jump]').getAttribute('data-v73jump'));}catch(x){} return;}
    if(t.closest('[data-v72bub]')){openMsgMenu(mid); e.preventDefault(); return;}
   }
   if(!t.closest('#v72MsgMenu')&&!t.closest('#v72Msgs .v72bub'))closeMsgMenu();
   if(!t.closest('#v72Wallet')&&!t.closest('#v72CoinChip'))walletClose();
   if(!t.closest('#v72PlusTray')&&!t.closest('#v72PlusBtn')&&!t.closest('#v72EmoTray')&&!t.closest('#v72EmoBtn'))closeTrays();
  },false);
- /* PC 마우스 올림(hover)으로도 미니 금고가 열려요 */
- try{
-  var _chip=Q('v72CoinChip'), _top=Q('v72Top'), _wal=Q('v72Wallet');
-  var _canHover=!!(W.matchMedia&&W.matchMedia('(hover:hover)').matches);
-  V72._canHover=_canHover;
-  if(_chip&&_canHover)_chip.addEventListener('mouseenter',function(){walletOpen();});
-  if(_wal)_wal.addEventListener('mouseleave',function(){walletClose();});
-  if(_top)_top.addEventListener('mouseleave',function(){var w=Q('v72Wallet');if(w&&!w.hidden)walletClose();});
- }catch(e){}
+ /* v73: 코인 칩 제거 · XP 막대 클릭 전용(호버 자동 열림 없음) */
+ try{V72._canHover=false;}catch(e){}
  D.addEventListener('change',function(e){
   var t=e.target; if(!t)return;
   if(t.matches&&t.matches('[data-v72brc]')){briefToggle(t.getAttribute('data-v72brc'),t.checked); return;}
@@ -3665,6 +3684,1258 @@ setTimeout(function(){try{if(V72.renderAutoBoards)V72.renderAutoBoards();}catch(
 setInterval(function(){try{ if(Q('arcadeHome')&&!Q('arcadeHome').hidden)ensureArcAcc(); }catch(e){}},2500);
 
 V72.ensureArcAcc=ensureArcAcc;
+})();
+
+;
+
+;
+/* ═══ v73 · part 1 ═══ */
+/* ══════════════════════════════════════════════════════════════════════════
+   v73 · part 1 — 🎂 생신 에디션 공통
+     · 상단 배너: 코인 칩 제거 · XP 막대 → 통합 금고(XP+7종 자산) 창
+     · 수익 보고 말풍선(대형 «여왕님 오셨어요!» 팝업 대신) + 생신 카드 + 왕실 환영 카드
+     · ☰ 서랍 맨 위 👛 내 금고 · 모바일 「메뉴 ▾」 2열 격자 팝업 시트
+     · 챗방 알림 클릭 → 해당 장소 점프 · 미니게임 레벨/속도 · 여왕님 명언 3개 추가
+     · 새 화면 5개(눈 건강 정원 · 세계 카드 도감 · 스포츠센터 · 생활지식대 입구 · 도감·초성 퀴즈) 등록
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V70||{}; if(!V.Q) return;
+var Q=V.Q, esc=V.esc, fmt=V.fmt, getJ=V.getJ, setJ=V.setJ;
+var V72=W.V72=W.V72||{};
+var V73=W.V73=W.V73||{};
+
+V73.DATA={
+ greetings:{"환영멘트": {"공주": ["공주님, 아침에 오신 걸 환영해요! 🌞", "공주님, 점심시간에 상큼한 에너지로 오셨네요! 🍃", "공주님, 저녁엔 따뜻한 마음으로 함께해요! 🌙", "공주님, 밤에도 편안한 미소로 들어오셨어요! 🌟"], "왕자": ["왕자님, 활기찬 아침에 뵙게 되어 반갑습니다! 🌅", "왕자님, 점심시간에도 늠름한 모습으로 오셨군요! ⚔️", "왕자님, 저녁엔 차분한 마음으로 함께하시죠! 🌙", "왕자님, 늦은 밤에도 성실히 오셨어요! 📚"], "여왕": ["여왕님, 아침에 우아하게 오셨네요! 🌸", "여왕님, 점심시간에도 따뜻한 말씀으로 오셨어요! ☕", "여왕님, 저녁엔 편안한 분위기 속에서 함께하세요! 🌙", "여왕님, 밤에는 차분한 미소로 들어오셨어요! 🌌"], "국왕": ["국왕님, 아침에 용감하게 오셨군요! 🦁", "국왕님, 점심시간에도 늠름한 리더십으로 오셨어요! 🏰", "국왕님, 저녁엔 신중한 마음으로 함께하시죠! 🌙", "국왕님, 밤에도 지혜로운 모습으로 오셨어요! 📖"]}, "여왕_생신_축하": ["여왕님, 12월 22일 생신을 진심으로 축하드립니다! 추운 겨울에도 따뜻한 행복 가득하시길 바랍니다. 🎉", "오늘은 물병자리 여왕님의 생신이네요! 겨울 햇살처럼 밝은 날 되세요. ☀️", "여왕님, 생신일이라 따뜻한 차 한 잔의 온기를 전합니다! 건강하고 행복한 한 해 보내세요. 🍵", "12월 22일, 여왕님의 생신을 축하드려요! 차가운 바람 속에서도 여왕님의 미소는 봄꽃 같아요. 🌸", "여왕님, 생신을 맞아 한 해의 기쁨과 평안을 기원합니다! 늘 건강하시고 따뜻한 겨울 보내세요. ❄️"]},
+ world:{"version": "v73", "asOf": "2026-12-21", "countries": [{"name": "대한민국", "capital": "서울", "continent": "아시아", "greeting": "안녕하세요", "food": "비빔밥", "feature": "한글을 만들어 쓰는 나라"}, {"name": "일본", "capital": "도쿄", "continent": "아시아", "greeting": "곤니치와", "food": "초밥", "feature": "여러 섬으로 이루어진 나라"}, {"name": "중국", "capital": "베이징", "continent": "아시아", "greeting": "니 하오", "food": "베이징 오리", "feature": "만리장성이 있는 나라"}, {"name": "미국", "capital": "워싱턴 D.C.", "continent": "북아메리카", "greeting": "헬로", "food": "햄버거", "feature": "여러 문화가 어우러진 나라"}, {"name": "프랑스", "capital": "파리", "continent": "유럽", "greeting": "봉주르", "food": "크루아상", "feature": "에펠탑이 있는 나라"}, {"name": "이탈리아", "capital": "로마", "continent": "유럽", "greeting": "차오", "food": "피자", "feature": "장화 모양 반도의 나라"}, {"name": "태국", "capital": "방콕", "continent": "아시아", "greeting": "사왓디 (남: 크랍 / 여: 카)", "food": "팟타이", "feature": "불교 사원이 많은 나라"}, {"name": "멕시코", "capital": "멕시코시티", "continent": "북아메리카", "greeting": "올라", "food": "타코", "feature": "마야·아즈텍 문화유산의 나라"}, {"name": "호주", "capital": "캔버라", "continent": "오세아니아", "greeting": "그다이", "food": "미트파이", "feature": "캥거루와 코알라의 나라"}], "regions": [{"name": "서울특별시", "area": "수도권", "place": "경복궁", "food": "설렁탕", "charm": "옛 궁궐과 빌딩이 함께 있는 도시"}, {"name": "부산광역시", "area": "영남권", "place": "해운대", "food": "돼지국밥", "charm": "바다를 품은 항구 도시"}, {"name": "대구광역시", "area": "영남권", "place": "팔공산", "food": "막창구이", "charm": "산에 둘러싸인 활기찬 분지 도시"}, {"name": "인천광역시", "area": "수도권", "place": "월미도", "food": "짜장면", "charm": "하늘길과 바닷길이 열리는 도시"}, {"name": "대전광역시", "area": "충청권", "place": "국립중앙과학관", "food": "칼국수", "charm": "과학이 자라는 도시"}, {"name": "울산광역시", "area": "영남권", "place": "태화강 국가정원", "food": "언양불고기", "charm": "산업과 자연이 만나는 도시"}, {"name": "세종특별자치시", "area": "충청권", "place": "세종호수공원", "food": "복숭아", "charm": "행정과 공원이 어우러진 도시"}, {"name": "경기도", "area": "수도권", "place": "수원 화성", "food": "이천 쌀밥", "charm": "역사와 새 도시가 공존하는 곳"}, {"name": "강원특별자치도", "area": "강원권", "place": "설악산", "food": "감자옹심이", "charm": "산과 동해를 함께 만나는 곳"}, {"name": "충청북도", "area": "충청권", "place": "단양 도담삼봉", "food": "올갱이국", "charm": "바다 없이 산과 호수가 고운 곳"}, {"name": "충청남도", "area": "충청권", "place": "공주 공산성", "food": "병천순대", "charm": "백제의 숨결과 서해가 있는 곳"}, {"name": "전북특별자치도", "area": "호남권", "place": "전주 한옥마을", "food": "전주비빔밥", "charm": "맛과 멋이 깊은 고장"}, {"name": "전남광주통합특별시", "area": "호남권", "place": "순천만 습지", "food": "꼬막", "charm": "예술의 도시 광주와 남도의 바다"}, {"name": "경상북도", "area": "영남권", "place": "경주 불국사", "food": "안동찜닭", "charm": "신라와 선비 문화의 고장"}, {"name": "경상남도", "area": "영남권", "place": "합천 해인사", "food": "충무김밥", "charm": "남해의 섬과 지리산 자락이 있는 곳"}, {"name": "제주특별자치도", "area": "제주권", "place": "성산일출봉", "food": "고기국수", "charm": "화산이 빚은 섬"}], "foods": [{"name": "비빔밥", "country": "대한민국", "type": "밥", "intro": "밥에 나물과 고추장을 비벼 먹는 음식"}, {"name": "불고기", "country": "대한민국", "type": "고기", "intro": "양념에 잰 고기를 구워 먹는 음식"}, {"name": "김치찌개", "country": "대한민국", "type": "찌개", "intro": "잘 익은 김치로 얼큰하게 끓인 찌개"}, {"name": "삼계탕", "country": "대한민국", "type": "탕", "intro": "어린 닭에 찹쌀과 인삼을 넣어 고은 보양식"}, {"name": "초밥", "country": "일본", "type": "밥", "intro": "식초로 간한 밥에 해산물 등을 곁들인 음식"}, {"name": "라멘", "country": "일본", "type": "면", "intro": "진한 국물에 면을 말아 먹는 음식"}, {"name": "우동", "country": "일본", "type": "면", "intro": "굵고 쫄깃한 밀가루 면 요리"}, {"name": "덴푸라", "country": "일본", "type": "튀김", "intro": "재료에 얇은 반죽을 입혀 튀긴 음식"}, {"name": "마파두부", "country": "중국", "type": "볶음", "intro": "두부를 매콤하고 얼얼한 양념에 끓인 쓰촨 요리"}, {"name": "샤오룽바오", "country": "중국", "type": "만두", "intro": "속에 육즙이 가득한 작은 찐만두"}, {"name": "베이징 오리", "country": "중국", "type": "고기", "intro": "바삭하게 구운 오리를 얇은 전병에 싸 먹는 요리"}, {"name": "볶음밥", "country": "중국", "type": "밥", "intro": "밥을 달걀, 채소 등과 센 불에 볶은 음식"}, {"name": "마르게리타 피자", "country": "이탈리아", "type": "빵", "intro": "토마토, 모차렐라, 바질을 올린 피자"}, {"name": "라타투이", "country": "프랑스", "type": "채소 요리", "intro": "여러 채소를 뭉근히 익힌 남프랑스 요리"}, {"name": "파에야", "country": "스페인", "type": "밥", "intro": "넓은 팬에 쌀과 사프란 등을 넣어 익힌 요리"}, {"name": "팟타이", "country": "태국", "type": "면", "intro": "쌀국수를 새콤달콤하게 볶은 음식"}, {"name": "똠얌꿍", "country": "태국", "type": "국물", "intro": "새우와 향신 재료로 끓인 새콤매콤한 수프"}, {"name": "쏨땀", "country": "태국", "type": "샐러드", "intro": "덜 익은 파파야를 채 썰어 무친 음식"}, {"name": "타코", "country": "멕시코", "type": "전병 요리", "intro": "토르티야에 고기와 채소를 싸 먹는 음식"}, {"name": "과카몰리", "country": "멕시코", "type": "소스", "intro": "으깬 아보카도에 라임 등을 섞은 소스"}, {"name": "엔칠라다", "country": "멕시코", "type": "전병 요리", "intro": "속을 넣고 만 토르티야에 고추 소스를 끼얹은 음식"}], "recipe": {"name": "돼지고기 김치찌개", "servings": 2, "ingredients": ["돼지고기(앞다리살 또는 목살) 200g", "신김치 300g", "김칫국물 100ml", "물 500ml", "두부 1/2모", "양파 1/2개", "대파 1/2대", "다진 마늘 1작은술", "고춧가루 1작은술", "국간장 1작은술", "식용유 1작은술"], "steps": ["김치와 돼지고기, 두부, 양파, 대파를 먹기 좋게 썰어요.", "냄비에 식용유를 두르고 돼지고기를 겉면 색이 변할 때까지 볶아요.", "김치와 다진 마늘을 넣고 3~4분 더 볶아요.", "물과 김칫국물을 붓고 끓어오르면 중약불로 15~20분 끓여요.", "양파와 고춧가루를 넣고, 국간장으로 간을 맞춰요.", "두부와 대파를 올려 5분 더 끓이고, 고기가 속까지 익었는지 확인해요."], "tip": "김치가 덜 시면 식초를 아주 조금 넣어 보세요."}},
+ eye:{"book": {"title": "초록꿈 왕국의 눈 건강 첫걸음", "chapters": [{"title": "제1장 눈의 구조와 중요성", "body": "우리 눈은 가까운 물체와 먼 물체를 구분하고, 빛을 받아들여 뇌로 전달하는 중요한 기관입니다. 눈을 건강하게 유지하려면 평소 사용 습관과 환경을 살펴보는 것이 먼저입니다."}, {"title": "제2장 20-20-20 휴식법", "body": "화면을 20분 정도 보면 눈의 조절근이 피로해지므로, 20초간 20피트(약 6m) 떨어진 곳을 바라보면 도움이 됩니다. 잠깐 먼 산을 바라보는 것만으로도 눈의 긴장을 풀 수 있습니다."}, {"title": "제3장 깜빡임의 비밀", "body": "눈을 자주 깜빡이면 눈물막이 고르게 퍼져 눈을 촉촉하게 합니다. 화면을 볼 때 무의식적으로 깜빡임이 줄어드니, 의식적으로 눈을 깜빡여 주세요."}, {"title": "제4장 화면 밝기와 거리", "body": "화면은 주변 밝기보다 약간 어둡게, 눈과 화면 사이의 거리는 최소 30~40cm를 유지하는 것이 좋습니다. 너무 밝거나 어두운 화면은 눈의 피로를 키울 수 있습니다."}, {"title": "제5장 먼 산 보기", "body": "가까운 화면을 오래 본 뒤에는 멀리 있는 산이나 하늘을 바라보며 눈을 쉬게 해 주세요. 먼 거리를 보면 눈의 초점이 바뀌어 조절근이 편안해집니다."}, {"title": "제6장 눈 건조 예방", "body": "실내 습도가 낮으면 눈물이 쉽게 마르므로, 가습기나 물을 자주 마시는 것이 좋습니다. 눈을 비비지 말고, 건조함을 느끼면 인공 눈물을 사용하는 것도 방법입니다."}, {"title": "제7장 따뜻한 찜질", "body": "눈이 피곤하거나 무겁다 느껴질 때는 따뜻한 수건으로 눈을 감싸면 혈액순환이 좋아져 편안해집니다. 단, 너무 뜨거운 찜질은 오히려 눈을 자극할 수 있으니 주의하세요."}, {"title": "제8장 잘 때 어두운 방", "body": "수면 중에는 눈을 쉬게 하는 것이 중요하므로, 방이 너무 밝지 않도록 하고 화면을 보지 않는 것이 좋습니다. 충분한 수면은 눈 건강에도 도움이 됩니다."}, {"title": "제9장 정기 안과 검진", "body": "눈에 특별한 불편함이 없어도 1년에 한 번 정도 안과를 찾아 정기 검진을 받는 것이 안전합니다. 초기 이상도 놓치지 않고 발견할 수 있도록 꾸준히 관리하세요."}], "quiz": [{"q": "20분마다 20초간 먼 곳을 보면 눈의 피로를 줄일 수 있다.", "a": "O", "explain": "20-20-20 규칙은 가까운 화면 사용으로 피곤해진 눈의 조절근을 잠시 쉬게 해 줍니다."}, {"q": "눈이 건조할 때 눈을 비비면 눈물이 많이 나와 도움이 된다.", "a": "X", "explain": "눈을 비비면 눈물막이 깨지고 눈 표면에 미세한 상처가 생길 수 있습니다. 인공 눈물이나 가습기를 사용하는 편이 더 좋습니다."}, {"q": "이상 증상이 있을 때만 안과에 가면 된다.", "a": "X", "explain": "눈 질환은 초기에 증상이 거의 없을 수 있으므로, 특별한 불편함이 없어도 정기적인 안과 검진을 받는 것이 안전합니다."}]}, "courses": [{"title": "식재료 보관·위생", "summary": ["식재료는 냉장·냉동·실온으로 구분하여 보관하는 것이 기본입니다.", "냉장은 0~5℃, 냉동은 -18℃ 이하로 유지해야 신선도가 오래갑니다.", "실온 보관 가능한 식품도 개봉 후엔 가능한 빨리 사용하고, 변색·악취가 나면 버리세요.", "상한 음식은 복통·설사·구토 등을 일으킬 수 있으니, 냄새·색·촉감을 먼저 확인해야 합니다.", "교차오염을 막으려면 생고기·생선·채소를 다루는 도구나 손을 서로 분리하는 것이 중요합니다."], "checks": ["냉장·냉동·실온 식재료를 구분해 보관한다.", "식품의 유통기한·개봉일을 확인하고, 변질된 식재료를 과감히 버린다.", "생고기와 채소를 같은 도마·칼로 다루지 않고, 사용 후 도마와 칼을 깨끗이 씻는다."], "quiz": [{"q": "채소는 실온에 오래 두어도 상하지 않으므로 냉장 보관이 필요 없다.", "a": "X", "explain": "대부분의 채소는 실온보다 낮은 온도에서 신선도가 유지되며, 특히 잎채소는 쉽게 시들 수 있습니다."}, {"q": "생닭을 손질한 도마를 같은 도마로 채소 손질에 사용하면 교차오염이 생길 수 있다.", "a": "O", "explain": "생닭의 세균이 도마에 남아 채소로 옮겨질 수 있으므로 도마를 구분하거나 반드시 세척·소독해야 합니다."}]}, {"title": "재난 대피·응급처치 기초", "summary": ["화재 시에는 연기를 피해 낮은 자세로 대피하고, 엘리베이터는 사용하지 않는 것이 좋습니다.", "지진 발생 시엔 책상이나 튼튼한 가구 밑으로 들어가 몸을 보호합니다.", "코피가 날 때는 고개를 약간 숙이고, 콧방울을 5~10분 부드럽게 눌러 지혈을 합니다.", "가벼운 화상은 흐르는 차가운 물에 10~15분 정도 식힌 뒤, 깨끗한 거즈로 덮습니다.", "위급 상황이 아니면 가능한 한 침착하게 행동하고, 119에 전화해 전문가의 도움을 받는 것이 가장 안전합니다."], "checks": ["화재 시: 연기가 적은 낮은 통로로, 문손잡이가 뜨거우면 문을 열지 말고 다른 대피 통로를 찾아요.", "지진 시: 책상·식탁 밑으로 들어가 몸을 보호합니다.", "응급처치 시: 상처 부위를 깨끗한 천이나 거즈로 덮고, 무리한 처치는 하지 않습니다."], "quiz": [{"q": "지진이 발생하면 바로 밖으로 뛰어나가야 한다.", "a": "X", "explain": "진동 중에 밖으로 나가면 떨어지는 물건에 다칠 위험이 크므로, 먼저 몸을 보호해야 합니다."}, {"q": "가벼운 화상은 찬물에 10분 이상 식힌 뒤 깨끗한 거즈로 덮어야 한다.", "a": "O", "explain": "찬물로 식히면 열이 빠져나가며, 감염 방지를 위해 깨끗한 거즈나 붕대를 사용할 수 있습니다."}]}]},
+ talk30:{"밤새_잠깐_비운_사이_번_코인_보고": ["여왕님~ 주무시는 동안 밭이랑 공장이 열일해서 🪙 +{delta}코인 벌었어요! 지금 금고엔 총 {total}코인!", "잠깐 비운 사이에도 초록 왕국이 움직여 🪙 +{delta}코인 획득했어요. 총 {total}코인이 되었네요!", "여왕님, 잠시 자리를 비운 사이에 코인 수확이 있었어요 🪙 +{delta}코인! 현재 금고는 {total}코인입니다.", "밤새 안녕히 주무신 사이 🪙 +{delta}코인이 쌓였어요. 총 {total}코인으로 왕국 살림이 든든해요!", "잠깐 외출 중에도 초록공주가 코인 관리해요 🪙 +{delta}코인! 총 {total}코인입니다.", "여왕님, 주무시는 동안에도 자동 수확으로 🪙 +{delta}코인 벌었어요. 현재 총 {total}코인이에요.", "잠깐 비운 사이에도 초록 왕국은 부지런히 움직여 🪙 +{delta}코인! 금고엔 {total}코인이 쌓여 있습니다.", "밤새 안녕히 주무신 뒤 확인해보니 🪙 +{delta}코인이 들어와 있어요. 총 {total}코인입니다.", "여왕님~ 잠깐 사이에 초록공주가 🪙 +{delta}코인을 모았어요! 현재 총 {total}코인이에요.", "잠깐 비운 사이에 왕국이 열일해서 🪙 +{delta}코인 벌었어요. 금고엔 총 {total}코인이 있습니다."], "눈_건강_20-20-20_휴식_칭찬": ["여왕님, 20분마다 20초간 먼 산을 바라보며 쉬세요! 👀 눈이 한결 편안해질 거예요.", "화면을 오래 보셨다면 20-20-20 규칙으로 눈을 깜빡이며 쉬게 해 주세요! 😊", "20-20-20 휴식시간을 가지신 여왕님, 정말 멋지세요! 👏 눈의 피로를 예방한답니다.", "잠깐 눈을 감고 깊게 호흡하시면 눈의 긴장이 풀려요 🌿. 여왕님, 오늘도 건강 챙기세요!", "화면을 20분 보셨다면 20초 동안 먼 곳을 바라보는 여왕님, 눈이 반짝반짝! ✨", "여왕님, 눈을 자주 깜빡이는 습관, 정말 좋아요! 💧 눈물막이 촉촉하게 지켜줘요.", "20-20-20 규칙으로 눈을 쉬게 하시니, 여왕님의 눈이 편안해 보여요! 🌟", "화면을 오래 보셔도 20초 휴식, 잊지 않으시는 여왕님! 👁️ 눈이 건강해지는 비결이에요.", "여왕님, 화면을 자주 보신다면 20-20-20 휴식법을 기억해 주세요! 😊", "눈 건강을 위해 잠깐 쉬는 여왕님, 정말 대단하세요! 👏"], "스포츠센터_운동_응원_쉬는_날_토닥임": ["여왕님, 오늘도 힘차게 운동하시는 모습 너무 멋져요! 💪", "스포츠센터에서 땀 흘리신 여왕님, 오늘도 건강 에너지 충전 완료! 🌟", "운동 후 스트레칭으로 몸을 풀어 주시는 여왕님, 정말 현명하세요! 🧘", "여왕님, 오늘은 쉬어도 괜찮아요. 휴식도 건강의 한 부분이니까요! 😊", "운동 중 힘내세요! 여왕님의 꾸준함이 빛나요! 🏃", "스포츠센터에서 운동하시는 여왕님, 응원의 박수 보냅니다! 👏", "여왕님, 오늘은 편안한 하루 보내세요. 내일 다시 힘내면 됩니다! 🌼", "운동 후 지친 여왕님, 충분히 쉬세요. 회복도 운동의 일부에요! 🍀", "여왕님, 오늘도 건강 위해서 운동하시는 모습 정말 훌륭해요! 🏅", "운동 쉬시는 여왕님, 편하게 휴식하시고 내일 또 도전하세요! 💖"]},
+ reactions:{"quiz_reactions": {"combo1": ["오호! 첫 문제 정답을 맞히셨어요! 🎉", "역시! 한 문제 정답을 맞혔습니다! 👍", "좋아요! 정답입니다! 😊", "잘하셨어요! 첫 정답, 축하드려요! 🌟", "정답입니다! 한 문제 맞혔어요! ✔️"], "combo2": ["우와! 두 문제 연속 정답! 📈", "기세 좋네요! 연속 2개 정답! 🚀", "대박! 2연속으로 맞히셨어요! 🎊", "아직 감 떨어지지 않았어요! 정답 2개! 🔥", "대단해요! 두 번째도 정답! 👏"], "combo3": ["정말 대단! 3연속 정답! 🏆", "감각 살아있네! 세 문제 연속! ✨", "대박! 3문제 모두 맞혔어요! 😎", "역시! 연속 3개 정답, 멋져요! 💪", "천재! 3연속 정답, 축하합니다! 🎉"], "combo5": ["세상에 천재다! 두뇌 아직 죽지 않았어! 🤯", "5연속 정답! 대단한 실력! 🧠", "연속 5개! 감각 최고! 🚀", "대단! 다섯 문제 모두 맞혔어요! 😱", "와! 5연속 정답, 정말 대단하세요! 🎊"], "reopen": ["어머, 정답 문제네요! 다시 푸셨군요! 😊", "아, 여왕님! 정답을 다시 확인하셨네요! 👍", "정답입니다! 다시 푸시는 걸 보니 기억력도 좋으세요! 🌟", "다시 푸셨군요! 정답이에요! 🎉", "여왕님, 정답 문제를 다시 맞히셨어요! 대단하세요! 🧡"], "wrong": ["아쉽게 틀렸어요! 다음에 다시 도전해요! 😅", "괜찮아요! 이번엔 틀렸지만 다음에 맞힐 수 있어요! 💖", "조금 아쉬워요! 다시 한 번 해보아요! 🙏", "틀렸지만, 괜찮아요! 다음 문제는 더 잘할 거예요! 😊", "아직은 기회가 남아 있어요! 다시 도전! 😄"]}},
+ daily:{"초록공주_대화": {"breakfast": ["여왕님, 빈속 말고 따뜻한 거라도 한 숟갈 드세요! 🍽️", "아침 햇살이 창가에 들어왔으니, 따뜻한 차 한 잔 어떠세요? ☕", "오늘 하루도 든든하게 시작하시라고, 아침 식사 꼭 챙기세요! 🍚", "여왕님, 아침부터 무리하지 마시고 따뜻한 국 한 그릇으로 힘내세요! 🍲", "아침 거르지 마시고, 조금이라도 드셔야 하루가 편안해요! 😊"], "meal": ["오늘 저녁엔 김치찌개 냄새가 딱 떠오르는데요~ 따뜻하게 한 그릇 드세요! 🍲", "점심엔 상큼한 나물 반찬으로 속도 편하고 기분도 좋게 해보세요! 🥗", "저녁 식탁에 둘러앉아 도란도란 이야기 나누며 식사하시면 더 맛있어요! 🍚", "오늘은 어쩐지 비빔밥이 끌려요~ 한 그릇 비벼 드셔 보세요! 🥢", "점심시간이 지나면 힘이 떨어지니, 따뜻한 국물 한 그릇 드시는 게 좋겠어요! 🍜"], "weather": ["밖이 쌀쌀하네요! 목 따뜻하게 하시고 미끄러운 데 조심하세요. ❄️", "비가 오려나 봐요, 우산 챙기시고 걸음 조심히 하세요! ☔", "눈이 흩날리니, 따숩게 껴입고 천천히 다니세요! 🌨️", "찬바람이 부니, 손끝도 따뜻하게 감싸 주세요! 🧣", "흐린 날엔 맘도 함께 무거워지기 쉬우니, 즐거운 일 하나 만들어 보세요! 😊"], "sleep": ["오늘 하루도 진짜 잘 사셨어요. 이불 꼭 덮고 푹 주무세요! 🌙", "피곤하시면 눈을 편히 쉬게 하시고, 꿈도 좋은 꿈 꾸세요! 😴", "밤이 깊어 가니, 스마트폰은 잠시 내려두고 편안히 주무세요! 📵", "오늘 쌓인 긴장은 내일 아침의 햇살로 풀어질 거예요. 푹 쉬세요! 🌞", "잠들기 전에 따뜻한 물 한 모금, 몸이 편안해질 거예요. 좋은 밤 되세요! 🍵"]}},
+ mz:[{"word": "오운완", "origin": "오늘 운동 완료", "meaning": "오늘 운동을 끝냈다는 뜻", "example": "아빠, 오늘 오운완 했어!", "quiz_hint": "운동을 마치고 외치는 말"}, {"word": "중꺾마", "origin": "중요한 것은 꺾이지 않는 마음", "meaning": "끝까지 마음을 꺾지 말자는 뜻", "example": "시험 준비 힘들지만 중꺾마!", "quiz_hint": "중요한 것은 꺾이지 않는다는 말에서 나온 표현"}, {"word": "갓생", "origin": "god + 생(생활)", "meaning": "신처럼 완벽한 하루를 보내는 삶", "example": "아침에 운동하고 공부한 갓생!", "quiz_hint": "신처럼 사는 삶을 부르는 말"}, {"word": "점메추", "origin": "점심 메뉴 추천", "meaning": "점심 메뉴를 추천해 달라는 말", "example": "오늘 점메추 뭐할까? 라면?", "quiz_hint": "점심 뭐 먹을지 고민할 때 쓰는 말"}, {"word": "소확행", "origin": "소소하지만 확실한 행복", "meaning": "작지만 확실한 행복", "example": "커피 한 잔에 소확행!", "quiz_hint": "작게 확실한 행복을 뜻하는 말"}, {"word": "꿀잼", "origin": "꿀 + 잼", "meaning": "매우 재밌다", "example": "그 드라마 꿀잼!", "quiz_hint": "꿀처럼 달콤한 재미를 표현"}, {"word": "얼죽아", "origin": "얼어 죽어도 아이스", "meaning": "추워도 아이스 음료를 마시는 사람", "example": "아빠, 얼죽아라서 아이스 아메리카노!", "quiz_hint": "추워도 아이스를 고수하는 말"}, {"word": "플렉스", "origin": "flex (자랑하다)", "meaning": "자랑하며 뽐내다", "example": "새 차 샀다고 플렉스!", "quiz_hint": "자랑을 영어로 표현한 말"}, {"word": "찐친", "origin": "진짜 친구", "meaning": "진짜 친구", "example": "우리 찐친이라서 자주 만나!", "quiz_hint": "진짜 친구를 뜻하는 짧은 말"}, {"word": "짤", "origin": "짧은 사진·영상", "meaning": "재미있는 사진이나 짧은 영상", "example": "그 짤 진짜 웃겨!", "quiz_hint": "짧고 웃긴 사진을 부르는 말"}, {"word": "혼코노", "origin": "혼자 코인노래방", "meaning": "혼자 코인노래방에 가다", "example": "오늘 혼코노 가서 노래 불렀어!", "quiz_hint": "혼자 코인노래방을 줄인 말"}, {"word": "헬린이", "origin": "헬스 + 어린이", "meaning": "헬스 초보자", "example": "아빠, 헬린이라서 기구 쓰기 힘들어요!", "quiz_hint": "헬스 초보자를 부르는 말"}, {"word": "뽀시래기", "origin": "귀여운 사람", "meaning": "귀엽고 사랑스러운 사람", "example": "동생 뽀시래기랑 놀아주자!", "quiz_hint": "귀엽고 사랑스러운 사람을 부르는 말"}, {"word": "쩐다", "origin": "대단하다를 뜻하는 신조어", "meaning": "대단하다", "example": "이번 시험 100점 쩐다!", "quiz_hint": "대단하다는 뜻의 신조어"}, {"word": "갑분싸", "origin": "갑자기 분위기 싸해짐", "meaning": "갑자기 분위기가 어색해짐", "example": "그 얘기하고 갑분싸…", "quiz_hint": "분위기가 갑자기 어색해진 상황을 말함"}, {"word": "인생샷", "origin": "인생 + 샷", "meaning": "특별히 잘 나온 사진", "example": "이번 여행 인생샷 찍었어!", "quiz_hint": "특별히 멋진 사진을 뜻함"}, {"word": "할많하않", "origin": "할 말은 많고 하지 않음", "meaning": "말은 많지만 하지 않는다", "example": "아빠, 엄마한테 할많하않…", "quiz_hint": "말은 많지만 하지 않는다는 뜻의 줄임말"}, {"word": "핵인싸", "origin": "핵 + 인싸", "meaning": "매우 사교적인 사람", "example": "우리 반 핵인싸는 항상 인기 많아!", "quiz_hint": "핵심 인싸를 뜻하는 말"}, {"word": "케바케", "origin": "케이스 바이 케이스", "meaning": "경우에 따라 다름", "example": "그 문제는 케바케야!", "quiz_hint": "경우에 따라 다름을 뜻하는 영어 줄임말"}, {"word": "찐", "origin": "진짜", "meaning": "진짜, 정말", "example": "오늘 진짜 맛있어, 찐!", "quiz_hint": "진짜를 더 귀엽게 말하는 표현"}],
+ mzInit:[{"word": "ㅇㅈ", "origin": "인정", "meaning": "상대 말을 맞다고 받아들일 때 쓰는 말", "example": "오늘 찌개 진짜 맛있어, ㅇㅈ!", "quiz_hint": "'ㅇㅈ' — 고개 끄덕이며 맞다고 하는 두 글자"}, {"word": "ㄹㅇ", "origin": "리얼 (real)", "meaning": "진짜, 정말이라는 뜻", "example": "그 얘기 ㄹㅇ이야?", "quiz_hint": "영어 'real'에서 온 초성 두 글자"}, {"word": "ㄴㅇㄱ", "origin": "상상도 못한 정체 (밈)", "meaning": "예상 못 한 반전이나 놀라운 일이 생겼을 때 쓰는 감탄 밈", "example": "갑자기 선물이라니 ㄴㅇㄱ!", "quiz_hint": "예능 프로그램 포즈 밈에서 유명해진 세 글자 초성"}, {"word": "ㅇㅎ", "origin": "아하", "meaning": "무언가를 막 깨달았을 때 내는 감탄사", "example": "ㅇㅎ, 이제야 이해했어!", "quiz_hint": "'무릎 탁!' 깨달았을 때 내는 두 글자"}, {"word": "ㄱㅅ", "origin": "감사", "meaning": "고맙다는 인사", "example": "잘 챙겨 줘서 ㄱㅅ해요!", "quiz_hint": "고마울 때 제일 많이 쓰는 초성 두 글자"}, {"word": "ㅅㄱ", "origin": "수고", "meaning": "수고했다, 애썼다는 인사", "example": "오늘도 일하느라 ㅅㄱ!", "quiz_hint": "일이나 공부를 마쳤을 때 건네는 인사"}, {"word": "ㅈㅅ", "origin": "죄송", "meaning": "미안하다는 뜻", "example": "조금 늦을 것 같아 ㅈㅅ!", "quiz_hint": "늦었거나 실수했을 때 쓰는 두 글자"}, {"word": "ㅊㅋ", "origin": "축하", "meaning": "기쁜 일을 축하한다는 말", "example": "생신 진짜 ㅊㅋ드려요!", "quiz_hint": "생일이나 합격 소식에 보내는 초성"}, {"word": "ㅂㅂ", "origin": "바이바이 (bye-bye)", "meaning": "헤어질 때 하는 인사", "example": "잘 들어가! ㅂㅂ!", "quiz_hint": "영어 작별 인사를 줄인 초성"}, {"word": "ㅎㅇ", "origin": "하이 (hi)", "meaning": "가볍게 반가움을 전하는 인사", "example": "다들 ㅎㅇ~ 잘 지내?", "quiz_hint": "영어 인사를 줄인 두 글자"}, {"word": "ㄱㄱ", "origin": "고고 (go go)", "meaning": "바로 출발하자, 해 보자는 뜻", "example": "내일 산책하러 ㄱㄱ!", "quiz_hint": "신나게 시작할 때 외치는 영어 두 글자"}, {"word": "ㅇㅋ", "origin": "오케이 (okay)", "meaning": "알았다, 좋다는 뜻", "example": "7시에 거기서 봐! ㅇㅋ", "quiz_hint": "영어 'okay'에서 온 초성"}, {"word": "ㅇㄷ", "origin": "어디", "meaning": "어디냐고 위치를 물을 때 쓰는 말", "example": "지금 ㅇㄷ야?", "quiz_hint": "약속 시간에 상대를 찾을 때 묻는 말"}, {"word": "ㄱㄷ", "origin": "기다려", "meaning": "잠깐 기다려 달라는 말", "example": "지금 나가, 1분만 ㄱㄷ!", "quiz_hint": "엘리베이터 잡을 때 치는 초성"}, {"word": "ㅁㄹ", "origin": "몰라", "meaning": "모르겠다는 말", "example": "나도 그건 ㅁㄹ ㅋㅋ", "quiz_hint": "고개를 갸웃할 때 쓰는 초성 두 글자"}, {"word": "ㅂㄷㅂㄷ", "origin": "부들부들", "meaning": "억울하거나 속상해서 떨린다는 귀여운 표현", "example": "또 다트 빗나갔어 ㅂㄷㅂㄷ", "quiz_hint": "두 글자가 두 번 반복되는 귀여운 반응"}, {"word": "ㅈㅂ", "origin": "제발", "meaning": "간절히 부탁할 때 쓰는 말", "example": "이번엔 로또 1등 ㅈㅂ!", "quiz_hint": "두 손 모아 비는 두 글자 초성"}, {"word": "ㅇㅇ", "origin": "응응", "meaning": "가볍게 그렇다고 답하는 말", "example": "오늘 점심 먹을래? ㅇㅇ!", "quiz_hint": "친구끼리 제일 흔하게 쓰는 긍정 초성"}, {"word": "ㅅㄹ", "origin": "사랑", "meaning": "사랑한다는 짧은 표현", "example": "엄마 오늘도 ㅅㄹ해!", "quiz_hint": "하트와 같이 보내면 딱인 두 글자"}, {"word": "ㅎㅇㅌ", "origin": "파이팅 / 화이팅", "meaning": "힘내라고 응원하는 말", "example": "내일도 좋은 하루, ㅎㅇㅌ!", "quiz_hint": "응원할 때 외치는 세 글자 초성"}],
+ en:[{"word": "BRB", "origin": "Be Right Back", "meaning": "금방 다녀올게!", "example": "Wait a sec, BRB!", "korean_match": "ㄱㄷ / 금방 올게"}, {"word": "TBH", "origin": "To Be Honest", "meaning": "솔직히 말하면", "example": "TBH, that kimchi stew is amazing.", "korean_match": "솔직히 / ㄹㅇ"}, {"word": "OMG", "origin": "Oh My God", "meaning": "어머 세상에!", "example": "OMG, you really got it right!", "korean_match": "ㄴㅇㄱ / 세상에"}, {"word": "LOL", "origin": "Laughing Out Loud", "meaning": "빵 터졌어, 크게 웃었어", "example": "That joke was hilarious, LOL!", "korean_match": "ㅋㅋㅋ"}, {"word": "TY", "origin": "Thank You", "meaning": "고마워요", "example": "TY so much for helping!", "korean_match": "ㄱㅅ"}, {"word": "THX", "origin": "Thanks", "meaning": "고마워 (가벼운 표현)", "example": "THX, see you tomorrow!", "korean_match": "ㄱㅅ / ㄳ"}, {"word": "ILY", "origin": "I Love You", "meaning": "사랑해", "example": "Good night, Mom! ILY!", "korean_match": "ㅅㄹ"}, {"word": "FYI", "origin": "For Your Information", "meaning": "참고로 알려 주자면", "example": "FYI, dinner is at 7.", "korean_match": "참고로!"}, {"word": "IMO", "origin": "In My Opinion", "meaning": "내 생각에는", "example": "IMO, morning walks feel best.", "korean_match": "내 생각엔"}, {"word": "BTW", "origin": "By The Way", "meaning": "그나저나, 그런데", "example": "BTW, did you eat lunch?", "korean_match": "그나저나"}, {"word": "NP", "origin": "No Problem", "meaning": "별말씀을요, 괜찮아요", "example": "Thanks! — NP!", "korean_match": "괜찮아 / 별말씀을"}, {"word": "TTYL", "origin": "Talk To You Later", "meaning": "이따가 다시 얘기해!", "example": "Going out now, TTYL!", "korean_match": "이따 톡해"}, {"word": "ASAP", "origin": "As Soon As Possible", "meaning": "가능한 한 빨리", "example": "Reply ASAP when you're free.", "korean_match": "빨리 / 최대한 얼른"}, {"word": "IDK", "origin": "I Don't Know", "meaning": "나도 잘 모르겠어", "example": "Where is it? IDK yet.", "korean_match": "ㅁㄹ"}, {"word": "LMK", "origin": "Let Me Know", "meaning": "나한테 알려 줘", "example": "LMK when you arrive home!", "korean_match": "알려 줘"}, {"word": "IRL", "origin": "In Real Life", "meaning": "실제로, 현실에서", "example": "You look even brighter IRL!", "korean_match": "현실에서"}, {"word": "DIY", "origin": "Do It Yourself", "meaning": "직접 만들기", "example": "I tried a cute DIY flowerpot.", "korean_match": "직접 만들기"}, {"word": "JK", "origin": "Just Kidding", "meaning": "장난이야~", "example": "I ate all the cake — JK!", "korean_match": "농담이야"}, {"word": "OMW", "origin": "On My Way", "meaning": "지금 가는 중이야!", "example": "5 minutes left, OMW!", "korean_match": "가는 중"}, {"word": "GN", "origin": "Good Night", "meaning": "잘 자, 좋은 밤 돼", "example": "Sweet dreams, GN!", "korean_match": "잘 자"}],
+ v62qz:[{"q": "ㅅㄱ", "a": "사과", "em": "🍎", "hint": "내 밭에서도 자라는 빨간 과일", "w": ["수박", "상추", "감자"]}, {"q": "ㄷㄹㅇ", "a": "두리안", "em": "👑", "hint": "가시가 많은 과일의 왕", "w": ["달걀", "도라지", "대추"]}, {"q": "ㅅㅊ", "a": "상추", "em": "🥬", "hint": "왕국 첫 밭에서 심는 잎채소", "w": ["시금치", "상어", "생강"]}, {"q": "ㄱㅊ", "a": "김치", "em": "🥬", "hint": "겨울에 담그면 든든한 반찬", "w": ["김밥", "고추", "감자"]}, {"q": "ㅂㅊ", "a": "배추", "em": "🥬", "hint": "김치의 주인공", "w": ["바나나", "복숭아", "버섯"]}, {"q": "ㄸㅂㅇ", "a": "떡볶이", "em": "🍢", "hint": "야시장에서 가장 인기 있는 간식", "w": ["된장찌개", "도넛", "탕수육"]}, {"q": "ㅎㄸ", "a": "호떡", "em": "🥞", "hint": "겨울 야시장의 달콤한 간식", "w": ["핫도그", "호박", "한우"]}, {"q": "ㅇㅁ", "a": "어묵", "em": "🍢", "hint": "국물과 함께 먹는 길쭉한 간식", "w": ["오므라이스", "양말", "우유"]}, {"q": "ㅂㅇㅃ", "a": "붕어빵", "em": "🐟", "hint": "물고기 모양 빵", "w": ["붕어찜", "배추", "빵"]}, {"q": "ㅁㄹㅌ", "a": "마라탕", "em": "🌶️", "hint": "맵고 얼얼한 중국식 요리", "w": ["모둠전", "미역국", "떡국"]}, {"q": "ㅌㅅㅇ", "a": "탕수육", "em": "🍖", "hint": "바삭한 돼지고기 튀김 요리", "w": ["탕국", "동태찜", "토스트"]}, {"q": "ㅂㅂㅂ", "a": "비빔밥", "em": "🍚", "hint": "밥에 나물을 비벼 먹는 요리", "w": ["볶음밥", "김밥", "부침개"]}, {"q": "ㄱㅂ", "a": "김밥", "em": "🍙", "hint": "김에 밥을 말아 한입에", "w": ["김치", "갈비", "감밥"]}, {"q": "ㅊㅋ", "a": "치킨", "em": "🍗", "hint": "후라이드 반, 양념 반", "w": ["참치", "치즈", "호떡"]}, {"q": "ㅋㅋㄴ", "a": "코코넛", "em": "🥥", "hint": "속에 물이 든 딱딱한 열대 과일", "w": ["키위", "콩나물", "카놀라"]}, {"q": "ㅍㅇㅇㅍ", "a": "파인애플", "em": "🍍", "hint": "겉이 그물 모양인 열대 과일", "w": ["포도", "피망", "파슬리"]}, {"q": "ㅂㄹㅂㄹ", "a": "블루베리", "em": "🫐", "hint": "작고 파란 알갱이 과일", "w": ["바나나", "브로콜리", "보리"]}, {"q": "ㅅㅂ", "a": "수박", "em": "🍉", "hint": "여름에 시원하게 먹는 큰 과일", "w": ["사과", "소고기", "숙주"]}, {"q": "ㅁㄹ", "a": "멜론", "em": "🍈", "hint": "달콤한 향의 초록 과일", "w": ["마늘", "무", "모과"]}, {"q": "ㄱ", "a": "귤", "em": "🍊", "hint": "겨울에 까먹는 새콤한 과일", "w": ["고구마", "감", "가지"]}, {"q": "ㄷㄱㄱ", "a": "닭고기", "em": "🍗", "hint": "삼계탕에 들어가는 고기", "w": ["돼지고기", "더덕", "달걀"]}, {"q": "ㅎㅇ", "a": "한우", "em": "🥩", "hint": "왕국 최고급 소고기", "w": ["하마", "호박", "하늘"]}, {"q": "ㅈㄷㅅㅋㅌ", "a": "전동스쿠터", "em": "🛴", "hint": "타고 다니는 두 바퀴 탈것", "w": ["전기밥솥", "장독대", "조명"]}, {"q": "ㅇㅋㅇㄹㅇ", "a": "아쿠아리움", "em": "🐠", "hint": "물고기를 전시하는 큰 수조 시설", "w": ["아이스크림", "아파트", "오락실"]}, {"q": "ㅅㅈ", "a": "수조", "em": "🌊", "hint": "물고기가 헤엄치는 물통", "w": ["수도", "사료", "사자"]}, {"q": "ㅇㅎ", "a": "은하", "em": "🌌", "hint": "별이 모인 거대한 소용돌이", "w": ["은행", "인형", "우유"]}, {"q": "ㅅㄸㅅㄸ", "a": "소떡소떡", "em": "🍢", "hint": "소시지와 떡을 꼬치에 꿴 간식", "w": ["사탕", "수탉", "소금"]}, {"q": "ㅌㅁㅌ", "a": "토마토", "em": "🍅", "hint": "빨갛고 동그란 채소, 케첩의 주인공", "w": ["티셔츠", "투명", "퇴근"]}, {"q": "ㄱㅇㅇ", "a": "고양이", "em": "🐱", "hint": "야옹야옹, 창가에서 뒹구는 동물", "w": ["강아지", "개구리", "기러기"]}, {"q": "ㄷㅈ", "a": "돼지", "em": "🐷", "hint": "꿀꿀! 코로 킁킁, 초록팡 냄새 맡는 동물", "w": ["닭", "두꺼비", "다람쥐"]}, {"q": "ㅎㄹㅇ", "a": "호랑이", "em": "🐯", "hint": "한국 전래동화의 산속 왕", "w": ["하마", "하늘", "홍학"]}, {"q": "ㄷㄹㅈ", "a": "다람쥐", "em": "🐿️", "hint": "도토리를 볼에 넣는 작은 친구", "w": ["도마뱀", "두루미", "달팽이"]}, {"q": "ㅂㅇㄹ", "a": "병아리", "em": "🐣", "hint": "삐약삐약, 알에서 막 나온 아기", "w": ["벌", "부엉이", "박쥐"]}, {"q": "ㅈㅂ", "a": "제비", "em": "🐦", "hint": "봄에 날아오는 새", "w": ["지렁이", "주머니", "종이"]}, {"q": "ㅋㄲㄹ", "a": "코끼리", "em": "🐘", "hint": "긴 코와 큰 귀를 가진 동물", "w": ["코코아", "카나리아", "캥거루"]}, {"q": "ㅍㄷ", "a": "판다", "em": "🐼", "hint": "대나무를 좋아하는 흑백 곰", "w": ["포도", "피자", "파도"]}, {"q": "ㄴㅁㄴㅂ", "a": "나무늘보", "em": "🦥", "hint": "아주 천천히 움직이는 동물", "w": ["나비", "너구리", "누룽지"]}, {"q": "ㄱㅁ", "a": "개미", "em": "🐜", "hint": "부지런히 줄 서서 걷는 곤충", "w": ["고래", "구름", "감"]}, {"q": "ㅂㄷㅂ", "a": "반딧불", "em": "✨", "hint": "밤에 반짝이는 곤충", "w": ["방울", "보름달", "버섯"]}, {"q": "ㅇㅇ", "a": "잉어", "em": "🐟", "hint": "왕립 박물관의 «전설의 …» 물고기", "w": ["오이", "입술", "인형"]}, {"q": "ㅎ", "a": "회", "em": "🍣", "hint": "생선을 얇게 저며 먹는 음식", "w": ["호떡", "호박", "하마"]}, {"q": "ㅅㄱㅅ", "a": "삼겹살", "em": "🥓", "hint": "상추와 함께 먹으면 더 맛있는 고기", "w": ["사과주스", "삼계탕", "수건"]}, {"q": "ㄱㄹㅌ", "a": "계란탕", "em": "🥣", "hint": "계란을 풀어 끓인 맑은 국", "w": ["김치전", "고구마탕", "계단"]}, {"q": "ㅈㅊ", "a": "잡채", "em": "🍜", "hint": "당면과 채소를 볶은 잔치 음식", "w": ["장보기", "조개", "주차"]}, {"q": "ㅂㄲㄴㅇ", "a": "벚꽃놀이", "em": "🌸", "hint": "봄에 꽃 아래서 하는 나들이", "w": ["배추김치", "밤바람", "벨소리"]}, {"q": "ㅅㄴㄱ", "a": "소나기", "em": "🌧️", "hint": "갑자기 쏟아지는 짧은 비", "w": ["소시지", "수수", "사슴"]}, {"q": "ㅁㅈㄱ", "a": "무지개", "em": "🌈", "hint": "비 온 뒤 하늘에 놓이는 다리", "w": ["무궁화", "모래사장", "미역국"]}, {"q": "ㅅㅂㄷㅇ", "a": "삼복더위", "em": "☀️", "hint": "여름에 가장 더운 세 날의 더위", "w": ["삼색볶음", "수박이", "사발"]}, {"q": "ㅋㅋㅇ", "a": "코코아", "em": "☕", "hint": "따뜻하게 마시는 초콜릿 음료", "w": ["그릇", "가로등", "교량"]}, {"q": "ㅅㄹ", "a": "사랑", "em": "💚", "hint": "엄마가 몽글이에게 해 주는 마음", "w": ["사탕", "사자", "실패"]}, {"q": "ㅂㄹ", "a": "보람", "em": "🏅", "hint": "수고한 뒤에 남는 뿌듯한 마음", "w": ["바람", "배려", "복권"]}, {"q": "ㅊㅅ", "a": "최선", "em": "👍", "hint": "«그것만으로 충분해» — 최선을 다했어요", "w": ["치약", "창가", "층수"]}, {"q": "ㄷㄷㅎㄷ", "a": "단단하다", "em": "💪", "hint": "흔들리지 않고 굳센 모습", "w": ["달달하다", "도도하다", "둥둥하다"]}, {"q": "ㅅㅇㅎㄷ", "a": "서운하다", "em": "😢", "hint": "마음이 살짝 아쉽고 아린 느낌", "w": ["서두르다", "설레하다", "시원하다"]}, {"q": "ㅈㅇㅎㄷ", "a": "조용하다", "em": "🤫", "hint": "소리 없이 잠잠한 모습", "w": ["여유하다", "와글하다", "으쓱하다"]}, {"q": "ㅎㅂㅎㄷ", "a": "행복하다", "em": "😊", "hint": "마음이 환하고 기쁜 모습", "w": ["바람이분다", "배불러요", "반짝반짝"]}]
+};
+
+var K_EYE='gdf_v73_eye', K_WORLD='gdf_v73_world', K_SPORT='gdf_v73_sport', K_UNI='gdf_v73_lifeuniv',
+    K_QUIZ='gdf_v73_quiz', K_BDAY='gdf_v73_birthday', K_UI='gdf_v73_ui', K_MG='gdf_v73_minigame';
+
+function lsGet(k,d){try{var v=JSON.parse(W.localStorage.getItem(k)||'null');return (v&&typeof v==='object')?v:(d||{});}catch(e){return (d||{});}}
+function lsSet(k,v){try{W.localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function ymd(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function hhmmNow(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+function addHer(text,opt){try{return V72.addMsg?V72.addMsg('her',text,opt):null;}catch(e){return null;}}
+function addSys(text){try{return V72.addMsg?V72.addMsg('sys',text):null;}catch(e){return null;}}
+function toast(m,ms){try{if(typeof W.showToast==='function')W.showToast(m,ms||3000);}catch(e){}}
+function openTab(tab,cat){try{if(typeof W.gdfShowTab==='function')W.gdfShowTab(tab,cat||undefined);}catch(e){}}
+function sheetScroller(){return Q('gdfSheetScroll');}
+function catOf(tab){
+ try{ var b=D.querySelector('#subTabs button[data-tab="'+String(tab).replace(/"/g,'')+'"]'); if(b&&b.dataset&&b.dataset.cat)return b.dataset.cat; }catch(e){}
+ try{ if(typeof gdfCategoryOf==='function')return gdfCategoryOf(tab); }catch(e){}
+ return '';
+}
+function logAuto(key,ic,tx){try{if(V72.autoLog)V72.autoLog(key,ic,tx);}catch(e){}}
+function grant(xp,coin){try{if(V.grant){if(xp)V.grant('xp',xp); if(coin)V.grant('coin',coin);}}catch(e){}}
+
+/* ═══════════════ 새 화면 등록 (☰ 서랍 · #subTabs · GDF_ALL_TABS) ═══════════════ */
+var NEW_TABS=[
+ ['v73eye','👁️ 눈 건강 정원','life'],
+ ['v73world','🌍 세계 카드 도감','life'],
+ ['v73sports','🏃 스포츠센터','life'],
+ ['v73lifeuni','🎓 생활지식대 입구','life'],
+ ['v73quiz','📝 도감·초성 퀴즈','life']
+];
+function registerTabs(){
+ try{
+  var cats=[]; try{cats=(typeof GDF_CATEGORIES!=='undefined'&&GDF_CATEGORIES)?GDF_CATEGORIES:(W.GDF_CATEGORIES||[]);}catch(e){}
+  var life=cats.filter(function(c){return c.id==='life';})[0]||cats[cats.length-1]||null;
+  var all=null; try{all=(typeof GDF_ALL_TABS!=='undefined'&&GDF_ALL_TABS)?GDF_ALL_TABS:null;}catch(e){}
+  NEW_TABS.forEach(function(t){
+   var tab=t[0], name=t[1];
+   if(life&&life.tabs.indexOf(tab)<0)life.tabs.push(tab);
+   if(all&&all.indexOf(tab)<0)all.push(tab);
+  });
+  var host=(Q('v72LegacyHost')||D.querySelector('.wrap')||D.body);
+  NEW_TABS.forEach(function(t){
+   if(Q(t[0]))return;
+   var s=D.createElement('section'); s.id=t[0]; s.className='panel v73panel'; s.hidden=true;
+   s.innerHTML='<h2>'+esc(t[1])+'</h2><div class="v73body" id="'+t[0]+'Body"></div>';
+   host.appendChild(s);
+  });
+ }catch(e){ W.__v73errs=(W.__v73errs||[]).concat('registerTabs:'+e); }
+}
+
+/* ═══════════════ 상단 금고 · XP 막대 · 서랍 내 금고 ═══════════════ */
+function walletOpen(){try{if(V72.walletOpen)V72.walletOpen();}catch(e){}}
+function walletClose(){try{if(V72.walletClose)V72.walletClose();}catch(e){}}
+function walletIsOpen(){var w=Q('v72Wallet'); return !!(w&&!w.hidden);}
+
+/* ═══════════════ 📢 챗방 알림 → 해당 장소로 바로 점프 ═══════════════ */
+var JUMP_RULES=[
+ [/금고|파손|복구|수리|«시설 복구»/, 'bank'],
+ [/농장|밭|수확|작물|씨앗|과수원|가을걷이|추대/, 'farm'],
+ [/도서관|완독|독서|책을 읽|책 한 권/, 'library'],
+ [/기부|나눔|자선/, 'v71give'],
+ [/오락실|미니게임/, 'arcadeHome'],
+ [/다트/, 'dart'],
+ [/룰렛/, 'luck'],
+ [/슬롯/, 'slot'],
+ [/스포츠|운동/, 'v73sports'],
+ [/눈 건강|눈을 쉬|20-20-20/, 'v73eye'],
+ [/생활지식대/, 'v73lifeuni'],
+ [/세계 카드|나라 카드|오늘의 나라/, 'v73world'],
+ [/퀴즈/, 'v73quiz']
+];
+function jumpOf(text){
+ var t=String(text||'');
+ for(var i=0;i<JUMP_RULES.length;i++){ if(JUMP_RULES[i][0].test(t))return JUMP_RULES[i][1]; }
+ return '';
+}
+function jumpTo(key){
+ if(!key)return;
+ if(key==='wallet'){walletOpen();return;}
+ if(key==='vaultfix')key='bank';
+ var cat=catOf(key);
+ if(!cat){ cat=(key==='v73eye'||key==='v73world'||key==='v73sports'||key==='v73lifeuni'||key==='v73quiz'||key==='library')?'life':(key==='farm'?'farm':(key==='bank'?'kingdom':(key==='v71give'?'kingdom':(key==='arcadeHome'||key==='dart'||key==='luck'||key==='slot')?'arcade':''))); }
+ openTab(key,cat);
+ if(key==='bank'){
+  /* 은행 → 🏦 금융 풀세트(통합 금융) 탭 → 금고 내구도·수리 화면으로 직행 */
+  setTimeout(function(){
+   try{ if(typeof W.gdfShowTab==='function')W.gdfShowTab('finance','kingdom'); }catch(e){}
+   setTimeout(function(){
+    try{ var seg=document.querySelector('#finance [data-v48-seg="v66fin"]'); if(seg)seg.click(); }catch(e){}
+    setTimeout(function(){try{var f=Q('v66FinBody'); if(f&&f.scrollIntoView)f.scrollIntoView({block:'start'});}catch(e){}},280);
+   },320);
+  },80);
+ }
+}
+V73.jumpOf=jumpOf; V73.jumpTo=jumpTo;
+
+/* ═══════════════ 🎂 생신 · 왕실 환영 · 수익 보고 ═══════════════ */
+var BDAYS=[
+ {id:'rrn',md:'12-22',ymd:'2026-12-22',label:'주민번호상 생신',title:'12월 22일'},
+ {id:'lunar',md:'01-29',ymd:'2027-01-29',label:'음력 생신',title:'음력 생신 · 2027-01-29(금)'},
+ {id:'solar',md:'02-01',ymd:'2027-02-01',label:'양력 생신',title:'양력 생신 · 2027-02-01(월)'}
+];
+function bdaySt(){var s=lsGet(K_BDAY,{}); if(!s.incomeDay)s.incomeDay=''; if(!s.welcomeDay)s.welcomeDay=''; if(!s.birthDay)s.birthDay=''; if(!s.gameStart)s.gameStart=''; return s;}
+function bdaySave(s){lsSet(K_BDAY,s);}
+function birthdayToday(){var d=new Date();var md=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);for(var i=0;i<BDAYS.length;i++){if(BDAYS[i].md===md)return BDAYS[i];}return null;}
+function honorKey(){
+ var h=''; try{h=(V72.profSt?V72.profSt().honorific:'')||'여왕님';}catch(e){h='여왕님';}
+ if(h.indexOf('공주')>=0)return '공주';
+ if(h.indexOf('왕자')>=0)return '왕자';
+ if(h.indexOf('국왕')>=0||h.indexOf('대왕')>=0)return '국왕';
+ if(h.indexOf('여왕')>=0||h.indexOf('왕비')>=0)return '여왕';
+ return '여왕';
+}
+var HONOR_SPR={공주:0,왕자:1,여왕:2,국왕:3};
+function welcomeLine(){
+ var g=V73.DATA.greetings['환영멘트']||{};
+ var arr=g[honorKey()]||g['여왕']||['여왕님, 오신 것을 환영해요! 🌿'];
+ var h=new Date().getHours(); var idx=h<11?0:(h<15?1:(h<20?2:3));
+ return String(arr[idx]||arr[0]).replace(/\{\{호칭\}\}/g,(function(){try{return V72.profSt().honorific||'여왕님';}catch(e){return '여왕님';}})());
+}
+function welcomeCardHtml(){
+ var k=honorKey();
+ return '<div class="v73wel-card" data-v73welcard="1"><div class="v73sp v73sp-'+HONOR_SPR[k]+'" role="img" aria-label="'+esc(k)+'님 왕실 환영 수채화"></div><b>👑 '+esc(k)+'님, 환영해요!</b><small>공주·왕자·여왕·국왕 4가지 왕실 환영 그림 · 호칭을 바꾸면 그림도 바뀌어요</small></div>';
+}
+function showWelcomeCard(force){
+ var b=bdaySt(); var today=ymd();
+ if(!force && b.welcomeDay===today)return false;
+ b.welcomeDay=today; if(!b.gameStart)b.gameStart=today; bdaySave(b);
+ addHer(welcomeLine(),{card:welcomeCardHtml()});
+ return true;
+}
+function showBirthdayCard(force){
+ var b=bdaySt(); var today=ymd();
+ var hit=birthdayToday();
+ if(!hit && !force)return false;
+ if(!force && b.birthDay===today)return false;
+ b.birthDay=today; if(!b.gameStart)b.gameStart=today; bdaySave(b);
+ var lines=V73.DATA.greetings['여왕_생신_축하']||[];
+ var main=hit&&hit.id==='lunar'?lines[2]:(lines[1]||lines[0]);
+ var sub=lines[0];
+ var three='주민번호상 12월 22일 · 음력 생신 2027년 1월 29일(금) · 양력 생신 2027년 2월 1일(월)<br>물병자리 여왕님 — 1년에 세 번 챙기는 생신이에요!';
+ var card='<div class="v73bday-card" data-v73bday="1"><div class="v73sp v73sp-4" role="img" aria-label="여왕님 생신 축하 케이크 수채화"></div>'+
+  '<b>🎂 '+esc(hit?hit.label:'생신')+' · 오늘은 여왕님의 생신이에요!</b>'+
+  '<p>'+esc(sub)+'<br>'+three+'</p>'+
+  '<button type="button" class="pri" data-v73wallet="1">👛 내 금고 보기</button></div>';
+ addHer('🎂 '+main,{card:card,jump:'wallet'});
+ addSys('🎂 2026-12-22 · 물병자리 여왕님 생신을 진심으로 축하드려요!');
+ return true;
+}
+function showIncomeReport(force){
+ try{
+  var b=bdaySt(); var today=ymd();
+  if(!force && b.incomeDay===today)return false;
+  var last=Number(W.localStorage.getItem('gdf_last_seen')||0);
+  var gap=last?Date.now()-last:0;
+  var cur=0; try{cur=Number(V.coins?V.coins():0)||0;}catch(e){cur=0;}
+  var prev=Number(W.localStorage.getItem('gdf_last_seen_coins')||0);
+  var delta=Math.max(0,Math.round(cur-prev));
+  if(!force && (!gap||gap<60000))return false;
+  var arr=V73.DATA.talk30['밤새_잠깐_비운_사이_번_코인_보고']||[];
+  var line=String(arr[Math.floor(Date.now()/86400000)%arr.length]||'여왕님~ 그동안 왕국이 열심히 돌아 🪙 +{delta}코인을 벌었어요! 지금 금고엔 총 {total}코인이에요.');
+  line=line.replace(/\{delta\}/g,fmt(delta)).replace(/\{total\}/g,fmt(cur));
+  if(delta<=0)line='여왕님, 어서 오세요! 오늘도 초록꿈 왕국이 반갑게 맞아 드려요. 👑 내 금고를 눌러 XP와 7종 자산을 한눈에 봐요!';
+  b.incomeDay=today; bdaySave(b);
+  addHer(line,{jump:'wallet',card:'<button type="button" class="pri" data-v73wallet="1">👛 내 금고 보기 (XP · 7종 자산)</button>'});
+  return true;
+ }catch(e){return false;}
+}
+V73.showBirthdayCard=showBirthdayCard; V73.showWelcomeCard=showWelcomeCard; V73.showIncomeReport=showIncomeReport;
+V73.bdaySt=bdaySt; V73.honorKey=honorKey;
+
+/* ═══════════════ 📌 보관함 «🎂 생신·환영» 탭 ═══════════════ */
+function vaultExtraHtml(){
+ var b=bdaySt();
+ var hit=birthdayToday();
+ var lines=V73.DATA.greetings['여왕_생신_축하']||[];
+ var wel=V73.DATA.greetings['환영멘트']||{};
+ var html='<div class="v72v-card"><h4>🎂 여왕님 생신 카드</h4><small>1년에 세 번 챙기는 생신 — 물병자리 여왕님</small>'+
+  '<div class="v73vault-hero"><div class="v73sp v73sp-4" role="img" aria-label="여왕님 생신 축하 케이크"></div><div class="tx">'+
+  '<p><b>'+esc(hit?('오늘은 '+hit.label+'이에요!'):'다음 생신을 기다리고 있어요')+'</b></p>'+
+  '<p style="font-size:11px;color:#6b5a3a;font-weight:800">'+esc(lines[1]||'')+'</p>'+
+  '<p style="font-size:10.5px;color:#7a6540;font-weight:800;margin-top:4px">주민번호상 12월 22일 · 음력 2027-01-29(금) · 양력 2027-02-01(월)<br>게임 시작일: '+esc(b.gameStart||'—')+'</p>'+
+  '<div class="v72v-row"><button type="button" data-v73bdayforce="1">🎉 생신 카드 다시 보기</button><button type="button" data-v73welcomeforce="1">👋 오늘의 환영 카드 보기</button></div>'+
+  '</div></div></div>';
+ html+='<div class="v72v-card"><h4>👑 왕실 환영 카드 4종 — 공주 · 왕자 · 여왕 · 국왕</h4><small>프로필 호칭을 바꾸면 그 호칭의 환영 그림과 16줄 인사가 연결돼요 (지금: '+esc(honorKey())+')</small>'+
+  '<div class="v73wel4">'+
+   [['공주',0],['왕자',1],['여왕',2],['국왕',3]].map(function(x){return '<div class="it'+(honorKey()===x[0]?' on':'')+'"><div class="v73sp v73sp-'+x[1]+'" role="img" aria-label="'+x[0]+' 환영 수채화"></div>'+x[0]+'</div>';}).join('')+
+  '</div>'+
+  ['공주','왕자','여왕','국왕'].map(function(k){var arr=wel[k]||[];return '<div style="margin-top:6px"><b style="font-size:11px;color:#2f5c39">'+k+' 환영 4줄</b>'+arr.map(function(s){return '<div class="v72arch-msg"><span>'+esc(s)+'</span></div>';}).join('')+'</div>';}).join('')+
+  '</div>';
+ html+='<div class="v72v-card"><h4>💡 여왕님의 철학 명언</h4><small>보관함 «💎 명언 보석함»에서도 볼 수 있어요</small>'+
+  (V72.QUOTES||[]).map(function(q){return '<p style="margin:0 0 4px">“'+esc(q)+'”</p>';}).join('')+'</div>';
+ return html;
+}
+V73.vaultExtraHtml=vaultExtraHtml;
+
+/* ═══════════════ 🎮 미니게임 레벨 & 속도 ═══════════════ */
+var MG_GAMES=['catch','mole','fishtime','stack','balloon','bubble','memory','g2048','mines','snake','pacman',
+ 'v645snake','v66snow','v66pacman','v64watch','v64maple','v645pubg','v645lol','v68gem','v66kart'];
+var MG_NAMES={catch:'🧺 보물 받기',mole:'🔨 두더지 잡기',fishtime:'🎣 대물 낚시',stack:'🍔 음식 쌓기',balloon:'🎈 풍선 팡!',bubble:'🫧 버블 슈터',
+ memory:'🃏 카드 짝맞추기',g2048:'🔢 2048',mines:'💣 지뢰찾기',snake:'🐍 스네이크',pacman:'🟡 미로 보석 먹기',
+ v645snake:'🐍 초록 뱀게임',v66snow:'❄️ 눈송이 대작전',v66pacman:'🟡 초록팩맨',v64watch:'🎯 초록워치',v64maple:'🍄 초록메이플',
+ v645pubg:'🍗 초록배그',v645lol:'⚔️ 초록롤',v68gem:'💎 보석 퍼즐',v66kart:'🏎️ 카트 레이싱'};
+function mgState(){var s=lsGet(K_MG,{}); if(!s.lv||typeof s.lv!=='object')s.lv={}; if(!s.win||typeof s.win!=='object')s.win={}; return s;}
+function mgLv(tab){var s=mgState(); var v=Math.floor(Number(s.lv[tab])||1); return Math.max(1,Math.min(30,v));}
+function mgFactor(tab){var lv=mgLv(tab); if(lv<=1)return 0.62; if(lv===2)return 0.80; if(lv===3)return 0.95; return Math.min(1.7,1.1+(lv-3)*0.12);}
+function mgSlow(tab){return 1/mgFactor(tab);}
+function mgMs(tab,base){return Math.max(20,Math.round(base*mgSlow(tab)));}
+function mgSpeed(tab,speed){return speed*mgFactor(tab);}
+function mgWin(tab,ok){
+ if(ok===false)return false;
+ var s=mgState(); var cur=Math.floor(Number(s.lv[tab])||1);
+ s.lv[tab]=Math.min(30,cur+1); s.win[tab]=(Number(s.win[tab])||0)+1; s.last={tab:tab,at:Date.now(),lv:s.lv[tab]};
+ lsSet(K_MG,s);
+ addSys('🎮 '+(MG_NAMES[tab]||tab)+' 클리어! Lv.'+cur+' → Lv.'+s.lv[tab]+' 로 레벨업!');
+ mgBadgeRefresh(tab);
+ return true;
+}
+function mgBadgeRefresh(tab){
+ try{
+  var sec=Q(tab); if(!sec)return;
+  var bar=sec.querySelector('.v73mglv'); if(!bar)return;
+  var lv=mgLv(tab); var s=mgState(); var wins=Number(s.win[tab])||0;
+  bar.innerHTML='<span class="lv">Lv.'+lv+'</span><span>'+(MG_NAMES[tab]||tab)+'</span><span class="next"><b style="width:'+Math.min(100,(wins%3+1)*33)+'%"></b></span><small>클리어 '+wins+'번 · 클리어할수록 레벨업 · Lv.1은 느긋해요</small>';
+ }catch(e){}
+}
+function ensureMgBadge(tab){
+ try{
+  if(MG_GAMES.indexOf(tab)<0)return;
+  var sec=Q(tab); if(!sec)return;
+  if(!sec.querySelector('.v73mglv')){
+   var d=D.createElement('div'); d.className='v73mglv';
+   var h2=sec.querySelector('h2');
+   if(h2&&h2.nextSibling)sec.insertBefore(d,h2.nextSibling); else sec.insertBefore(d,sec.firstChild);
+  }
+  mgBadgeRefresh(tab);
+ }catch(e){}
+}
+V73.mgLv=mgLv; V73.mgFactor=mgFactor; V73.mgSlow=mgSlow; V73.mgMs=mgMs; V73.mgSpeed=mgSpeed; V73.mgWin=mgWin;
+
+/* ═══════════════ 📝 퀴즈 반응(콤보) ═══════════════ */
+function quizSt(){
+ var s=lsGet(K_QUIZ,{});
+ if(typeof s.level!=='number'||s.level<1||s.level>4)s.level=1;
+ if(typeof s.best!=='number')s.best=0;
+ if(typeof s.streak!=='number')s.streak=0;
+ if(!Array.isArray(s.solved))s.solved=[];
+ if(typeof s.levelStreak!=='number')s.levelStreak=0;
+ if(typeof s.rounds!=='number')s.rounds=0;
+ return s;
+}
+function quizSave(s){lsSet(K_QUIZ,s);}
+function quizReactLine(combo){
+ var R=V73.DATA.reactions&&V73.DATA.reactions.quiz_reactions||{};
+ var arr=combo>=5?R.combo5:(combo>=3?R.combo3:(combo===2?R.combo2:R.combo1));
+ if(!arr||!arr.length)return combo>=5?'천재! '+combo+'연속 정답! 🎉':('정답! '+combo+'연속! 🎉');
+ return arr[Math.floor(Math.random()*arr.length)];
+}
+function quizCorrect(kind){
+ var s=quizSt();
+ s.streak=Math.max(0,Math.floor(Number(s.streak)||0))+1;
+ s.levelStreak=Math.max(0,Math.floor(Number(s.levelStreak)||0))+1;
+ if(s.streak>s.best)s.best=s.streak;
+ quizSave(s);
+ return {react:quizReactLine(s.streak),streak:s.streak,levelStreak:s.levelStreak};
+}
+function quizWrong(kind){
+ var s=quizSt(); s.streak=0; s.levelStreak=0; quizSave(s); return true;
+}
+V73.quizCorrect=quizCorrect; V73.quizWrong=quizWrong; V73.quizReactLine=quizReactLine; V73.quizSt=quizSt; V73.quizSave=quizSave;
+
+/* ═══════════════ ☰ 메뉴 토글 · 바인딩 ═══════════════ */
+function ensureMenuBits(){
+ try{
+  if(!Q('v73MenuScrim')){
+   var sc=D.createElement('div'); sc.id='v73MenuScrim'; sc.setAttribute('data-v73menuclose','1'); D.body.appendChild(sc);
+  }
+  var nav=D.querySelector('nav.gdf-menu');
+  if(nav&&!Q('v73MenuPanelHead')){
+   var hd=D.createElement('div'); hd.id='v73MenuPanelHead';
+   hd.innerHTML='<span>📋 초록꿈 왕국 전체 메뉴</span><button type="button" data-v73menuclose="1" aria-label="메뉴 닫기">✕ 닫기</button>';
+   nav.insertBefore(hd,nav.firstChild);
+  }
+ }catch(e){}
+}
+function menuToggle(force){
+ var open=force!==undefined?!!force:!D.body.classList.contains('v73-menu-open');
+ D.body.classList.toggle('v73-menu-open',open);
+ var b=Q('v73MenuToggle'); if(b){b.setAttribute('aria-expanded',open?'true':'false'); b.innerHTML=open?'📋 메뉴 ▴ <small>메뉴 접기</small>':'📋 메뉴 ▾ <small>전체 메뉴 펼치기</small>';}
+ try{ if(open){ if(typeof W.gdfTutApplyMenu==='function')W.gdfTutApplyMenu(); } }catch(e){}
+}
+function menuClose(){menuToggle(false);}
+
+function bindV73(){
+ D.addEventListener('click',function(e){
+  var t=e.target; if(!t||!t.closest)return;
+  var el;
+  /* XP 막대 → 통합 금고 (v72 기본 핸들러보다 먼저: capture) */
+  if((el=t.closest('#v72Xp'))){
+   e.preventDefault(); e.stopPropagation();
+   if(walletIsOpen())walletClose(); else walletOpen();
+   return;
+  }
+  if((el=t.closest('#v73WalletBtn'))){
+   e.preventDefault(); e.stopPropagation();
+   try{V72.closeDrawer&&V72.closeDrawer();}catch(x){}
+   walletOpen(); return;
+  }
+  if((el=t.closest('[data-v73walclose]'))){
+   e.preventDefault(); e.stopPropagation(); walletClose(); return;
+  }
+  if((el=t.closest('[data-v73wallet]'))){
+   e.preventDefault(); e.stopPropagation(); walletOpen(); return;
+  }
+  if((el=t.closest('[data-v73darttier]'))){
+   e.preventDefault(); e.stopPropagation();
+   var on=D.body.classList.toggle('v73-dart-tiers');
+   el.textContent=on?'🏅 등급 선택 ▴ (접기)':'🏅 등급 선택 ▾ (기본 접힘)';
+   return;
+  }
+  if((el=t.closest('#v73MenuToggle'))){
+   e.preventDefault(); menuToggle(); return;
+  }
+  if((el=t.closest('[data-v73menuclose]'))){
+   e.preventDefault(); menuClose(); return;
+  }
+  if((el=t.closest('[data-v73go]'))){
+   e.preventDefault(); var tb=el.dataset.v73go; menuClose(); openTab(tb, catOf(tb)||'life'); return;
+  }
+  if((el=t.closest('[data-v73bdayforce]'))){e.preventDefault(); showBirthdayCard(true); try{V72.setTab&&V72.setTab('chat');}catch(x){} return;}
+  if((el=t.closest('[data-v73welcomeforce]'))){e.preventDefault(); showWelcomeCard(true); try{V72.setTab&&V72.setTab('chat');}catch(x){} return;}
+  /* 메뉴 팝업에서 탭을 누르면 닫기 */
+  var stb=t.closest('nav.gdf-menu #subTabs button[data-tab]');
+  if(stb){ setTimeout(function(){menuClose();},30); return; }
+ },true);
+ // capture 단계 리스너(위)는 이 함수 안에서 등록되므로, v72 기본 핸들러보다 '먼저' 실행되도록 window capture에 따로 건다
+}
+
+/* ═══════════════ v73 탭 진입 처리 ═══════════════ */
+function v73OnTab(tab){
+ try{
+  D.body.classList.toggle('v73-dart-on',tab==='dart');
+  if(tab!=='dart')D.body.classList.remove('v73-dart-tiers');
+  if(tab==='v73eye'){ if(V73.renderEye)V73.renderEye(); }
+  else if(tab==='v73world'){ if(V73.renderWorld)V73.renderWorld(); }
+  else if(tab==='v73sports'){ if(V73.renderSports)V73.renderSports(); }
+  else if(tab==='v73lifeuni'){ if(V73.renderLifeUni)V73.renderLifeUni(); }
+  else if(tab==='v73quiz'){ if(V73.renderQuiz)V73.renderQuiz(); }
+  ensureMgBadge(tab);
+  if(tab==='dart'){setTimeout(function(){var sc=sheetScroller(); if(sc)sc.scrollTop=0; var d=Q('dart'); if(d&&d.querySelector('.v73dart-tierbtn')){} else dartExtras();},40);}
+ }catch(e){ W.__v73errs=(W.__v73errs||[]).concat('onTab '+tab+': '+e); }
+}
+function dartExtras(){
+ try{
+  var d=Q('dart'); if(!d||d.querySelector('.v73dart-tierbtn'))return;
+  var tiers=Q('v56DartTiers'); if(!tiers)return;
+  var b=D.createElement('button'); b.type='button'; b.className='v73dart-tierbtn'; b.setAttribute('data-v73darttier','1');
+  b.textContent='🏅 등급 선택 ▾ (기본 접힘)';
+  d.insertBefore(b,tiers);
+ }catch(e){}
+}
+
+/* ═══════════════ 부팅 ═══════════════ */
+var booted73=false;
+function boot73(){
+ if(booted73)return; if(!Q('v72Top'))return; booted73=true;
+ try{
+  registerTabs();
+  ensureMenuBits();
+  D.body.classList.add('v73-shell');
+  // 오늘의 카드들 — 첫 화면(대화)에 자연스럽게 말풍선으로
+  var ran=[];
+  try{ if(showWelcomeCard())ran.push('welcome'); }catch(e){}
+  try{ if(showBirthdayCard())ran.push('birthday'); }catch(e){}
+  try{ if(showIncomeReport())ran.push('income'); }catch(e){}
+  // v73 처럼 대화 메시지가 추가됐다면 대화 탭이면 다시 그려지도록(이미 addMsg가 처리)
+ }catch(e){ W.__v73errs=(W.__v73errs||[]).concat('boot:'+e); }
+}
+window.addEventListener('DOMContentLoaded',function(){setTimeout(boot73,820);});
+setTimeout(boot73,1600);
+setTimeout(boot73,2600);
+
+/* 금고 창을 body로 옮겨 스크림(z 5338)보다 위(5345)에 또렷하게 띄워요 (헤더 스태킹 컨텍스트 탈출) */
+try{ var _wl0=Q('v72Wallet'); if(_wl0&&_wl0.parentNode&&_wl0.parentNode!==D.body)D.body.appendChild(_wl0); }catch(e){}
+
+/* 조기 실행: 스크립트 로드 시점에 탭 등록(다른 스크립트의 gdfShowTab 호출 전) */
+try{ registerTabs(); ensureMenuBits(); }catch(e){}
+
+/* gdfShowTab 래퍼 */
+try{
+ var _prevShow=W.gdfShowTab;
+ if(typeof _prevShow==='function'&&!_prevShow.__v73){
+  W.gdfShowTab=function(tab,cat){
+   var r=_prevShow.apply(this,arguments);
+   try{ v73OnTab(tab||''); }catch(e){}
+   return r;
+  };
+  W.gdfShowTab.__v73=1;
+ }
+}catch(e){}
+
+/* capture 클릭 리스너 등록 */
+try{ bindV73(); }catch(e){}
+
+/* 내보내기 */
+V73.walletOpen=walletOpen; V73.walletClose=walletClose;
+V73.openTab=openTab; V73.ensureMgBadge=ensureMgBadge;
+V73.menuToggle=menuToggle; V73.onTab=v73OnTab; V73.renderEye=null; V73.renderWorld=null; V73.renderSports=null; V73.renderLifeUni=null; V73.renderQuiz=null;
+V73._boot=boot73;
+setTimeout(function(){try{if(V73.renderEye)V73.renderEye();}catch(e){}},2200);
+})();
+
+;
+/* ═══ v73 · part 2 ═══ */
+/* ══════════════════════════════════════════════════════════════════════════
+   v73 · part 2 — 🌿 작은 배움 네 송이
+     · 👁️ 눈 건강 정원 (v73eye)   · 🌍 세계 카드 도감 (v73world)
+     · 🏃 스포츠센터 (v73sports)   · 🎓 생활지식대 입구 (v73lifeuni)
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V70||{}; if(!V.Q) return;
+var Q=V.Q, esc=V.esc, fmt=V.fmt, getJ=V.getJ, setJ=V.setJ;
+var V72=W.V72=W.V72||{};
+var V73=W.V73=W.V73||{};
+var DATA=V73.DATA||{};
+function $(id){return Q(id);}
+function lsGet(k,d){try{var v=JSON.parse(W.localStorage.getItem(k)||'null');return (v&&typeof v==='object')?v:(d||{});}catch(e){return (d||{});}}
+function lsSet(k,v){try{W.localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function addHer(text,opt){try{return V72.addMsg?V72.addMsg('her',text,opt):null;}catch(e){return null;}}
+function addSys(text){try{return V72.addMsg?V72.addMsg('sys',text):null;}catch(e){return null;}}
+function logAuto(key,ic,tx){try{if(V72.autoLog)V72.autoLog(key,ic,tx);}catch(e){}}
+function grant(xp,coin){try{if(V.grant){if(xp)V.grant('xp',xp); if(coin)V.grant('coin',coin);}}catch(e){}}
+function sheetScroller(){return Q('gdfSheetScroll');}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function hhmm(ts){var d=new Date(ts);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+function pick(arr,seed){if(!arr||!arr.length)return ''; var i=seed==null?Math.floor(Math.random()*arr.length):(Math.abs(Math.floor(seed))%arr.length); return arr[i];}
+var K_EYE='gdf_v73_eye', K_WORLD='gdf_v73_world', K_SPORT='gdf_v73_sport', K_UNI='gdf_v73_lifeuniv';
+
+/* ═════════════════════════════════════════════════════════════════
+   👁️ 눈 건강 정원 (v73eye)
+   ═════════════════════════════════════════════════════════════════ */
+var EYE_ATLAS=[
+ {id:'e1',grade:'일',icon:'👁️',title:'눈의 구조',body:'각막·홍채·동공·수정체·망막·시신경 — 여섯 부분이 함께 빛을 받아들여요.\n각막은 창문, 수정체는 초점 렌즈, 망막은 사진 필름 같은 역할이에요.'},
+ {id:'e2',grade:'일',icon:'✨',title:'시각의 원리',body:'빛이 각막과 수정체를 지나 망막에 상을 맺고, 시신경이 그 신호를 뇌로 전달해 «본다»고 느껴요.\n가까운 곳을 오래 보면 초점을 맞추는 조절근이 피곤해져요.'},
+ {id:'e3',grade:'일',icon:'💧',title:'눈 건강 — 안구건조·눈 피로·휴식',body:'화면을 오래 보면 깜빡임이 줄어 눈이 뻑뻑해질 수 있어요.\n의식적으로 깜빡이고, 20분마다 20초 먼 곳을 보며 눈을 쉬게 해 주세요. (진단·치료가 아니라 생활 습관 안내예요.)'},
+ {id:'e4',grade:'일',icon:'🛡️',title:'눈 보호 습관',body:'화면은 주변보다 약간 어둡게, 눈과 30~40cm 거리 두기, 실내 습도 유지, 눈 비비지 않기.\n야외 활동 때는 자외선 차단도 좋아요.'},
+ {id:'e5',grade:'희',icon:'🔍',title:'근시·원시·난시',body:'근시는 먼 곳이, 원시는 가까운 곳이 흐릿해요. 난시는 초점이 한 점으로 모이지 않아요.\n정확한 상태는 안과 검사로 확인하고, 증상이 있으면 안과에 상담해 주세요.'},
+ {id:'e6',grade:'일',icon:'🤸',title:'눈 건강 운동',body:'먼 곳·가까운 곳 번갈아 보기, 천천히 눈 굴리기, 따뜻한 수건 찜질이 긴장을 풀어 줘요.\n«시력을 회복시킨다»는 과장 없이 — 눈을 편하게 쉬게 하는 습관이에요.'},
+ {id:'e7',grade:'희',icon:'🌱',title:'연령별 눈 관리',body:'어린이·청소년은 바른 자세와 야외 활동, 성인은 화면 휴식과 정기 검진, 어르신은 정기 안과 검진과 안전한 조명이 중요해요.'}
+];
+var FLOWER_COLORS=[
+ {name:'빨강',hex:'#e8604c'},{name:'주황',hex:'#f2a23a'},{name:'노랑',hex:'#f2d14e'},{name:'초록',hex:'#5aa85f'},
+ {name:'파랑',hex:'#4f8fd6'},{name:'보라',hex:'#9a7bd0'},{name:'분홍',hex:'#ef86ab'},{name:'하양',hex:'#f7f5ee'}
+];
+var eyeG={type:'butterfly',bf:null,flower:null,mountainEnd:0,timerInt:0,mTick:0};
+function eyeSt(){
+ var s=lsGet(K_EYE,{});
+ if(!s.read||typeof s.read!=='object')s.read={};
+ if(!s.book||typeof s.book!=='object')s.book={};
+ if(!s.quiz||typeof s.quiz!=='object')s.quiz={};
+ s.stamps=Math.max(0,Math.floor(Number(s.stamps)||0));
+ s.restCount=Math.max(0,Math.floor(Number(s.restCount)||0));
+ return s;
+}
+function eyeSave(s){lsSet(K_EYE,s);}
+function eyeStamp(n,why){
+ var s=eyeSt(); s.stamps+=n; eyeSave(s);
+ addSys('👁️ 눈 건강 스탬프 +'+n+' ('+why+') · 지금 '+s.stamps+'개');
+}
+function eyeTimerRender(){
+ var el=$('v73EyeTimer'); if(!el)return;
+ if(!eyeG.timerEnd){ el.textContent='⏱️ 타이머 대기 중 — 20분을 고르면 20초 먼 곳 보기로 이어져요'; return; }
+ var left=Math.max(0,eyeG.timerEnd-Date.now());
+ var m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+ if(left<=0){
+  eyeG.timerEnd=0; clearInterval(eyeG.timerInt); eyeG.timerInt=0;
+  var st=eyeSt(); st.restCount++; eyeSave(st);
+  var arr=DATA.talk30&&DATA.talk30['눈_건강_20-20-20_휴식_칭찬']||[];
+  addHer(pick(arr,st.restCount));
+  eyeG.type='mountain'; startMountain20();
+  return;
+ }
+ el.textContent='👁️ 20-20-20 휴식까지 '+m+':'+(s<10?'0':'')+s+' — 그만 누르면 언제든 쉬어요';
+}
+function startEyeTimer(min){
+ eyeG.timerEnd=Date.now()+min*60000;
+ if(eyeG.timerInt)clearInterval(eyeG.timerInt);
+ eyeG.timerInt=setInterval(function(){eyeTimerRender();},1000);
+ eyeTimerRender();
+ addSys('👁️ 눈 건강 타이머 시작 ('+min+'분) — '+min+'분 뒤 20초 먼 곳 보기!');
+}
+function stopEyeTimer(){
+ if(eyeG.timerInt)clearInterval(eyeG.timerInt); eyeG.timerInt=0; eyeG.timerEnd=0; eyeTimerRender();
+ addSys('👁️ 눈 타이머를 잠시 멈췄어요 — 괜찮아요, 쉬고 싶을 때 다시 시작해요');
+}
+function bfNew(){
+ var cells=[]; for(var i=0;i<15;i++)cells.push(i<4?'🦋':'🌸');
+ for(var j=cells.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)); var t=cells[j];cells[j]=cells[k];cells[k]=t;}
+ return {cells:cells,found:{},n:4};
+}
+function flowerNew(){
+ var pool=FLOWER_COLORS.slice(); var t=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+ var opts=[t]; while(opts.length<4&&pool.length){opts.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);}
+ for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=opts[i];opts[i]=opts[j];opts[j]=tmp;}
+ return {target:t,opts:opts,round:1,need:3};
+}
+function startMountain20(){
+ eyeG.mountainEnd=Date.now()+20000;
+ if(eyeG.mTick)clearInterval(eyeG.mTick);
+ eyeG.mTick=setInterval(function(){
+  var el=$('v73EyeMountainT'); if(!el){clearInterval(eyeG.mTick);eyeG.mTick=0;return;}
+  var left=Math.max(0,eyeG.mountainEnd-Date.now());
+  el.textContent='🏔️ 먼 산을 바라보는 중… '+Math.ceil(left/1000)+'초';
+  if(left<=0){
+   clearInterval(eyeG.mTick); eyeG.mTick=0; eyeG.mountainEnd=0;
+   el.textContent='✅ 20초 먼 산 바라보기 완료! 눈이 한결 편안해졌어요.';
+   eyeStamp(1,'먼 산 20초 바라보기');
+   var st=eyeSt(); st.mountainDone=(Number(st.mountainDone)||0)+1; eyeSave(st);
+   logAuto('v73eye','👁️','먼 산 20초 눈 휴식 완료');
+  }
+ },250);
+ renderEye();
+}
+function eyeGameHtml(){
+ var st=eyeSt();
+ var tabs='<div class="v73tabs"><button type="button" data-v73eyegame="butterfly" class="'+(eyeG.type==='butterfly'?'on':'')+'">🦋 나비 찾기</button>'+
+  '<button type="button" data-v73eyegame="flower" class="'+(eyeG.type==='flower'?'on':'')+'">🌸 꽃 색깔 맞추기</button>'+
+  '<button type="button" data-v73eyegame="mountain" class="'+(eyeG.type==='mountain'?'on':'')+'">🏔️ 먼 산 20초 바라보기</button></div>';
+ var h=tabs;
+ if(eyeG.type==='butterfly'){
+  if(!eyeG.bf)eyeG.bf=bfNew();
+  var bf=eyeG.bf, found=Object.keys(bf.found).length;
+  h+='<p class="v73note">정원 꽃 사이에 숨은 나비 <b>'+bf.n+'마리</b>를 찾아 톡 눌러 주세요! (찾은 나비 '+found+'/'+bf.n+')</p>';
+  h+='<div class="v73bf-grid">'+bf.cells.map(function(c,i){
+    var f=!!bf.found[i];
+    return '<button type="button" class="v73bf-cell'+(f?' found':'')+'" data-v73bf="'+i+'" aria-label="정원 칸 '+(i+1)+'">'+(f?c:(c==='🦋'&&found>=bf.n?'🦋':'🌸'))+'</button>';
+   }).join('')+'</div>';
+  if(found>=bf.n)h+='<div class="v73fb">🎉 나비를 모두 찾았어요! 눈이 반짝반짝 — 다음 판도 해 볼 수 있어요.</div><button type="button" class="v73btn pri" data-v73bfnew="1">🔄 새 정원 판</button>';
+ }else if(eyeG.type==='flower'&&eyeG.flower){
+  var fl=eyeG.flower;
+  h+='<p class="v73note">꽃 색깔을 보고 알맞은 색 이름을 골라 주세요 — '+fl.round+' / '+fl.need+' 라운드</p>';
+  h+='<div class="v73flower-swatch" style="background:'+fl.target.hex+'" aria-label="꽃 색 견본"></div>';
+  h+='<div class="v73quiz-opts">'+fl.opts.map(function(o){return '<button type="button" data-v73flower="'+esc(o.name)+'">'+esc(o.name)+'</button>';}).join('')+'</div>';
+  h+='<div class="v73fb" id="v73FlowerFb"></div>';
+ }else if(eyeG.type==='mountain'){
+  h+='<div class="v73sp v73sp-5" style="width:100%;max-width:300px;margin:0 auto 6px" role="img" aria-label="눈 휴식 먼 산 수채화"></div>';
+  if(eyeG.mountainEnd){
+   var left=Math.max(0,eyeG.mountainEnd-Date.now());
+   h+='<div class="v73timer" id="v73EyeMountainT">🏔️ 먼 산을 바라보는 중… '+Math.ceil(left/1000)+'초</div>';
+  }else{
+   h+='<div class="v73timer" id="v73EyeMountainT">🏔️ 준비됐으면 «20초 시작»을 눌러요 — 눈을 편히 쉬게 해요</div>'+
+     '<div class="v73row"><button type="button" class="v73btn pri" data-v73mountain="1">🏔️ 먼 산 20초 시작</button></div>';
+  }
+ }else{
+  eyeG.type='flower'; eyeG.flower=flowerNew(); return eyeGameHtml();
+ }
+ return h;
+}
+function renderEye(){
+ var box=$('v73eyeBody'); if(!box)return;
+ var st=eyeSt();
+ var readN=EYE_ATLAS.filter(function(a){return st.read[a.id];}).length;
+ var bookN=DATA.eye.book.chapters.filter(function(c,i){return st.book['ch'+i];}).length;
+ var quizN=[0,1,2].filter(function(i){return st.quiz[i];}).length;
+ var html='<h2>👁️ 눈 건강 정원</h2><div class="v73hbadge"><span class="v73badge">자료 기준 2026-12 · 게임 속 체험</span></div>'+
+ '<div class="v73sp v73sp-5 v73hero" role="img" aria-label="눈 휴식 먼 산 수채화"></div>'+
+ '<div class="v73card"><h4>⏱️ 20-20-20 휴식 타이머</h4>'+
+  '<p>화면을 20분 보면 20초 동안 20피트(약 6m) 먼 곳을 바라보며 눈을 쉬게 해요. 눈이 시리면 언제든 «그만»을 눌러도 괜찮아요.</p>'+
+  '<div class="v73row"><button type="button" data-v73eyerest="15">15분</button><button type="button" class="pri" data-v73eyerest="20">20분</button><button type="button" data-v73eyerest="30">30분</button><button type="button" data-v73eyerest="stop">그만</button></div>'+
+  '<div class="v73timer" id="v73EyeTimer">⏱️ 타이머 대기 중 — 20분을 고르면 20초 먼 곳 보기로 이어져요</div>'+
+  '<p class="v73note">👁️ 휴식 스탬프 <b>'+st.stamps+'</b>개 · 휴식 완료 <b>'+st.restCount+'</b>회 · 먼 산 20초 완료 <b>'+(Number(st.mountainDone)||0)+'</b>회</p></div>'+
+ '<div class="v73card"><h4>📚 눈 건강 도감 7장 <small>읽은 만큼 불이 켜져요 · '+readN+'/7</small></h4><div class="v73grid2">'+
+  EYE_ATLAS.map(function(a){
+   var on=!!st.read[a.id];
+   return '<button type="button" class="v73mini click'+(on?' on':'')+'" data-v73eyecard="'+a.id+'"><b>'+a.icon+' '+esc(a.title)+'<span class="v73grade'+(a.grade==='희'?' hee':'')+'">'+a.grade+'</span></b><small>'+(on?'✅ 읽음 — 다시 보기':'눌러서 펼쳐 보기')+'</small><div class="det">'+esc(a.body)+'</div></button>';
+  }).join('')+'</div>'+(readN===7?'<p class="v73fb">🏅 눈 건강 도감 7/7 완성! 눈을 아끼는 습관이 쌓였어요.</p>':'')+'</div>'+
+ '<div class="v73card"><h4>🎮 눈 미니게임 3종 <small>점수·순위 없이 편하게</small></h4><div class="v73eye-game" id="v73EyeGame">'+eyeGameHtml()+'</div></div>'+
+ '<div class="v73card"><h4>📖 《'+esc(DATA.eye.book.title)+'》 9장 <small>읽음 '+bookN+'/9</small></h4>'+
+  DATA.eye.book.chapters.map(function(c,i){
+   var on=!!st.book['ch'+i];
+   return '<div class="v73book-ch'+(on?' on':'')+'" data-v73eyech="'+i+'"><b>'+esc(c.title.replace(/^제\d+장\s*/,'제'+(i+1)+'장'))+'</b><span>'+(on?esc(c.body):'눌러서 이 장을 읽어 보세요')+'</span></div>';
+  }).join('')+
+  '<h4 style="margin-top:8px">📝 O/X 퀴즈 3문제 <small>맞힌 문제 '+quizN+'/3</small></h4>'+
+  DATA.eye.book.quiz.map(function(q,i){
+   var ans=st.quiz[i]||'';
+   var fb=ans?('<div class="v73fb'+(ans===q.a?'':' bad')+'">'+(ans===q.a?'⭕ 정답! ':'❌ 아쉬워요! 정답은 '+q.a+' — ')+esc(q.explain)+'</div>'):'';
+   return '<div class="v73card" style="box-shadow:none;background:#f8fcf5;margin-bottom:5px"><p><b>Q'+(i+1)+'.</b> '+esc(q.q)+'</p><div class="v73ox-row"><button type="button" data-v73eyeox="'+i+'|O" class="'+(ans?(ans===q.a&&q.a==='O'?'right':(ans==='O'?'wrong':'')):'')+'">⭕ O</button><button type="button" data-v73eyeox="'+i+'|X" class="'+(ans?(ans===q.a&&q.a==='X'?'right':(ans==='X'?'wrong':'')):'')+'">❌ X</button></div>'+fb+'</div>';
+  }).join('')+
+  (quizN===3?'<p class="v73fb">🎉 눈 건강 O/X 퀴즈 완독! 눈 건강 첫걸음을 마쳤어요.</p>':'')+
+ '</div>'+
+ '<div class="v73card v73bgm"><h4>🎵 수노 눈 휴식 BGM</h4><p>버튼을 누르면 수노(외부 링크)로 열려요 — 오디오는 자동으로 불러오지 않아요.</p>'+
+  '<a href="https://suno.com/s/Ro82HpbMT7N54GvE" target="_blank" rel="noopener">🎵 초록빛 먼 산 휴식 — 듣기 1</a>'+
+  '<a href="https://suno.com/s/0Bappcqv7pnmzhU8" target="_blank" rel="noopener">🎵 초록빛 먼 산 휴식 — 듣기 2</a>'+
+  '<p class="v73note">여기 있는 내용은 생활 습관 안내예요. 진단·치료를 대신하지 않아요. 눈이 불편하면 안과에 상담해 주세요.</p></div>';
+ box.innerHTML=html;
+ if(eyeG.timerEnd)eyeTimerRender();
+}
+V73.renderEye=renderEye;
+
+/* ═════════════════════════════════════════════════════════════════
+   🌍 세계 카드 도감 (v73world)
+   ═════════════════════════════════════════════════════════════════ */
+var FLAGS={'대한민국':'🇰🇷','일본':'🇯🇵','중국':'🇨🇳','미국':'🇺🇸','프랑스':'🇫🇷','이탈리아':'🇮🇹','태국':'🇹🇭','멕시코':'🇲🇽','호주':'🇦🇺','스페인':'🇪🇸'};
+var worldView='list', worldScroll=0, worldLast='';
+function worldSt(){var s=lsGet(K_WORLD,{}); if(!s.open||typeof s.open!=='object')s.open={}; return s;}
+function worldSave(s){lsSet(K_WORLD,s);}
+function renderWorld(){
+ var box=$('v73worldBody'); if(!box)return;
+ var W_DATA=DATA.world;
+ if(worldView==='recipe'){ box.innerHTML=recipeDetailHtml(W_DATA.recipe); return; }
+ var st=worldSt();
+ var html='<h2>🌍 세계 카드 도감</h2><div class="v73hbadge"><span class="v73badge">자료 기준 2026-12-21 · 게임 속 체험</span></div>'+
+ '<div class="v73card"><h4>🌏 나라 카드 9장 <small>'+W_DATA.countries.length+'장 · 눌러서 펼치기</small></h4><div class="v73grid2">'+
+  W_DATA.countries.map(function(c){var id='c_'+c.name; var on=!!st.open[id];
+   return '<button type="button" class="v73world-card'+(on?' on':'')+'" data-v73wcard="'+esc(id)+'"><span class="v73flag">'+(FLAGS[c.name]||'🌍')+'</span><span class="tx"><b>'+esc(c.name)+'</b><small>수도 '+esc(c.capital)+' · '+esc(c.continent)+'</small><span class="det">👋 인사: '+esc(c.greeting)+'\n🍽️ 대표 음식: '+esc(c.food)+'\n✨ '+esc(c.feature)+'</span></span></button>';}).join('')+
+  '</div></div>'+
+ '<div class="v73card"><h4>🇰🇷 대한민국 16개 시·도 <small>2026-07-01 전남광주통합특별시 반영</small></h4><div class="v73grid2">'+
+  W_DATA.regions.map(function(r){var id='r_'+r.name; var on=!!st.open[id];
+   return '<button type="button" class="v73world-card'+(on?' on':'')+'" data-v73wcard="'+esc(id)+'"><span class="v73flag">📍</span><span class="tx"><b>'+esc(r.name)+'</b><small>'+esc(r.area)+' · '+esc(r.place)+'</small><span class="det">🍽️ 대표 음식: '+esc(r.food)+'\n✨ '+esc(r.charm)+'</span></span></button>';}).join('')+
+  '</div></div>'+
+ '<div class="v73card"><h4>🍽️ 음식 카드 21장 <small>나라별 대표 음식</small></h4><div class="v73grid2">'+
+  W_DATA.foods.map(function(f){var id='f_'+f.name; var on=!!st.open[id];
+   return '<button type="button" class="v73world-card'+(on?' on':'')+'" data-v73wcard="'+esc(id)+'"><span class="v73flag">'+(FLAGS[f.country]||'🍽️')+'</span><span class="tx"><b>'+esc(f.name)+'</b><small>'+esc(f.country)+' · '+esc(f.type)+'</small><span class="det">'+esc(f.intro)+'</span></span></button>';}).join('')+
+  '</div></div>'+
+ '<div class="v73recipe" id="v73RecipeCard"><h4>📖 오늘의 레시피 — '+esc(W_DATA.recipe.name)+' ('+W_DATA.recipe.servings+'인분)</h4>'+
+  '<p>대한민국 · 초급 · 약 30분 · 실제 조리법을 게임 속에서 맛보기로 담았어요. (자료 기준 2026-12-21 · 게임 속 체험)</p>'+
+  '<div class="v73row"><button type="button" class="pri" data-v73recipe="open">👩‍🍳 만드는 법</button><button type="button" data-v73wcard="f_김치찌개">🍽️ 음식 카드 보기</button></div></div>';
+ box.innerHTML=html;
+}
+function recipeDetailHtml(r){
+ return '<h2>🌍 세계 카드 도감</h2><div class="v73hbadge"><span class="v73badge green">만드는 법 · 상세 레시피</span></div>'+
+ '<div class="v73recipe-top"><button type="button" class="v73btn" data-v73recipe="back">← 뒤로</button><button type="button" class="v73btn" data-v73recipe="close" aria-label="닫고 보던 자리로">✕</button><span class="v73badge">아까 보던 자리로 돌아와요</span></div>'+
+ '<div class="v73card v73recipe-detail"><h3>🍲 '+esc(r.name)+' · '+r.servings+'인분</h3>'+
+ '<p class="v73note">🥘 실제 조리법 · 대한민국 · 초급 · 약 30분 (게임 속 체험 · 자료 기준 2026-12-21)</p>'+
+ '<h4>🧺 준비할 재료</h4><ul>'+r.ingredients.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+ '<h4>👩‍🍳 만드는 법</h4><ol>'+r.steps.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>'+
+ '<h4>💡 꿀팁</h4><p>'+esc(r.tip)+'</p>'+
+ '<p class="v73note">알레르기·보관 안내: 돼지고기·대두(두부·국간장)가 들어요. 남은 찌개는 식혀서 냉장 보관하고, 다시 끓일 때는 충분히 데워 주세요.</p>'+
+ '<div class="v73row"><button type="button" class="v73btn pri" data-v73recipe="back">← 뒤로 (보던 자리로)</button><button type="button" class="v73btn" data-v73recipe="close">✕ 닫기</button></div>'+
+ '</div>';
+}
+V73.renderWorld=renderWorld;
+
+/* ═════════════════════════════════════════════════════════════════
+   🏃 스포츠센터 (v73sports)
+   ═════════════════════════════════════════════════════════════════ */
+var SPORTS=[{id:'walk',ic:'🚶',nm:'걷기'},{id:'run',ic:'🏃',nm:'달리기'},{id:'fit',ic:'💪',nm:'피트니스'}];
+function sportSt(){
+ var s=lsGet(K_SPORT,{}); if(!Array.isArray(s.logs))s.logs=[]; if(!Array.isArray(s.rests))s.rests=[]; return s;
+}
+function sportSave(s){lsSet(K_SPORT,s);}
+function seasonNow(){var m=new Date().getMonth()+1; return m>=3&&m<=5?'봄':(m>=6&&m<=8?'여름':(m>=9&&m<=11?'가을':'겨울'));}
+function sportStats(s){
+ var out={}; SPORTS.forEach(function(sp){out[sp.id]={n:0,min:0,steps:0,dist:0};});
+ s.logs.forEach(function(l){var o=out[l.sport]; if(!o)return; o.n++; o.min+=Number(l.min)||0; o.steps+=Number(l.steps)||0; o.dist+=Number(l.dist)||0;});
+ return out;
+}
+function renderSports(){
+ var box=$('v73sportsBody'); if(!box)return;
+ var s=sportSt(); var st=sportStats(s);
+ var totSteps=0,totMin=0,totDist=0,days={};
+ s.logs.forEach(function(l){totSteps+=Number(l.steps)||0;totMin+=Number(l.min)||0;totDist+=Number(l.dist)||0;days[todayKeyOf(l.at)]=1;});
+ s.rests.forEach(function(r){days[r]=1;});
+ var today=todayKey(); var todayLogs=s.logs.filter(function(l){return todayKeyOf(l.at)===today;});
+ var html='<h2>🏃 스포츠센터</h2><div class="v73hbadge"><span class="v73badge">직접 기록 · 만보기 연동 X · 게임 속 체험</span></div>'+
+ '<div class="v73sp v73sp-8 v73hero" role="img" aria-label="스포츠센터 공원 수채화"></div>'+
+ '<div class="v73card"><h4>📱 만보기 안내</h4><p>걸음 수 자동 측정(만보기)은 휴대폰 건강 연동이 필요해 아직 쉬어요. 지금은 <b>직접 적기</b>로 기록해요. (v74 과제) — 뭐든 적기만 해도 좋아요, 쉬는 날도 기록이에요.</p>'+
+  '<p class="v73note">“운동은 숙제가 아니라 즐거움. 건강은 경쟁이 아니라 선물.” — 순위표는 없어요.</p></div>'+
+ '<div class="v73card"><h4>🌿 종목별 레벨 (기록 1번 = +10 경험치 제안값)</h4><div class="v73sport-grid">'+
+  SPORTS.map(function(sp){var o=st[sp.id]; var lv=1+Math.floor(o.n/3);
+   return '<button type="button" class="v73sport-card'+(s.lastSport===sp.id?' lv':'')+'" data-v73sportpick="'+sp.id+'"><em>'+sp.ic+'</em>'+sp.nm+'<small>Lv.'+lv+' · '+o.n+'번 · '+o.min+'분</small></button>';}).join('')+
+  '</div><p class="v73note">🚶 걷기 Lv.30 · 🏃 달리기 Lv.35 · 💪 피트니스 Lv.40 + 책 해금은 v74 정식 조건이고, v73은 체험으로 열려 있어요.</p></div>'+
+ '<div class="v73card"><h4>📝 오늘의 운동 기록</h4>'+
+  '<div class="v73form">'+
+   '<label>종목<select id="v73SportType">'+SPORTS.map(function(sp){return '<option value="'+sp.id+'">'+sp.ic+' '+sp.nm+'</option>';}).join('')+'</select></label>'+
+   '<label>시간(분)<input id="v73SportMin" type="number" inputmode="numeric" min="1" max="600" placeholder="예: 20"></label>'+
+   '<label>걸음 수 (걷기·선택)<input id="v73SportSteps" type="number" inputmode="numeric" min="0" max="100000" placeholder="예: 3000"></label>'+
+   '<label>거리 km (선택)<input id="v73SportDist" type="number" inputmode="decimal" min="0" step="0.1" placeholder="예: 2.5"></label>'+
+   '<label>오늘 기분<select id="v73SportMood"><option value="😊">😊 좋아요</option><option value="😌">😌 편안해요</option><option value="💪">💪 힘나요</option><option value="🙂">🙂 그저 그래요</option></select></label>'+
+   '<label>한 줄 메모<input id="v73SportNote" type="text" maxlength="60" placeholder="예: 저녁 산책"></label>'+
+   '<div class="full v73row"><button type="button" class="pri" data-v73sportsave="1">💾 기록 저장</button><button type="button" data-v73sportrest="1">🛋️ 오늘은 쉬었어요</button></div>'+
+  '</div><div class="v73fb" id="v73SportFb"></div></div>'+
+ '<div class="v73card"><h4>📅 오늘의 기록 <small>'+today+' · '+seasonNow()+'</small></h4>'+
+  (todayLogs.length?todayLogs.map(function(l){var sp=SPORTS.filter(function(x){return x.id===l.sport;})[0]||SPORTS[0];
+    return '<div class="v72arch-msg"><span>'+sp.ic+' '+esc(sp.nm)+' · '+(Number(l.min)||0)+'분'+(l.steps?(' · '+fmt(Number(l.steps))+'걸음'):'')+(l.dist?(' · '+l.dist+'km'):'')+' '+esc(l.mood||'')+' <small>'+esc(l.note||'')+'</small></span></div>';}).join(''):'<p class="v73note">오늘은 아직 기록이 없어요 — 한 줄이면 충분해요!</p>')+
+  (s.rests.indexOf(today)>=0?'<p class="v73fb">🛋️ 오늘은 쉬는 날로 기록했어요 — 휴식도 건강의 한 부분이에요!</p>':'')+
+ '</div>'+
+ '<div class="v73card"><h4>🏅 건강 도감 입구</h4>'+
+  '<div class="v73grid3">'+
+   '<div class="v73mini"><b>👣 누적 걸음</b>'+fmt(totSteps)+'걸음</div>'+
+   '<div class="v73mini"><b>⏱️ 누적 시간</b>'+fmt(totMin)+'분</div>'+
+   '<div class="v73mini"><b>📏 누적 거리</b>'+totDist.toFixed(1)+'km</div>'+
+   '<div class="v73mini"><b>📅 운동한 날</b>'+Object.keys(days).length+'일</div>'+
+   '<div class="v73mini"><b>🍂 계절 태그</b>'+seasonNow()+'</div>'+
+   '<div class="v73mini"><b>🌱 첫 걸음</b>'+(s.logs.length?esc(todayKeyOf(s.logs[0].at)):'아직')+'</div>'+
+  '</div>'+
+  '<p class="v73note">기록은 이 기기의 저장소(gdf_v73_sport)에만 남아요. 실제 만보기·건강 데이터와는 연결되지 않아요.</p></div>';
+ box.innerHTML=html;
+}
+V73.renderSports=renderSports;
+
+/* ═════════════════════════════════════════════════════════════════
+   🎓 생활지식대 입구 (v73lifeuni)
+   ═════════════════════════════════════════════════════════════════ */
+var DEPTS=[
+ ['생활환경학과','집 안팎을 쾌적하고 안전하게 돌보는 법'],['식품영양학과','식재료 보관·위생과 균형 잡힌 식탁'],
+ ['가정경제학과','가계부·예산·저축 같은 살림 경제'],['건강생활학과','수면·걷기·스트레칭과 생활 습관'],
+ ['디지털미디어학과','스마트폰·검색·정보 판별·AI 활용'],['원예학과','꽃과 채소를 기르는 정원 가꾸기'],
+ ['안전학과','집·거리에서 안전하게 지키는 습관'],['계절생활학과','봄·여름·가을·겨울 살림 지혜'],
+ ['환경공학과','절약·분리배출·재활용과 에너지'],['가족학과','가족과 대화하고 마음을 나누는 법'],
+ ['자동차공학과','자동차·전기차를 안전하게 다루기'],['건축수리학과','집수리·전기수도 응급 대처'],
+ ['동물복지학과','반려동물과 생명을 소중히 돌보기'],['법행정학과','계약서·생활법률·노동권 기초'],
+ ['관광학과','국내외 여행을 계획하는 법'],['직업개발학과','나에게 맞는 일 탐색과 준비'],
+ ['재난학과','화재·지진·홍수 대피와 응급처치'],['인간관계학과','존중·경청·갈등 해결 소통'],
+ ['교육학과','배움을 이끄는 가르침과 배움'],['고령생활학과','어르신의 건강과 편안한 생활']
+];
+var UNI_SAMPLES=[{dept:'식품영양학과 · 안전학과',ci:0},{dept:'재난학과 · 안전학과',ci:1}];
+function uniSt(){
+ var s=lsGet(K_UNI,{}); if(!s.checks||typeof s.checks!=='object')s.checks={}; if(!s.quiz||typeof s.quiz!=='object')s.quiz={};
+ if(!s.done||typeof s.done!=='object')s.done={}; return s;
+}
+function uniSave(s){lsSet(K_UNI,s);}
+function renderLifeUni(){
+ var box=$('v73lifeuniBody'); if(!box)return;
+ var st=uniSt(); var d=DATA.eye;
+ var courses=d.courses;
+ var html='<h2>🎓 생활지식대 입구</h2><div class="v73hbadge"><span class="v73badge">게임 속 가상 인증 · 현실 공인 아님</span></div>'+
+ '<div class="v73sp v73sp-9 v73hero" role="img" aria-label="생활지식대학교 정문 수채화"></div>'+
+ '<div class="v73card"><h4>🎓 생활지식대학교 — 공부는 의무가 아니라 즐거움</h4>'+
+  '<p>20개 학과 · 45과목 100학점 · 졸업 후에도 평생 학습</p>'+
+  '<p class="v73note">v73은 «맛보기»만 열려 있어요. 학점·진급·졸업·복수전공·출판부는 v74에 문을 열어요. (진학·학위는 게임 속 가상 인증이며 현실 학위·자격이 아니에요.)</p></div>'+
+ '<div class="v73card"><h4>🏫 20개 학과 예고 카드 <small>'+DEPTS.length+'개 학과</small></h4><div class="v73grid2">'+
+  DEPTS.map(function(dp,i){
+   var own=(i===1||i===6||i===16);
+   return '<div class="v73dept'+(own?' own':'')+'"><b>'+(i+1)+'. '+esc(dp[0])+'</b><small>'+esc(dp[1])+(own?' · ✨ 맛보기 열림':' · v74 예고')+'</small></div>';
+  }).join('')+
+  '<div class="v73dept lock"><b>🔒 종합대학교</b><small>12 단과대학 · 학사·석사·박사 · 수능 · 국가기술자격 — v74에 문을 열어요</small></div>'+
+  '</div></div>';
+ courses.forEach(function(c,ci){
+  var done=st.done['c'+ci];
+  var chN=[0,1,2].filter(function(i){return st.checks[ci+'_'+i];}).length;
+  var qN=[0,1].filter(function(i){return st.quiz[ci+'_'+i];}).length;
+  html+='<div class="v73card"><h4>📚 맛보기 '+(ci+1)+' · '+esc(c.title)+' <small>'+esc(UNI_SAMPLES[ci].dept)+'</small>'+(done?'<span class="v73badge green">✅ 맛보기 수료</span>':'')+'</h4>'+
+   '<p style="font-weight:900;color:#2f5c39">핵심 요약 5줄</p><ul style="margin:0 0 6px;padding-left:17px">'+c.summary.map(function(x){return '<li style="font-size:11.5px;line-height:1.5;color:#3b5236;margin-bottom:2px">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<p style="font-weight:900;color:#2f5c39">체크리스트 3개 <small style="font-weight:800;color:#8a9b85">('+chN+'/3)</small></p>'+
+   c.checks.map(function(x,i){var on=!!st.checks[ci+'_'+i];
+    return '<label class="v73check"><input type="checkbox" data-v73unicheck="'+ci+'|'+i+'"'+(on?' checked':'')+'><span>'+esc(x)+'</span></label>';}).join('')+
+   '<p style="font-weight:900;color:#2f5c39;margin-top:6px">확인 퀴즈 2문제 <small style="font-weight:800;color:#8a9b85">('+qN+'/2)</small></p>'+
+   c.quiz.map(function(q,i){
+    var key=ci+'_'+i, ans=st.quiz[key]||'';
+    var fb=ans?('<div class="v73fb'+(ans===q.a?'':' bad')+'">'+(ans===q.a?'⭕ 정답! ':'❌ 아쉬워요! 정답은 '+q.a+' — ')+esc(q.explain)+'</div>'):'';
+    return '<div style="background:#f8fcf5;border:1.2px solid #dbe8cf;border-radius:11px;padding:6px 7px;margin-bottom:5px"><p style="font-size:11.5px;line-height:1.5"><b>Q'+(i+1)+'.</b> '+esc(q.q)+'</p><div class="v73ox-row"><button type="button" data-v73uniq="'+ci+'|'+i+'|O" class="'+(ans?(ans===q.a&&q.a==='O'?'right':(ans==='O'?'wrong':'')):'')+'">⭕ O</button><button type="button" data-v73uniq="'+ci+'|'+i+'|X" class="'+(ans?(ans===q.a&&q.a==='X'?'right':(ans==='X'?'wrong':'')):'')+'">❌ X</button></div>'+fb+'</div>';
+   }).join('')+
+   (done?'<p class="v73fb">🏅 「'+esc(c.title)+'」 맛보기 수료 배지 획득! (게임 속 가상 인증)</p>':'<p class="v73note">체크 3개를 모두 확인하거나 퀴즈 2개를 맞히면 맛보기 수료예요.</p>')+
+   '</div>';
+ });
+ html+='<div class="v73card"><h4>🔒 학점·졸업은 v74에</h4><p>45과목 100학점 · 학과 레벨(입문 4 / 숙련 15 / 전문 35) · 졸업 심사 · 복수·부전공은 v74에 열려요. 지금은 맛보기 두 과목으로 «공부는 즐거움»을 먼저 만나 봐요.</p>'+
+  '<p class="v73note">안전 안내: 화재·지진 등 위험한 상황은 실제로는 119와 안전요원의 안내를 따라 주세요. 게임 내용은 생활 안전 상식이며 현실 자격·면허를 대신하지 않아요.</p></div>';
+ box.innerHTML=html;
+}
+V73.renderLifeUni=renderLifeUni;
+
+/* ═════════════════════════════════════════════════════════════════
+   공통 상태 헬퍼 · 클릭/변경 처리
+   ═════════════════════════════════════════════════════════════════ */
+function todayKeyOf(ts){var d=new Date(ts||Date.now());return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+
+D.addEventListener('click',function(e){
+ var t=e.target; if(!t||!t.closest)return;
+ var el;
+ /* ── 눈 건강 정원 ── */
+ if((el=t.closest('[data-v73eyerest]'))){
+  var v=el.dataset.v73eyerest; if(v==='stop')stopEyeTimer(); else startEyeTimer(Number(v)||20); return;
+ }
+ if((el=t.closest('[data-v73eyecard]'))){
+  var id=el.dataset.v73eyecard; var st=eyeSt(); st.read[id]=1; eyeSave(st); renderEye();
+  var a=EYE_ATLAS.filter(function(x){return x.id===id;})[0];
+  if(a&&EYE_ATLAS.filter(function(x){return st.read[x.id];}).length===7){eyeStamp(1,'눈 건강 도감 7/7 완성'); grant(20,0); logAuto('v73eye','👁️','눈 건강 도감 7/7 완성');}
+  return;
+ }
+ if((el=t.closest('[data-v73eyegame]'))){
+  eyeG.type=el.dataset.v73eyegame; if(eyeG.type==='butterfly')eyeG.bf=bfNew(); if(eyeG.type==='flower')eyeG.flower=flowerNew();
+  var g=$('v73EyeGame'); if(g)g.innerHTML=eyeGameHtml(); return;
+ }
+ if((el=t.closest('[data-v73bfnew]'))){eyeG.bf=bfNew(); var g2=$('v73EyeGame'); if(g2)g2.innerHTML=eyeGameHtml(); return;}
+ if((el=t.closest('[data-v73bf]'))){
+  var bi=Number(el.dataset.v73bf); if(!eyeG.bf)eyeG.bf=bfNew(); var bf=eyeG.bf;
+  if(bf.found[bi])return; bf.found[bi]=1;
+  var g3=$('v73EyeGame'); if(g3)g3.innerHTML=eyeGameHtml();
+  if(Object.keys(bf.found).length>=bf.n){
+   eyeStamp(1,'나비 찾기 완성');
+   var arr=DATA.talk30&&DATA.talk30['눈_건강_20-20-20_휴식_칭찬']||[];
+   addHer(pick(arr,Object.keys(bf.found).length));
+   grant(10,0); logAuto('v73eye','🦋','눈 미니게임 나비 찾기 완성');
+  }
+  return;
+ }
+ if((el=t.closest('[data-v73flower]'))){
+  if(!eyeG.flower)return; var fl=eyeG.flower; var nm=el.dataset.v73flower; var fb=$('v73FlowerFb');
+  if(nm===fl.target.name){
+   if(fb){fb.textContent='🎉 맞아요! '+nm+' 꽃이에요.';}
+   if(fl.round>=fl.need){
+    eyeStamp(1,'꽃 색깔 맞추기 3라운드 완성');
+    var arr2=DATA.talk30&&DATA.talk30['눈_건강_20-20-20_휴식_칭찬']||[];
+    addHer(pick(arr2,fl.round));
+    grant(10,0); logAuto('v73eye','🌸','눈 미니게임 꽃 색깔 맞추기 완성');
+    eyeG.flower=flowerNew(); var g4=$('v73EyeGame'); if(g4)g4.innerHTML=eyeGameHtml();
+   }else{fl.round++; eyeG.flower=flowerNew(); var g5=$('v73EyeGame'); if(g5)g5.innerHTML=eyeGameHtml();}
+  }else if(fb){fb.textContent='🤔 아쉬워요, 다시 한 번 색을 살펴봐요!';}
+  return;
+ }
+ if((el=t.closest('[data-v73mountain]'))){startMountain20(); return;}
+ if((el=t.closest('[data-v73eyech]'))){
+  var ci=Number(el.dataset.v73eyech); var se=eyeSt(); se.book['ch'+ci]=1; eyeSave(se); renderEye();
+  if(DATA.eye.book.chapters.filter(function(c,i){return se.book['ch'+i];}).length===9){eyeStamp(1,'《눈 건강 첫걸음》 9장 완독'); grant(20,0); logAuto('v73eye','📖','눈 건강 책 9장 완독');}
+  return;
+ }
+ if((el=t.closest('[data-v73eyeox]'))){
+  var parts=el.dataset.v73eyeox.split('|'); var qi=Number(parts[0]), ans=parts[1];
+  var sq=eyeSt(); if(sq.quiz[qi])return; sq.quiz[qi]=ans; eyeSave(sq); renderEye();
+  var qq=DATA.eye.book.quiz[qi];
+  if(ans===qq.a){ var rr=V73.quizCorrect?V73.quizCorrect('eye'):{react:'정답!'}; addSys('👁️ '+rr.react); }
+  else { try{V73.quizWrong&&V73.quizWrong('eye');}catch(x){} }
+  if([0,1,2].filter(function(i){return sq.quiz[i];}).length===3){eyeStamp(1,'눈 건강 O/X 퀴즈 완성'); logAuto('v73eye','📝','눈 건강 O/X 퀴즈 3문제 완성');}
+  return;
+ }
+ /* ── 세계 카드 도감 ── */
+ if((el=t.closest('[data-v73wcard]'))){
+  var wid=el.dataset.v73wcard; if(worldView!=='list'){worldView='list'; renderWorld();}
+  var ws=worldSt(); if(ws.open[wid])delete ws.open[wid]; else ws.open[wid]=1; worldSave(ws); renderWorld(); return;
+ }
+ if((el=t.closest('[data-v73recipe]'))){
+  var rk=el.dataset.v73recipe;
+  if(rk==='open'){
+   var sc=sheetScroller(); worldScroll=sc?sc.scrollTop:0; worldLast='v73RecipeCard'; worldView='recipe'; renderWorld();
+   var sc2=sheetScroller(); if(sc2)sc2.scrollTop=0;
+  }else{ /* back · close 모두 아까 보던 자리로 */
+   worldView='list'; renderWorld();
+   (function(scrollY,lastId){
+    var apply=function(){var sc=sheetScroller(); if(sc)sc.scrollTop=scrollY; var lc=Q(lastId); if(lc)lc.classList.add('on');};
+    if(W.requestAnimationFrame)W.requestAnimationFrame(function(){apply(); setTimeout(apply,60);}); else setTimeout(apply,60);
+   })(worldScroll,worldLast);
+  }
+  return;
+ }
+ /* ── 스포츠센터 ── */
+ if((el=t.closest('[data-v73sportpick]'))){
+  var sp=el.dataset.v73sportpick; var ss=sportSt(); ss.lastSport=sp; sportSave(ss);
+  var sel=$('v73SportType'); if(sel)sel.value=sp; renderSports(); return;
+ }
+ if((el=t.closest('[data-v73sportsave]'))){
+  var ty=$('v73SportType'), mi=$('v73SportMin'), stp=$('v73SportSteps'), ds=$('v73SportDist'), md=$('v73SportMood'), nt=$('v73SportNote');
+  var min=Number(mi?mi.value:0); if(!min||min<=0){var fb2=$('v73SportFb'); if(fb2)fb2.textContent='⏱️ 시간(분)을 먼저 적어 주세요!'; return;}
+  var s=sportSt(); var log={at:Date.now(),sport:ty?ty.value:'walk',min:Math.min(600,Math.round(min)),steps:stp?Math.max(0,Math.round(Number(stp.value)||0)):0,dist:ds?Math.max(0,Number(ds.value)||0):0,mood:md?md.value:'😊',note:nt?String(nt.value||'').slice(0,60):''};
+  s.logs.push(log); s.lastSport=log.sport; sportSave(s);
+  var nm=({walk:'걷기',run:'달리기',fit:'피트니스'})[log.sport]||'운동';
+  var arr=DATA.talk30&&DATA.talk30['스포츠센터_운동_응원_쉬는_날_토닥임']||[];
+  addHer(pick(arr,s.logs.length));
+  addSys('🏃 '+nm+' '+log.min+'분 기록 완료! (누적 '+s.logs.length+'번)');
+  grant(10,0); logAuto('v73sport','🏃',nm+' '+log.min+'분 기록');
+  renderSports(); return;
+ }
+ if((el=t.closest('[data-v73sportrest]'))){
+  var sr=sportSt(); var td=todayKey(); if(sr.rests.indexOf(td)<0)sr.rests.push(td); sportSave(sr);
+  var arrR=DATA.talk30&&DATA.talk30['스포츠센터_운동_응원_쉬는_날_토닥임']||[];
+  addHer(pick(arrR,3));
+  addSys('🛋️ 오늘은 쉬는 날로 기록했어요 — 쉬어도 괜찮아요!');
+  logAuto('v73sport','🛋️','오늘은 쉬는 날 기록');
+  renderSports(); return;
+ }
+ /* ── 생활지식대 ── */
+ if((el=t.closest('[data-v73uniq]'))){
+  var up=el.dataset.v73uniq.split('|'); var uci=Number(up[0]), uqi=Number(up[1]), uans=up[2];
+  var us=uniSt(); var key=uci+'_'+uqi; if(us.quiz[key])return; us.quiz[key]=uans; uniSave(us); renderLifeUni();
+  var uq=DATA.eye.courses[uci].quiz[uqi];
+  if(uans===uq.a){ var ur=V73.quizCorrect?V73.quizCorrect('uni'):{react:'정답!'}; addSys('🎓 '+ur.react); } else { try{V73.quizWrong&&V73.quizWrong('uni');}catch(x){} }
+  var allQ=[0,1].filter(function(i){return us.quiz[uci+'_'+i];}).length;
+  if(allQ===2&&!us.done['c'+uci]){ us.done['c'+uci]=1; uniSave(us); addSys('🎓 「'+DATA.eye.courses[uci].title+'」 맛보기 수료! (게임 속 가상 인증)'); grant(20,0); logAuto('v73lifeuni','🎓',DATA.eye.courses[uci].title+' 맛보기 수료'); renderLifeUni(); }
+  return;
+ }
+},false);
+
+D.addEventListener('change',function(e){
+ var t=e.target; if(!t||!t.dataset)return;
+ if(t.dataset.v73unicheck){
+  var p=t.dataset.v73unicheck.split('|'); var uci=Number(p[0]), i=Number(p[1]);
+  var us=uniSt(); if(t.checked)us.checks[p[0]+'_'+p[1]]=1; else delete us.checks[p[0]+'_'+p[1]];
+  uniSave(us);
+  var chN=[0,1,2].filter(function(k){return us.checks[uci+'_'+k];}).length;
+  if(chN===3&&!us.done['c'+uci]){us.done['c'+uci]=1;uniSave(us);addSys('🎓 「'+DATA.eye.courses[uci].title+'」 체크리스트 완료 — 맛보기 수료! (게임 속 가상 인증)');grant(20,0);logAuto('v73lifeuni','🎓',DATA.eye.courses[uci].title+' 체크리스트 완료');}
+  renderLifeUni();
+ }
+},false);
+})();
+
+;
+/* ═══ v73 · part 3 ═══ */
+/* ══════════════════════════════════════════════════════════════════════════
+   v73 · part 3 — 📝 도감·초성 퀴즈 (v73quiz)  «서든데스 1회전 · 레벨별 난이도»
+     · Lv.1 입문: 기본 도감(해금 순 자동 추출)·초성·MZ 객관식 (보기 4개 모두 같은 초성)
+     · Lv.2 중급: 세계·한국·음식 (객관식·O/X·주관식)
+     · Lv.3 고급: 눈 건강·생활지식·영어 줄임말 직접 글쓰기 주관식
+     · Lv.4 달인: 확장 도감(도서관·도감 자동 추출)
+     · 틀리면 바로 종료 «아쉽지만 다음 기회에! 😊» · 푼 문제 제외 랜덤 · 최고 연속 저장
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+var D=document, W=window;
+var V=W.V70||{}; if(!V.Q) return;
+var Q=V.Q, esc=V.esc, fmt=V.fmt;
+var V72=W.V72=W.V72||{};
+var V73=W.V73=W.V73||{};
+var DATA=V73.DATA||{};
+var K_QUIZ='gdf_v73_quiz';
+function $(id){return Q(id);}
+function lsGet(k,d){try{var v=JSON.parse(W.localStorage.getItem(k)||'null');return (v&&typeof v==='object')?v:(d||{});}catch(e){return (d||{});}}
+function lsSet(k,v){try{W.localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function addSys(t){try{return V72.addMsg?V72.addMsg('sys',t):null;}catch(e){return null;}}
+
+var QLV=[null,
+ {key:'입문',goal:3,desc:'기본 도감(해금 순)·초성·MZ 객관식'},
+ {key:'중급',goal:4,desc:'세계·한국·음식 (객관식·O/X·주관식)'},
+ {key:'고급',goal:5,desc:'눈 건강·생활지식·영어 줄임말 직접 글쓰기 주관식'},
+ {key:'달인',goal:5,desc:'확장 도감 (도서관·도감 자동 추출)'}
+];
+function qst(){
+ var s=lsGet(K_QUIZ,{});
+ if(typeof s.level!=='number'||s.level<1||s.level>4)s.level=1;
+ if(typeof s.best!=='number')s.best=0;
+ if(typeof s.streak!=='number')s.streak=0;
+ if(typeof s.levelStreak!=='number')s.levelStreak=0;
+ if(!Array.isArray(s.solved))s.solved=[];
+ return s;
+}
+function qsave(s){lsSet(K_QUIZ,s);}
+V73.quizSt=qst; V73.quizSave=qsave;
+
+/* ── 같은 초성 낱말 풀 ── */
+var CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+function chosungOf(w){
+ w=String(w||'').replace(/^[\s"'“”‘’(]+/,'');
+ if(!w)return '';
+ var c=w.charCodeAt(0);
+ if(c>=0xAC00&&c<=0xD7A3)return CH[Math.floor((c-0xAC00)/588)];
+ return '';
+}
+function cleanWord(w){
+ w=String(w==null?'':w).trim();
+ if(w.indexOf('/')>=0)w=w.split('/')[0].trim();
+ w=w.replace(/\s*\([^)]*\)\s*/g,' ').trim();
+ return w;
+}
+var EXTRA_WORDS=['레몬','라면','로봇','라디오','리본','로또','나비','나무','냉장고','노래','낙지','냉면','누룽지','노을',
+ '딸기','떡국','떡볶이','땀','뚝배기','꿈','꽃','꿀','깃발','빵','뿌리','뼈','뽀뽀','씨앗','쌀밥','쑥떡','쓰레기',
+ '짜장면','짬뽕','조개구이','잼','김밥','김치','갈비탕','고추장','순두부','삼겹살','소고기','스테이크','초콜릿','치킨','참치','츄러스',
+ '오므라이스','어묵','와플','아이스크림','돈까스','도넛','두부','닭갈비','만두','미역국','모둠전','메론빵','피자','파스타','팥빙수','포도',
+ '토스트','탕수육','태국','호떡','하마','해물찜','회','화채','배추','버섯','브로콜리','바나나','보리','자두','장어','젤리','참외','체리',
+ '카레','캔디','커피','콜라','크루아상','토끼','타이거','테니스','파도','피망','팬케이크','하트','햄버거','호박','회장','레벨','멜론',
+ '망고','메밀','모과','만세','다리','도토리','동화','등대','달력','당근','대추','도시락','떡','똑똑','깡통','꽃잎','빵집','뿌리채소',
+ '씨앗집','쌀국수','쓰레기통','짜장','짬뽕밥','조개','잼빵','라면집','레몬차','로봇청소기','리듬','나비정원','나무그늘','노래방','누나','다람쥐'];
+var WORD_POOL=null;
+function wordPool(){
+ if(WORD_POOL)return WORD_POOL;
+ var set={}, out=[];
+ function add(w){w=cleanWord(w); if(!w)return; if(!chosungOf(w))return; if(set[w])return; set[w]=1; out.push(w);}
+ (EXTRA_WORDS||[]).forEach(add);
+ (DATA.mz||[]).forEach(function(m){add(m.word); add(m.origin);});
+ (DATA.mzInit||[]).forEach(function(m){add(m.word); add(m.origin);});
+ try{ (DATA.world.countries||[]).forEach(function(c){add(c.name); add(c.food); add(c.capital);}); }catch(e){}
+ try{ (DATA.world.regions||[]).forEach(function(r){add(r.name); add(r.place); add(r.food);}); }catch(e){}
+ try{ (DATA.world.foods||[]).forEach(function(f){add(f.name); add(f.country);}); }catch(e){}
+ (DATA.v62qz||[]).forEach(function(q){add(q.a); (q.w||[]).forEach(add);});
+ (DATA.en||[]).forEach(function(e){});
+ WORD_POOL=out; return out;
+}
+function sameInitialOptions(ans,n){
+ ans=cleanWord(ans); var k=chosungOf(ans); if(!k)return null;
+ var pool=wordPool().filter(function(w){return w!==ans&&chosungOf(w)===k;});
+ if(pool.length<(n||3))return null;
+ for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+ return [ans].concat(pool.slice(0,n||3));
+}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/[\s·・,.!?'"“”‘’()\[\]\-~]/g,'');}
+
+/* ── 도감 자동 추출 (해금 순) ── */
+function dexBooks(){try{return (W.V70Library&&W.V70Library.books)?W.V70Library.books():[];}catch(e){return [];}}
+function dexBid(b){return (b.k==='plant'?'p':'a')+b.i+'_'+b.name;}
+function dexUnlockedOrder(){
+ var order=[];
+ try{
+  var st=W.V70Library&&W.V70Library.state?W.V70Library.state():{};
+  var know=st.know||{};
+  order=Object.keys(know).sort(function(a,b){return Number(know[a])-Number(know[b]);});
+ }catch(e){}
+ return order;
+}
+function dexQ(b,mode){
+ if(!b||!b.quiz)return null;
+ var q=b.quiz; var ans=cleanWord((q.kw&&q.kw[0])||q.a);
+ var id='dex_'+dexBid(b);
+ if(mode==='input'){
+  var accept=[ans,q.a].concat(q.kw||[]).map(cleanWord);
+  return {id:id,lv:4,kind:'input',q:'📖 도감 퀴즈 · '+b.emoji+' '+b.name+'\n'+q.q,ans:ans,accept:accept,hint:q.hint||''};
+ }
+ var opts=sameInitialOptions(ans,3); if(!opts)return null;
+ return {id:id,lv:1,kind:'mc',q:'📖 기본 도감 · '+b.emoji+' '+b.name+'\n'+q.q,ans:ans,options:shuffle(opts),hint:q.hint||''};
+}
+function libBooks(){try{return (W.V71&&W.V71.data&&W.V71.data.books)||[];}catch(e){return [];}}
+function libQ(b){
+ if(!b||!b.quiz)return null;
+ var q=b.quiz; var ans=cleanWord((q.kw&&q.kw[0])||q.a);
+ var accept=[ans,q.a].concat(q.kw||[]).map(cleanWord);
+ return {id:'lib_'+b.id,lv:4,kind:'input',q:'📚 도서관 도감 · '+b.emoji+' '+b.name+'\n'+q.q,ans:ans,accept:accept,hint:q.hint||''};
+}
+
+/* ── 레벨별 문제 풀 ── */
+var poolCache={};
+function poolFor(lv){
+ if(poolCache[lv])return poolCache[lv];
+ var out=[], seen={};
+ function push(q){if(!q||seen[q.id])return; seen[q.id]=1; out.push(q);}
+ if(lv===1){
+  // 기본 도감 — 해금 순 자동 추출
+  var order=dexUnlockedOrder(); var books=dexBooks(); var byId={};
+  books.forEach(function(b){byId[dexBid(b)]=b;});
+  order.forEach(function(id){ var b=byId[id]; if(b){push(dexQ(b,'mc'));} });
+  if(!order.length){ books.slice(0,10).forEach(function(b){push(dexQ(b,'mc'));}); }
+  // 초성 (톡이 v73 초성 20)
+  (DATA.mzInit||[]).forEach(function(m){
+   var ans=cleanWord(m.origin); var opts=sameInitialOptions(ans,3); if(!opts)return;
+   push({id:'mi_'+m.word,lv:1,kind:'mc',q:'초성 «'+m.word+'» — '+m.quiz_hint+'\n이 초성이 뜻하는 말은?',ans:ans,options:shuffle(opts),hint:''});
+  });
+  // MZ 표현 (톡이 20)
+  (DATA.mz||[]).forEach(function(m){
+   var ans=cleanWord(m.word); var opts=sameInitialOptions(ans,3); if(!opts)return;
+   push({id:'mz_'+m.word,lv:1,kind:'mc',q:'«'+m.meaning+'»\n이 MZ 표현은?',ans:ans,options:shuffle(opts),hint:m.quiz_hint||''});
+  });
+  // v62 초성 퀴즈 56
+  (DATA.v62qz||[]).forEach(function(q){
+   var ans=cleanWord(q.a); var opts=sameInitialOptions(ans,3); if(!opts)return;
+   push({id:'qz_'+q.q+'_'+q.a,lv:1,kind:'mc',q:'초성 «'+q.q+'» — '+q.hint+'\n정답은?',ans:ans,options:shuffle(opts),hint:''});
+  });
+ }
+ if(lv===2){
+  var w=DATA.world||{};
+  (w.countries||[]).forEach(function(c){
+   var opt1=sameInitialOptions(c.name,3);
+   if(opt1)push({id:'wc_cap_'+c.name,lv:2,kind:'mc',q:'수도가 «'+c.capital+'»인 나라는?',ans:c.name,options:shuffle(opt1)});
+   var opt2=sameInitialOptions(c.name,3);
+   if(opt2)push({id:'wc_food_'+c.name,lv:2,kind:'mc',q:'대표 음식이 «'+c.food+'»인 나라는?',ans:c.name,options:shuffle(opt2)});
+   var opt3=sameInitialOptions(c.name,3);
+   if(opt3)push({id:'wc_greet_'+c.name,lv:2,kind:'mc',q:'«'+c.greeting+'» — 이 인사는 어느 나라 말일까요?',ans:c.name,options:shuffle(opt3)});
+  });
+  (w.foods||[]).forEach(function(f){
+   var opt=sameInitialOptions(f.name,3);
+   if(opt)push({id:'wf_intro_'+f.name,lv:2,kind:'mc',q:'«'+f.intro+'»\n이 음식은?',ans:f.name,options:shuffle(opt)});
+   var opt2=sameInitialOptions(f.country,3);
+   if(opt2)push({id:'wf_cty_'+f.name,lv:2,kind:'mc',q:'«'+f.name+'»은(는) 어느 나라 음식일까요?',ans:f.country,options:shuffle(opt2)});
+  });
+  (w.regions||[]).forEach(function(r,i){
+   push({id:'wr_ox_'+r.name,lv:2,kind:'ox',q:'«'+r.place+'»은(는) '+r.name+'에 있어요.',ans:'O'});
+   var other=(w.regions||[])[(i+5)%(w.regions||[]).length];
+   if(other&&other.name!==r.name)push({id:'wr_oxf_'+r.name,lv:2,kind:'ox',q:'«'+r.place+'»은(는) '+other.name+'에 있어요.',ans:'X'});
+   var shortName=r.name.replace(/(특별자치시|특별자치도|특별시|광역시|도)$/,'');
+   push({id:'wr_in_'+r.name,lv:2,kind:'input',q:'«'+r.place+'»이(가) 있는 시·도 이름은?\n(예: 서울특별시)',ans:r.name,accept:[r.name,shortName,shortName+'시',shortName+'도']});
+   push({id:'wr_food_'+r.name,lv:2,kind:'ox',q:'«'+r.food+'»은(는) '+r.name+'의 대표 음식이에요.',ans:'O'});
+  });
+ }
+ if(lv===3){
+  // 영어 줄임말 (톡이 20)
+  (DATA.en||[]).forEach(function(e){
+   push({id:'en_w_'+e.word,lv:3,kind:'input',q:'영어 줄임말 «'+e.word+'» 의 원래 영어 표현은?\n(대소문자 상관없이 적어 주세요)',ans:e.origin,accept:[e.origin]});
+   push({id:'en_m_'+e.word,lv:3,kind:'input',q:'«'+e.meaning+'» — 이 뜻을 가진 영어 줄임말은?',ans:e.word,accept:[e.word]});
+  });
+  // 눈 건강 책 주관식
+  var eyeQ=[
+   {id:'eye_i1',q:'20-20-20 규칙 — 20초 동안 바라보는 먼 거리는 약 몇 피트일까요? (숫자만)',ans:'20',accept:['20','20피트','20ft']},
+   {id:'eye_i2',q:'화면과 눈 사이의 알맞은 거리는 최소 몇 cm일까요? (숫자만)',ans:'30',accept:['30','30cm','30~40','30-40']},
+   {id:'eye_i3',q:'눈을 자주 깜빡이면 ( )이 고르게 퍼져 눈을 촉촉하게 해요.',ans:'눈물막',accept:['눈물막']},
+   {id:'eye_i4',q:'가까운 곳을 오래 보면 눈의 ( )근이 피로해져요. (초점을 맞추는 근육)',ans:'조절',accept:['조절','조절근']},
+   {id:'eye_i5',q:'특별한 불편함이 없어도 ( )년에 한 번 정도 안과 정기 검진을 받는 것이 안전해요. (숫자)',ans:'1',accept:['1','일','1년','한번','1번']},
+   {id:'eye_i6',q:'눈이 피곤할 때 따뜻한 ( )으로 눈을 감싸면 편안해져요. (찜질 도구)',ans:'수건',accept:['수건','찜질','수건찜질']},
+   {id:'eye_i7',q:'화면은 주변 밝기보다 약간 ( )게 보는 것이 좋아요. (밝다 ↔ 어둡다)',ans:'어둡',accept:['어둡게','어둡','어두운']}
+  ];
+  eyeQ.forEach(function(e){e.lv=3;e.kind='input';push(e);});
+  // 생활지식대 주관식
+  var lifeQ=[
+   {id:'uni_i1',q:'냉장 보관은 0~5℃, 냉동 보관은 ( )℃ 이하로 유지해야 신선도가 오래가요.',ans:'-18',accept:['-18','영하18','-18℃','영하18도']},
+   {id:'uni_i2',q:'화재 시 문손잡이가 뜨거우면 문을 ( ) 말고 다른 대피 통로를 찾아요.',ans:'열지',accept:['열지','열지않고','열지말고']},
+   {id:'uni_i3',q:'코피가 날 때는 고개를 약간 ( )이고 콧방울을 눌러 지혈해요.',ans:'숙',accept:['숙','숙이고','숙여서','숙인']},
+   {id:'uni_i4',q:'가벼운 화상은 흐르는 차가운 물에 10~15분 식힌 뒤 ( ) 거즈로 덮어요.',ans:'깨끗한',accept:['깨끗한','깨끗','깨끗한거즈','깨끗하게']},
+   {id:'uni_i5',q:'지진이 나면 책상이나 튼튼한 가구 ( )으로 들어가 몸을 보호해요.',ans:'밑',accept:['밑','아래','밑으로']},
+   {id:'uni_i6',q:'생고기와 채소를 같은 도마로 다루면 ( )오염이 생길 수 있어요.',ans:'교차',accept:['교차','교차오염']},
+   {id:'uni_i7',q:'화재 시에는 연기를 피해 ( )은 자세로 대피하고 엘리베이터는 타지 않아요. (낮다 ↔ 높다)',ans:'낮',accept:['낮은','낮','낮게']}
+  ];
+  lifeQ.forEach(function(e){e.lv=3;e.kind='input';push(e);});
+ }
+ if(lv===4){
+  // 확장 도감 — 도서관(v71) + 도감(v70) 자동 추출
+  libBooks().forEach(function(b){push(libQ(b));});
+  dexBooks().forEach(function(b){push(dexQ(b,'input'));});
+  // 초성·MZ 도 주관식으로
+  (DATA.mz||[]).forEach(function(m){push({id:'mz4_'+m.word,lv:4,kind:'input',q:'«'+m.meaning+'»\n이 MZ 표현은? (직접 쓰기)',ans:cleanWord(m.word),accept:[m.word]});});
+ }
+ poolCache[lv]=out; return out;
+}
+
+/* ── 진행 상태 ── */
+var quizSess={active:false,phase:'idle',q:null,n:0,fb:'',fbBad:false,lvAtQ:1,lastId:''};
+function nextQuestion(){
+ var s=qst(); var lv=s.level; var pool=poolFor(lv);
+ var left=pool.filter(function(q){return s.solved.indexOf(q.id)<0;});
+ if(!left.length){ var ids={}; pool.forEach(function(q){ids[q.id]=1;}); s.solved=s.solved.filter(function(id){return !ids[id];}); qsave(s); left=pool.slice(); }
+ var q=left[Math.floor(Math.random()*left.length)];
+ if(q&&q.options)q.options=shuffle(q.options);
+ quizSess.active=true; quizSess.phase='question'; quizSess.q=q; quizSess.fb=''; quizSess.fbBad=false; quizSess.n++; quizSess.lvAtQ=lv; quizSess.lastId=q?q.id:'';
+ renderQuiz();
+}
+function afterCorrect(extra){
+ var q=quizSess.q; if(!q)return;
+ var r=V73.quizCorrect?V73.quizCorrect('quiz'):{react:'정답!'};
+ var s=qst();
+ if(s.solved.indexOf(q.id)<0)s.solved.push(q.id);
+ var lv=quizSess.lvAtQ; var goal=QLV[lv]?QLV[lv].goal:3;
+ var up='';
+ if(s.levelStreak>=goal&&s.level<4){ s.level++; s.levelStreak=0; up='\n🎉 Lv.'+s.level+' '+QLV[s.level].key+' 로 승급! 다음 문제부터 «'+QLV[s.level].desc+'» 이에요.'; }
+ qsave(s);
+ quizSess.phase='correct';
+ quizSess.fb='🎉 '+r.react+'\n정답: '+(q.kind==='ox'?q.ans+' — '+ (q.explain||''):q.ans)+up+(extra?('\n'+extra):'');
+ quizSess.fbBad=false;
+ renderQuiz();
+}
+function afterWrong(extra){
+ var s=qst(); var q=quizSess.q;
+ try{V73.quizWrong&&V73.quizWrong('quiz');}catch(e){}
+ quizSess.phase='wrong'; quizSess.active=false;
+ quizSess.fb='😢 아쉽지만 다음 기회에! 😊\n정답: '+(q&&q.ans?q.ans:'')+(q&&q.explain?('\n'+q.explain):'')+(extra?('\n'+extra):'');
+ quizSess.fbBad=true;
+ renderQuiz();
+}
+function checkInput(q,val){
+ var v=norm(val); if(!v)return false;
+ var acc=(q.accept||[q.ans]).concat([q.ans]);
+ for(var i=0;i<acc.length;i++){ var a=norm(acc[i]); if(a&&(a===v))return true; }
+ return false;
+}
+V73.quizCurrent=function(){return quizSess;};
+V73.quizCurrentAnswer=function(){return quizSess.q?quizSess.q.ans:'';};
+V73.quizCurrentOptions=function(){return quizSess.q&&quizSess.q.options?quizSess.q.options.slice():[];};
+
+function renderQuiz(){
+ var box=$('v73quizBody'); if(!box)return;
+ var s=qst(); var lv=s.level; var cfg=QLV[lv];
+ var pool=poolFor(lv); var solvedN=pool.filter(function(q){return s.solved.indexOf(q.id)>=0;}).length;
+ var html='<h2>📝 도감·초성 퀴즈</h2><div class="v73hbadge"><span class="v73badge">서든데스 1회전 · 틀리면 다음 기회에</span></div>'+
+ '<div class="v73card">'+
+  '<div class="v73quiz-top"><span class="v73quiz-lv" id="v73QuizLv">Lv.'+lv+' · '+cfg.key+'</span><span class="v73badge green">'+esc(cfg.desc)+'</span><span class="v73quiz-best" id="v73QuizBest">🏆 최고 연속 '+s.best+' · 🔥 지금 '+s.streak+'</span></div>'+
+  '<p class="v73note">한 번 틀리면 그 회차는 끝! 문제는 맞힐수록 «연속 정답»이 쌓이고, 연속이 길수록 콤보 감탄사가 커져요. 푼 문제는 다시 나오지 않아요. (정답을 맞히면 승급 게이지가 차올라 Lv.4 달인까지 올라가요.)</p>'+
+  '<div class="v73quiz-pool">📚 이 레벨 문제 <b>'+pool.length+'</b>개 · 푼 문제 <b>'+solvedN+'</b>개 제외 · 최고 연속 <b>'+s.best+'</b>회</div>'+
+  '<div class="v73row"><button type="button" class="pri" data-v73quizstart="1">▶ 퀴즈 시작 (Lv.'+lv+' '+cfg.key+')</button><button type="button" data-v73quizclear="1">🔄 푼 문제 기록 비우기</button></div>'+
+ '</div>';
+ if(quizSess.q&&(quizSess.phase==='question'||quizSess.phase==='correct'||quizSess.phase==='wrong')){
+  var q=quizSess.q; var lvq=quizSess.lvAtQ;
+  html+='<div class="v73card" id="v73QuizCard">'+
+   '<div class="v73quiz-top"><span class="v73quiz-lv">Lv.'+lvq+' · '+QLV[lvq].key+'</span><span class="v73badge">'+quizSess.n+'번째 문제</span><span class="v73quiz-best">🔥 연속 '+s.streak+'</span></div>'+
+   '<div class="v73quiz-q">'+esc(q.q)+'</div>';
+  if(quizSess.phase==='question'){
+   if(q.kind==='mc'){
+    html+='<div class="v73quiz-opts">'+q.options.map(function(o,i){return '<button type="button" data-v73quizopt="'+i+'">'+esc(o)+'</button>';}).join('')+'</div>';
+   }else if(q.kind==='ox'){
+    html+='<div class="v73ox-row"><button type="button" data-v73quizox="O">⭕ O</button><button type="button" data-v73quizox="X">❌ X</button></div>';
+   }else{
+    html+='<div class="v73quiz-input"><input type="text" id="v73QuizIn" placeholder="정답을 직접 써 주세요" autocomplete="off" maxlength="60" aria-label="정답 입력"><button type="button" data-v73quizsend="1">확인</button></div>'+
+     (q.hint?('<p class="v73note">힌트: '+esc(q.hint)+'</p>'):'');
+   }
+  }
+  if(quizSess.fb){
+   html+='<div class="v73quiz-fb'+(quizSess.fbBad?' bad':'')+'" id="v73QuizFb">'+esc(quizSess.fb)+'</div>';
+  }
+  if(quizSess.phase==='correct'){
+   html+='<div class="v73row"><button type="button" class="pri" data-v73quiznext="1">다음 문제 ▶</button><button type="button" data-v73quizstop="1">⏹ 그만하기</button></div>';
+  }else if(quizSess.phase==='wrong'){
+   html+='<div class="v73row"><button type="button" class="pri" data-v73quizagain="1">🔄 다시 도전 (서든데스 1회전)</button></div>';
+  }
+  html+='</div>';
+ }else{
+  html+='<div class="v73card"><p class="v73note">«▶ 퀴즈 시작»을 누르면 문제가 나와요. 틀리면 «아쉽지만 다음 기회에! 😊»로 끝나고, 다시 도전하면 새 문제가 랜덤으로 나와요.</p></div>';
+ }
+ box.innerHTML=html;
+ var inp=$('v73QuizIn'); if(inp)try{inp.focus();}catch(e){}
+}
+V73.renderQuiz=renderQuiz;
+
+D.addEventListener('click',function(e){
+ var t=e.target; if(!t||!t.closest)return; var el;
+ if((el=t.closest('[data-v73quizstart]'))){quizSess.n=0;quizSess.fb='';nextQuestion();return;}
+ if((el=t.closest('[data-v73quizclear]'))){var s=qst();s.solved=[];qsave(s);renderQuiz();addSys('📝 푼 문제 기록을 비웠어요 — 새 문제가 다시 나와요');return;}
+ if((el=t.closest('[data-v73quiznext]'))){nextQuestion();return;}
+ if((el=t.closest('[data-v73quizagain]'))){quizSess.n=0;nextQuestion();return;}
+ if((el=t.closest('[data-v73quizstop]'))){quizSess.phase='idle';quizSess.active=false;quizSess.q=null;renderQuiz();return;}
+ if(quizSess.phase!=='question')return;
+ var q=quizSess.q; if(!q)return;
+ if((el=t.closest('[data-v73quizopt]'))){
+  var i=Number(el.dataset.v73quizopt); var pick=q.options[i];
+  if(pick===q.ans)afterCorrect(''); else afterWrong('');
+  return;
+ }
+ if((el=t.closest('[data-v73quizox]'))){ var v=el.dataset.v73quizox; if(v===q.ans)afterCorrect(''); else afterWrong(''); return; }
+ if((el=t.closest('[data-v73quizsend]'))){
+  var inp=$('v73QuizIn'); var val=inp?inp.value:'';
+  if(!String(val).trim()){var fb=$('v73QuizFb'); if(fb){fb.textContent='정답을 적어 주세요!';fb.className='v73quiz-fb bad';} return;}
+  if(checkInput(q,val))afterCorrect(''); else afterWrong('');
+  return;
+ }
+},false);
+D.addEventListener('keydown',function(e){
+ if(!e||!e.target||e.target.id!=='v73QuizIn')return;
+ if(e.key==='Enter'){e.preventDefault(); var b=D.querySelector('#v73QuizCard [data-v73quizsend]'); if(b)b.click();}
+},false);
 })();
 
 ;

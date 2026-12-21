@@ -20,4 +20,4 @@
 
 ## 📁 저장 데이터
 
-- 모든 저장값은 `localStorage`의 `gdf_*` 키에 보존돼요. v73 새 키는 `gdf_v73_ui` · `gdf_v73_birthday` · `gdf_v73_eye` · `gdf_v73_world` · `gdf_v73_sport` · `gdf_v73_lifeuniv` · `gdf_v73_quiz` · `gdf_v73_minigame` 뿐이고, 기존 키(`gdf_v50`~`gdf_v72_*`)는 읽기·갱신만 해요.
+- 모든 저장값은 `localStorage`의 `gdf_*` 키에 보존돼요. v73 새 키는 `gdf_v73_birthday` · `gdf_v73_eye` · `gdf_v73_world` · `gdf_v73_sport` · `gdf_v73_lifeuniv` · `gdf_v73_quiz` · `gdf_v73_minigame` 뿐이고, 기존 키(`gdf_v50`~`gdf_v72_*`)는 읽기·갱신만 해요.

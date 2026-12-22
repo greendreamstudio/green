@@ -5744,11 +5744,32 @@ V74.renderWinter=renderWinter;
 /* ═══════════════════ 5) ⏳ 타임머신 P0 독립 테스트판 ═══════════════════ */
 var TM_PLACES={seonsa:{icon:'🪨',name:'선사 시대',desc:'불을 피우고 돌도끼를 다듬던, 아주 먼 옛날의 하루.'}, joseon:{icon:'🏯',name:'조선 시대',desc:'한글이 피고 저잣거리가 북적이던 조선의 하루.'}};
 var TM_BOOKS={
- T01:{t:'《불과 도구 — 선사의 하루》', place:'seonsa', txt:'아침 햇살이 숲을 뚫고 내려오면 사람들은 부싯돌을 마주 칩니다. 불씨 하나가 하루의 시작이에요. 돌을 깨 다듬은 도끼로 나무를 베고, 뼈로 바늘을 만들어 옷을 잇지요. 도구 하나가 생길 때마다 하루가 조금씩 길어집니다.'},
- T02:{t:'《한글과 활자 — 조선의 기록》', place:'joseon', txt:'세종 때 지은 훈민정음은 배우기 쉬운 글자예요. 활자로 글자를 찍어 내면 한 권의 책이 빠르게 퍼집니다. 오늘의 타임머신은 조선의 인쇄소에서 한글 활자를 집어 듭니다.'},
- T04:{t:'《장터와 저잣거리 — 조선의 경제》', place:'joseon', txt:'조선의 저잣거리에는 쌀·소금·무명옷감이 오갑니다. 장돌뱅이가 보따리를 풀면 사람들이 모여들지요. 물건의 값은 흉년과 풍년에 따라 하루가 다르게 오르내렸습니다.'},
- T07:{t:'《고인돌과 별 — 선사의 밤하늘》', place:'seonsa', txt:'선사 사람들은 큰 돌을 세워 별을 보았습니다. 밤하늘의 북두칠성으로 계절을 읽고, 씨앗을 심을 때를 정했지요. 돌 위에 새긴 무늬는 오늘의 우리에게 남은 오래된 편지입니다.'}
+ T01:{t:'《불과 도구 — 선사의 하루》', place:'seonsa', txt:'아침 햇살이 숲을 뚫고 내려오면 사람들은 부싯돌을 마주 칩니다. 불씨 하나가 하루의 시작이에요. 돌을 깨 다듬은 도끼로 나무를 베고, 뼈로 바늘을 만들어 옷을 잇지요.',
+  body:[
+   '아침 햇살이 숲을 뚫고 내려오면, 사람들은 둥근 돌 두 개를 마주 잡고 앉습니다. «낙, 낙» 부딪치는 소리 끝에 마른솔가지 위로 작은 불티가 톡 떨어지면, 하루가 그렇게 시작돼요.',
+   '불 옆에 앉아 돌을 깨 다듬은 도끼로 나무를 베고, 뼈를 갈아 바늘을 만들어 가죽을 잇습니다. 도구 하나가 새로 생길 때마다 하루는 조금씩 길어졌어요.',
+   '해가 지고 불꽃이 낮아지면, 사람들은 내일을 위해 도끼를 돌 옆에 가지런히 두고 잠자리에 듭니다. 불과 도구는 선사 시대 사람들이 하루를 버티게 해 준 가장 오래된 벗이었어요.'
+  ]},
+ T02:{t:'《한글과 활자 — 조선의 기록》', place:'joseon', txt:'세종 때 지은 훈민정음은 배우기 쉬운 글자예요. 활자로 글자를 찍어 내면 한 권의 책이 빠르게 퍼집니다. 인쇄소에서 한글 활자를 집어 듭니다.',
+  body:[
+   '세종대왕이 지은 훈민정음은 소리글자예요. 한 번 배우면 누구나 쉽게 읽고 쓸 수 있어서, 백성들도 자기 생각을 글로 남길 수 있게 되었어요.',
+   '글자를 하나하나 새기고, 먹을 발라 종이를 대고 꾹 누르면 활자가 찍혀 나옵니다. 활자로 글자를 찍어 내면 한 권의 책이 손에서 손으로 빠르게 퍼졌지요.',
+   '인쇄소에서 활자를 집어 판에 맞추는 손길은 느리지만 꼼꼼했어요. 오늘의 타임머신은 조선의 인쇄소에서 한글 활자를 하나 집어 들어 봅니다.'
+  ]},
+ T04:{t:'《장터와 저잣거리 — 조선의 경제》', place:'joseon', txt:'조선의 저잣거리에는 쌀·소금·무명옷감이 오갑니다. 장돌뱅이가 보따리를 풀면 사람들이 모여들지요. 값은 흉년과 풍년에 따라 오르내렸습니다.',
+  body:[
+   '조선의 저잣거리에는 쌀·소금·무명옷감이 오가고, 고기와 약초를 파는 좌판이 줄지어 섰어요. 장돌뱅이가 보따리를 풀면 사람들이 금세 모여들지요.',
+   '물건의 값은 흉년과 풍년에 따라 하루가 다르게 오르내렸습니다. 쌀 한 되에도 때에 따라 몸값이 달라지니, 상인들은 날마다 시세를 적어 두었어요.',
+   '장이 서는 날이면 종소리가 울리고, 흥정이 끝난 손바닥 위로 동전이 오갑니다. 저잣거리는 조선 사람들의 삶이 가장 생생하게 숨 쉬던 곳이었어요.'
+  ]},
+ T07:{t:'《고인돌과 별 — 선사의 밤하늘》', place:'seonsa', txt:'선사 사람들은 큰 돌을 세워 별을 보았습니다. 밤하늘의 북두칠성으로 계절을 읽고, 씨앗을 심을 때를 정했지요. 돌 위에 새긴 무늬는 오래된 편지입니다.',
+  body:[
+   '선사 사람들은 큰 돌을 여러 사람이 힘을 모아 세워 고인돌을 만들었습니다. 돌 위에 새긴 무늬는 오늘의 우리에게 남은 오래된 편지예요.',
+   '밤이 되면 사람들은 돌 옆에 모여 북두칠성을 찾았습니다. 별자리가 한 바퀴 돌아 제자리로 오면 씨앗을 심을 때가 왔다는 걸 알았지요.',
+   '낮에는 도구를 다듬고, 밤에는 별을 읽는 하루. 돌과 별을 함께 올려다보던 그 밤하늘은 지금도 우리 머리 위 같은 자리에 있습니다.'
+  ]}
 };
+var tmBookScope='era';   /* 'era' = 이 시대만(기본) · 'all' = 전체 4권 */
 var tm=null, tmInt=null, tmTickN=0;
 function tmLoad(){
  if(tm)return tm;
@@ -5756,11 +5777,12 @@ function tmLoad(){
  tm={place:(s.place==='joseon'?'joseon':'seonsa'), book:(TM_BOOKS[s.book]?s.book:'T01'), speed:([0.5,1,2,4].indexOf(s.speed)>=0?s.speed:1),
      running:!!s.running, day:(typeof s.day==='number'&&s.day>=1)?Math.floor(s.day):1,
      mins:(typeof s.mins==='number')?Math.max(0,Math.min(1439,Math.floor(s.mins))):8*60,
-     checkpoints:Array.isArray(s.checkpoints)?s.checkpoints:[]};
+     checkpoints:Array.isArray(s.checkpoints)?s.checkpoints:[],
+     read:(s.read&&typeof s.read==='object'&&!Array.isArray(s.read))?s.read:{}};
  if(!tmInt)tmInt=setInterval(tmTick,1000);
  return tm;
 }
-function tmSave(){ if(!tm)return; lsSet(K.K_TIME,{place:tm.place,book:tm.book,speed:tm.speed,running:tm.running,day:tm.day,mins:tm.mins,checkpoints:tm.checkpoints}); }
+function tmSave(){ if(!tm)return; lsSet(K.K_TIME,{place:tm.place,book:tm.book,speed:tm.speed,running:tm.running,day:tm.day,mins:tm.mins,checkpoints:tm.checkpoints,read:tm.read||{}}); }
 function tmText(){ var m=tm.mins; return '⏳ 제'+tm.day+'일차 · '+V74.pad(Math.floor(m/60))+':'+V74.pad(m%60)+' · '+tm.speed+'x · '+(tm.running?'▶ 진행 중':'⏸ 멈춤'); }
 function tmTick(){
  if(!tm||!tm.running)return;
@@ -5782,10 +5804,20 @@ function renderTime(){
   '</div></div>';
  h+='<div class="v74card"><h3>🗺️ 장소 2곳</h3><div class="v74grid2">'+
   Object.keys(TM_PLACES).map(function(k){var p=TM_PLACES[k]; return '<button type="button" class="v74mini'+(s.place===k?' on':'')+'" data-v74timeplace="'+k+'"><span class="em">'+p.icon+'</span>'+esc(p.name)+'<br><small style="font-size:9px">'+esc(p.desc)+'</small></button>';}).join('')+'</div></div>';
- h+='<div class="v74card"><h3>📚 타임머신 도서 4권</h3><div class="v74list">'+
-  Object.keys(TM_BOOKS).map(function(k){var b=TM_BOOKS[k]; var on=s.book===k;
-   return '<div class="v74item'+(on?' on':'')+'"><b>'+esc(k)+' · '+esc(b.t)+' <span class="v74badge">'+(b.place==='seonsa'?'🪨 선사':'🏯 조선')+'</span></b>'+
-    '<small>'+esc(b.txt)+'</small><div class="v74row" style="margin-top:5px"><button type="button" class="v74btn soft" data-v74timebook="'+k+'">📖 이 책 펼치기</button></div></div>';}).join('')+'</div></div>';
+ var _scope=(tmBookScope==='all')?'all':'era';
+ var _keys=Object.keys(TM_BOOKS).filter(function(k){return _scope==='all'||TM_BOOKS[k].place===s.place;});
+ var _eraName=(s.place==='joseon'?'🏯 조선 시대':'🪨 선사 시대');
+ h+='<div class="v74card" id="v74TmBooksCard"><h3>📚 타임머신 도서 '+_keys.length+'권 <span class="v74badge" id="v74TmBooksCount">'+esc(_eraName)+' · '+(_scope==='all'?'전체 보기':'이 시대만 보기')+'</span></h3>'+
+  '<div class="v74row" style="margin:0 0 6px" id="v74TmScopeRow">'+
+  '<button type="button" class="v74chip'+(_scope==='era'?' on':'')+'" data-v74tmscope="era" aria-pressed="'+(_scope==='era')+'">이 시대만</button>'+
+  '<button type="button" class="v74chip'+(_scope==='all'?' on':'')+'" data-v74tmscope="all" aria-pressed="'+(_scope==='all')+'">전체</button>'+
+  '<span class="v74note">'+(s.place==='joseon'?'조선':'선사')+' 시대를 누르면 그 시대 책만 골라 보여요</span></div>'+
+  '<div class="v74list" id="v74TmBookList">'+
+  _keys.map(function(k){var b=TM_BOOKS[k]; var on=s.book===k; var rd=!!(s.read&&s.read[k]);
+   return '<div class="v74item'+(on?' on':'')+'" data-v74tmcard="'+k+'"><b>'+esc(k)+' · '+esc(b.t)+' <span class="v74badge">'+(b.place==='seonsa'?'🪨 선사':'🏯 조선')+'</span>'+
+    (on?' <span class="v74badge gold" data-v74tmnow="'+k+'">✨ 지금 펼친 책</span>':'')+
+    (rd?' <span class="v74badge" data-v74tmread="'+k+'">✅ 읽음</span>':'')+
+    '</b><small>'+esc(b.txt)+'</small><div class="v74row" style="margin-top:5px"><button type="button" class="v74btn soft" data-v74timebook="'+k+'">📖 이 책 펼치기</button></div></div>';}).join('')+'</div></div>';
  h+='<div class="v74card"><h3>💾 체크포인트</h3>'+
   '<div class="v74row"><button type="button" class="v74btn gold" data-v74timecp="1">💾 지금 이 순간 저장</button></div>'+
   (s.checkpoints.length?('<div class="v74list" style="margin-top:6px">'+s.checkpoints.map(function(cp){return '<div class="v74item"><b>'+esc(cp.label)+'</b><small>'+esc(cp.when)+'</small><div class="v74row" style="margin-top:4px"><button type="button" class="v74btn soft" data-v74timecprestore="'+esc(cp.id)+'">⏪ 여기로 복원</button><button type="button" class="v74btn soft" data-v74timecpdel="'+esc(cp.id)+'">✕ 지우기</button></div></div>';}).join('')+'</div>'):'<p class="v74note" style="margin-top:5px">아직 체크포인트가 없어요 — «지금 이 순간 저장»으로 남겨 보세요.</p>')+
@@ -5795,6 +5827,83 @@ function renderTime(){
 }
 V74.renderTime=renderTime;
 V74._tm=function(){return tmLoad();};
+
+/* ── 📖 타임머신 책 읽기 팝업 (#v74TmReader) ── */
+var tmReaderKey=null, tmReaderFocus=null, tmReaderScroll=[];
+function tmReaderIsOpen(){ var r=Q('v74TmReader'); return !!(r&&r.classList&&r.classList.contains('on')); }
+function tmScrollSave(){
+ tmReaderScroll=[];
+ try{ tmReaderScroll.push({win:true,top:(W.pageYOffset||(D.documentElement&&D.documentElement.scrollTop)||0)}); }catch(e){}
+ var el=Q('v74timeBody'); var p=el?el.parentNode:null; var guard=0;
+ while(p&&p!==D.documentElement&&p!==D.body&&guard++<14){
+  try{ var cs=W.getComputedStyle(p); if(cs&&/(auto|scroll)/.test(cs.overflowY||''))tmReaderScroll.push({el:p,top:p.scrollTop}); }catch(e){}
+  p=p.parentNode;
+ }
+ try{ var se=D.scrollingElement||D.documentElement; if(se)tmReaderScroll.push({win:true,top:se.scrollTop}); }catch(e){}
+ try{ tmReaderFocus=D.activeElement||null; }catch(e){}
+}
+function tmScrollRestore(){
+ tmReaderScroll.forEach(function(x){
+  try{ if(x.win){ W.scrollTo(0,x.top); } else if(x.el){ x.el.scrollTop=x.top; } }catch(e){}
+ });
+}
+function ensureTmReader(){
+ var oldSc=Q('v74TmReaderScrim'); if(oldSc&&oldSc.parentNode)oldSc.parentNode.removeChild(oldSc);
+ var r=Q('v74TmReader');
+ if(!r){ r=D.createElement('div'); r.id='v74TmReader'; r.setAttribute('role','dialog'); r.setAttribute('aria-modal','true'); r.setAttribute('aria-labelledby','v74TmReaderT'); D.body.appendChild(r); }
+ return r;
+}
+function tmReaderHtml(k){
+ var b=TM_BOOKS[k]; if(!b)return '';
+ var s=tmLoad(); var rd=!!(s.read&&s.read[k]);
+ var ps=(Array.isArray(b.body)&&b.body.length?b.body:[b.txt]).map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+ var era=(b.place==='seonsa'?'🪨 선사 시대':'🏯 조선 시대');
+ return '<div class="v74tmr-card">'+
+  '<div class="v74tmr-top"><span class="v74badge'+(b.place==='joseon'?' gold':'')+'">'+era+'</span><span class="v74badge">📖 '+esc(k)+'</span>'+
+  '<button type="button" class="v74tmr-x" data-v74tmrclose="1" aria-label="책 읽기 창 닫기">✕ 닫기</button></div>'+
+  '<h3 class="v74tmr-t" id="v74TmReaderT">'+esc(b.t)+'</h3>'+
+  '<div class="v74tmr-body" id="v74TmReaderBody">'+ps+'</div>'+
+  (rd?'<p class="v74tmr-state" id="v74TmReaderState">✅ 다 읽은 책이에요 — «✅ 읽음» 배지가 목록에 남아 있어요.</p>':'')+
+  '<div class="v74tmr-foot"><button type="button" class="v74btn gold" id="v74TmDoneBtn" data-v74tmrdone="'+esc(k)+'">✅ 다 읽었어요</button>'+
+  '<button type="button" class="v74btn soft" data-v74tmrclose="1">✕ 닫기</button></div></div>';
+}
+function openTmReader(k){
+ if(!TM_BOOKS[k])return;
+ var r=ensureTmReader();
+ tmReaderKey=k;
+ r.innerHTML=tmReaderHtml(k);
+ r.classList.add('on');
+ if(D.body)D.body.classList.add('v74-tmreader-on');
+ try{ var fx=r.querySelector('.v74tmr-x'); if(fx&&fx.focus)fx.focus({preventScroll:true}); }catch(e){}
+ tmScrollRestore();
+}
+function closeTmReader(){
+ var k=tmReaderKey; tmReaderKey=null;
+ var r=Q('v74TmReader'); if(r)r.classList.remove('on');
+ if(D.body)D.body.classList.remove('v74-tmreader-on');
+ tmScrollRestore();
+ try{
+  var tb=Q('v74timeBody'); var back=(k&&tb)?tb.querySelector('[data-v74timebook="'+k+'"]'):null;
+  if(back&&back.focus)back.focus({preventScroll:true}); else if(tmReaderFocus&&tmReaderFocus.focus&&tmReaderFocus.isConnected)tmReaderFocus.focus({preventScroll:true});
+ }catch(e){}
+}
+function tmOpenBook(k){
+ if(!TM_BOOKS[k])return;
+ tmScrollSave();                 /* 책을 펼치기 전 보던 위치를 기억 */
+ var s=tmLoad(); s.book=k; s.place=TM_BOOKS[k].place; tmSave();
+ renderTime();
+ openTmReader(k);
+}
+function tmMarkRead(k){
+ if(!TM_BOOKS[k])return;
+ var s=tmLoad(); if(!s.read||typeof s.read!=='object'||Array.isArray(s.read))s.read={};
+ s.read[k]=Date.now(); tmSave();
+ renderTime();
+ var r=Q('v74TmReader');
+ if(r&&tmReaderIsOpen()){ var st=r.scrollTop; r.innerHTML=tmReaderHtml(k); r.scrollTop=st; }
+ toast('📖 '+k+' 《'+TM_BOOKS[k].t.replace(/[《》]/g,'')+'》 다 읽었어요!');
+}
+if(!V74._tmKeyBound){ V74._tmKeyBound=true; D.addEventListener('keydown',function(e){ if((e.key==='Escape'||e.key==='Esc')&&tmReaderIsOpen()){ try{e.preventDefault();}catch(x){} closeTmReader(); } }); }
 
 /* ═══════════════════ 6) 💻 내 서재 — 1분 코딩 #1 ═══════════════════ */
 var CODING_SERIES=[
@@ -5978,7 +6087,11 @@ V74._click=function(e,t){
  if((el=t.closest('[data-v74timerun]'))){ e.preventDefault(); var tm1=V74._tm(); tm1.running=!tm1.running; tmSave(); renderTime(); return true; }
  if((el=t.closest('[data-v74timespeed]'))){ e.preventDefault(); var tm2=V74._tm(); tm2.speed=Number(el.dataset.v74timespeed)||1; tmSave(); renderTime(); return true; }
  if((el=t.closest('[data-v74timeplace]'))){ e.preventDefault(); var tm3=V74._tm(); tm3.place=el.dataset.v74timeplace==='joseon'?'joseon':'seonsa'; tmSave(); renderTime(); return true; }
- if((el=t.closest('[data-v74timebook]'))){ e.preventDefault(); var tm4=V74._tm(); var bk=el.dataset.v74timebook; if(TM_BOOKS[bk]){ tm4.book=bk; tm4.place=TM_BOOKS[bk].place; tmSave(); renderTime(); } return true; }
+ if((el=t.closest('[data-v74tmscope]'))){ e.preventDefault(); tmBookScope=(el.dataset.v74tmscope==='all')?'all':'era'; renderTime(); return true; }
+ if((el=t.closest('[data-v74timebook]'))){ e.preventDefault(); tmOpenBook(el.dataset.v74timebook); return true; }
+ if((el=t.closest('[data-v74tmrdone]'))){ e.preventDefault(); tmMarkRead(el.dataset.v74tmrdone); return true; }
+ if((el=t.closest('[data-v74tmrclose]'))){ e.preventDefault(); closeTmReader(); return true; }
+ if(t.id==='v74TmReader'){ e.preventDefault(); closeTmReader(); return true; }   /* 반투명 바깥 배경 클릭 → 닫기 */
  if((el=t.closest('[data-v74timecp]'))){ e.preventDefault(); var tm5=V74._tm();
   tm5.checkpoints.push({id:'cp'+Date.now().toString(36), day:tm5.day, mins:tm5.mins, place:tm5.place, book:tm5.book, label:'제'+tm5.day+'일차 '+V74.pad(Math.floor(tm5.mins/60))+':'+V74.pad(tm5.mins%60)+' · '+TM_PLACES[tm5.place].name, when:V74.today()+' '+V74.pad(new Date().getHours())+':'+V74.pad(new Date().getMinutes())+' 저장'});
   if(tm5.checkpoints.length>30)tm5.checkpoints=tm5.checkpoints.slice(-30);

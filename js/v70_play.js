@@ -86,14 +86,20 @@ function refreshChips(){
 /* ─────────────────────────── 도감 목록 ─────────────────────────── */
 function listHtml(kind){
  var s=st();var arr=BOOKS.filter(function(b){return b.k===kind;});
- return '<div class="v70dex-list">'+arr.map(function(b){
-  var id=bid(b),r=s.read[id]||{},done=isDone(s,id);
-  var stt=done?'✅ 완독':(r.p1||r.p2?'📖 읽는 중':(r.quiz?'📝 퀴즈 완료':'🆕 새 책'));
+ var flt=(W.__v74LibFilter||'unread');
+ var doneN=arr.filter(function(b){return isDone(s,bid(b));}).length;
+ var tot=arr.length;
+ var shown=arr.filter(function(b){var d=isDone(s,bid(b)); return flt==='all'||(flt==='read'?d:!d);});
+ var badge='<div class="v74lib-badge">📖 완독 <button type="button" data-v74libf="read" class="'+(flt==='read'?'on':'')+'">'+doneN+'</button> / <button type="button" data-v74libf="all" class="'+(flt==='all'?'on':'')+'">'+tot+'</button> <small class="v74note">'+(flt==='unread'?'← 지금은 미완독만 · 숫자를 누르면 완독만/전체':'← 숫자를 누르면 미완독만/전체')+'</small></div>';
+ var list=shown.length?shown.map(function(b){
+  var id=bid(b),done=isDone(s,id);
   return '<button type="button" class="v70dex-card'+(done?' done':'')+'" data-v70dex="'+id+'">'+
-   '<span class="e">'+b.emoji+'</span><span class="t"><b>'+esc(b.name)+'</b><small>'+(kind==='plant'?'식물 도감 ':'동물 도감 ')+b.i+' · '+stt+' · ✍️ 클로드</small></span><span class="go">📖</span></button>';
- }).join('')+'</div>'+
+   '<span class="e">'+b.emoji+'</span><span class="t"><b>'+esc(b.name)+'</b></span><span class="go">📖</span></button>';
+ }).join(''):'<div class="v70li-note">'+(flt==='unread'?'🎉 이 도감은 모두 완독했어요! 위 숫자를 눌러 완독한 책을 다시 볼 수 있어요.':'아직 없어요')+'</div>';
+ return badge+'<div class="v70dex-list">'+list+'</div>'+
  '<p class="v70li-note">📖 책을 펼쳐 <b>1쪽·2쪽</b>을 다 읽고 <b>한 줄 퀴즈</b>를 맞히면 <b>💡 지식 해금</b>! 해금하면 새 작물·동물 지식이 반짝여요.</p>';
 }
+window.__v74LibRefresh=function(){try{renderPane();}catch(e){}};
 
 /* ─────────────────────────── 책 읽기 ─────────────────────────── */
 var curBook=null,curPage=1;
@@ -124,7 +130,7 @@ function renderReader(){
      (r.quiz?'<button type="button" class="pri" data-v70dexquiz="'+id+'">📝 한 줄 퀴즈 다시 보기</button>':'<button type="button" class="pri" data-v70dexquiz="'+id+'">📝 한 줄 퀴즈 풀기</button>'))+
   '</div>'+
   (isDone(st(),id)?'<div class="v70li-kbanner">✅ 도감 완독 · 💡 '+esc(b.name)+' 지식 해금 완료!</div>':'')+
- '</div>';
+ '<div class="v71author v74author-end">✍️ 지은이: 📚 책방 도령 클로드</div></div>';
  sf.hidden=false;
  msg('');
 }

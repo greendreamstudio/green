@@ -1,0 +1,184 @@
+{
+  "quotes": [
+    {
+      "author": "소크라테스",
+      "quote_original": "ὁ ἀνεξέταστος βίος οὐ βιωτός",
+      "quote_ko": "성찰하지 않는 삶은 살 가치가 없다.",
+      "source": "플라톤 『소크라테스의 변명』 38a",
+      "theme": "지혜",
+      "one_line_use": "오늘 한 일 하나를 '왜 했지?' 하고 돌아봐요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "소크라테스",
+      "quote_original": "ἃ μὴ οἶδα οὐδὲ οἴομαι εἰδέναι",
+      "quote_ko": "나는 모르는 것을 안다고 생각하지도 않는다.",
+      "source": "플라톤 『소크라테스의 변명』 21d",
+      "theme": "지혜",
+      "one_line_use": "모르면 '아직 몰라요'라고 말해 봐요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "소크라테스",
+      "quote_original": "οὐ τὸ ζῆν ... ἀλλὰ τὸ εὖ ζῆν",
+      "quote_ko": "가장 소중히 여길 것은 그저 사는 것이 아니라 잘 사는 것이다.",
+      "source": "플라톤 『크리톤』 48b",
+      "theme": "삶",
+      "one_line_use": "바쁜 하루에도 나답게 좋은 일 하나를 골라요.",
+      "verification": "출처 확보"
+    },
+    {
+      "author": "아리스토텔레스",
+      "quote_original": "δίκαια πράττοντες δίκαιοι γινόμεθα",
+      "quote_ko": "정의로운 일을 행함으로써 우리는 정의로워진다.",
+      "source": "『니코마코스 윤리학』 2권 1장 1103a–b",
+      "theme": "습관",
+      "one_line_use": "되고 싶은 모습의 행동을 오늘 한 번 해요.",
+      "verification": "출처 확보"
+    },
+    {
+      "author": "아리스토텔레스",
+      "quote_original": "μία χελιδὼν ἔαρ οὐ ποιεῖ",
+      "quote_ko": "제비 한 마리가 봄을 만들지는 않는다.",
+      "source": "『니코마코스 윤리학』 1권 7장 1098a",
+      "theme": "꾸준함",
+      "one_line_use": "하루의 성공이나 실패로 전부를 정하지 말아요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "아리스토텔레스",
+      "quote_original": "ἄνευ φίλων οὐδεὶς ἕλοιτ᾽ ἂν ζῆν",
+      "quote_ko": "다른 좋은 것을 모두 가져도 친구 없이 살기를 택할 사람은 없다.",
+      "source": "『니코마코스 윤리학』 8권 1장 1155a",
+      "theme": "우정",
+      "one_line_use": "생각난 친구에게 안부 한 줄을 보내요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "공자",
+      "quote_original": "學而時習之，不亦說乎",
+      "quote_ko": "배우고 때때로 익히면 또한 기쁘지 아니한가.",
+      "source": "『논어』 학이편 1장",
+      "theme": "배움",
+      "one_line_use": "어제 배운 것을 5분만 다시 펴 봐요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "공자",
+      "quote_original": "知之爲知之，不知爲不知，是知也",
+      "quote_ko": "아는 것을 안다 하고 모르는 것을 모른다 하는 것, 이것이 앎이다.",
+      "source": "『논어』 위정편 17장",
+      "theme": "정직",
+      "one_line_use": "헷갈리는 것은 솔직하게 물어봐요.",
+      "verification": "출처 확보"
+    },
+    {
+      "author": "공자",
+      "quote_original": "三人行，必有我師焉",
+      "quote_ko": "세 사람이 길을 가면 그중에 반드시 내 스승이 있다.",
+      "source": "『논어』 술이편",
+      "theme": "겸손",
+      "one_line_use": "오늘 만난 사람에게서 배울 점 하나를 찾아요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "공자",
+      "quote_original": "過而不改，是謂過矣",
+      "quote_ko": "잘못하고도 고치지 않는 것, 이것을 잘못이라 한다.",
+      "source": "『논어』 위령공편",
+      "theme": "변화",
+      "one_line_use": "실수는 하나만 골라 바로 고쳐요.",
+      "verification": "출처 확보"
+    },
+    {
+      "author": "공자",
+      "quote_original": "君子和而不同",
+      "quote_ko": "군자는 어울리되 똑같아지지는 않는다.",
+      "source": "『논어』 자로편 23장",
+      "theme": "조화",
+      "one_line_use": "의견이 달라도 다정하게 말해요.",
+      "verification": "출처 확보"
+    },
+    {
+      "author": "세네카",
+      "quote_original": "ignoranti quem portum petat nullus suus ventus est",
+      "quote_ko": "어느 항구로 갈지 모르는 사람에게는 어떤 바람도 순풍이 아니다.",
+      "source": "『루킬리우스에게 보내는 도덕 서한』 71.3",
+      "theme": "목표",
+      "one_line_use": "시작 전에 오늘의 항구를 한 줄로 적어요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "세네카",
+      "quote_original": "homines dum docent discunt",
+      "quote_ko": "사람은 가르치면서 배운다.",
+      "source": "『루킬리우스에게 보내는 도덕 서한』 7.8",
+      "theme": "배움",
+      "one_line_use": "배운 것을 누군가에게 쉽게 설명해 봐요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "세네카",
+      "quote_original": "non quia difficilia sunt non audemus, sed quia non audemus difficilia sunt",
+      "quote_ko": "어려워서 시도하지 못하는 것이 아니라, 시도하지 않아서 어려운 것이다.",
+      "source": "『루킬리우스에게 보내는 도덕 서한』 104.26",
+      "theme": "용기",
+      "one_line_use": "미뤄 둔 일의 첫 동작만 해 봐요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "마르쿠스 아우렐리우스",
+      "quote_original": "ἀγαθὸν ἄνδρα ... εἶναι τοιοῦτον",
+      "quote_ko": "좋은 사람이 어떠해야 하는지 더는 논하지 말고, 그런 사람이 되어라.",
+      "source": "『명상록』 10권 16장",
+      "theme": "실천",
+      "one_line_use": "말하려던 친절을 바로 행동으로 옮겨요.",
+      "verification": "출처 확보"
+    },
+    {
+      "author": "마르쿠스 아우렐리우스",
+      "quote_original": "τὸ ἐν ὁδῷ ἐνστατικόν",
+      "quote_ko": "길을 막던 것이 길을 가는 데 도움이 된다.",
+      "source": "『명상록』 5권 20장",
+      "theme": "역경",
+      "one_line_use": "막힌 일에서 배울 수 있는 것을 하나 찾아요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "마르쿠스 아우렐리우스",
+      "quote_original": "ἄριστος τρόπος τοῦ ἀμύνεσθαι τὸ μὴ ἐξομοιοῦσθαι",
+      "quote_ko": "가장 좋은 복수는 그와 똑같아지지 않는 것이다.",
+      "source": "『명상록』 6권 6장",
+      "theme": "절제",
+      "one_line_use": "날 선 말에는 잠시 숨을 고르고 답해요.",
+      "verification": "원문 대조 완료"
+    },
+    {
+      "author": "니체",
+      "quote_original": "Hat man sein warum? des Lebens, so verträgt man sich fast mit jedem wie?",
+      "quote_ko": "삶의 '왜'를 가진 사람은 거의 모든 '어떻게'를 견딘다.",
+      "source": "『우상의 황혼』 '잠언과 화살' 12",
+      "theme": "의미",
+      "one_line_use": "힘든 일 앞에서 내가 하는 이유를 떠올려요.",
+      "verification": "출처 확보"
+    },
+    {
+      "author": "니체",
+      "quote_original": "Amor fati: das sei von nun an meine Liebe!",
+      "quote_ko": "아모르 파티(운명애), 이제부터 이것이 나의 사랑이 되기를!",
+      "source": "『즐거운 학문』 276절",
+      "theme": "수용",
+      "one_line_use": "바꿀 수 없는 오늘의 조건도 내 것으로 안아 봐요.",
+      "verification": "출처 확보"
+    },
+    {
+      "author": "노자",
+      "quote_original": "千里之行，始於足下",
+      "quote_ko": "천 리 길도 발밑에서 시작된다.",
+      "source": "『도덕경』 64장",
+      "theme": "시작",
+      "one_line_use": "큰 목표는 발밑의 한 걸음부터 해요.",
+      "verification": "원문 대조 완료"
+    }
+  ]
+}

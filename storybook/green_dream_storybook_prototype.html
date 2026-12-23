@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9f4e8">
+<title>초록꿈 왕국 · 살아 움직이는 책</title>
+<style>
+:root{--ink:#25372c;--green:#477b55;--mint:#e9f4e8;--cream:#fffdf6;--line:#d7e5d7;--gold:#b58a3b}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#edf6ec,#fffaf0);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+main{max-width:900px;margin:auto;padding:18px}
+header{padding:24px 20px;border:1px solid var(--line);border-radius:22px;background:#ffffffd9;box-shadow:0 8px 28px #2e57300d}
+h1{margin:4px 0 8px;font-size:clamp(24px,5vw,34px)} h2{font-size:20px;margin:0 0 12px}
+.sub{color:#617565;margin:0}.pill{display:inline-block;background:#e7f1e5;color:#386443;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 5px 20px #2e573008}
+.wide{grid-column:1/-1}.muted{color:#718174;font-size:13px}.book{background:linear-gradient(145deg,#fffdf4,#f2f7eb);border:1px solid #e6dfc9}
+.bookcover{border-radius:14px;background:linear-gradient(145deg,#d9ead7,#fff0cc);padding:20px;text-align:center;margin-bottom:12px}
+.bookcover .emoji{font-size:42px}.bookcover strong{display:block;font-size:20px;margin-top:8px}
+button{border:0;border-radius:12px;padding:11px 14px;background:var(--green);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#edf4eb;color:#355a3d;border:1px solid var(--line)}
+button.gold{background:#a67c32}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.progress{height:9px;background:#e9eee7;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:#76a77a;width:0;transition:width .2s}
+.story{line-height:1.85;white-space:pre-line;font-size:15px;min-height:100px}
+.chatlog{height:260px;overflow:auto;background:#f8fbf6;border:1px solid var(--line);border-radius:14px;padding:12px}
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;margin:7px 0;line-height:1.55;font-size:14px;white-space:pre-wrap}
+.msg.ai{background:#e8f2e6;border-top-left-radius:4px}.msg.user{background:#fff0d7;margin-left:auto;border-top-right-radius:4px}
+input{width:100%;padding:12px;border:1px solid #cdddcf;border-radius:12px;font-size:15px;background:#fff}
+.choice{display:block;width:100%;text-align:left;margin:7px 0;background:#f1f6ef;color:#314d36;border:1px solid #d8e6d7}
+.choice:hover{background:#e4f0e1}
+.stat{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e0e8df;font-size:14px}
+footer{text-align:center;color:#778678;font-size:12px;padding:20px}
+.notice{background:#fff8e7;border:1px solid #f0dfb4;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6}
+.hidden{display:none!important}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:12px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="pill">초록꿈 왕국 · 첫 번째 실험</span>
+  <h1>📖 살아 움직이는 책 속 세계</h1>
+  <p class="sub">책이 길을 열고, 경험이 나를 키우고, 꿈이 세상을 만든다!</p>
+</header>
+
+<div class="grid">
+<section class="panel book">
+  <div class="bookcover"><div class="emoji">👑 📚 🌲</div><strong>백설공주, 왕자를 차다</strong><span class="muted">초록꿈 왕국 오리지널 각색 · 제1권</span></div>
+  <h2>1. 먼저 책을 읽어요</h2>
+  <div id="bookText" class="story">옛날 어느 왕국에 백설이라는 공주가 살았어요.
+숲에서 위험을 피해 지내던 백설은 일곱 난쟁이와 친구가 되었지요. 난쟁이들은 백설을 가족처럼 도왔고, 백설도 그들과 힘을 합쳐 숲속 집을 가꾸었어요.
+
+어느 날 왕자가 백설을 찾아왔어요. 두 사람은 서로에게 호감을 느꼈지만, 왕자는 백설이 난쟁이들과 친하게 지내는 모습을 불편해하기 시작했어요.
+
+“그 일곱 사람과 대체 어떤 사이요?”
+
+백설은 생각했어요. 사랑한다는 이유로 친구를 끊어야 할까? 결혼은 서로를 소유하는 일일까?
+
+이야기는 여기서 잠시 멈춰요. 다음 장은 책을 읽은 당신의 선택으로 시작됩니다.</div>
+  <div class="progress"><span id="readBar"></span></div>
+  <div class="muted" id="readLabel">책을 끝까지 읽어 주세요. (읽기 확인용 진행 버튼)</div>
+  <div class="actions"><button id="readBtn" class="secondary">책을 다 읽었어요</button><button id="resetBtn" class="secondary">처음부터 다시</button></div>
+</section>
+
+<section class="panel">
+  <h2>2. 입장 조건</h2>
+  <div class="stat"><span>책 완독</span><strong id="bookStatus">읽기 전</strong></div>
+  <div class="stat"><span>현재 레벨</span><strong>Lv. 1</strong></div>
+  <div class="stat"><span>필요 레벨</span><strong>Lv. 1 (시제품)</strong></div>
+  <div class="stat"><span>세계 입장</span><strong id="gateStatus">잠김</strong></div>
+  <div class="notice" style="margin-top:12px">이번 시제품은 독서·레벨 해금 구조를 시험하기 위해 입장 레벨을 1로 설정했어요. 실제 게임에서는 여왕님이 정한 레벨 조건으로 바꿉니다.</div>
+  <div class="actions"><button id="enterBtn" disabled>📖 책 속으로 들어가기</button></div>
+</section>
+
+<section class="panel wide hidden" id="worldPanel">
+  <span class="pill">책 속 세계 · 숲속 오솔길</span>
+  <h2 style="margin-top:10px">🌳 백설공주의 다음 장면</h2>
+  <div class="story" id="sceneText">왕자가 다시 물었어요. “그 일곱 난쟁이와 어떤 관계요?”
+백설은 대답을 기다리는 왕자를 바라보았어요. 이제 당신이 백설의 다음 행동을 정할 차례예요.</div>
+  <div class="actions" id="choices">
+    <button class="choice" data-choice="calm">① “그들은 소중한 친구예요. 존중해 주세요.”</button>
+    <button class="choice" data-choice="angry">② “제 친구를 의심하다니 불쾌해요!”</button>
+    <button class="choice" data-choice="leave">③ “이 결혼은 다시 생각하겠어요.”</button>
+    <button class="choice" data-choice="talk">④ 왕자와 이유를 차분히 이야기해 본다.</button>
+    <button class="choice" data-choice="free">⑤ 왕궁을 떠나 내 길을 찾는다.</button>
+  </div>
+  <div class="stat"><span>관계의 존중</span><strong id="respect">0</strong></div>
+  <div class="stat"><span>왕자의 의심</span><strong id="jealousy">0</strong></div>
+  <div class="stat"><span>나의 독립성</span><strong id="freedom">0</strong></div>
+</section>
+
+<section class="panel wide hidden" id="chatPanel">
+  <h2>💬 등장인물과 직접 대화하기</h2>
+  <p class="muted">왕자에게 하고 싶은 말을 직접 적어 보세요. 선택지에 없는 말도 괜찮아요.</p>
+  <div class="chatlog" id="chatLog" aria-live="polite">
+    <div class="msg ai">왕자: “백설, 내 질문에 답해 주시오. 그 일곱 난쟁이와 어떤 사이요?”</div>
+  </div>
+  <div class="actions">
+    <input id="chatInput" placeholder="백설의 말이나 행동을 입력해 보세요…" maxlength="400">
+  </div>
+  <div class="actions">
+    <button id="sendBtn">보내기</button>
+    <button id="voiceBtn" class="secondary">🎙️ 말해서 입력</button>
+    <button id="speakBtn" class="secondary">🔊 답변 읽어주기</button>
+  </div>
+  <p class="muted" id="voiceStatus">음성 입력은 지원되는 브라우저에서만 작동해요.</p>
+</section>
+
+<section class="panel wide hidden" id="endingPanel">
+  <span class="pill">현재 이야기의 결과</span>
+  <h2 style="margin-top:10px">🌷 당신의 선택이 만든 장면</h2>
+  <div class="story" id="endingText"></div>
+  <div class="notice">이것은 최종 결말이 아니라 현재까지의 이야기 결과예요. 대화와 새로운 선택으로 이야기를 계속 바꿀 수 있어요.</div>
+  <div class="actions"><button id="continueBtn">이야기 계속하기</button><button id="newPathBtn" class="secondary">다른 선택으로 다시 시작</button></div>
+</section>
+
+<section class="panel wide">
+  <h2>🧠 이야기 기억</h2>
+  <p class="muted">이 브라우저 안에 완독 여부와 선택 기록을 저장합니다. 다른 기기와 자동 동기화되지는 않아요.</p>
+  <div id="memoryText" class="muted">아직 저장된 모험이 없어요.</div>
+</section>
+</div>
+<footer>초록꿈 왕국 시제품 · 그림 없는 경량 버전 · 브라우저 로컬 저장</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "greenDreamStoryPrototypeV1";
+let state = {read:false, entered:false, respect:0, jealousy:0, freedom:0, choices:[], lastReply:"", scene:0};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render();}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)state={...state,...s};}catch(e){}render();}
+function render(){
+ $("readBar").style.width=state.read?"100%":"0%";
+ $("readLabel").textContent=state.read?"완독 완료! 책 속 세계의 문이 열렸어요.":"책을 끝까지 읽어 주세요.";
+ $("bookStatus").textContent=state.read?"완독":"읽기 전";
+ $("gateStatus").textContent=state.read?"입장 가능":"잠김";
+ $("enterBtn").disabled=!state.read;
+ $("worldPanel").classList.toggle("hidden",!state.entered);
+ $("chatPanel").classList.toggle("hidden",!state.entered);
+ $("endingPanel").classList.toggle("hidden",!state.entered || state.choices.length===0);
+ $("respect").textContent=state.respect;
+ $("jealousy").textContent=state.jealousy;
+ $("freedom").textContent=state.freedom;
+ $("memoryText").textContent=state.choices.length?`기록된 선택 ${state.choices.length}회 · 최근 선택: ${state.choices[state.choices.length-1]} · 존중 ${state.respect} / 의심 ${state.jealousy} / 독립 ${state.freedom}`:"아직 저장된 모험이 없어요.";
+ if(state.entered) updateEnding();
+}
+function addMsg(who,text){const d=document.createElement("div");d.className="msg "+(who==="user"?"user":"ai");d.textContent=(who==="user"?"나: ":"왕자: ")+text;$("chatLog").appendChild(d);$("chatLog").scrollTop=$("chatLog").scrollHeight;}
+function updateEnding(){
+ let t="당신은 아직 이야기를 만들어 가는 중이에요. 다음 대화와 선택이 새로운 장면을 열어요.";
+ if(state.freedom>=2)t="백설은 자신의 길을 선택했어요. 숲의 친구들과 새로운 삶을 시작했지만, 앞으로 어떤 인연을 만날지는 아직 정해지지 않았어요.";
+ else if(state.jealousy>=3)t="왕자의 의심은 깊어졌고 백설은 자신의 마음을 지키기로 했어요. 두 사람의 관계는 큰 갈림길에 섰어요.";
+ else if(state.respect>=2)t="왕자는 백설의 친구와 자유를 존중하는 법을 배우기 시작했어요. 두 사람이 서로를 이해할 수 있을지는 앞으로의 대화에 달렸어요.";
+ else if(state.choices.length)t="백설은 자신의 생각을 분명히 전했어요. 왕자는 그 말을 듣고 잠시 생각에 잠겼어요. 다음 선택은 당신의 몫이에요.";
+ $("endingText").textContent=t;
+}
+function choice(k){
+ const lines={
+ calm:["그들은 제 소중한 친구예요. 저를 사랑한다면 제 인간관계도 존중해 주세요.",0,0,1],
+ angry:["제 친구들을 의심하는 건 저를 믿지 않는다는 뜻인가요? 그런 태도는 받아들일 수 없어요.",0,1,1],
+ leave:["저는 의심받으면서 결혼하고 싶지 않아요. 결혼은 다시 생각하겠어요.",0,1,2],
+ talk:["무엇이 걱정되는지 말해 주세요. 다만 의심이나 통제가 아니라 대화로 풀고 싶어요.",1,0,0],
+ free:["저는 제 삶을 선택하겠어요. 친구들과 숲으로 돌아가 제 길을 찾을게요.",0,0,2]
+ };
+ const [say,r,j,f]=lines[k];state.respect+=r;state.jealousy+=j;state.freedom+=f;state.choices.push(k);addMsg("user",say);addMsg("ai",replyFor(say));save();
+}
+function replyFor(s){
+ const t=s.toLowerCase();
+ if(/친구|난쟁이|존중/.test(t))return "그들이 당신에게 소중한 사람들이라는 건 알겠소. 하지만 내가 느끼는 불안도 이야기하고 싶소. 서로의 자유를 지키면서 대화할 수 있겠소?";
+ if(/헤어|그만|떠나|취소|안녕/.test(t))return "잠깐, 정말 떠나겠다는 거요? 당신의 선택을 막을 수는 없소. 다만 내 행동을 돌아보겠소.";
+ if(/사랑|좋아/.test(t))return "나도 당신을 아끼오. 그렇지만 사랑한다는 말만으로 충분하지 않다는 걸 이제 배우는 중이오.";
+ if(/싫|화|불쾌|의심/.test(t))return "내 질문이 당신을 불편하게 했다는 걸 알겠소. 변명하기보다 왜 그랬는지 생각해 보겠소.";
+ if(/왜|이유|걱정/.test(t))return "당신을 잃을까 봐 두려웠소. 하지만 그 두려움 때문에 당신을 의심해도 되는 건 아니겠지.";
+ return "그 말에 대해 조금 더 생각해 보겠소. 당신은 어떻게 하고 싶소? 나는 듣고 있소.";
+}
+function send(){
+ const v=$("chatInput").value.trim();if(!v)return;
+ addMsg("user",v);state.choices.push("직접 대화: "+v.slice(0,50));
+ if(/친구|존중|믿어|함께/.test(v))state.respect++;
+ if(/의심|질투|감시|통제/.test(v))state.jealousy++;
+ if(/떠나|헤어|혼자|내 길|취소/.test(v))state.freedom++;
+ const r=replyFor(v);addMsg("ai",r);state.lastReply=r;$("chatInput").value="";save();
+}
+$("readBtn").onclick=()=>{state.read=true;save();};
+$("resetBtn").onclick=()=>{if(confirm("독서와 모험 기록을 처음부터 다시 시작할까요?")){localStorage.removeItem(KEY);location.reload();}};
+$("enterBtn").onclick=()=>{if(!state.read)return;state.entered=true;save();$("chatLog").innerHTML='<div class="msg ai">왕자: “백설, 내 질문에 답해 주시오. 그 일곱 난쟁이와 어떤 사이요?”</div>';};
+$("choices").addEventListener("click",e=>{const b=e.target.closest("[data-choice]");if(b)choice(b.dataset.choice);});
+$("sendBtn").onclick=send;$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+$("continueBtn").onclick=()=>{$("sceneText").textContent="왕자는 백설의 대답을 곱씹으며 한 걸음 물러섰어요. 숲 저편에서 난쟁이 친구들이 손을 흔들고 있어요. 당신은 다음에 무엇을 할까요?";$("chatInput").focus();};
+$("newPathBtn").onclick=()=>{if(confirm("책은 그대로 두고 모험의 선택만 다시 시작할까요?")){state={...state,entered:true,respect:0,jealousy:0,freedom:0,choices:[],lastReply:"",scene:0};$("chatLog").innerHTML='<div class="msg ai">왕자: “백설, 내 질문에 답해 주시오. 그 일곱 난쟁이와 어떤 사이요?”</div>';save();}};
+$("voiceBtn").onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("voiceStatus").textContent="이 브라우저는 음성 입력을 지원하지 않아요. 키보드로 입력해 주세요.";return;}
+ const rec=new SR();rec.lang="ko-KR";rec.interimResults=false;
+ $("voiceStatus").textContent="듣고 있어요… 말씀해 주세요.";
+ rec.onresult=e=>{$("chatInput").value=e.results[0][0].transcript;$("voiceStatus").textContent="음성을 글자로 바꿨어요. 보내기를 눌러 주세요.";};
+ rec.onerror=()=>{$("voiceStatus").textContent="음성 입력을 사용할 수 없어요. 마이크 권한을 확인해 주세요.";};
+ rec.onend=()=>{};rec.start();
+};
+$("speakBtn").onclick=()=>{
+ if(!("speechSynthesis" in window)){$("voiceStatus").textContent="이 브라우저는 음성 읽기를 지원하지 않아요.";return;}
+ const text=state.lastReply||"백설, 당신의 이야기를 듣고 있소.";
+ const u=new SpeechSynthesisUtterance(text);u.lang="ko-KR";speechSynthesis.cancel();speechSynthesis.speak(u);
+};
+load();
+</script>
+</body>
+</html>

@@ -199,7 +199,13 @@ $("voiceBtn").onclick=()=>{
 $("speakBtn").onclick=()=>{
  if(!("speechSynthesis" in window)){$("voiceStatus").textContent="이 브라우저는 음성 읽기를 지원하지 않아요.";return;}
  const text=state.lastReply||"백설, 당신의 이야기를 듣고 있소.";
- const u=new SpeechSynthesisUtterance(text);u.lang="ko-KR";speechSynthesis.cancel();speechSynthesis.speak(u);
+ const voices=speechSynthesis.getVoices();
+const u=new SpeechSynthesisUtterance(text);
+u.lang="ko-KR";
+const maleVoice=voices.find(v=>v.lang.startsWith("ko") && /male|남성|남자/i.test(v.name));
+if(maleVoice) u.voice=maleVoice;
+speechSynthesis.cancel();
+speechSynthesis.speak(u);
 };
 load();
 </script>

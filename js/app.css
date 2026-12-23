@@ -7345,3 +7345,174 @@ body.v74-tmreader-on #v74TmReader{display:flex}
  .v74grid3{gap:4px}
  .v74clock{font-size:20px}
 }
+
+/* ═══ v75 ═══ */
+/* ══════════════════════════════════════════════════════════════════════════
+   v75 · 🎄 크리스마스 이브 에디션 — 행운엽전방 9×5 무스크롤 · UI 초깔끔 · 초록 골프장 ·
+   생활지식대 자격증 마당 · 바닷속 도감 · 타임머신 P1 · 내 서재 책장 · 고전 동화 · 여행·소리
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 상단 떠 있는 🔍 제거 → ☰ 서랍 헤더 [🔍][⚙️][🏠][✕] 한 곳 수납 ── */
+#v72SearchBtn{display:none!important}
+.v75dwh-btns{display:flex;gap:3px;margin-left:auto}
+.v75dwh-btns button{min-width:36px;min-height:36px;border-radius:10px;border:1.4px solid #e0c06a;background:#fff8dc;color:#6b4a08;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer;line-height:1}
+.v72dw-head{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.v72dw-head>button:last-child{margin-left:0}
+
+/* ── ② 입장창 [➕][입력창][🎤][↑] — 외부 마이크 버튼 복귀 ── */
+#v72ChatInputBar #v72MicBtn{display:flex!important;align-items:center;justify-content:center;flex:0 0 auto;font-size:17px}
+#v72ChatInputBar #v72EmoBtn{display:none!important}
+
+/* ── ③ 서랍: ⭐ 자주 쓰는 메뉴 접힘 + 📰 왕국 소식 · ☯️ 오늘 일진 ── */
+.v75dw-fav{margin:0 0 6px}
+.v75dw-favtoggle{width:100%;min-height:44px;border-radius:13px;border:1.5px solid #e0c06a;background:linear-gradient(160deg,#fff8dc,#fff3bd);color:#6b4a08;font-size:12.5px;font-weight:900;font-family:inherit;cursor:pointer;text-align:left;padding:0 11px}
+.v75dw-favbox{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:5px}
+.v75dw-favbox.on{display:grid}
+.v75dw-favbox button{min-height:44px;border-radius:12px;border:1.4px solid #d5e6cb;background:#fffdf4;color:#2f5c39;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer;padding:4px 6px;word-break:keep-all}
+.v75dw-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}
+.v75dw-more button{min-height:42px;border-radius:12px;border:1.4px solid #cfe0c2;background:#f6fbf2;color:#2f5c39;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer}
+
+/* ── ④ 프로필 팝업 «나의 공간 바로가기» ── */
+.v75prof-go{margin:0 0 8px;padding:8px;border-radius:13px;border:1.4px solid #e4d3a4;background:#fffaf0}
+.v75prof-go b{display:block;font-size:11.5px;color:#6b4a08;margin-bottom:5px}
+.v75prof-go div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.v75prof-go button{min-height:42px;border-radius:11px;border:1.4px solid #cfe0c2;background:#fffdf4;color:#2f5c39;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer}
+
+/* ── ⑤ 팝업 공통(왕국 소식 · 오늘 일진 · 설정) ── */
+#v75PopScrim{position:fixed;inset:0;z-index:5481;background:#0e2012aa;display:none}
+#v75Pop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5486;display:none;
+ width:min(420px,calc(100vw - 16px));max-height:84vh;overflow-y:auto;padding:11px 11px 12px;box-sizing:border-box;
+ background:rgba(255,253,244,.97);border:1.8px solid #e4d3a4;border-radius:20px;box-shadow:0 18px 46px #0b1a0d66}
+body.v75-pop-on #v75PopScrim{display:block}
+body.v75-pop-on #v75Pop{display:block}
+.v75pop-head{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.v75pop-head b{font-size:13.5px;color:#23402a}
+.v75pop-head button{margin-left:auto;min-height:36px;padding:0 11px;border-radius:11px;border:1.5px solid #cfe0c2;background:#f6fbf2;color:#2f5c39;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer}
+.v75newsrow{padding:7px 8px;border:1.3px solid #dbe8cf;border-radius:11px;background:#fffdf4;margin-bottom:5px;font-size:11.5px;font-weight:800;color:#3c5642;line-height:1.45}
+.v75newsrow time{display:block;font-size:9.5px;color:#8a9b85;font-weight:800;margin-top:2px}
+.v75pop-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}
+.v75pop-go button{min-height:44px;border-radius:12px;border:1.5px solid #e0c06a;background:#fff8dc;color:#6b4a08;font-size:12px;font-weight:900;font-family:inherit;cursor:pointer}
+
+/* ── ⑥ 대화: 👉 바로 가기 버튼 ── */
+.v75jumpbtn{margin-top:5px;min-height:38px;padding:0 12px;border-radius:11px;border:1.5px solid #2f6b3c;background:#2f6b3c;color:#fff;font-size:12px;font-weight:900;font-family:inherit;cursor:pointer;display:inline-block}
+.v72bub .v75eggimg{display:block;max-width:170px;height:auto;border-radius:12px}
+.v72bub.v72stk img.v75eggimg{max-width:190px}
+
+/* ── ⑦ 🍀 행운엽전방 1~45 한 화면(9×5) 무스크롤 무지개 피커 ── */
+.v75pickopen{display:block;width:100%;min-height:48px;margin:0 0 7px;border-radius:14px;border:1.8px solid #e0b94e;
+ background:linear-gradient(160deg,#fff8dc,#ffe58a);color:#5a3f1c;font-size:13px;font-weight:900;font-family:inherit;cursor:pointer;padding:5px 8px;line-height:1.3}
+.v75pickopen small{display:block;font-size:9.5px;font-weight:800;color:#8a6a2a}
+.v72loto-grid.v75oldgrid{display:none!important}
+#v75Pick{position:fixed;inset:0;z-index:9710;display:none;background:linear-gradient(170deg,#eaf7e2,#fff8dc 60%,#ffe9ef)}
+body.v75pick-on #v75Pick{display:block}
+#v75Pick .v75pk-card{height:100vh;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;
+ width:100%;max-width:640px;margin:0 auto;padding:6px 7px calc(6px + env(safe-area-inset-bottom))}
+.v75pk-top{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#2f5c39;flex:0 0 auto}
+.v75pk-top .t{font-size:14.5px}
+.v75pk-top .coin{margin-left:auto;font-size:11.5px;background:#fff8dc;border:1.3px solid #e0c06a;border-radius:99px;padding:2px 8px;color:#6b4a08}
+.v75pk-top .x{min-width:38px;min-height:38px;border-radius:11px;border:1.4px solid #cfe0c2;background:#fffdf4;color:#2f5c39;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit}
+.v75pk-sub{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;color:#6b8367;flex:0 0 auto}
+.v75pk-sub .cnt{margin-left:auto;color:#2f6b3c;font-size:11.5px}
+.v75pk-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:4px 3px;align-items:center;padding:4px;border-radius:16px;border:1.8px solid #e4d3a4;background:#fffdf4cc}
+.v75pk-num{width:100%;height:auto;max-height:100%;aspect-ratio:1/1;min-height:0;border-radius:50%;border:2px solid #fff;font-size:clamp(11px,3.6vw,20px);font-weight:900;font-family:inherit;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center;padding:0;box-shadow:0 2px 0 #0000001f,inset 0 -2px 0 #00000014;transition:transform .08s;position:relative}
+.v75pk-num:active{transform:scale(.94)}
+.v75pk-num.on{border:3px solid #23402a;box-shadow:0 0 0 2px #ffe58a,0 0 12px #ffd84a;transform:scale(1.04)}
+.v75pk-num.on::after{content:'✓';position:absolute;font-size:9px;color:#fff;text-shadow:0 0 3px #000;transform:translate(11px,-11px)}
+.v75pk-num span{display:none}
+.v75pk-sel{flex:0 0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-items:center}
+.v75pk-slot{height:34px;border-radius:99px;border:1.6px dashed #bfd3b0;background:#f6fbf2;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#8a9b85}
+.v75pk-slot.has{border-style:solid;border-color:#fff;color:#23402a;box-shadow:0 1px 0 #0000001f}
+.v75pk-btns{flex:0 0 auto;display:grid;grid-template-columns:1.3fr 1fr .6fr;gap:5px}
+.v75pk-btns button{min-height:46px;border-radius:13px;border:1.6px solid #cfe0c2;background:#fffdf4;color:#2f5c39;font-size:12.5px;font-weight:900;font-family:inherit;cursor:pointer}
+.v75pk-btns button.ok{border-color:#2f6b3c;background:linear-gradient(160deg,#3d8550,#2f6b3c);color:#fff}
+.v75pk-btns button.rs{border-color:#c39a3d;background:linear-gradient(160deg,#fff3bd,#ffe58a);color:#6b4a08}
+.v75pk-msg{flex:0 0 auto;min-height:15px;font-size:10.5px;font-weight:900;color:#a2562b;text-align:center}
+@media (min-width:700px){ #v75Pick .v75pk-card{padding:12px 14px;gap:7px;max-width:660px} .v75pk-top .t{font-size:18px} .v75pk-num{font-size:20px} .v75pk-slot{height:42px;font-size:14px} .v75pk-btns button{min-height:50px;font-size:14px} }
+
+/* ── ⑧ ⏳ 타임머신 P1: 숨은그림 지도 · 시대 이동 연출 · 전통놀이 ── */
+.v75tm-map{position:relative;border-radius:16px;overflow:hidden;border:1.8px solid #e4d3a4;background:#fffdf4}
+.v75tm-map img{display:block;width:100%;height:auto}
+.v75tm-hot{position:absolute;border-radius:50%;border:2.4px solid transparent;background:transparent;cursor:pointer;padding:0}
+.v75tm-hot.hint{border-color:#ffd84a;background:#ffd84a33;animation:v75pulse 1.1s infinite}
+.v75tm-hot.found{border-color:#3f8a54aa;background:#3f8a5422}
+.v75tm-hintbtn{position:absolute;right:6px;bottom:6px;min-height:34px;padding:0 10px;border-radius:99px;border:1.4px solid #e0c06a;background:#fff8dce6;color:#6b4a08;font-size:10.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.v75tm-shot{position:relative}
+.v75tm-shot .hot{position:absolute;border-radius:12px;border:2.4px solid transparent;background:transparent;cursor:pointer;padding:0}
+.v75tm-shot .hot.hint{border-color:#ffd84a;background:#ffd84a2e;animation:v75pulse 1.1s infinite}
+.v75tm-shot .hot.found{border-color:#3f8a54aa;background:#3f8a541f}
+@keyframes v75pulse{0%,100%{opacity:.55}50%{opacity:1}}
+body.v75-travel-on #v75Travel{display:flex}
+#v75Travel{position:fixed;inset:0;z-index:9800;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;
+ background:radial-gradient(circle at 50% 40%,#fff8dc,#bfe6ff 45%,#4a6fa5 100%);color:#23402a;font-weight:900;text-align:center;overflow:hidden}
+#v75Travel .ship{font-size:56px;animation:v75fly 1.1s ease-in-out infinite}
+#v75Travel .tx{font-size:16px}
+#v75Travel .stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.4px,transparent 1.6px);background-size:46px 46px;opacity:.5;animation:v75zoom 1.1s linear infinite}
+@keyframes v75fly{0%{transform:translateX(-46px) rotate(-8deg)}50%{transform:translateX(46px) rotate(8deg)}100%{transform:translateX(-46px) rotate(-8deg)}}
+@keyframes v75zoom{from{background-position:0 0}to{background-position:0 -92px}}
+.v75game{border-radius:14px;border:1.6px solid #e4d3a4;background:linear-gradient(170deg,#fffaf0,#f2f9ea);padding:9px 10px;margin-top:6px}
+.v75game .bar{height:14px;border-radius:99px;background:#e6efdc;border:1px solid #d5e6cb;overflow:hidden;margin:5px 0}
+.v75game .bar b{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ffd84a,#e0604c);transition:width .12s}
+
+/* ── ⑨ ⛳ 초록 골프장 ── */
+.v75hero-img{display:block;width:100%;border-radius:14px;border:1.6px solid #e4d3a4;margin:6px 0}
+.v75shot-img{display:block;width:100%;border-radius:13px;border:1.5px solid #dbe8cf;margin:4px 0 6px}
+.v75poster{display:block;width:72%;max-width:260px;border-radius:14px;border:1.6px solid #e4d3a4;margin:5px auto}
+.v75golf-score{font-size:22px;font-weight:900;color:#2f5c39}
+.v75tag{display:inline-block;font-size:10.5px;font-weight:900;color:#2f5c39;background:#eef6e2;border:1.3px solid #cfe0c2;border-radius:99px;padding:3px 9px;margin:2px 3px 2px 0;cursor:pointer;font-family:inherit;min-height:34px}
+.v75tag.on{background:#3f8a52;border-color:#2f6b3c;color:#fff}
+
+/* ── ⑩ 🎓 자격증 마당 ── */
+.v75srcline{border-left:4px solid #e0b94e;background:#fffaf0;border-radius:0 12px 12px 0;padding:7px 9px;margin:5px 0;font-size:10.5px;font-weight:800;color:#5c4a1c;line-height:1.5}
+.v75licgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.v75liccard{border:1.4px solid #d5e6cb;border-radius:12px;background:#fffdf4;padding:6px 7px;font-size:11px;color:#2f5c39;line-height:1.35}
+.v75liccard b{display:block;font-size:11.5px;margin-bottom:1px}
+.v75liccard small{display:block;font-size:9.5px;font-weight:800;color:#7d9079;margin-bottom:3px}
+.v75liccard a{display:inline-block;font-size:9.5px;font-weight:900;color:#2f6b3c;text-decoration:underline;margin-right:5px}
+.v75liccard.read{border-color:#8fbf7c;background:#f3fae9}
+.v75sq{border:1.4px solid #d5e6cb;border-radius:13px;padding:8px 9px;margin:0 0 6px;background:#fffdf4}
+.v75sq .q{font-size:11.5px;font-weight:900;color:#2f5c39;line-height:1.5;margin-bottom:5px}
+.v75sq .opt{display:block;width:100%;text-align:left;margin-bottom:4px;min-height:40px;padding:6px 9px;border-radius:11px;border:1.4px solid #cfe0c2;background:#f6fbf2;color:#2f5c39;font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer;line-height:1.35}
+.v75sq .opt.right{border-color:#2f6b3c;background:#dff2d2}
+.v75sq .opt.wrong{border-color:#e0604c;background:#ffe3d6}
+.v75sq .fb{font-size:10.5px;font-weight:800;line-height:1.45;margin-top:4px}
+.v75sq .fb.ok{color:#2f7a43}.v75sq .fb.bad{color:#a2562b}
+.v75srch{width:100%;min-height:42px;border-radius:12px;border:1.5px solid #cfe0c2;padding:0 10px;font-size:12px;font-family:inherit;box-sizing:border-box;margin-bottom:5px}
+
+/* ── ⑪ 🐋 바닷속 도감 ── */
+.v75dexn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.v75dex{border:1.5px solid #d5e6cb;border-radius:13px;background:#fffdf4;padding:8px;text-align:left;font-family:inherit;cursor:pointer;color:#2f5c39;min-height:56px}
+.v75dex b{display:block;font-size:12px}
+.v75dex small{display:block;font-size:9.5px;font-weight:800;color:#7d9079;margin-top:2px;line-height:1.35}
+.v75dex.lock{background:#eef2ec;color:#9aab9a}
+.v75dex.lock b{filter:blur(3.4px);opacity:.75}
+.v75dex.on{border-color:#8fbf7c;background:#f3fae9}
+.v75dex.myth{border-style:dashed;border-color:#c9a8e0;background:#faf4ff;color:#5b3a78}
+.v75dex.myth.lock{background:#f1edf5;color:#a897b8}
+
+/* ── ⑫ 💻 내 서재 책장 ── */
+.v75shelf{position:relative;border-radius:16px;overflow:hidden;border:1.8px solid #e4d3a4;margin:6px 0}
+.v75shelf img{display:block;width:100%}
+.v75shelf .row{position:absolute;left:6%;right:6%;display:flex;gap:4px;align-items:flex-end;justify-content:flex-start}
+.v75shelf .bk{flex:0 0 auto;width:14.5%;height:100%;border-radius:4px 4px 2px 2px;border:1.4px solid #ffffffcc;box-shadow:0 2px 3px #00000033;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;text-shadow:0 1px 2px #0006}
+.v75shelf .bk.lock{background:#b9c4b6!important;border-style:dashed;color:#e8eee6;font-size:11px}
+
+/* ── ⑬ 📖 고전 동화 3×3 스프라이트 ── */
+.v75spr{width:100%;aspect-ratio:3/2;background-repeat:no-repeat;background-size:300% 300%;border-radius:10px;border:1.4px solid #d5e6cb;background-color:#f6fbf2}
+.v75spr.lock{filter:grayscale(1) brightness(0.35) contrast(.6);opacity:.7}
+.v75sprcell{background:#fffdf4;border:1.4px solid #d5e6cb;border-radius:12px;padding:4px;text-align:center;font-size:10px;font-weight:900;color:#2f5c39;cursor:pointer;font-family:inherit}
+.v75sprcell.on{border-color:#8fbf7c;background:#f3fae9}
+.v75sprcell b{display:block;margin-top:2px;font-size:10px}
+
+/* ── ⑭ 🎵 소리방 · 여행 카드 ── */
+.v75a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1.4px solid #e0c06a;background:#fff8dc;color:#6b4a08;font-size:12px;font-weight:900;text-decoration:none;padding:0 8px;text-align:center}
+.v75tripimg{display:block;width:100%;border-radius:13px;border:1.5px solid #dbe8cf;margin:4px 0}
+
+@media (min-width:900px){
+ .v75licgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .v75dexn{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* v75 보완: 행운엽전방 피커가 떠 있는 동안 뒤 화면 스크롤 잠금 */
+body.v75pick-on{overflow:hidden!important;touch-action:none}
+#v75Pick{touch-action:none}

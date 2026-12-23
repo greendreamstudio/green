@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#e9f2e5">
 <meta name="supported-color-schemes" content="light">
-<title>초록꿈 왕국 v74</title>
+<title>초록꿈 왕국 v75</title>
 <link rel="stylesheet" href="js/app.css">
 <link rel="preload" as="script" href="js/app.js">
 <link rel="preload" as="script" href="js/v72.js">
@@ -18,7 +18,7 @@
 <body class="v72-shell v72-tab-chat">
 <svg id="v50elSprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="v50elSym" viewBox="0 0 32 32"><defs><linearGradient id="v50elG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2dc9f"/><stop offset=".45" stop-color="#d9b45f"/><stop offset="1" stop-color="#b9862f"/></linearGradient></defs><path fill="url(#v50elG)" fill-rule="evenodd" stroke="#8a6520" stroke-width="1.2" stroke-linejoin="round" d="M16 1a15 15 0 1 0 0 30 15 15 0 0 0 0-30ZM11.4 11.4h9.2v9.2h-9.2Z"/><circle cx="16" cy="16" r="13.35" fill="none" stroke="#fff6d4" stroke-width="1" opacity=".5"/><rect x="10.1" y="10.1" width="11.8" height="11.8" rx="1" fill="none" stroke="#a4762a" stroke-width="1" opacity=".8"/><rect x="10.1" y="10.1" width="11.8" height="11.8" rx="1" fill="none" stroke="#fffbe8" stroke-width=".5" opacity=".35" transform="translate(.5 .5)"/><path d="M5.6 19.6a11.7 11.7 0 0 1 8-13.6" fill="none" stroke="#fffdee" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><path d="M26.4 12.4a11.7 11.7 0 0 1-8 13.6" fill="none" stroke="#7a5817" stroke-width="1.4" stroke-linecap="round" opacity=".28"/><g fill="#8a6520" opacity=".62"><path d="M14.2 5.1h3.4v1.05h-2.35v1.2h-1.05z"/><path d="M14.2 25.3h1.05v1.2h2.35v1.05h-3.4z"/><path d="M5.2 14.2h1.05v2.35h1.2v1.05h-2.25z"/><path d="M25.75 14.2h1.05v3.4h-1.05z"/></g></symbol></svg>
 <div class="wrap">
-<header id="v61Head"><div class="v50-head-top"><h1>👑 초록꿈 왕국 <span class="ver-badge">v74</span></h1><button type="button" id="v50HeadProfile" aria-label="내 신분증 · 꾸미기 · 명예 뱃지 · 왕실 방명록" title="내 신분증"></button></div><div class="sub v61en">Green Dream Kingdom</div><div id="kingdomRankBadge" data-rank="0"><span class="rk-ic">🌱</span><span class="rk-name">새싹 촌락</span><span class="rk-ach">업적 0/20</span></div><div class="top-actions"><button type="button" id="v53MapBtn" aria-label="왕국 지도 바로 열기" title="왕국 지도로 이동"><span class="mb-ic">🗺️</span> 지도</button><button type="button" id="v56GuideBtn" aria-label="초록꿈 왕국 공식 공략집 열기" title="공략집 바로 열기"><span class="mb-ic">📘</span> 공략집</button><button id="soundToggle" class="v17-btn sound-btn" aria-pressed="true" title="효과음 켜기/끄기">🔊 효과음</button><button id="updateCheck">🔄 업데이트 확인</button><button id="saveNow">💾 저장하기</button><button id="backupNow" class="v17-btn">💾 백업</button><button id="restoreNow" class="v17-btn">📂 복원</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div></header>
+<header id="v61Head"><div class="v50-head-top"><h1>👑 초록꿈 왕국 <span class="ver-badge">v75</span></h1><button type="button" id="v50HeadProfile" aria-label="내 신분증 · 꾸미기 · 명예 뱃지 · 왕실 방명록" title="내 신분증"></button></div><div class="sub v61en">Green Dream Kingdom</div><div id="kingdomRankBadge" data-rank="0"><span class="rk-ic">🌱</span><span class="rk-name">새싹 촌락</span><span class="rk-ach">업적 0/20</span></div><div class="top-actions"><button type="button" id="v53MapBtn" aria-label="왕국 지도 바로 열기" title="왕국 지도로 이동"><span class="mb-ic">🗺️</span> 지도</button><button type="button" id="v56GuideBtn" aria-label="초록꿈 왕국 공식 공략집 열기" title="공략집 바로 열기"><span class="mb-ic">📘</span> 공략집</button><button id="soundToggle" class="v17-btn sound-btn" aria-pressed="true" title="효과음 켜기/끄기">🔊 효과음</button><button id="updateCheck">🔄 업데이트 확인</button><button id="saveNow">💾 저장하기</button><button id="backupNow" class="v17-btn">💾 백업</button><button id="restoreNow" class="v17-btn">📂 복원</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div></header>
 <div id="v56Breaker" class="v56-breaker" role="region" aria-label="왕국 전기 배전반 (분전함)"></div>
 <div class="stats v61hud" id="v61Hud">
  <span class="v61chip v61chip-lv">🏅 <b>Lv.<span id="level">1</span></b></span>
@@ -335,7 +335,7 @@
   <div id="v72ChatHead">
    <span class="pav" role="button" tabindex="0" data-v74profile="1" aria-label="프로필 열기 — 이름·호칭·캐릭터"><img id="v72ChatAv" src="assets/green_princess_portrait.webp" alt="초록공주 초상화"></span>
    <div class="wh"><b id="v72ChatName">👑 초록공주</b><small id="v72ChatHonor">여왕님 · 오늘도 반짝이는 하루</small></div>
-   <button type="button" class="v72ch-btn sm" id="v74NewBtn" aria-label="v74 새 기능 — 타임머신 바로 열기" title="✨ v74 새 기능 — 타임머신">✨ NEW</button>
+   <button type="button" class="v72ch-btn sm" id="v74NewBtn" aria-label="v75 새 기능 — 타임머신 P1 바로 열기" title="✨ v75 새 기능 — 타임머신 P1">✨ NEW</button>
    <button type="button" class="v72ch-btn sm" id="v72BriefTopBtn" aria-label="오늘의 아침 브리핑 펼치기">☀️ 브리핑</button>
   </div>
   <div id="v72NewsStrip"><span>📢</span><span class="tx" id="v72NewsTx">왕국 소식을 불러오는 중…</span><time id="v72NewsTime"></time></div>
@@ -414,7 +414,7 @@
 <div id="v72Start" role="region" aria-label="시작 화면 선택" aria-labelledby="v72StartT">
  <div class="v72start-card">
   <span class="av"><img src="assets/green_princess_portrait.webp" alt="초록공주 초상화"></span>
-  <h2 id="v72StartT">👑 초록꿈 왕국 v74 <span class="v73badge">✨ 마음의 선물</span></h2>
+  <h2 id="v72StartT">👑 초록꿈 왕국 v75 <span class="v73badge">🎄 크리스마스 이브</span></h2>
   <p>여왕님, 오늘은 어떻게 시작할까요?<br>언제든 아래 3탭으로 자유롭게 오가요.</p>
   <div class="opts">
    <button type="button" class="pri" data-v72start="chat">💬 초록공주와 톡으로 시작<small>대화가 먼저 반겨요 — 가장 가벼운 첫 화면</small></button>

@@ -1,5 +1,6 @@
 # 🎮 tapit — 초록꿈 왕국 신규 미니게임 실험실
 
+> 🚀 **그린스(Tapit) 복붙용 대량 주문서 13종** → [2026-12-25-mega-tapit-prompts.md](./2026-12-25-mega-tapit-prompts.md)
 > 📝 **그린스 (Greens · 2단계 Tapit) 게임 목록 & 주문서** → [2026-12-25-greens-game-list.md](./2026-12-25-greens-game-list.md)
 
 **Tapit이 만든 신규 미니게임·맛보기 결과물**을 여왕님이 올려 두는 전용 폴더예요. (`gipy/` 폴더처럼 쓰는 공간입니다.)

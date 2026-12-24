@@ -7572,32 +7572,54 @@ function levelNow(){try{ if(V.lv)return Number(V.lv())||1; }catch(e){} try{retur
 function ensureGate(){
  if(Q('v76Gate'))return;
  var g=D.createElement('section'); g.id='v76Gate'; g.setAttribute('role','region'); g.setAttribute('aria-label','초록꿈 왕국 비밀 그림문');
- g.innerHTML='<div class="v76gate-scroll" id="v76GateScroll"><div class="v76gate-track" id="v76GateTrack">'+
-  '<img src="'+IMG.entry+'" alt="초록꿈 왕국 수채화 파노라마 — 숲과 마을, 그리고 언덕 위 왕궁" draggable="false">'+
-  '<button type="button" class="v76gate-palace" data-v76gate="enter" aria-label="왕궁을 눌러 왕국으로 들어가기" title="왕궁으로 들어가기"></button>'+
+ g.innerHTML='<div class="v76gate-bg" aria-hidden="true"></div>'+
+  '<div class="v76gate-scroll" id="v76GateScroll"><div class="v76gate-track" id="v76GateTrack">'+
+  '<img src="'+IMG.entry+'" alt="초록꿈 왕국 수채화 — 언덕 위 왕궁과 마을, 돌다리와 토끼" draggable="false">'+
+  '<button type="button" class="v76gate-hs v76gate-castle" data-v76gate="go" data-v76dest="chat" aria-label="왕궁 — 왕국으로 들어가기"></button>'+
+  '<button type="button" class="v76gate-hs v76gate-left" data-v76gate="go" data-v76dest="farm" aria-label="왼쪽 초가집 — 내 밭으로 들어가기"></button>'+
+  '<button type="button" class="v76gate-hs v76gate-right" data-v76gate="go" data-v76dest="v74books" aria-label="오른쪽 초가집 — 내 서재로 들어가기"></button>'+
+  '<button type="button" class="v76gate-hs v76gate-bridge" data-v76gate="go" data-v76dest="v75tm" aria-label="돌다리와 시냇물 — 타임머신으로 들어가기"></button>'+
+  '<button type="button" class="v76gate-hs v76gate-rabbit" data-v76gate="go" data-v76dest="arcadeHome" aria-label="토끼와 꽃밭 — 오락실로 들어가기"></button>'+
   '<span class="v76gate-spark s1" aria-hidden="true">✦</span><span class="v76gate-spark s2" aria-hidden="true">✧</span><span class="v76gate-spark s3" aria-hidden="true">✦</span>'+
-  '</div></div>'+
-  '<div class="v76gate-guide" id="v76GateGuide"><span>✨ 왕궁을 톡 눌러 왕국으로 들어가 보세요!</span><button type="button" data-v76gate="skip">건너뛰기</button></div>';
+  '</div></div>';
  D.body.appendChild(g);
  try{ var im=g.querySelector('img'); if(im)im.addEventListener('load',function(){setTimeout(gateCenter,30);}); }catch(e){}
 }
 function gateCenter(){
- try{
-  var sc=Q('v76GateScroll'), tr=Q('v76GateTrack'); if(!sc||!tr)return;
-  var img=tr.querySelector('img'); if(!img)return;
-  var w=img.getBoundingClientRect().width||0; if(!w)return;
-  sc.scrollLeft=Math.max(0, Math.round(w*0.49 - sc.clientWidth/2));
- }catch(e){}
+ /* v76b: 세로 수채화(756×1344) — CSS가 화면 가운데 정렬 (가로 스크롤 없음) */
+ try{ var sc=Q('v76GateScroll'); if(sc)sc.scrollLeft=0; }catch(e){}
 }
 function gateShowGuide(on){ var gd=Q('v76GateGuide'); if(gd)gd.style.display=on?'flex':'none'; }
+var GATE_DEST={
+ chat:{tab:'chat',cat:'',toast:'🏰 왕궁으로 들어가요!'},
+ farm:{tab:'farm',cat:'farm',toast:'🌾 내 밭으로 들어가요!'},
+ v74books:{tab:'v74books',cat:'life',toast:'💻 내 서재로 들어가요!'},
+ v75tm:{tab:'v75tm',cat:'life',toast:'⏳ 타임머신으로 들어가요!'},
+ arcadeHome:{tab:'arcadeHome',cat:'arcade',toast:'🕹️ 추억의 오락실로 들어가요!'}
+};
+V76.GATE_DEST=GATE_DEST;
+var gateGoing=false;
+function gateRipple(el,e){
+ try{
+  var tr=Q('v76GateTrack'); if(!tr)return;
+  var r=tr.getBoundingClientRect(); var x,y;
+  if(e&&typeof e.clientX==='number'&&(e.clientX||e.clientY)){ x=e.clientX-r.left; y=e.clientY-r.top; }
+  else { var b=el.getBoundingClientRect(); x=b.left+b.width/2-r.left; y=b.top+b.height/2-r.top; }
+  var sp=D.createElement('span'); sp.className='v76gate-ripple'; sp.setAttribute('aria-hidden','true'); sp.style.left=x+'px'; sp.style.top=y+'px';
+  tr.appendChild(sp); setTimeout(function(){try{sp.remove();}catch(x){}},640);
+ }catch(e){}
+}
+function gateGoTap(el,e,dest){
+ if(gateGoing)return; gateGoing=true;
+ gateRipple(el,e);
+ setTimeout(function(){ gateGoing=false; gateEnterDest(dest); },170);
+}
 function gateOpen(){
  ensureGate();
+ gateGoing=false;
  D.body.classList.add('v76-gate-on'); D.body.classList.remove('v76-in-kingdom');
  try{ var st=Q('v72Start'); if(st)st.classList.remove('on'); }catch(e){}
- var gs=gateSt();
- var show=(gs.forceGuide || (levelNow()<=1 && !gs.guideDone));
- gateShowGuide(show);
- setTimeout(gateCenter,40); setTimeout(gateCenter,300);
+ gateShowGuide(false);
 }
 function gateSkip(){
  var gs=gateSt(); gs.guideDone=true; gs.forceGuide=false; gateSave(gs);
@@ -7615,6 +7637,20 @@ function gateEnter(){
  try{ var sb=qs('#v72Start.on [data-v72start="chat"]'); if(sb)sb.click(); }catch(e){}
  try{ if(V72.setTab)V72.setTab('chat'); }catch(e){}
 }
+function gateEnterDest(dest){
+ var d=(dest&&GATE_DEST[dest])?dest:'chat';
+ gateEnter();
+ try{ toast(GATE_DEST[d].toast); }catch(e){}
+ if(d==='chat')return;
+ setTimeout(function(){
+  try{
+   if(V72.closeDrawer)V72.closeDrawer();
+   if(V.openTab)V.openTab(GATE_DEST[d].tab,GATE_DEST[d].cat);
+   else if(typeof W.gdfShowTab==='function')W.gdfShowTab(GATE_DEST[d].tab,GATE_DEST[d].cat);
+  }catch(e){ W.__v76errs=(W.__v76errs||[]).concat('gateDest:'+e); }
+ },80);
+}
+V76.gateEnterDest=gateEnterDest; V76.gateCenter=gateCenter;
 
 /* ═══════════════ ③ ⚙️ 설정 통합 — 서랍 맨 아래 ⚙️ 설정 탭 안에 ─────────────── */
 function autoSendOn(){var u=lsGet('gdf_v74_ui',{}); return u.autoSend!==false;}
@@ -7985,7 +8021,9 @@ function bind76(){
   if((el=t.closest('#v76XmasBtn'))){ e.preventDefault(); openXmasModal(); return; }
   if((el=t.closest('[data-v76xmas]'))){ e.preventDefault(); openXmasModal(); return; }
   if((el=t.closest('[data-v76gate]'))){ e.preventDefault(); var k=el.dataset.v76gate;
-   if(k==='enter')gateEnter(); else if(k==='skip')gateSkip(); else if(k==='guide')gateReview(); else if(k==='door')gateOpen();
+   if(k==='go'){ gateGoTap(el,e,el.getAttribute('data-v76dest')||'chat'); return; }
+   if(k==='enter'){ gateGoTap(el,e,'chat'); return; }
+   if(k==='skip')gateSkip(); else if(k==='guide')gateReview(); else if(k==='door')gateOpen();
    return; }
   if((el=t.closest('[data-v76set]'))){ e.preventDefault(); var sk=el.dataset.v76set;
    if(sk==='autosend'){ setAutoSend(!autoSendOn()); toast('🎤 자동 전송 '+(autoSendOn()?'ON':'OFF')); }
@@ -8008,6 +8046,7 @@ var booted76=false;
 function boot76(){
  if(booted76)return; booted76=true;
  try{ bind76(); }catch(e){ W.__v76errs=(W.__v76errs||[]).concat('bind76:'+e); }
+ try{ if(W.__v76GateTap){ var _gt=W.__v76GateTap; W.__v76GateTap=0; if(_gt==='skip')gateSkip(); else gateEnterDest(_gt); } }catch(e){}
  try{ xmasApply(); }catch(e){ W.__v76errs=(W.__v76errs||[]).concat('xmas:'+e); }
  try{
   if(!Q('v76GateDoor')){
@@ -8017,6 +8056,7 @@ function boot76(){
  }catch(e){}
  try{ ensureModal(); }catch(e){}
  try{ ensureGate(); }catch(e){}
+ try{ var _gi=qs('#v76GateTrack > img'); if(_gi){ if(_gi.complete)setTimeout(gateCenter,30); else _gi.addEventListener('load',function(){setTimeout(gateCenter,30);}); } }catch(e){}
  observeBodies();
  /* gdfShowTab 래퍼 */
  try{
@@ -8043,7 +8083,7 @@ D.addEventListener('DOMContentLoaded',function(){ setTimeout(boot76,650); });
 setTimeout(boot76,1200); setTimeout(boot76,2400);
 
 /* 내보내기 */
-V76.gateOpen=gateOpen; V76.gateEnter=gateEnter; V76.gateSkip=gateSkip; V76.gateReview=gateReview; V76.gateSt=gateSt;
+V76.gateOpen=gateOpen; V76.gateEnter=gateEnter; V76.gateSkip=gateSkip; V76.gateReview=gateReview; V76.gateSt=gateSt; V76.gateEnterDest=gateEnterDest;
 V76.xmasSt=xmasSt; V76.xmasApply=xmasApply; V76.openXmasModal=openXmasModal; V76.xmasOpenGift=xmasOpenGift;
 V76.ensureSetBox=ensureSetBox; V76.ensureTmExtra=ensureTmExtra; V76.ensureTalesExtra=ensureTalesExtra; V76.ensureTripsExtra=ensureTripsExtra; V76.ensureLuckyOnLotto=ensureLuckyOnLotto;
 V76.qzSt=qzSt; V76.ecoSt=ecoSt; V76.bookSt=bookSt; V76.luckyToday=luckyToday; V76.DATA=D76;

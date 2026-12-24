@@ -7524,25 +7524,33 @@ body.v75pick-on{overflow:hidden!important;touch-action:none}
    ══════════════════════════════════════════════════════════════════════════ */
 
 /* ── ① 🏰 비밀 그림문(첫 화면) ── */
-#v76Gate{position:fixed;inset:0;z-index:9950;background:#0d2114;display:none;overflow:hidden}
+/* ── ① 🏰 비밀 그림문(첫 화면) — v76b 세로 수채화(756×1344) + 5곳 핫스팟 ── */
+#v76Gate{position:fixed;inset:0;z-index:99990;background:#0d2114;display:none;overflow:hidden}
 body.v76-gate-on #v76Gate{display:block}
 body.v76-gate-on{overflow:hidden!important}
-#v76Gate .v76gate-scroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-#v76Gate .v76gate-scroll::-webkit-scrollbar{display:none}
-#v76Gate .v76gate-track{position:relative;height:100%;width:max-content;margin:0 auto}
-#v76Gate .v76gate-track>img{display:block;height:100%;width:auto;max-width:none;user-select:none;-webkit-user-drag:none;-webkit-user-select:none}
-#v76Gate .v76gate-palace{position:absolute;left:41.4%;top:2.4%;width:15.6%;height:27%;border:none;background:transparent;padding:0;cursor:pointer;border-radius:46% 46% 34% 34%;-webkit-tap-highlight-color:transparent}
-#v76Gate .v76gate-palace:focus-visible{outline:2.5px solid #ffe58a;outline-offset:2px}
+#v76Gate .v76gate-bg{position:absolute;inset:0;background:radial-gradient(120% 78% at 50% 26%,#eef6fc 0%,#dfeef8 42%,#eef1dd 72%,#f8f0dd 100%)}
+#v76Gate .v76gate-scroll{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#v76Gate .v76gate-track{position:relative;height:100%;aspect-ratio:756/1344;width:auto;flex:0 0 auto;box-shadow:0 10px 46px rgba(22,44,28,.30)}
+#v76Gate .v76gate-track>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;max-width:none;user-select:none;-webkit-user-drag:none;-webkit-user-select:none}
+#v76Gate .v76gate-hs{position:absolute;border:none;background:transparent;padding:0;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+#v76Gate .v76gate-hs:focus-visible{outline:2.5px solid #ffe58a;outline-offset:2px}
+#v76Gate .v76gate-hs:active{background:rgba(255,250,220,.14)}
+#v76Gate .v76gate-castle{left:26.5%;top:15%;width:50%;height:40%}
+#v76Gate .v76gate-left{left:3%;top:56%;width:22%;height:10.5%}
+#v76Gate .v76gate-right{left:72%;top:55.5%;width:24%;height:12%}
+#v76Gate .v76gate-bridge{left:30%;top:68.5%;width:46%;height:11%}
+#v76Gate .v76gate-rabbit{left:53%;top:80%;width:45%;height:18.5%}
 #v76Gate .v76gate-spark{position:absolute;color:#fff8c4;font-size:clamp(12px,2.6vw,22px);line-height:1;pointer-events:none;text-shadow:0 0 8px #ffe066,0 0 16px #ffd84a;animation:v76spark 2.4s ease-in-out infinite}
-#v76Gate .v76gate-spark.s1{left:48.6%;top:5.4%}
-#v76Gate .v76gate-spark.s2{left:50.4%;top:9.6%;animation-delay:.8s;font-size:clamp(9px,1.9vw,15px)}
-#v76Gate .v76gate-spark.s3{left:46.6%;top:13.2%;animation-delay:1.5s;font-size:clamp(10px,2vw,16px)}
+#v76Gate .v76gate-spark.s1{left:48.0%;top:15.0%}
+#v76Gate .v76gate-spark.s2{left:51.2%;top:19.8%;animation-delay:.8s;font-size:clamp(9px,1.9vw,15px)}
+#v76Gate .v76gate-spark.s3{left:46.6%;top:24.2%;animation-delay:1.5s;font-size:clamp(10px,2vw,16px)}
 @keyframes v76spark{0%,100%{opacity:.15;transform:scale(.7) rotate(0)}45%{opacity:1;transform:scale(1.15) rotate(18deg)}}
-#v76Gate .v76gate-guide{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9960;
- display:none;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 20px);box-sizing:border-box;
- background:rgba(255,253,244,.96);border:1.7px solid #e4d3a4;border-radius:18px;padding:9px 10px 9px 13px;
- box-shadow:0 10px 26px #071a0b66;font-size:12.5px;font-weight:900;color:#2f4c34;letter-spacing:-.3px;line-height:1.35}
-#v76Gate .v76gate-guide button{flex:0 0 auto;min-height:36px;padding:0 11px;border-radius:11px;border:1.5px solid #cfe0c2;background:#f3fae9;color:#2f6b3c;font-weight:900;font-family:inherit;font-size:11.5px;cursor:pointer}
+#v76Gate .v76gate-ripple{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0%,rgba(255,244,190,.62) 45%,rgba(255,244,190,0) 72%);pointer-events:none;animation:v76ripple .6s ease-out forwards}
+@keyframes v76ripple{0%{transform:scale(.4);opacity:.95}100%{transform:scale(5.5);opacity:0}}
+#v76Gate .v76gate-guide{display:none!important}
+body.v76-gate-on *{visibility:hidden!important}
+body.v76-gate-on #v76Gate,body.v76-gate-on #v76Gate *{visibility:visible!important}
+body.v76-gate-on #v65EventModal,body.v76-gate-on [role="dialog"],body.v76-gate-on #v17Toast,body.v76-gate-on #v64Xbar,body.v76-gate-on #v72Start,body.v76-gate-on #v72Drawer,body.v76-gate-on #v72DrawerScrim,body.v76-gate-on #v69Drawer,body.v76-gate-on #v69Scrim,body.v76-gate-on #v76Snow,body.v76-gate-on #v76GateDoor{display:none!important}
 #v76GateDoor{position:fixed;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:1350;width:44px;height:44px;border-radius:50%;
  border:1.7px solid #e0c06a;background:rgba(255,250,230,.95);box-shadow:0 4px 12px #00000033;font-size:19px;line-height:1;
  display:none;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}

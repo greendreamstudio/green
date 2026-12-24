@@ -7663,7 +7663,7 @@ function ensureSetBox(){
   var xs=xmasSt();
   var d=D.createElement('div'); d.className='v76setbox';
   d.innerHTML='<div class="v74item"><b>🎤 음성 입력 자동 보내기</b><small>듣고 나면 자동으로 보내기</small><div class="v74row" style="margin-top:5px"><button type="button" class="v74chip'+(autoSendOn()?' on':'')+'" data-v76set="autosend">'+(autoSendOn()?'자동 전송 ON':'자동 전송 OFF')+'</button></div></div>'+
-   '<div class="v74item"><b>✨ 첫 걸음 안내 다시 보기</b><small>비밀 그림문의 «왕궁을 톡 눌러…» 안내를 다시 보여 드려요</small><div class="v74row" style="margin-top:5px"><button type="button" class="v74btn soft" data-v76gate="guide">✨ 첫 걸음 안내 다시 보기</button></div></div>'+
+   '<div class="v74item"><b>🏰 비밀 그림문 다시 보기</b><small>수채화 첫 화면을 다시 보여 드려요 — 왕궁·초가집·돌다리·토끼를 톡 누르면 바로 입장!</small><div class="v74row" style="margin-top:5px"><button type="button" class="v74btn soft" data-v76gate="guide">🏰 비밀 그림문 다시 보기</button></div></div>'+
    '<div class="v74item"><b>🎄 성탄 분위기</b><small>눈송이와 산타 모자 배지 · 선물 상자</small><div class="v74row" style="margin-top:5px"><button type="button" class="v74chip'+(xs.on?' on':'')+'" data-v76set="xmas">'+(xs.on?'🎄 성탄 분위기 ON':'성탄 분위기 OFF')+'</button><button type="button" class="v74btn soft" data-v76xmas="open">🎁 선물 상자</button></div></div>'+
    '<div class="v74item"><b>🌲 v76 성탄절 에디션</b><small>비밀 그림문 · 성탄 선물 · 레벨업 룰렛 정돈 · 행운엽전방 9×5 · 인형뽑기 · 1분 자동사냥 · 삼국·고려·사막·빙하 수채화 · 팀 원고 5종</small></div>';
   body.appendChild(d);

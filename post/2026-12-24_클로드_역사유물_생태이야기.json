@@ -1,0 +1,127 @@
+{
+  "verification_method": "2026-12-24 웹 검색 결과에 표시된 해당 페이지의 발췌문으로 대조(전체 원문 정독은 아님)",
+  "relics": [
+    {
+      "name": "백제 금동대향로",
+      "era": "삼국",
+      "feature": "부여 능산리 절터에서 나온 백제의 향로로, 산 모양 뚜껑 위에 봉황이 앉고 아래에서 용이 받칩니다.",
+      "source_name": "한국민족문화대백과사전",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0024394",
+      "status": "발췌문 확인"
+    },
+    {
+      "name": "광개토왕릉비",
+      "era": "삼국",
+      "feature": "414년 장수왕이 아버지의 업적을 기려 세운 고구려의 큰 비석입니다.",
+      "source_name": "한국민족문화대백과사전",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0005058",
+      "status": "발췌문 확인"
+    },
+    {
+      "name": "경주 첨성대",
+      "era": "삼국",
+      "feature": "『삼국유사』에 신라 선덕여왕 때 돌을 다듬어 쌓았다고 전하는 천문 관측 시설입니다.",
+      "source_name": "한국민족문화대백과사전",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0002925",
+      "status": "발췌문 확인"
+    },
+    {
+      "name": "청자 상감운학문 매병",
+      "era": "고려",
+      "feature": "구름과 학 무늬를 흑백 상감으로 새긴 고려청자입니다.",
+      "source_name": "한국민족문화대백과사전",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0056651",
+      "status": "발췌문 확인"
+    },
+    {
+      "name": "합천 해인사 대장경판",
+      "era": "고려",
+      "feature": "고려 고종 때 대장도감에서 새긴 8만여 판의 목판입니다.",
+      "source_name": "한국민족문화대백과사전",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0062711",
+      "status": "발췌문 확인"
+    },
+    {
+      "name": "직지심체요절",
+      "era": "고려",
+      "feature": "1377년 청주 흥덕사에서 금속활자로 찍었으며, 금속활자본은 하권이 프랑스국립도서관에 있습니다.",
+      "source_name": "한국민족문화대백과사전",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0025035",
+      "status": "발췌문 확인"
+    },
+    {
+      "name": "데니 태극기",
+      "era": "근현대",
+      "feature": "고종의 외교고문 데니가 간직했던, 국내에 현존하는 가장 오래된 태극기입니다.",
+      "source_name": "한국민족문화대백과사전",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0077584",
+      "status": "발췌문 확인"
+    },
+    {
+      "name": "말모이 원고",
+      "era": "근현대",
+      "feature": "주시경과 제자들이 참여해 만든 우리말 사전의 원고입니다.",
+      "source_name": "서울시 미디어허브",
+      "source_url": "https://mediahub.seoul.go.kr/archives/2002951",
+      "status": "발췌문 확인"
+    },
+    {
+      "name": "백범일지",
+      "era": "근현대",
+      "feature": "김구가 직접 쓴 자서전으로, 친필본이 1997년 보물로 지정되었습니다.",
+      "source_name": "한국민족문화대백과사전",
+      "source_url": "https://encykorea.aks.ac.kr/Article/E0022126",
+      "status": "발췌문 확인"
+    }
+  ],
+  "ecology_stories": [
+    {
+      "region": "빙하",
+      "title": "얼음 속의 작은 이웃",
+      "story": "북아메리카 태평양 연안의 어떤 빙하에는 얼음벌레라는 작고 검은 벌레가 살아요. 차가운 곳에 꼭 맞춰진 몸이라 따뜻해지면 오히려 견디지 못한답니다. 햇볕이 강한 낮에는 얼음 속에 숨었다가, 해 질 무렵 올라와 눈에 사는 조류 등을 먹어요.",
+      "source_name": "미국 국립공원관리청(NPS)",
+      "source_url": "https://www.nps.gov/subjects/geology/learnglaciericeworms.htm",
+      "status": "발췌문 확인"
+    },
+    {
+      "region": "빙하",
+      "title": "분홍빛 눈의 비밀",
+      "story": "여름 빙하나 눈밭이 수박처럼 붉게 물들 때가 있어요. 붉은 색소를 지닌 아주 작은 조류가 눈 위에서 자라기 때문이에요. 붉어진 눈은 햇빛을 더 많이 받아들여 흰 눈보다 빨리 녹는답니다.",
+      "source_name": "Science News Explores",
+      "source_url": "https://www.snexplores.org/article/watermelon-snow-helping-melt-glaciers",
+      "status": "발췌문 확인"
+    },
+    {
+      "region": "사막",
+      "title": "안개를 마시는 딱정벌레",
+      "story": "아프리카 나미브 사막에는 비가 아주 드물게 내려요. 그곳의 어떤 딱정벌레는 안개가 끼면 모래언덕 위에서 머리를 낮추고 몸을 기울여 서요. 몸에 맺힌 물방울이 입 쪽으로 흘러 귀한 물 한 모금이 된답니다.",
+      "source_name": "Nørgaard & Dacke (2010), Frontiers in Zoology",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599",
+      "status": "발췌문 확인"
+    },
+    {
+      "region": "사막",
+      "title": "선인장을 키우는 보모 나무",
+      "story": "소노라 사막의 사와로 선인장도 처음에는 아주 작은 아기예요. 많은 아기 사와로가 팔로베르데 같은 '보모 나무' 아래에서 자라요. 나무 그늘이 뜨거움과 추위를 덜어 주어 어린 선인장을 지켜 준답니다.",
+      "source_name": "미국 국립공원관리청(NPS)",
+      "source_url": "https://home.nps.gov/articles/000/climate-change-and-other-factors-influencing-the-saguaro-cactus.htm",
+      "status": "발췌문 확인"
+    },
+    {
+      "region": "제주도",
+      "title": "돌 위에 자란 숲, 곶자왈",
+      "story": "제주의 곶자왈은 용암이 만든 울퉁불퉁한 돌밭 위에 자란 숲이에요. 빗물은 돌 틈을 지나 땅속으로 스며들어 지하수가 돼요. 이 숲에서는 남쪽 식물과 북쪽 식물이 함께 살아가는 모습을 만날 수 있답니다.",
+      "source_name": "제주 톺아보기(제이누리)",
+      "source_url": "https://jnuri.net/news/article.html?no=61261",
+      "status": "발췌문 확인"
+    },
+    {
+      "region": "제주도",
+      "title": "제주 바다의 돌고래 가족",
+      "story": "제주 연안에는 남방큰돌고래가 무리를 지어 살아가요. 멀리 떠돌기보다 제주 바다에 머물며 지내는 이웃이에요. 이 돌고래는 보호받는 생물이라, 너무 가까이 다가가지 않고 조용히 지켜보는 것이 좋아요.",
+      "source_name": "파이낸셜뉴스, 인사이트",
+      "source_url": "https://www.fnnews.com/news/202612111916101010 ; https://www.insight.co.kr/news/547820",
+      "status": "발췌문 확인"
+    }
+  ]
+}

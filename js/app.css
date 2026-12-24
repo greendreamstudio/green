@@ -7516,3 +7516,247 @@ body.v75-travel-on #v75Travel{display:flex}
 /* v75 보완: 행운엽전방 피커가 떠 있는 동안 뒤 화면 스크롤 잠금 */
 body.v75pick-on{overflow:hidden!important;touch-action:none}
 #v75Pick{touch-action:none}
+
+/* ═══ v76 ═══ */
+/* ══════════════════════════════════════════════════════════════════════════
+   v76 · 🎄 2026 성탄절 에디션 — 비밀 그림문 · 성탄 깜짝 선물 · 룰렛/엽전방 다듬기 ·
+   인형뽑기 리뉴얼 · 1분 자동사냥 · 삼국·고려·사막·빙하 수채화 · 팀 원고 5종
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 🏰 비밀 그림문(첫 화면) ── */
+#v76Gate{position:fixed;inset:0;z-index:9950;background:#0d2114;display:none;overflow:hidden}
+body.v76-gate-on #v76Gate{display:block}
+body.v76-gate-on{overflow:hidden!important}
+#v76Gate .v76gate-scroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#v76Gate .v76gate-scroll::-webkit-scrollbar{display:none}
+#v76Gate .v76gate-track{position:relative;height:100%;width:max-content;margin:0 auto}
+#v76Gate .v76gate-track>img{display:block;height:100%;width:auto;max-width:none;user-select:none;-webkit-user-drag:none;-webkit-user-select:none}
+#v76Gate .v76gate-palace{position:absolute;left:41.4%;top:2.4%;width:15.6%;height:27%;border:none;background:transparent;padding:0;cursor:pointer;border-radius:46% 46% 34% 34%;-webkit-tap-highlight-color:transparent}
+#v76Gate .v76gate-palace:focus-visible{outline:2.5px solid #ffe58a;outline-offset:2px}
+#v76Gate .v76gate-spark{position:absolute;color:#fff8c4;font-size:clamp(12px,2.6vw,22px);line-height:1;pointer-events:none;text-shadow:0 0 8px #ffe066,0 0 16px #ffd84a;animation:v76spark 2.4s ease-in-out infinite}
+#v76Gate .v76gate-spark.s1{left:48.6%;top:5.4%}
+#v76Gate .v76gate-spark.s2{left:50.4%;top:9.6%;animation-delay:.8s;font-size:clamp(9px,1.9vw,15px)}
+#v76Gate .v76gate-spark.s3{left:46.6%;top:13.2%;animation-delay:1.5s;font-size:clamp(10px,2vw,16px)}
+@keyframes v76spark{0%,100%{opacity:.15;transform:scale(.7) rotate(0)}45%{opacity:1;transform:scale(1.15) rotate(18deg)}}
+#v76Gate .v76gate-guide{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9960;
+ display:none;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 20px);box-sizing:border-box;
+ background:rgba(255,253,244,.96);border:1.7px solid #e4d3a4;border-radius:18px;padding:9px 10px 9px 13px;
+ box-shadow:0 10px 26px #071a0b66;font-size:12.5px;font-weight:900;color:#2f4c34;letter-spacing:-.3px;line-height:1.35}
+#v76Gate .v76gate-guide button{flex:0 0 auto;min-height:36px;padding:0 11px;border-radius:11px;border:1.5px solid #cfe0c2;background:#f3fae9;color:#2f6b3c;font-weight:900;font-family:inherit;font-size:11.5px;cursor:pointer}
+#v76GateDoor{position:fixed;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:1350;width:44px;height:44px;border-radius:50%;
+ border:1.7px solid #e0c06a;background:rgba(255,250,230,.95);box-shadow:0 4px 12px #00000033;font-size:19px;line-height:1;
+ display:none;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+body.v76-in-kingdom #v76GateDoor{display:flex}
+body.v76-gate-on #v76GateDoor{display:none}
+body.v76-gate-on #v64Xbar,body.v76-gate-on #v65ChoriFab{display:none!important}
+
+/* ── ② 🎄 성탄절 깜짝 이벤트: 눈송이 · 산타 모자 배지 · 모달 ── */
+.v76-snow{position:fixed;inset:0;pointer-events:none;z-index:5400;overflow:hidden;display:none}
+body.v76-xmas-on .v76-snow{display:block}
+.v76-snow i{position:absolute;top:-8vh;font-style:normal;color:#fff;opacity:.86;text-shadow:0 0 6px #9cc8ff;animation:v76fall linear infinite}
+@keyframes v76fall{0%{transform:translateY(-10vh) translateX(0) rotate(0deg)}50%{transform:translateY(52vh) translateX(20px) rotate(90deg)}100%{transform:translateY(115vh) translateX(-8px) rotate(180deg)}}
+.v76-xmas-btn{display:none;position:relative;min-width:36px;min-height:36px;margin-left:5px;border-radius:50%;border:1.6px solid #e0b94e;
+ background:radial-gradient(circle at 34% 28%,#fffbe8,#ffe1e6 70%,#ffc6d0);font-size:18px;line-height:1;cursor:pointer;font-family:inherit;flex:0 0 auto;padding:0}
+body.v76-xmas-on .v76-xmas-btn{display:inline-flex;align-items:center;justify-content:center}
+#v72Top #v76XmasBtn{grid-column:3;grid-row:1;justify-self:end;align-self:center;width:34px;height:34px;min-width:34px;min-height:34px;margin-left:0;font-size:17px}
+.v76-xmas-btn .v76-hat{position:absolute;right:-5px;top:-6px;font-size:11px;transform:rotate(16deg);pointer-events:none}
+.v76-xmas-btn::after{content:'';position:absolute;left:2px;top:-2px;width:18px;height:12px;border-radius:11px 11px 3px 3px;background:linear-gradient(150deg,#e45252,#b72f3c);transform:rotate(-18deg);box-shadow:-3px 9px 0 -4px #fff;pointer-events:none}
+#v76ModalScrim{position:fixed;inset:0;z-index:7300;background:#0e2012aa;display:none}
+#v76Modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7310;display:none;
+ width:min(430px,calc(100vw - 16px));max-height:86vh;overflow-y:auto;box-sizing:border-box;
+ background:linear-gradient(175deg,#fffdf4,#f4fbee);border:1.9px solid #e4d3a4;border-radius:20px;box-shadow:0 18px 46px #0b1a0d66;padding:11px 11px 13px}
+body.v76-modal-on #v76ModalScrim{display:block}
+body.v76-modal-on #v76Modal{display:block}
+.v76m-head{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.v76m-head b{font-size:14px;color:#23402a}
+.v76m-x{margin-left:auto;min-height:36px;min-width:38px;border-radius:11px;border:1.4px solid #cfe0c2;background:#f6fbf2;color:#2f5c39;font-size:12px;font-weight:900;font-family:inherit;cursor:pointer}
+.v76xmas-gift{text-align:center;padding:6px 0 2px}
+.v76xmas-box{font-size:64px;line-height:1;display:inline-block;animation:v76bob 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 8px #0002)}
+.v76xmas-box.opened{animation:v76pop .5s ease-out}
+@keyframes v76bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes v76pop{0%{transform:scale(.6);opacity:.3}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.v76xnote{font-size:11.5px;font-weight:800;color:#6b7a63;margin:6px 0}
+.v76xbtn{display:block;width:100%;min-height:48px;border-radius:14px;border:1.8px solid #b9862f;background:linear-gradient(160deg,#ffe58a,#f5b93c);color:#5a3f1c;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 #b9862f55}
+.v76xmas-reward{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:8px 0 2px}
+.v76xmas-reward span{background:#fff8dc;border:1.4px solid #e0c06a;border-radius:11px;padding:7px 5px;font-size:11.5px;font-weight:900;color:#6b4a08}
+.v76xmas-card{margin-top:6px;border-radius:16px;overflow:hidden;border:1.7px solid #e4d3a4;background:#fffdf4}
+.v76xmas-card img{display:block;width:100%;height:auto}
+.v76xmas-msg{padding:9px 11px 11px}
+.v76xmas-msg b{display:block;font-size:14px;color:#2f4c34;margin-bottom:4px}
+.v76xmas-msg p{margin:4px 0;font-size:12px;font-weight:800;color:#3c5642;line-height:1.55}
+.v76xmas-msg small{display:block;margin-top:5px;font-size:10.5px;font-weight:800;color:#7d9079;text-align:right}
+
+/* ── ③ 🎡 레벨업 대왕 룰렛: 12시 빨간 화살표 제거 · 골든 글로우 · 회전 빛 ── */
+.v58-roupin{display:none!important}
+.v76-rouwheel{position:relative;width:100%;height:100%}
+.v76-rouwheel svg{filter:drop-shadow(0 3px 6px #0002)}
+.v76-rouwheel.win svg{filter:drop-shadow(0 0 10px #ffd24a) drop-shadow(0 0 24px #ffe98a)}
+.v76-roulight{position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0;display:none;z-index:2;
+ background:conic-gradient(from 0deg, rgba(255,255,255,0) 0deg 50deg, rgba(255,255,255,.62) 70deg, rgba(255,255,255,0) 96deg 220deg, rgba(255,255,255,.45) 250deg, rgba(255,255,255,0) 290deg 360deg)}
+.v58-rouwrap.spin .v76-roulight{display:block;opacity:.9;animation:v76sweep .85s linear infinite}
+@keyframes v76sweep{to{transform:rotate(360deg)}}
+.v76-rouglow{position:absolute;inset:-4px;border-radius:50%;pointer-events:none;opacity:0;border:4px solid #ffd24a;
+ box-shadow:0 0 16px #ffd24a,inset 0 0 14px #ffe9a0;transition:opacity .35s}
+.v76-rouglow.on{opacity:1;animation:v76glowpulse 1.4s ease-in-out infinite}
+@keyframes v76glowpulse{0%,100%{box-shadow:0 0 12px #ffd24a,inset 0 0 10px #ffe9a0}50%{box-shadow:0 0 28px #ffe066,inset 0 0 20px #fff3b0}}
+.v76segspark text{fill:#fff7c2;stroke:#e0a800;stroke-width:.6;paint-order:stroke;animation:v76tw 1.1s ease-in-out infinite}
+.v76segspark .v76tw2{animation-delay:.35s}
+.v76segspark .v76tw3{animation-delay:.65s}
+@keyframes v76tw{0%,100%{opacity:.25}50%{opacity:1}}
+.v76nw{white-space:nowrap}
+
+/* ── ④ 🍀 행운엽전방 9×5 피커 비주얼 리뉴얼(지피 원본 감성) ── */
+#v75Pick{background:radial-gradient(circle at 50% 0%,#dff3ff 0%,#eaf7e2 42%,#fff6d8 100%)}
+#v75Pick .v75pk-card.v76pk-card{background:transparent;gap:5px;padding:6px 7px calc(6px + env(safe-area-inset-bottom));justify-content:center}
+.v76pk-head{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-height:54px;padding:0 1px}
+.v76pk-mascot{flex:0 0 auto;width:52px;height:52px}
+.v76pk-mascot svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px #0003)}
+.v76pk-sign{flex:1 1 auto;min-width:0;text-align:center;padding:3px 6px 4px;border-radius:13px;border:2.4px solid #a67c2e;
+ background:linear-gradient(180deg,#f7d67a 0%,#e5ac45 55%,#c98d30 100%);box-shadow:inset 0 0 0 2px #fff1c4,0 3px 0 #8a6520;color:#fffdf2}
+.v76pk-sign b{display:block;font-size:clamp(17px,5vw,22px);font-weight:900;letter-spacing:-.5px;line-height:1.1;
+ color:#fffdf2;text-shadow:0 1.6px 0 #8a5b12,0 0 4px #8a5b12,1px 0 0 #8a5b12,-1px 0 0 #8a5b12}
+.v76pk-sign small{display:block;font-size:9.5px;font-weight:900;color:#6b4a08;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v76pk-globe{flex:0 0 auto;width:50px;height:50px}
+.v76pk-globe svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px #0003)}
+.v76pk-head .x{flex:0 0 auto;min-width:36px;min-height:36px;border-radius:11px;border:1.5px solid #d9b45f;background:#fffdf4;color:#6b4a08;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;padding:0}
+#v75Pick .v75pk-sub{padding:0 3px;color:#4d6b52}
+#v75Pick .v75pk-sub .cnt{background:#fff8dc;border:1.3px solid #e0c06a;border-radius:99px;padding:1px 8px;color:#6b4a08}
+#v75Pick .v75pk-grid.v76pk-grid{border:4px solid #d9a53b;border-radius:18px;background:linear-gradient(180deg,#fffbee,#fff2c8);
+ box-shadow:inset 0 0 0 2px #fff6d4,0 4px 0 #b9862f66;padding:10px 4px;gap:8px 3px;grid-template-rows:repeat(5,auto);align-content:center;flex:0 0 auto}
+.v76pk-grid .v75pk-num{border:2.4px solid #fff;color:#3a2a1a!important;font-weight:900;font-size:clamp(12px,3.9vw,20px);
+ box-shadow:0 3px 0 rgba(120,80,20,.3),inset 0 -4px 0 rgba(0,0,0,.13),inset 0 3px 0 rgba(255,255,255,.6);
+ text-shadow:0 1px 0 rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.85)}
+.v76pk-grid .v75pk-num::before{content:'';position:absolute;left:17%;top:11%;width:32%;height:22%;border-radius:50%;
+ background:rgba(255,255,255,.78);pointer-events:none}
+.v76pk-grid .v75pk-num.on{border:3px solid #fff;box-shadow:0 0 0 3px #e6a800,0 0 12px #ffd84a,0 3px 0 rgba(120,80,20,.3);transform:scale(1.06)}
+.v76pk-grid .v75pk-num.on::after{content:'✓';position:absolute;right:-1px;top:-4px;font-size:10px;color:#fff;background:#2f7a43;border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;text-shadow:none;box-shadow:0 1px 2px #0004}
+#v75Pick .v75pk-sel{padding:0 2px}
+#v75Pick .v75pk-slot{height:32px;border:1.7px dashed #d9b45f;background:#fffbee;color:#b09a63}
+#v75Pick .v75pk-slot.has{border-style:solid;border-color:#fff;color:#3a2a1a;text-shadow:0 1px 0 #fff,0 0 3px #fff;font-size:13px;box-shadow:0 0 0 2px #e6a80066}
+#v75Pick .v75pk-msg{min-height:14px;padding:0 4px}
+.v76pk-foot{display:flex;align-items:center;gap:5px;flex:0 0 auto;margin-top:1px}
+.v76pk-coin{flex:0 0 auto;display:flex;align-items:center;gap:3px;min-height:46px;padding:0 9px;border-radius:13px;border:2px solid #e0b94e;
+ background:linear-gradient(180deg,#fffbe8,#ffe8a8);color:#6b4a08;font-size:10.5px;font-weight:900;white-space:nowrap}
+.v76pk-coin b{font-size:13px}
+.v76pk-coin small{font-size:9.5px;color:#8a6a2a}
+.v76pk-ok{flex:1 1 auto;min-height:46px;border-radius:14px;border:2px solid #1f5a32;background:linear-gradient(180deg,#57b96d,#2f8a4a);
+ color:#fff;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 #1f5a32,inset 0 2px 0 #ffffff55;letter-spacing:-.3px;white-space:nowrap}
+.v76pk-ok:active{transform:translateY(2px);box-shadow:0 1px 0 #1f5a32}
+.v76pk-rs{flex:0 1 auto;min-height:46px;border-radius:14px;border:2px solid #5a3f96;background:linear-gradient(180deg,#a98be8,#7b5bc9);
+ color:#fff;font-size:13px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 #4a3390,inset 0 2px 0 #ffffff55;letter-spacing:-.3px;white-space:nowrap;padding:0 9px}
+.v76pk-rs:active{transform:translateY(2px);box-shadow:0 1px 0 #4a3390}
+@media (max-width:370px){ .v76pk-coin small{display:none} .v76pk-coin{padding:0 7px;font-size:10px} .v76pk-ok{font-size:13px} .v76pk-rs{font-size:12px;padding:0 7px} }
+
+/* ── ⑤ ⚙️ 설정 통합(서랍 맨 아래 탭) ── */
+.v76setbox{margin-top:8px;padding-top:8px;border-top:1.5px dashed #d5e6cb;display:grid;gap:6px}
+.v76setbox .v74item{background:#fffdf4;border:1.4px solid #e4d3a4;border-radius:13px;padding:8px 9px}
+.v76setbox .v74item b{display:block;font-size:12px;color:#2f4c34}
+.v76setbox .v74item small{display:block;font-size:10.5px;color:#7d9079;font-weight:800;margin-top:2px;line-height:1.4}
+.v74chip.on{background:#3f8a52!important;color:#fff!important;border-color:#2f6b3c!important}
+
+/* ── ⑥ ⚔️ 모험 RPG 자동사냥 속도·카운트다운 ── */
+.v76rpg-speed{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:7px 0 4px}
+.v76rpg-speed .v76rpg-lb{font-size:11px;font-weight:900;color:#4d6b52}
+.v76rpg-pill{min-height:38px;padding:0 11px;border-radius:99px;border:1.5px solid #cfe0c2;background:#f6fbf2;color:#2f5c39;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer}
+.v76rpg-pill.on{background:linear-gradient(160deg,#3d8550,#2f6b3c);color:#fff;border-color:#1f5a32}
+.v76rpg-cd{margin:2px 0 6px;padding:7px 9px;border-radius:12px;border:1.4px dashed #d5e6cb;background:#fffdf4;text-align:center;font-size:12px;font-weight:900;color:#2f6b3c}
+
+/* ── ⑦ 🧸 왕실 인형뽑기 리뉴얼: 레일 트롤리 · 텔레스코픽 와이어 · 3발 집게 · 출구 통 ── */
+.v57-claw-box.v76claw-box{padding:0;background:none;border:none}
+.v76claw-stage{position:relative;border-radius:16px;overflow:hidden;border:2.4px solid #e0b94e;
+ background:linear-gradient(180deg,#f3fbff 0%,#e4f3fb 55%,#d8eef6 100%);box-shadow:inset 0 0 0 3px #fffaf0,0 4px 0 #b9862f55}
+.v76claw-glass{position:relative;height:286px;overflow:hidden}
+.v76claw-glass::after{content:'';position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,rgba(255,255,255,.42) 0 9%,rgba(255,255,255,0) 10% 46%,rgba(255,255,255,.16) 47% 50%,rgba(255,255,255,0) 51%)}
+.v76claw-rail{position:absolute;left:6%;right:6%;top:9px;height:9px;border-radius:6px;background:linear-gradient(180deg,#cfd8de,#8e9ba6 55%,#67727c);box-shadow:0 2px 2px #0002;z-index:3}
+.v76claw-trolley{position:absolute;top:-7px;width:46px;height:26px;transform:translateX(-50%);z-index:4;will-change:left}
+.v76claw-trolley svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px #0003)}
+.v76claw-wire{position:absolute;top:24px;width:4px;margin-left:-2px;border-radius:2px;z-index:2;
+ background:linear-gradient(90deg,#9aa6ae,#f6fafc 42%,#8b98a1);box-shadow:0 0 2px #0003;transform:translateX(0)}
+.v76claw-head{position:absolute;width:46px;height:46px;margin-left:-23px;z-index:5;will-change:top}
+.v76claw-head svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px #0003)}
+.v76claw-head .armL{transition:transform .5s cubic-bezier(.5,0,.4,1);transform-origin:30px 13px}
+.v76claw-head .armR{transition:transform .5s cubic-bezier(.5,0,.4,1);transform-origin:30px 13px}
+.v76claw-head.close .armL{transform:rotate(-22deg)}
+.v76claw-head.close .armR{transform:rotate(22deg)}
+.v76claw-chute{position:absolute;left:1.5%;bottom:0;width:16%;height:44%;border-radius:12px 12px 0 0;border:2.2px solid #c99a3e;border-bottom:none;
+ background:linear-gradient(180deg,#3d3a52,#252338 70%,#171522);color:#ffe58a;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;padding-bottom:4px;box-sizing:border-box;z-index:1;box-shadow:inset 0 0 0 2px #ffffff22}
+.v76claw-chute b{font-size:22px;line-height:1;filter:drop-shadow(0 0 4px #ffd84a)}
+.v76claw-chute small{font-size:8.5px;font-weight:900;letter-spacing:-.3px;color:#ffe58a;text-shadow:0 1px 2px #000}
+.v76claw-prize{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-size:22px;line-height:1;z-index:2;transition:left 1.8s linear,top 1.8s linear;pointer-events:none;will-change:left,top;
+ filter:drop-shadow(0 2px 2px #0003)}
+.v76claw-prize.cap{background:radial-gradient(circle at 32% 26%,#ffffff,#bfe6ff 48%,#7bb9e8 100%);border:2px solid #fff;font-size:16px;box-shadow:0 2px 0 #00000024,inset 0 -3px 0 #00000014}
+.v76claw-prize.doll{background:radial-gradient(circle at 32% 26%,#ffffff,#ffe6ef 55%,#f7c6d8 100%);border:2px solid #fff;box-shadow:0 2px 0 #00000024}
+.v76claw-prize.slip{animation:v76slip .35s ease-in}
+@keyframes v76slip{0%{transform:translate(-50%,-50%) rotate(0)}100%{transform:translate(-50%,-50%) rotate(22deg)}}
+.v76claw-pop{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:9;padding:10px 14px;border-radius:16px;
+ background:rgba(255,253,244,.97);border:2px solid #e0b94e;box-shadow:0 8px 22px #00000044;font-size:13px;font-weight:900;color:#2f4c34;text-align:center;max-width:84%;line-height:1.4;animation:v76pop .35s ease-out}
+.v76claw-pop[hidden]{display:none}
+.v76claw-pop small{display:block;font-size:10.5px;color:#7d9079;margin-top:2px}
+.v76claw-pop.gold{border-color:#e6a800;background:linear-gradient(170deg,#fffbe8,#ffeaa0)}
+
+/* ── ⑧ 대화: 연속 말풍선 첫 줄만 프사 ── */
+.v72msg .av.v76-noav{visibility:hidden}
+
+/* ── ⑨ 내 서재: 12칸 책장 정중앙 대칭 풀폭 ── */
+.v75shelf .row{left:4.5%;right:4.5%;justify-content:center;gap:7px}
+.v75shelf .bk{width:29.5%;max-width:96px}
+@media (max-width:380px){ .v75shelf .row{gap:5px} .v75shelf .bk{width:29.5%;max-width:96px} }
+
+/* ── ⑩ v76 추가 카드(타임머신·고전동화·여행·내 서재) ── */
+.v76card2{margin:10px 0 2px;padding:10px 11px;border-radius:16px;border:1.7px solid #e4d3a4;background:linear-gradient(175deg,#fffdf4,#f6fbef)}
+.v76card2>h3{font-size:13.5px;font-weight:900;color:#2f4c34;margin:0 0 6px;letter-spacing:-.3px}
+.v76card2>h3 small{display:inline-block;font-size:10px;font-weight:800;color:#7d9079;margin-left:4px}
+.v76det{margin:4px 0}
+.v76det>summary{min-height:40px;display:flex;align-items:center;padding:0 11px;border-radius:12px;border:1.4px solid #cfe0c2;background:#f6fbf2;
+ font-size:12px;font-weight:900;color:#2f6b3c;cursor:pointer;list-style:none}
+.v76det>summary::-webkit-details-marker{display:none}
+.v76det>summary::before{content:'▸ ';margin-right:3px}
+.v76det[open]>summary::before{content:'▾ '}
+.v76src{display:inline-block;font-size:10.5px;font-weight:900;color:#2f6b8c;text-decoration:underline;word-break:break-all}
+.v75sq.v76sq{padding:8px 9px;border:1.5px solid #e4d3a4;border-radius:13px;background:#fffdf4;margin:6px 0}
+.v75sq.v76sq .q{font-size:12px;font-weight:900;color:#2f4c34;line-height:1.45;margin-bottom:4px}
+.v75sq.v76sq .opt{display:block;width:100%;min-height:42px;text-align:left;margin:3px 0;padding:6px 9px;border-radius:11px;border:1.4px solid #d5e6cb;background:#fbfdf8;font-size:11.5px;font-weight:800;color:#2f4c34;font-family:inherit;cursor:pointer}
+.v75sq.v76sq .opt.right{background:#e7f6e3;border-color:#58a56a;color:#1f5a32;font-weight:900}
+.v75sq.v76sq .opt.wrong{background:#fdecec;border-color:#e0a0a0;color:#8a3b3b}
+.v75sq.v76sq .fb{margin-top:4px;font-size:11px;font-weight:900;padding:6px 8px;border-radius:10px}
+.v75sq.v76sq .fb.ok{background:#eaf7e4;color:#2f7a43}
+.v75sq.v76sq .fb.bad{background:#fff3e6;color:#9a5a1c}
+.v76ecoimg{position:relative;border-radius:14px;overflow:hidden;border:1.6px solid #d5e6cb;margin:5px 0;background:#f2f8ee}
+.v76ecoimg>img{display:block;width:100%;height:auto}
+.v76eco-hot{position:absolute;border-radius:50%;border:2.2px solid #ffffffcc;background:#ffffff1f;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.v76eco-hot.seen{border-color:#3f8a54aa;background:#3f8a5422}
+.v76eco-detail{margin:5px 0 2px;padding:8px 9px;border-radius:12px;border:1.4px solid #d5e6cb;background:#fffdf4;font-size:11.5px;color:#2f4c34;line-height:1.5}
+.v76eco-detail b{display:block;font-size:12.5px;color:#2f5c39;margin-bottom:2px}
+.v76eco-detail small{display:block;font-size:10px;color:#7d9079;font-weight:800;margin-top:3px}
+.v76ecochips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.v76ecochip{min-height:34px;padding:0 9px;border-radius:99px;border:1.4px solid #cfe0c2;background:#f6fbf2;color:#2f5c39;font-size:10.5px;font-weight:900;font-family:inherit;cursor:pointer}
+.v76ecochip.seen{background:#eaf7e4;border-color:#9fcf95;color:#1f5a32}
+.v76story{padding:8px 9px;border-radius:12px;border:1.4px solid #dbe8cf;background:#fffdf4;margin:5px 0;font-size:11.5px;color:#3c5642;line-height:1.55}
+.v76story b{display:block;font-size:12px;color:#2f4c34;margin-bottom:2px}
+.v76book{padding:8px 9px;border-radius:13px;border:1.5px solid #d5e6cb;background:#fffdf4;margin:6px 0}
+.v76book.done{border-color:#a8cf9a;background:#f6fbf2}
+.v76book-top{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.v76book-top b{font-size:12.5px;color:#2f4c34}
+.v76book-top small{font-size:10px;font-weight:800;color:#7d9079}
+.v76ch{margin-top:7px;padding-top:6px;border-top:1.3px dashed #d5e6cb}
+.v76ch b{display:block;font-size:12px;color:#2f6b3c;margin-bottom:3px}
+.v76ch p{margin:0 0 5px;font-size:11.5px;line-height:1.6;color:#3c5642}
+.v76q{margin-top:4px;padding:7px 8px;border-radius:11px;background:#f6fbf2;border:1.3px solid #dbe8cf}
+.v76q .q{font-size:11.5px;font-weight:900;color:#2f4c34;margin-bottom:3px}
+.v76q .opt{display:block;width:100%;min-height:40px;text-align:left;margin:3px 0;padding:6px 9px;border-radius:10px;border:1.4px solid #d5e6cb;background:#fffdf4;font-size:11.5px;font-weight:800;color:#2f4c34;font-family:inherit;cursor:pointer}
+.v76q .opt.right{background:#e7f6e3;border-color:#58a56a;color:#1f5a32;font-weight:900}
+.v76q .opt.wrong{background:#fdecec;border-color:#e0a0a0;color:#8a3b3b}
+.v76q .fb{margin-top:4px;font-size:11px;font-weight:900;padding:5px 8px;border-radius:9px}
+.v76q .fb.ok{background:#eaf7e4;color:#2f7a43}
+.v76q .fb.bad{background:#fff3e6;color:#9a5a1c}
+.v76lucky{font-size:13px;font-weight:900;color:#2f5c39;line-height:1.55;margin:4px 0 6px}
+.v74code.v76code{white-space:pre-wrap}
+
+/* ── ⑪ 작은 화면 보완 ── */
+@media (max-width:360px){
+ .v76pk-sign b{font-size:16px}
+ .v76pk-mascot,.v76pk-globe{width:46px;height:46px}
+ #v76Gate .v76gate-guide{font-size:11.5px;padding:8px 8px 8px 11px}
+}

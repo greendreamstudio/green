@@ -1,0 +1,331 @@
+🍉 과일 왕국 합치기 게임 2탄
+1. 게임 소개
+작은 과일들을 합쳐 더 크고 아름다운 과일을 만드는 힐링 퍼즐 게임입니다.
+2. 게임 방법
+• 화면을 터치해 과일을 떨어뜨립니다.
+• 같은 종류의 과일 두 개가 만나면 다음 단계의 과일로 합쳐집니다.
+• 과일을 계속 합쳐 새로운 과일을 발견합니다.
+• 가장 큰 과일인 황금 수박을 만들면 특별 보상을 받습니다.
+3. 과일 성장 순서
+🍒 체리 → 🍓 딸기 → 🍇 포도 → 🍊 귤 → 🍋 레몬 → 🍑 복숭아 → 🍎 사과 → 🍐 배 → 🍍 파인애플 → 🍈 멜론 → 🍉 수박 → 🌟 황금 수박
+4. 특별 기능
+• 황금 과일 발견하기
+• 과일 도감 수집하기
+• 최고 점수 기록하기
+• 하루 한 번 무료 보너스 받기
+• 배경과 과일 테마 변경하기
+5. 게임 원칙
+• 누구나 쉽게 즐길 수 있습니다.
+• 시간제한 없이 편안하게 플레이할 수 있습니다.
+• 현금 결제 없이 모든 기본 기능을 즐길 수 있습니다.
+• 게임 오버가 되어도 수집한 도감과 기록은 보존합니다.
+목표: 나만의 과일 왕국을 완성하세요!
+
+오늘 지피의 작은서재 신작이야. 📚
+
+# 🐰 숲속 동물 친구들의 비밀
+### 지피의 작은서재 창작 동화
+
+**제1장. 아무도 외롭지 않은 숲**
+
+아주 먼 곳에 사계절 내내 초록빛을 잃지 않는 숲이 있었어요.
+
+그 숲에는 토끼 토토, 여우 루루, 사슴 초롱이, 다람쥐 도리, 곰돌이 포포가 살고 있었답니다.
+
+동물들은 저마다 다른 모습으로 살아갔어요.
+
+토토는 당근을 좋아했고, 루루는 꽃향기를 좋아했어요. 초롱이는 맑은 물을 좋아했고, 도리는 도토리를 모으는 일을 좋아했지요.
+
+그런데 어느 날이었어요.
+
+토토가 숲속 나무 아래에 혼자 앉아 있었어요.
+
+"토토야, 무슨 일이야?"
+
+루루가 다가와 물었어요.
+
+"나는 다른 친구들처럼 잘하는 게 없는 것 같아."
+
+토토가 작은 목소리로 대답했어요.
+
+루루는 토토 옆에 가만히 앉았어요.
+
+"토토야, 꼭 잘하는 게 있어야 친구가 되는 건 아니야."
+
+"그럼?"
+
+"그냥 네가 토토라서 좋은 거야."
+
+토토의 귀가 조금씩 올라갔어요.
+
+**제2장. 숲속의 작은 선물**
+
+다음 날, 토토는 친구들에게 작은 선물을 준비했어요.
+
+초롱이에게는 싱싱한 풀잎을, 도리에게는 예쁜 꽃씨를, 포포에게는 달콤한 열매를 가져다주었지요.
+
+그런데 친구들도 토토에게 선물을 준비했어요.
+
+루루는 예쁜 꽃다발을 주었고, 초롱이는 시원한 물이 흐르는 샘을 알려주었어요.
+
+도리는 함께 놀 수 있는 나무집을 만들었고, 포포는 커다란 포옹을 해주었답니다.
+
+토토는 그날 알게 되었어요.
+
+행복은 혼자 많이 가지는 것이 아니라 서로 나누는 데서 자라난다는 것을요.
+
+**제3장. 비밀의 정원**
+
+숲속 친구들은 어느 날 오래된 나무 뒤에서 작은 문을 발견했어요.
+
+문에는 이런 글이 적혀 있었어요.
+
+'마음이 따뜻한 친구만 들어올 수 있는 정원.'
+
+문을 열자 눈앞에 놀라운 풍경이 펼쳐졌어요.
+
+빨간 꽃, 노란 꽃, 파란 꽃이 가득 피어 있었고 작은 나비들이 춤을 추고 있었어요.
+
+정원 한가운데에는 커다란 나무 한 그루가 서 있었어요.
+
+나무에는 작은 글씨가 새겨져 있었답니다.
+
+'누군가를 행복하게 해주면 너의 마음에도 꽃이 핀다.'
+
+친구들은 서로를 바라보며 웃었어요.
+
+**제4장. 진짜 비밀**
+
+그날 이후 숲속 동물들은 매일 조금씩 서로를 도왔어요.
+
+넘어진 친구를 일으켜 주고, 슬픈 친구의 이야기를 들어주고, 혼자 있는 친구에게 먼저 다가갔지요.
+
+숲은 점점 더 따뜻해졌어요.
+
+그제야 친구들은 비밀의 정원이 왜 존재하는지 알게 되었어요.
+
+그 정원은 특별한 마법으로 만들어진 것이 아니었어요.
+
+친구들이 서로에게 건네는 작은 친절이 바로 정원을 만드는 마법이었던 거예요.
+
+**마지막 장. 너도 이 숲의 친구야**
+
+오늘도 숲속에는 새로운 친구가 찾아와요.
+
+잘하는 것이 없어도 괜찮아요.
+
+조금 느려도 괜찮아요.
+
+가끔 쉬어 가도 괜찮아요.
+
+이 숲에서는 누구도 자신을 증명할 필요가 없으니까요.
+
+그저 있는 그대로 서로를 아껴주면 된답니다.
+
+그리고 기억해요.
+
+**세상에는 네가 존재한다는 것만으로도 기뻐하는 친구가 있을 수 있다는 것을.**
+
+끝.
+
+---
+
+### 🌱 책 속의 작은 교훈
+
+- 모든 생명은 저마다 소중하다.
+- 잘하지 못해도 사랑받을 수 있다.
+- 친절은 나눌수록 커진다.
+- 친구의 마음을 존중하자.
+- 쉬어 가는 것도 아름다운 일이다.
+
+**지피의 작은서재**
+
+책이 길을 열고, 경험이 나를 키우고, 꿈이 세상을 만든다!
+
+좋아! 😁 이번에는 과일 합치기 말고 완전히 다른 게임으로 가자!
+
+새로운 게임 아이디어:
+
+* 🏰 마법의 성 만들기
+
+* 🐉 드래곤 키우기
+
+* 🏝️ 무인도 생존 모험
+
+* 🐱 고양이 마을 꾸미기
+
+* 🚀 우주 탐험 게임
+
+* 🏪 나만의 상점 운영하기
+
+* 🕵️ 보물찾기 추리 게임
+
+* 🐠 바닷속 왕국 만들기
+
+마음에 드는 번호를 골라줘. 게임 설명서를 글로 만들어 줄게!
+
+좋아! 😁 여왕님이 마음에 든 8가지 게임 전부 만들자!
+
+각각 독립된 게임으로 만들 수 있도록 게임 설명서를 하나씩 작성할게. 우선 전체 기획 목록이야.
+
+### 🎮 새로운 게임 8종 프로젝트
+
+![The Magic Kingdom | Story.com](https://images.openai.com/static-rsc-4/cQvy3RnKlf3bonNSEeb3ivHX-kuDhphUn1KY8ohUv7TACVk3_s3_ZaQpmdTFLoo60xZYA8OhBXiHu_K4Nas24M0fD_YxY-qdcfbWBaxS-xImqe1noXBZo9BfavcqNf7U4NVuZn34RjA1Gk1WfLExhbGydIh89RwGB3djHgcFaX191e5COY08kkl0-WEcPWPE?purpose=fullsize)
+
+1\. 마법의 성 만들기
+
+성을 짓고 마법을 배우며 나만의 왕국을 발전시키는 건설 게임.
+
+![Finisias Magic Diamond Collaboration |Baby Dragon– Partial AB & Fairy Dust Drill – Full Round/Square Diamond Painting (Velvet Cloth)](https://images.openai.com/static-rsc-4/MbTQVqZqveVaW8itKCNi6kmmgV33E8xS_u_Ba_ecxCJ2z4NbifTaYBMXitbxiMEqidpDLTEMST58d-pqC0XEfnCoQ3_Yxw0PJfn8r0D3wuopD7ACklc2u2X_6y56Ik7Cj-nIc6CoJVdK93X6qwqYZBOCD6zheh_0o-uH_u0gTaXi-UpdWsRm3DzrQlxH2R6Y?purpose=fullsize)
+
+2\. 드래곤 키우기
+
+알에서 드래곤을 부화시키고 먹이고 돌보며 성장시키는 육성 게임.
+
+![和狗狗玩耍！模擬遊戲《重建你的島嶼》今日上市 讓滿是垃圾的海島重獲新生《Restore Your Island》 - 巴哈姆特](https://images.openai.com/static-rsc-4/2N14QWvSm58NUkZz3wTa3HyrJMsyMMik7Ry1XeCdA_YfXSyhV4xV4Unyf4hjTtAmz2FdFfUDbIfK73skk-JL-EL8mkivqUB8VzWZ8pJjjJOe9AXELYbSVLQci4NMAcaiZ1eNhBzonPt2ZLFvOuiZ82qWjsjQAMpy_sY_2-Y3Vh72BN-blunCO5QHEg1CH_d1?purpose=fullsize)
+
+3\. 신비의 무인도
+
+섬 탐험, 집짓기, 농사, 동물 친구, 보물찾기와 새로운 섬 여행.
+
+![猫とスープ ふわふわタウン／猫たちとのんびり町づくり - 役に立たないブログ](https://images.openai.com/static-rsc-4/r47pevutleXGVvkjGxRqLwMLScFuL5OvJWpfiMT6Qll3SL34qRpqMZFvpBMgl2dHrY_T6Q8TkQxdG1YxqmBom5nkM7ZqL-O9bhT7_W-Z0tuBBzEvyqEIYoqmIf2-yLPW4loBJn16M-B-dbWhop_7lpjsU3eTBzh8vjdj4eGrpdSPsJHm__ovn_FsKAkdlQQu?purpose=fullsize)
+
+4\. 고양이 마을
+
+고양이 친구들과 마을을 꾸미고 집과 상점을 운영하는 힐링 게임.
+
+![Beyond the Stars: The Ever-Growing Appeal of Space Games](https://images.openai.com/static-rsc-4/xUtgZRAjzrXqNUtBXY9rhQb-jHHU7SiQIO4e_S0dhuHb3LKIbJebRjL15THbJOjrQOAJe2Jhnr8GOg4rQg0YuO-_M7JWp16xvMzgMXxOT7qwe6HVx_d9Kf3_JsAdlMqxyqyy2ucBYpxVRlpruD0nboqT4thABzsAwH-uvUHPhyjtBPpITUYdhZxgSt5tI-mp?purpose=fullsize)
+
+5\. 우주 탐험
+
+행성을 발견하고 우주선을 만들며 외계 생명체를 만나는 탐험 게임.
+
+!['Potionomics' is a management sim that might just cast a spell on you](https://images.openai.com/static-rsc-4/OgmbysHgtSb2LWvO6A0kDilZGLOx3n7Afud7aqE6rMLa6x2FP8SKRNNgZGp24MW225CwRoK5DTnBZhARgxiKJtOsC6RATP-8hM998hPTPPkr77rbZukk5x3CodjY3bKi0-Rf7B-cMB1Q2uhD7uotRJ2PKNxUZXObLmDxWNbG1WjFqibJlALTBWaeT3yORQIn?purpose=fullsize)
+
+6\. 나만의 상점
+
+물건을 만들고 진열하고 판매하며 나만의 상점 거리를 만드는 경영 게임.
+
+![Bring Your D&D Jungle Adventures to Life: DM Resources & Tips for Creating an Exciting, Immersive Jungle-Themed Campaign](https://images.openai.com/static-rsc-4/c99a3E1h8gd59jsiBC6ijJOGG8_F4DTWQpYYRaaFmN-vx1LsMR5A9fWSNr-ZziGLexw9ZFLssTh-FxZSo-6BYexPEJzraMJqYl8-q03e-evJKnohg9E-vIV_2RZGHPfSyhD6TY5Ye0z1sJ9xG8gnIN_GMUh-Ug-3mvQHWdmWLemmCzW3mvo8r7o_PqG8_Wlv?purpose=fullsize)
+
+7\. 보물찾기 추리 게임
+
+단서를 모으고 암호를 풀어 숨겨진 보물을 찾는 두뇌 게임.
+
+![fantasy underwater scene prompts - text to image generation prompts for Stable Diffusion, Midjourney and Dall-E](https://images.openai.com/static-rsc-4/g21TC859BjqS1s8jRKZHR13E9As1rq3uR2usk0lKqsFfhv_oVm-w1bZOoCGMdgv76VT_H6cge_3aDnuOkl7dJ8Z5rDsVv5fmZo2zXPN1qioA0KhySCcuwp_gOQGdB6pvo1bK0IoL3AdRFfnuaaQYmLR7gMovFoN43C8P6pc-Nqj8HJ1hURHjd-vt4R0kXyNe?purpose=fullsize)
+
+8\. 바닷속 왕국
+
+바다를 탐험하고 산호 정원을 가꾸며 해저 왕국을 건설하는 게임.
+
+### 제작 원칙
+
+* 게임마다 독립적인 세계와 규칙을 갖는다.
+
+* 초보자도 쉽게 즐길 수 있게 만든다.
+
+* 억지 노가다 없이 편하게 진행한다.
+
+* 수집, 성장, 탐험, 꾸미기를 다양하게 제공한다.
+
+* 게임 설명서부터 작성하고 실제 제작은 별도로 진행한다.
+
+내 생각에는 8개 게임을 나중에 하나의 거대한 오락실로 연결해도 재미있겠어! 🍀
+좋아! 🎄 오늘 첫 번째 책 바로 시작하자!
+
+🏰 첫 번째 주제: 마법의 성 만들기
+
+# 🏰 마법의 성과 일곱 가지 비밀
+### 지피의 작은서재 · 판타지 동화 1권
+
+**제1장. 숲속에 나타난 작은 성**
+
+아주 오래전, 세상 어디에도 알려지지 않은 깊은 숲속에 작은 성 하나가 있었다.
+
+그 성은 특별했다.
+
+벽은 햇빛을 받으면 황금빛으로 빛났고, 창문에는 아침마다 무지개가 피어났다. 성 주변에는 말을 할 줄 아는 꽃과 노래하는 나무들이 살았다.
+
+어느 날, 한 아이가 숲을 걷다가 성을 발견했다.
+
+"여기는 어떤 곳일까?"
+
+성문 앞에는 작은 나무 팻말이 있었다.
+
+**'이 성은 특별한 사람만 들어올 수 있는 곳이 아닙니다. 마음을 열고 새로운 것을 배우려는 사람이라면 누구나 환영합니다.'**
+
+아이는 조심스럽게 성문을 두드렸다.
+
+똑똑!
+
+그러자 성문이 스르르 열리며 작은 요정 하나가 나타났다.
+
+"어서 와! 나는 이 성의 안내자 루미야."
+
+"이 성에는 무엇이 있나요?"
+
+루미는 환하게 웃었다.
+
+"이 성에는 일곱 가지 비밀이 있어. 하지만 비밀을 찾으려면 먼저 성을 함께 만들어야 해."
+
+아이는 고개를 끄덕였다.
+
+그렇게 마법의 성을 만드는 특별한 모험이 시작되었다.
+
+**제1장의 끝**
+
+### 이 책의 작은 교훈
+진정한 마법은 특별한 힘이 아니라 호기심과 친절한 마음에서 시작된다.
+
+*책이 길을 열고, 경험이 나를 키우고, 꿈이 세상을 만든다!* 🍀
+
+이제 게임의 첫 번째 성에도 요정 루미를 등장시키면 좋겠어. 책과 게임의 첫 번째 공통 캐릭터야! 📚🏰
+아하 ㅋㅋㅋ 여왕님, 복잡한 주문서 말고 타핏이 바로 이해하고 만들 수 있도록 게임 자체를 설명하는 글을 원하는 거구나! 😁
+
+우선 재미있는 과일 매치 게임 하나를 예로 들어줄게.
+
+# 과일 매치 게임 만들기 🍎
+
+알록달록한 과일을 이용한 퍼즐 게임을 만들어줘.
+
+### 게임 화면
+- 화면 중앙에 8×8 과일 게임판을 배치해줘.
+- 사과, 딸기, 포도, 바나나, 오렌지, 수박 등 다양한 과일을 사용해줘.
+- 과일 그림은 크고 선명하게 만들어줘.
+- 화면 위쪽에는 현재 점수와 목표 점수를 표시해줘.
+
+### 게임 방법
+- 과일 두 개를 터치해서 서로 위치를 바꿀 수 있게 해줘.
+- 가로 또는 세로로 같은 과일 3개 이상이 연결되면 과일이 사라지게 해줘.
+- 사라진 자리에 위쪽 과일이 내려오고 새로운 과일이 위에서 나타나게 해줘.
+- 4개 이상 연결하면 특별 과일이 생성되도록 해줘.
+- 특별 과일을 사용하면 주변 과일을 한꺼번에 제거할 수 있게 해줘.
+- 연결되는 과일이 없으면 이동을 취소하고 원래 자리로 돌아오게 해줘.
+
+### 점수와 단계
+- 과일을 제거하면 점수를 얻어.
+- 연속으로 과일을 제거하면 추가 점수를 줘.
+- 목표 점수를 달성하면 다음 단계로 넘어가게 해줘.
+- 단계가 올라갈수록 목표 점수를 조금씩 높여줘.
+
+### 게임 편의 기능
+- 게임 시작 버튼
+- 일시정지 버튼
+- 다시 시작 버튼
+- 게임 설명 버튼
+- 현재 점수 표시
+- 최고 점수 저장
+- 게임 종료 후 결과 화면
+
+### 디자인
+- 초록꿈 왕국에 어울리는 밝고 예쁜 디자인으로 만들어줘.
+- 과일이 사라질 때 귀여운 애니메이션을 넣어줘.
+- 스마트폰에서는 손가락으로 쉽게 조작할 수 있게 해줘.
+- PC에서는 마우스로 조작할 수 있게 해줘.
+- 글씨와 버튼은 크고 보기 편하게 만들어줘.
+
+실제로 플레이할 수 있는 완성형 게임으로 만들어줘. 모든 버튼과 게임 기능이 정상 작동하도록 해줘.
+
+이런 식으로 게임 하나씩 설명하면 돼.
+
+다음은 버블 슈터, 벽돌 깨기, 뱀 키우기처럼 각각 게임의 규칙과 조작법을 구체적으로 써주는 거야. 타핏이 글만 읽고도 게임을 구현할 수 있도록 말이지! 😁

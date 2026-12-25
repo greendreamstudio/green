@@ -5199,18 +5199,24 @@ function startVoice(){
  if(!SR){addHer('🎤 이 브라우저·기기에서는 음성 인식을 지원하지 않아요. 자판의 마이크 버튼(음성 입력)을 눌러 말씀해 주세요!'); return;}
  try{
   try{ if(voice.rec){voice.rec.abort(); voice.rec=null;} }catch(e){}
-  var r=new SR(); voice.rec=r; r.lang='ko-KR'; r.interimResults=false; r.continuous=false; r.maxAlternatives=1;
+  var r=new SR(); voice.rec=r; r.lang='ko-KR'; r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
   r.onresult=function(ev){
    try{
-    var tx=(ev.results&&ev.results[0]&&ev.results[0][0]&&ev.results[0][0].transcript)||'';
+    var _r0=ev.results&&ev.results[0];
+    var tx=(_r0&&_r0[0]&&_r0[0].transcript)||'';
     tx=String(tx).trim(); if(!tx)return;
+    var _fin=!!(_r0&&_r0.isFinal);
+    var _lb=Q('v74ListenBar'); var _sp=_lb?_lb.querySelector('span'):null;
+    if(!_fin){ if(_sp)_sp.textContent='🎤 듣는 중… '+tx; return; }
+    if(_sp)_sp.textContent='🎤 듣고 있어요… 말씀해 주세요';
     var st=uiSt();
     if(st.autoSend){ setTimeout(function(){ try{V72.sendChat(tx);}catch(x){} },120); }
     else if(inp){ inp.value=(inp.value?inp.value+' ':'')+tx; try{inp.focus();}catch(x){} }
    }catch(x){}
   };
+  r.onnomatch=function(){ try{ addSys('🎤 잘 못 들었어요 — 한 번 더 또렷이 말씀해 주세요. 자판 입력도 언제든 좋아요!'); }catch(x){} };
   r.onerror=function(ev){ try{ var er=(ev&&ev.error)||''; var EM={ 'not-allowed':'🎤 마이크 권한이 꺼져 있어요 — 기기 설정에서 마이크를 허용하거나 자판의 마이크 버튼을 눌러 주세요.', 'service-not-allowed':'🎤 이 앱 화면에서는 음성 인식을 막았을 수 있어요 — 자판의 마이크 버튼을 눌러 주세요.', 'no-speech':'🎤 소리가 들리지 않았어요 — 한 번 더 또렷이 말씀해 주세요.', 'audio-capture':'🎤 마이크를 찾을 수 없어요 — 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요.', 'network':'🎤 인터넷 연결이 불안정해 음성을 못 들었어요 — 잠시 뒤 다시 눌러 주세요.', 'aborted':'🎤 음성 듣기를 멈췄어요.', 'language-not-supported':'🎤 한국어 음성 인식을 지원하지 않는 기기예요 — 자판의 마이크 버튼을 눌러 주세요.' }; addSys(EM[er]||('🎤 음성 입력이 잠시 멈췄어요('+(er||'알 수 없음')+') — 다시 눌러 주세요')); }catch(x){} };
-  r.onend=function(){ voice.rec=null; voiceUI(false); var lb=Q('v74ListenBar'); if(lb)lb.classList.remove('on'); };
+  r.onend=function(){ voice.rec=null; voiceUI(false); var lb=Q('v74ListenBar'); if(lb){lb.classList.remove('on'); var sp=lb.querySelector('span'); if(sp)sp.textContent='🎤 듣고 있어요… 말씀해 주세요';} };
   voiceUI(true); var lb=ensureListenBar(); if(lb)lb.classList.add('on');
   r.start();
  }catch(e){ voiceUI(false); voice.rec=null; addHer('🎤 음성 인식을 시작할 수 없어요. 자판의 마이크 버튼을 써 주세요.'); }
@@ -5278,9 +5284,9 @@ function vaultTabsRender(){
  }
  box.innerHTML=h;
 }
-function vaultMenuOpen(){ D.body.classList.add('v74-vaultmenu'); vaultTabsRender(); }
+function vaultMenuOpen(){ D.body.classList.remove('v74-vaultmenu'); vaultTabsRender(); }
 function vaultMenuClose(){ if(vaultEdit){vaultEdit=false;} D.body.classList.remove('v74-vaultmenu'); }
-function vaultMenuToggle(){ if(D.body.classList.contains('v74-vaultmenu'))vaultMenuClose(); else vaultMenuOpen(); }
+function vaultMenuToggle(){ vaultMenuOpen(); }
 function ensureVaultBits(){
  var head=D.querySelector('.v72v-head');
  if(head&&!Q('v74VaultMenuBtn')){
@@ -5955,7 +5961,7 @@ function renderBooks(){
   h+='<div class="v74row" style="margin-top:6px"><span class="v74badge gold">✅ 오늘의 1분 코딩 완독</span></div>';
  }
  h+='</div>';
- h+=((W.V75&&W.V75.booksExtraHtml)?V75.booksExtraHtml():''); h+=((W.V76&&W.V76.booksExtraHtml)?V76.booksExtraHtml():''); h+='<div class="v74card"><h3>📚 내 서재 목차</h3><div class="v74list">';
+ h+=((W.V75&&W.V75.booksExtraHtml)?V75.booksExtraHtml():''); h+=((W.V76&&W.V76.booksExtraHtml)?V76.booksExtraHtml():''); h+=((W.V77&&V77.booksExtraHtml)?V77.booksExtraHtml():''); h+='<div class="v74card"><h3>📚 내 서재 목차</h3><div class="v74list">';
  CODING_SERIES.forEach(function(b){
   var done=!!s.read[b.id];
   h+='<div class="v74item'+(done?' on':'')+'"><b>'+(done?'✅ ':'📖 ')+'#'+b.no+' '+esc(b.title)+'</b><small>'+esc(b.sub||'')+(b.live?'':' · 🔒 연재 예정')+'</small></div>';
@@ -8088,5 +8094,801 @@ V76.xmasSt=xmasSt; V76.xmasApply=xmasApply; V76.openXmasModal=openXmasModal; V76
 V76.ensureSetBox=ensureSetBox; V76.ensureTmExtra=ensureTmExtra; V76.ensureTalesExtra=ensureTalesExtra; V76.ensureTripsExtra=ensureTripsExtra; V76.ensureLuckyOnLotto=ensureLuckyOnLotto;
 V76.qzSt=qzSt; V76.ecoSt=ecoSt; V76.bookSt=bookSt; V76.luckyToday=luckyToday; V76.DATA=D76;
 V76.chat76=chat76; V76.timeLine=timeLine;
+})();
+;
+/* ═══ v77 · 🎵 2026-12-26 토요일 업그레이드 ═══ */
+/* 🕹️ 2단계 그린스(타투) · 📚 내 서재 확장(지피왕자 동화·하루 영어책·터치 용어사전·1분 코딩 #4·지구 살리기) · 📻 수노 3곡 · 🖼️ 미술관 화보 · 📅 365 달력 · 🌷 꿈의 정원 · 🐱 고양이 박물관 */
+(function(){
+var D=document, W=window;
+var V=W.V70||{}; if(!V.Q) return;
+var Q=V.Q, esc=V.esc, fmt=V.fmt||function(n){return String(n);};
+var V72=W.V72||{}, V74=W.V74||{}, V75=W.V75||{}, V76=W.V76||{};
+var V77=W.V77={};
+var DATA=W.__V77DATA||{}; var IMG=W.__V77IMG||{};
+V77.DATA=DATA; V77.IMG=IMG;
+var DICT=DATA.dict||{}, STORIES=DATA.stories||[], ENBOOKS=DATA.enBooks||[], CODE4=DATA.code4||[], ECO=DATA.eco||{}, CAL=DATA.cal||{};
+var CATS=DATA.cats||[], COATDEX=DATA.coatDex||[], GRN=DATA.green||{};
+var K_G='gdf_v77_greens', K_BOOKS='gdf_v77_books', K_EN='gdf_v77_en', K_DICT='gdf_v77_dict', K_CAL='gdf_v77_cal', K_GARDEN='gdf_v77_garden', K_CATS='gdf_v77_cats';
+V77.K={greens:K_G,books:K_BOOKS,en:K_EN,dict:K_DICT,cal:K_CAL,garden:K_GARDEN,cats:K_CATS};
+
+function qs(s,r){try{return (r||D).querySelector(s);}catch(e){return null;}}
+function qsa(s,r){try{return Array.prototype.slice.call((r||D).querySelectorAll(s));}catch(e){return [];}}
+function lsGet(k,d){try{var v=JSON.parse(W.localStorage.getItem(k)||'null');return (v&&typeof v==='object')?v:(d||{});}catch(e){return (d||{});}}
+function lsSet(k,v){try{W.localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+function pad(n){return (n<10?'0':'')+n;}
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function isoOf(y,m,d){return y+'-'+pad(m)+'-'+pad(d);}
+function parseIso(s){var p=String(s||'').split('-');return {y:Number(p[0])||1970,m:Number(p[1])||1,d:Number(p[2])||1};}
+function hashStr(s){var h=0; s=String(s); for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%99991; return Math.abs(h);}
+function toast(m,ms){try{if(typeof W.showToast==='function')W.showToast(m,ms||2800);}catch(e){}}
+function addMsg(who,text,opt){try{return V72.addMsg?V72.addMsg(who,text,opt):null;}catch(e){return null;}}
+function addHer(t,o){return addMsg('her',t,o);}
+function addSys(t){return addMsg('sys',t);}
+function grant(xp,coin){try{if(V.grant){if(xp)V.grant('xp',xp); if(coin)V.grant('coin',coin);}}catch(e){}}
+function openTab(tab,cat){try{if(typeof W.gdfShowTab==='function')W.gdfShowTab(tab,cat||undefined);}catch(e){}}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function speakEn(t){
+ try{
+  if(W.speechSynthesis&&W.SpeechSynthesisUtterance){ var u=new W.SpeechSynthesisUtterance(String(t||'')); u.lang='en-US'; u.rate=0.9; W.speechSynthesis.cancel(); W.speechSynthesis.speak(u); toast('🔊 '+t); }
+  else toast('🔊 이 기기에서는 소리를 낼 수 없어요 — 천천히 따라 읽어 보세요!');
+ }catch(e){ toast('🔊 천천히 따라 읽어 보세요!'); }
+}
+
+/* ── 모달 ── */
+function ensureModal(){
+ var m=Q('v77Modal'); if(m)return m;
+ var sc=D.createElement('div'); sc.id='v77ModalScrim'; D.body.appendChild(sc);
+ m=D.createElement('div'); m.id='v77Modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+ m.innerHTML='<div class="v77m-head"><b id="v77MTitle"></b><button type="button" class="v77m-x" data-v77mclose="1" aria-label="닫기">✕ 닫기</button></div><div id="v77MBody"></div>';
+ D.body.appendChild(m); return m;
+}
+function modalOpen(title,html){ ensureModal(); Q('v77MTitle').textContent=title; Q('v77MBody').innerHTML=html; D.body.classList.add('v77-modal-on'); }
+function modalClose(){ D.body.classList.remove('v77-modal-on'); }
+
+/* ═══════════════ ① 🕹️ 2단계 그린스 (타투) ═══════════════ */
+function greenLink(l,cls){
+ return '<a class="'+(cls||'')+'" href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>';
+}
+function renderGreens(){
+ var box=Q('v77greensBody'); if(!box)return;
+ var g=GRN; var h='';
+ h+='<div class="v77card v77hero"><img src="'+IMG.tatu+'" alt="타투 — 2단계 그린스 마스코트"><div class="tx"><b>🕹️ 2단계 그린스 (타투)</b>'+
+  '<small>Tapit(타핏) 확장 정식판 · 화려한 그래픽 2단계 액션 · 새 창에서 열려요 · 왕국 게임 용량 0KB</small>'+
+  '<div class="v77pillrow"><span class="v77tag">최신 조회 '+(g.asOf||'2026-12-26 04:09')+'</span><span class="v77tag grn">'+esc(g.stats||'29게임')+'</span><span class="v77tag grn">12종 전체 보기</span></div></div></div>';
+ h+='<div class="v77card"><h3>🎯 1단계는 왕국 안에서 — 초록워치 v1 <small>손가락 드래그 조준 · 자동 관전</small></h3>'+
+  '<p class="v77sub">1단계 «미니게임»은 왕국 안에 내장되어 가볍고 오프라인에서도 놀 수 있어요. 아래 2단계 «그린스»는 타투가 만든 더 화려한 확장판이에요.</p>'+
+  '<div class="v77btns"><button type="button" class="v77btn gold" data-v77go="v64watch" data-v77cat="arcade">🎯 초록워치 v1 플레이</button>'+
+  '<button type="button" class="v77btn soft" data-v77go="v71green" data-v77cat="arcade">🎮 그린스 웰컴 허브</button>'+
+  '<button type="button" class="v77btn soft" data-v77go="arcadeHome" data-v77cat="arcade">🕹️ 추억의 오락실</button></div></div>';
+ /* TOP 3 */
+ h+='<div class="v77card"><h3>🏆 그린스 인기 TOP 3 명예의 전당 <small>2026-12-26 04:09 @tatoo 실탭 수 기준 · 누르면 새 창에서 바로 시작!</small></h3><div class="v77top3">';
+ (g.top||[]).forEach(function(t){
+  h+='<div class="v77medal"><b>'+t.medal+' '+esc(t.name)+'</b><div class="tw">'+esc(t.tabs)+'</div><small>'+esc(t.desc||'')+'</small>'+
+   '<div class="v77links" style="margin-top:5px"><a class="pk" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">▶ 새 창에서 시작하기 ↗</a>'+
+   (t.extra||[]).map(function(l){return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>';}).join('')+'</div></div>';
+ });
+ h+='</div><p class="v77note">※ Tapit 링크는 모두 새 창(target="_blank" rel="noopener noreferrer")에서 안전하게 열려요.</p></div>';
+ /* 오늘의 신작픽 */
+ h+='<div class="v77card"><h3>✨ 오늘의 신작픽 <small>2026-12-26 새로 반짝인 두 게임</small></h3>';
+ (g.new||[]).forEach(function(n){
+  h+='<div class="v77gl"><span class="no">✨</span><div class="bd"><b>'+esc(n.name)+' <span class="v77tag">'+esc(n.tabs)+'</span></b><small>'+esc(n.desc||'')+'</small><div class="v77links">'+(n.links||[]).map(function(l){return greenLink(l,'pk');}).join('')+'</div></div></div>';
+ });
+ h+='</div>';
+ /* 전체 12종 */
+ h+='<div class="v77card"><h3>🎮 그린스 전체 12종 <small>버전 삭제 없이 모두 선택 가능 · 눌러서 새 창에서 열기</small></h3>';
+ (g.all||[]).forEach(function(it){
+  h+='<div class="v77gl"><span class="no">'+it.no+'</span><div class="bd"><b>'+it.ic+' '+esc(it.name)+' <span class="v77tag">'+esc(it.tabs||'')+'</span></b>'+
+   (it.note?'<small>'+esc(it.note)+'</small>':'')+
+   '<div class="v77links">'+(it.links||[]).map(function(l){return greenLink(l,'pk');}).join('')+
+   (it.go?'<button type="button" class="v77btn sm gold" data-v77go="'+esc(it.go[0])+'">'+esc(it.go[1])+'</button>':'')+'</div></div></div>';
+ });
+ h+='<p class="v77note">📮 만원 버스·연등·산타 주문서는 저장소의 <b>tapit/2026-12-25-mega-tapit-prompts.md</b> 와 <b>yeondoo/2026-12-25-batch-orders.md</b> 에 있어요. 자세한 안내는 모녀 편지함의 답장 편지로도 전해 드려요.</p></div>';
+ box.innerHTML=h;
+}
+function decorArcade(){
+ try{
+  var sec=Q('arcadeHome'); if(!sec||sec.querySelector('#v77ArcBanner'))return;
+  var d=D.createElement('button'); d.type='button'; d.id='v77ArcBanner'; d.className='v77banner'; d.setAttribute('data-v77go','v77greens'); d.setAttribute('data-v77cat','arcade');
+  d.innerHTML=(IMG.tatu?'<img src="'+IMG.tatu+'" alt="타투">':'<span>🕹️</span>')+'<span>🕹️ 2단계 그린스 (타투) — 타핏 인기 TOP 3 · ✨ 오늘의 신작픽 · 전체 12종 →</span>';
+  var h2=sec.querySelector('h2'); var acc=Q('v72ArcAcc');
+  if(acc&&acc.parentNode===sec)sec.insertBefore(d,acc); else if(h2&&h2.parentNode===sec)h2.insertAdjacentElement('afterend',d); else sec.insertBefore(d,sec.firstChild);
+ }catch(e){}
+}
+function decorGreenHub(){
+ try{
+  var b=Q('v71GreenBody'); if(!b||b.querySelector('#v77GreenBanner'))return;
+  var d=D.createElement('button'); d.type='button'; d.id='v77GreenBanner'; d.className='v77banner'; d.setAttribute('data-v77go','v77greens'); d.setAttribute('data-v77cat','arcade');
+  d.innerHTML=(IMG.tatu?'<img src="'+IMG.tatu+'" alt="타투">':'<span>🕹️</span>')+'<span>🕹️ 2단계 그린스 (타투) — 타핏 TOP 3 · 신작픽 · 12종 목록 →</span>';
+  b.insertBefore(d,b.firstChild);
+ }catch(e){}
+}
+function decorWatch(){
+ try{
+  var sec=Q('v64watch'); if(!sec||sec.querySelector('#v77WatchBanner'))return;
+  var d=D.createElement('button'); d.type='button'; d.id='v77WatchBanner'; d.className='v77banner'; d.setAttribute('data-v77go','v77greens'); d.setAttribute('data-v77cat','arcade');
+  d.innerHTML='<span>🕹️</span><span>더 화려한 2단계 그린스 (타투)에서 놀기 — 타핏 인기 TOP 3 →</span>';
+  var h2=sec.querySelector('h2'); if(h2&&h2.parentNode===sec)h2.insertAdjacentElement('afterend',d); else sec.insertBefore(d,sec.firstChild);
+ }catch(e){}
+}
+
+/* ═══════════════ ② 📻 수노 라디오 신규 3곡 + 🖼️ 미술관 화보 ═══════════════ */
+var SUNO_NEW=[
+ ['🎵 초록꿈 왕국 1집 — 게임인 듯 독서인 듯 숭슝슝 Ver.1','https://suno.com/s/oTlmyVBlXJSnKshm'],
+ ['🎵 초록꿈 왕국 1집 — 게임인 듯 독서인 듯 숭슝슝 Ver.2','https://suno.com/s/J8rI9ypKo8Vk7Tra'],
+ ['🎵 초록꿈 왕국 2집 — 노는 거야 공부하는 거야 아리슝슝슝','https://suno.com/s/0hNwna7YS5Iax0of']
+];
+function decorSound(){
+ try{
+  var b=Q('v75soundBody'); if(!b||b.querySelector('#v77Sunoo'))return;
+  var d=D.createElement('div'); d.id='v77Sunoo'; d.className='v74card';
+  d.innerHTML='<h3>🆕 수노 라디오 신규 3곡 <small>초록꿈 왕국 1집 · 2집 — 외부 링크(용량 0B)</small></h3>'+
+   '<p class="v74note">2026-12-25 새로 올라온 왕국 노래예요. 누르면 수노 사이트 새 창으로 열려요.</p>'+
+   '<div class="v74linkgrid" style="margin-top:6px">'+SUNO_NEW.map(function(s){return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+' ↗</a>';}).join('')+'</div>'+
+   '<p class="v74note">🎼 「게임인 듯 독서인 듯 숭슝슝」 · 「노는 거야 공부하는 거야 아리슝슝슝」</p>';
+  var h=b.querySelector('.v74hero'); if(h&&h.nextSibling)b.insertBefore(d,h.nextSibling); else b.insertBefore(d,b.firstChild);
+ }catch(e){}
+}
+function decorMuseum(){
+ try{
+  var sec=Q('museum'); if(!sec||sec.querySelector('#v77MuseumCard'))return;
+  var d=D.createElement('div'); d.id='v77MuseumCard'; d.className='v77card';
+  d.innerHTML='<h3>🖼️ 왕국 미술관 개관전 — 와이드 화보 《초록꿈 왕국의 아침》 <small>제작: 지피왕자</small></h3>'+
+   '<button type="button" class="v77mus-frame" data-v77art="1" aria-label="와이드 명화 크게 보기"><img src="'+IMG.gipy+'" alt="초록꿈 왕국의 아침 — 초원과 마을, 언덕 위 왕궁의 와이드 수채화" loading="lazy"></button>'+
+   '<div class="v77mus-plaque"><span>🎨 《초록꿈 왕국의 아침》 · 지피왕자 작</span><span>와이드 1505×860 수채화 · 누르면 크게</span></div>'+
+   '<p class="v77note">언덕 위 왕궁과 초가 마을, 꽃밭을 가로지르는 개울까지 — 한 장의 와이드 그림으로 담은 왕국의 아침 풍경이에요. 액자를 톡 누르면 크게 감상할 수 있어요.</p>';
+  var h2=sec.querySelector('h2'); if(h2&&h2.parentNode===sec)h2.insertAdjacentElement('afterend',d); else sec.insertBefore(d,sec.firstChild);
+ }catch(e){}
+}
+function openArtModal(){
+ modalOpen('🖼️ 왕국 미술관 — 와이드 화보《초록꿈 왕국의 아침》',
+  '<img class="v77artbig" src="'+IMG.gipy+'" alt="초록꿈 왕국의 아침 와이드 수채화">'+
+  '<div class="v77mus-plaque"><span>🎨 제작: 지피왕자</span><span>《초록꿈 왕국의 아침》</span></div>'+
+  '<p class="v77sub">초원과 마을, 언덕 위 왕궁과 개울을 한 장에 담은 와이드 수채화예요. 왕국 미술관 개관전에서 상시 전시 중이에요.</p>');
+}
+
+/* ═══════════════ ③ 📚 내 서재 확장 ═══════════════ */
+function bookSt(){
+ var s=lsGet(K_BOOKS,{});
+ if(!s.open||typeof s.open!=='object')s.open={};
+ if(!s.read||typeof s.read!=='object')s.read={};
+ if(!s.enOpen||typeof s.enOpen!=='object')s.enOpen={};
+ if(!s.enRead||typeof s.enRead!=='object')s.enRead={};
+ if(typeof s.c4open!=='boolean')s.c4open=false;
+ if(!s.enTab)s.enTab='en1';
+ return s;
+}
+function bookSave(s){lsSet(K_BOOKS,s);}
+function dictSt(){var s=lsGet(K_DICT,{}); if(!s.seen||typeof s.seen!=='object')s.seen={}; return s;}
+function dictSave(s){lsSet(K_DICT,s);}
+function enSt(){var s=lsGet(K_EN,{}); if(!s.rev||typeof s.rev!=='object')s.rev={}; if(!s.best)s.best=0; return s;}
+function enSave(s){lsSet(K_EN,s);}
+var _termRe=null;
+function termRe(){
+ if(_termRe)return _termRe;
+ var keys=Object.keys(DICT).sort(function(a,b){return b.length-a.length;});
+ var pats=keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');});
+ try{_termRe=new RegExp(pats.join('|'),'g');}catch(e){_termRe=null;}
+ return _termRe;
+}
+function termify(txt){
+ var s=esc(String(txt==null?'':txt));
+ var re=termRe(); if(!re)return s;
+ var st=dictSt();
+ return s.replace(re,function(m){
+  var cls=st.seen[m]?'v77term seen':'v77term';
+  return '<button type="button" class="'+cls+'" data-v77term="'+esc(m)+'">'+m+'</button>';
+ });
+}
+function plain(txt){return esc(String(txt==null?'':txt));}
+function termOpen(k){
+ var def=DICT[k]; if(!def)return; var st=dictSt(); var first=!st.seen[k]; var msg='';
+ if(first){ st.seen[k]=Date.now(); dictSave(st); grant(2,5); msg='✨ 새 단어 발견! +2 XP'; addSys('📖 터치 용어 사전 — «'+k+'» 새 단어 발견! ('+Object.keys(st.seen).length+'/'+Object.keys(DICT).length+')'); }
+ else msg='이미 발견한 단어예요 · 사전 '+Object.keys(st.seen).length+' / '+Object.keys(DICT).length;
+ modalOpen('📖 터치 용어 사전',
+  '<div class="v77m-term">'+esc(k)+'</div><p class="v77m-def">'+esc(def)+'</p>'+
+  '<p class="v77m-more">'+msg+'</p>'+
+  '<div class="v77btns"><button type="button" class="v77btn soft" data-v77dictall="1">📚 사전 전체 보기</button></div>');
+}
+function dictAll(){
+ var st=dictSt(); var keys=Object.keys(DICT);
+ var h='<p class="v77sub">책 속 점선 밑줄 단어를 톡 누르면 여기서 바로 뜻을 볼 수 있어요. 발견한 단어 '+Object.keys(st.seen).length+' / '+keys.length+'</p><div class="v77dict">';
+ keys.forEach(function(k){ h+='<button type="button" class="'+(st.seen[k]?'seen':'')+'" data-v77term="'+esc(k)+'">'+(st.seen[k]?'📖 ':'✨ ')+esc(k)+'</button>'; });
+ h+='</div>';
+ modalOpen('📖 터치 용어 사전 — 전체 '+keys.length+'개',h);
+}
+function enUnlocked(id){ if(id==='en1')return true; if(id==='en2')return !!bookSt().enRead.en1; return false; }
+function speechUnlocked(){ return !!bookSt().enRead.en1; }
+function enPool(){
+ var st=bookSt(); var out=[];
+ ENBOOKS.forEach(function(b){ if(b.id==='en1'||st.enRead.en1){ (b.phrases||[]).forEach(function(p){ out.push({en:p.en,kr:p.kr,ko:p.ko,book:b.id}); }); } });
+ return out;
+}
+function enDailyFor(iso){
+ var pool=enPool(); if(!pool.length)return null;
+ return pool[hashStr(iso)%pool.length];
+}
+function enDaily(){
+ var st=enSt(); var iso=dayKey();
+ if(st.rev.day===iso&&st.rev.idx!=null){ var pool=enPool(); if(pool.length)return pool[st.rev.idx%pool.length]; }
+ var pool=enPool(); if(!pool.length)return null;
+ var idx=hashStr(iso)%pool.length;
+ st.rev={day:iso,idx:idx}; enSave(st);
+ return pool[idx];
+}
+function storyById(id){ for(var i=0;i<STORIES.length;i++)if(STORIES[i].id===id)return STORIES[i]; return null; }
+function toggleStory(id){ var st=bookSt(); st.open[id]=!st.open[id]; bookSave(st); rerenderBooks(); }
+function finStory(id){
+ var st=bookSt(); var s=storyById(id); if(!s)return;
+ if(!st.read[id]){ st.read[id]=Date.now(); bookSave(st); grant(12,35); addSys('📖 '+s.credit+' 동화 «'+s.title+'» 완독!'); }
+ rerenderBooks();
+}
+function toggleEn(id){ var st=bookSt(); if(!enUnlocked(id)){ toast('🔒 «Lv.1 왕초보»를 먼저 완독하면 Lv.2가 열려요'); return; } st.enOpen[id]=!st.enOpen[id]; bookSave(st); rerenderBooks(); }
+function finEn(id){
+ var st=bookSt(); if(!enUnlocked(id))return;
+ if(!st.enRead[id]){ st.enRead[id]=Date.now(); bookSave(st); grant(10,25);
+  if(id==='en1'){ addSys('🗣️ 초록꿈 하루 영어책 Lv.1 완독! «영어회화» 해금 — 매일 «오늘의 영어 한마디»가 열려요! Lv.2 생활 한 줄도 활짝 열렸어요.'); }
+  else addSys('🗣️ 초록꿈 하루 영어책 Lv.2 완독! 이제 영어회화 문장이 한층 풍성해졌어요.');
+ }
+ rerenderBooks();
+}
+function c4Toggle(open){
+ var st=bookSt(); st.c4open=!!open;
+ if(open){
+  try{ var bs=lsGet('gdf_v74_books',{}); if(!bs.read||typeof bs.read!=='object')bs.read={}; var first=!bs.read.c4; bs.read.c4=Date.now(); lsSet('gdf_v74_books',bs);
+   if(first){ grant(10,30); addSys('💻 내 서재 1분 코딩 #4 완독! 《좌표 오차 2cm를 0.0mm로 잡은 비밀 — getBoundingClientRect()》'); }
+  }catch(e){}
+ }
+ bookSave(st); rerenderBooks();
+}
+function ecoToggle(open){ var st=bookSt(); st.ecoOpen=!!open; bookSave(st); rerenderBooks(); }
+function rerenderBooks(){ try{ if(V74.renderBooks)V74.renderBooks(); }catch(e){} }
+
+function storyHtml(s,st){
+ var rd=!!st.read[s.id]; var op=!!st.open[s.id];
+ var h='<div class="v77story" id="v77Story_'+s.id+'"><h4>'+(rd?'✅ ':'📖 ')+s.icon+' '+esc(s.title)+'</h4>'+
+  '<span class="cr">'+esc(s.credit)+'</span> <span class="v77tag grn">'+esc(s.sub)+'</span>'+
+  '<div class="v77btns"><button type="button" class="v77btn'+(op?' soft':'')+'" data-v77bookopen="'+s.id+'">'+(op?'접기':'📖 펼쳐 읽기')+'</button>'+
+  '<a class="v77btn sm gold" href="'+esc(s.game.url)+'" target="_blank" rel="noopener noreferrer">🎮 '+esc(s.game.label)+' ↗</a></div>';
+ if(op){
+  s.chapters.forEach(function(ch){
+   h+='<div class="ch"><b>'+esc(ch.h)+'</b>';
+   ch.p.forEach(function(p){ h+='<p>'+termify(p)+'</p>'; });
+   h+='</div>';
+  });
+  if(s.quote)h+='<div class="q">✨ '+termify(s.quote)+'</div>';
+  if(s.lessons&&s.lessons.length){ h+='<div class="v77tips"><b>🌱 책 속의 작은 교훈</b>'+s.lessons.map(function(x){return '<p>· '+esc(x)+'</p>';}).join('')+'</div>'; }
+  if(s.note)h+='<p class="v77note">'+esc(s.note)+'</p>';
+  h+='<div class="v77btns">'+(rd?'<span class="v77tag">✅ 완독한 동화</span>':'<button type="button" class="v77btn" data-v77bookfin="'+s.id+'">✅ 다 읽었어요 (완독)</button>')+'</div>';
+ }
+ h+='</div>'; return h;
+}
+function enBookHtml(b,st){
+ var un=enUnlocked(b.id); var rd=!!st.enRead[b.id]; var op=!!st.enOpen[b.id];
+ var h='<div class="v77story'+(un?'':' v77lock')+'" id="v77En_'+b.id+'"><h4>'+(rd?'✅ ':'📖 ')+b.icon+' '+esc(b.title)+(un?'':' 🔒')+'</h4>'+
+  '<span class="v77tag grn">'+esc(b.sub)+'</span>';
+ if(!un){
+  h+='<p class="v77note">🔒 Lv.1 왕초보를 완독하면 자동으로 해금돼요.</p>';
+  return h+'</div>';
+ }
+ h+='<div class="v77btns"><button type="button" class="v77btn'+(op?' soft':'')+'" data-v77enopen="'+b.id+'">'+(op?'접기':'📖 펼쳐 읽기')+'</button></div>';
+ if(op){
+  b.phrases.forEach(function(p){
+   h+='<div class="v77enrow"><div class="en"><b>'+esc(p.en)+'</b><small>['+esc(p.kr)+'] · '+esc(p.ko)+'</small></div><button type="button" class="sp" data-v77say="'+esc(p.en)+'" aria-label="듣기">🔊</button></div>';
+  });
+  if(b.tips&&b.tips.length){ h+='<div class="v77tips"><b>✈️ 실전 팁 미니 카드</b>'+b.tips.map(function(t){return '<p><b>'+esc(t.t)+'</b> '+esc(t.d)+'</p>';}).join('')+'</div>'; }
+  h+='<div class="v77btns">'+(rd?'<span class="v77tag">✅ 완독한 영어책</span>':'<button type="button" class="v77btn" data-v77enfin="'+b.id+'">✅ 이 단계 다 읽었어요 (완독)</button>')+'</div>';
+ }
+ h+='</div>'; return h;
+}
+function dailyBannerHtml(){
+ var un=speechUnlocked(); var d=enDaily();
+ if(!un){
+  return '<div class="v77daily v77lock" id="v77Daily"><b>🗣️ 오늘의 영어 한마디 — 🔒 영어회화 잠김</b>'+
+   '<div class="en">Hello! · 안녕!</div><small>[헬로!] — Lv.1 왕초보를 완독하면 매일 «오늘의 영어 한마디»가 🔊 듣기와 함께 열려요.</small></div>';
+ }
+ if(!d)return '';
+ return '<div class="v77daily" id="v77Daily"><b>🗣️ 오늘의 영어 한마디 <small>'+esc(dayKey())+' · 매일 자동으로 새 문장</small></b>'+
+  '<div class="en">'+esc(d.en)+'</div><small>['+esc(d.kr)+'] · '+esc(d.ko)+'</small>'+
+  '<div class="v77btns"><button type="button" class="v77btn sm" data-v77say="'+esc(d.en)+'">🔊 듣기</button><span class="v77tag grn">🗣️ 영어회화 해금됨</span></div></div>';
+}
+function booksExtraHtml(){
+ try{
+  var st=bookSt(); var dst=dictSt(); var seenN=Object.keys(dst.seen).length; var allN=Object.keys(DICT).length;
+  var h='';
+  /* 1) 지피왕자 동화 2편 */
+  h+='<div class="v77card" id="v77Stories"><h3>🐰🏰 지피왕자 동화 2편 <small>지피의 작은서재 창작 동화 · 제작: 지피왕자</small></h3>'+
+   '<p class="v77sub">오늘 도착한 지피왕자의 새 동화예요. «🐰 숲속 동물 친구들의 비밀»은 완결 5장, «🏰 마법의 성과 일곱 가지 비밀»은 1장 연재 시작! 공통 요정 <b>루미</b>도 만나 보세요.</p>';
+  STORIES.forEach(function(s){ h+=storyHtml(s,st); });
+  h+='</div>';
+  /* 2) 초록꿈 하루 영어책 */
+  h+='<div class="v77card" id="v77English"><h3>🗣️ 초록꿈 하루 영어책 <small>1~2단계 MVP · 왕초보 2~3단어 → 생활 한 줄</small></h3>'+
+   '<p class="v77sub">문장마다 영어 · 한글 발음 · 뜻 · 🔊 듣기를 함께 담았어요. <b>Lv.1 완독 → Lv.2 해금 + «영어회화» 해금!</b></p>';
+  h+=dailyBannerHtml();
+  ENBOOKS.forEach(function(b){ h+=enBookHtml(b,st); });
+  h+='<p class="v77note">※ 다음 단계(3단계 짧은 주고받기 → 4단계 여행·응용 → 외국어 학원·외고·외국어 대학·해외 유학)는 차례로 열려요.</p></div>';
+  /* 3) 1분 코딩 #4 */
+  h+='<div class="v77card" id="v77Code4"><h3>💻 1분 코딩 #4 《좌표 오차 2cm를 0.0mm로 잡은 비밀 — getBoundingClientRect()》</h3>';
+  if(!st.c4open){
+   h+='<p class="v74note">어제 «초록꿈 별빛 연등 합치기»에서 손가락 자리와 연등 자리가 어긋나던 진짜 버그 — 원인과 한 줄 해결법을 1~2분에 읽어요.</p>'+
+    '<button type="button" class="v74btn" data-v77c4open="1">📖 1분 코딩 #4 읽기</button>';
+  }else{
+   CODE4.forEach(function(sec){
+    h+='<p style="font-weight:900;color:#2f6b3c;margin:7px 0 2px">'+esc(sec.h)+'</p>';
+    if(sec.t)h+='<p>'+termify(sec.t)+'</p>';
+    if(sec.code)h+='<div class="v74code v76code">'+esc(sec.code)+'</div>';
+    if(sec.three)h+='<ol class="v74steplist">'+sec.three.map(function(x){return '<li>'+termify(x)+'</li>';}).join('')+'</ol>';
+   });
+   h+='<div class="v74row" style="margin-top:6px"><span class="v74badge gold">✅ 1분 코딩 #4 완독</span><button type="button" class="v74btn soft" data-v77c4close="1">접기</button></div>';
+  }
+  h+='</div>';
+  /* 4) 터치 용어 사전 */
+  h+='<div class="v77card" id="v77DictCard"><h3>🔎 책 속 «터치 용어 사전» 이스터에그 <small>발견한 낱말 '+seenN+' / '+allN+'</small></h3>'+
+   '<p class="v77sub">책 속 <button type="button" class="v77term" data-v77term="localStorage">localStorage</button> 같은 점선 밑줄 단어를 톡 누르면, 그 자리에서 쉬운 2줄 미니 사전이 열리고 <b>새 단어 발견! +XP</b> 보상이 들어와요.</p>'+
+   '<div class="v77story"><div class="ch"><b>📖 낱말 산책 — 점선 밑줄을 톡 눌러 보세요</b>'+
+   '<p>'+termify('localStorage에 오늘의 기록을 저장해요.')+'</p>'+
+   '<p>'+termify('setInterval로 1분마다 자동 사냥을 돌려요.')+'</p>'+
+   '<p>'+termify('getBoundingClientRect()로 손가락 좌표를 맞췄어요.')+'</p>'+
+   '<p>'+termify('고려 청자는 푸른빛 도자기예요.')+'</p>'+
+   '<p>'+termify('오늘의 갑자는 60갑자 가운데 하루예요.')+'</p>'+
+   '<p>'+termify('24절기 중 동지는 밤이 가장 긴 날이에요.')+'</p>'+
+   '<p>'+termify('분리배출은 비우고·헹구고·나누고·섞지 않기!')+'</p>'+
+   '</div><div class="v77btns"><button type="button" class="v77btn soft" data-v77dictall="1">📚 사전 전체 보기 ('+allN+'개)</button></div></div></div>';
+  /* 5) 지구 살리기 */
+  h+='<div class="v77card" id="v77EcoCard"><h3>🌍 '+(ECO.title||'초록꿈 지구 살리기 ①')+' <small>1차 코너</small></h3>'+
+   '<p class="v77sub">'+esc(ECO.sub||'')+'</p><div class="v74list">';
+  (ECO.cards||[]).forEach(function(c){ h+='<div class="v74item"><b>'+c.ic+' '+esc(c.t)+'</b><p>'+termify(c.d)+'</p></div>'; });
+  h+='</div><div class="v77story"><h4>'+esc(ECO.storyTitle||'📖 짧은 동화 《지구가 웃는 날》')+'</h4><span class="cr">'+esc(ECO.storyCredit||'글: 초록마녀')+'</span>';
+  if(st.ecoOpen){ (ECO.story||[]).forEach(function(p){ h+='<p>'+esc(p)+'</p>'; }); h+='<div class="v77btns"><button type="button" class="v77btn soft" data-v77ecoopen="0">접기</button></div>'; }
+  else { h+='<div class="v77btns"><button type="button" class="v77btn" data-v77ecoopen="1">📖 동화 읽기 (1분)</button></div>'; }
+  h+='</div></div>';
+  /* 6) 365 달력 포털 */
+  h+='<div class="v77card" id="v77CalLink"><h3>📅 365 음악·코딩 달력 <small>포털 이스터에그</small></h3>'+
+   '<p class="v77sub">날짜를 누르면 그날의 🎵 노래 · 💻 한 줄 코딩 · 📝 영어 한 마디 · ☯️ 60갑자 · 🌸 절기 배지 · 💌 기분 스탬프가 한 번에 열려요.</p>'+
+   '<div class="v77btns"><button type="button" class="v77btn gold" data-v77go="v77cal">📅 365 음악·코딩 달력 열기</button>'+
+   '<button type="button" class="v77btn soft" data-v77go="v77garden">🌷 꿈의 정원</button>'+
+   '<button type="button" class="v77btn soft" data-v77go="v77cats">🐱 고양이 박물관</button></div></div>';
+  return h;
+ }catch(e){ W.__v77errs=(W.__v77errs||[]).concat('booksExtra:'+e); return ''; }
+}
+V77.booksExtraHtml=booksExtraHtml;
+
+/* ═══════════════ ④ 📅 365 음악·코딩 달력 ═══════════════ */
+var GAN=['갑','을','병','정','무','기','경','신','임','계'], JI=['자','축','인','묘','진','사','오','미','신','유','술','해'];
+function jdn(y,m,d){
+ var a=Math.floor((14-m)/12), y2=y+4800-a, m2=m+12*a-3;
+ return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045;
+}
+function gapja(y,m,d){ var idx=(((jdn(y,m,d)+49)%60)+60)%60; return GAN[idx%10]+JI[idx%12]; }
+function calSt(){
+ var s=lsGet(K_CAL,{});
+ if(!s.mood||typeof s.mood!=='object')s.mood={};
+ if(!s.memo||typeof s.memo!=='object')s.memo={};
+ if(!s.stamp||typeof s.stamp!=='object')s.stamp={};
+ if(typeof s.sel!=='string')s.sel='';
+ return s;
+}
+function calSave(s){lsSet(K_CAL,s);}
+var calView={y:0,m:0};
+function termOfIso(iso){ var md=iso.slice(5); var arr=CAL.terms||[]; for(var i=0;i<arr.length;i++)if(arr[i].day===md)return arr[i]; return null; }
+function daysInMonth(y,m){ return new Date(y,m,0).getDate(); }
+function weekOf(y,m,d){ return new Date(y,m-1,d).getDay(); }
+function shiftMonth(delta){ var m=calView.m+delta, y=calView.y; while(m<1){m+=12;y--;} while(m>12){m-=12;y++;} calView.y=y; calView.m=m; renderCal(); }
+function renderCal(){
+ var box=Q('v77calBody'); if(!box)return;
+ var today=new Date(); var tIso=dayKey(today);
+ if(!calView.y){ calView.y=today.getFullYear(); calView.m=today.getMonth()+1; }
+ var s=calSt(); if(!s.sel)s.sel=tIso;
+ var y=calView.y, m=calView.m;
+ var h='<div class="v77card"><h3>📅 365 음악·코딩 달력 <small>하루 한 칸, 살아 있는 포털 달력</small></h3>'+
+  '<p class="v77sub">날짜를 누르면 그날의 🎵 왕국 노래 · 💻 한 줄 코딩 · 📝 영어 한 마디 · ☯️ 60갑자 · 🌸 절기 배지 · 💌 기분 스탬프가 한 세트로 열려요.</p>'+
+  '<div class="v77pillrow"><span class="v77tag gold">🖋️ 도장 '+(s.stamp?Object.keys(s.stamp).length:0)+'일</span><span class="v77tag grn">💌 마음 기록 '+(s.mood?Object.keys(s.mood).length:0)+'일</span><span class="v77tag">☯️ 60갑자 ↔ 철학관</span><span class="v77tag">📻 노래 ↔ 수노 라디오</span></div>';
+ h+='<div class="v77cal-head"><button type="button" data-v77calnav="-1" aria-label="이전 달">◀</button><b>'+y+'년 '+m+'월</b><button type="button" data-v77calnav="1" aria-label="다음 달">▶</button></div>';
+ h+='<div class="v77cal-wk">'+(CAL.week||['일','월','화','수','목','금','토']).map(function(w){return '<span>'+w+'</span>';}).join('')+'</div><div class="v77cal-grid">';
+ var first=weekOf(y,m,1); var n=daysInMonth(y,m);
+ for(var i=0;i<first;i++)h+='<span class="v77cal-cell empty"></span>';
+ for(var d=1;d<=n;d++){
+  var iso=isoOf(y,m,d); var tm=termOfIso(iso); var cls='v77cal-cell'+(iso===tIso?' today':'')+(iso===s.sel?' sel':'');
+  var md=String(m)+'-'+pad(d);
+  h+='<button type="button" class="'+cls+'" data-v77calday="'+iso+'"><span class="dn">'+d+'</span>'+
+   (tm?'<span class="bad" title="'+esc(tm.name)+'">'+tm.emoji+'</span>':'')+
+   (s.mood[iso]?'<span class="bad">'+s.mood[iso]+'</span>':'')+
+   (s.stamp[iso]?'<span class="stamp">🖋️</span>':'')+'</button>';
+ }
+ h+='</div>';
+ h+='<div class="v77cal-detail" id="v77CalDetail">'+calDetailHtml(s.sel,s)+'</div></div>';
+ box.innerHTML=h;
+}
+function calDetailHtml(iso,s){
+ var p=parseIso(iso); var todayIso=dayKey();
+ var tm=termOfIso(iso); var gj=gapja(p.y,p.m,p.d);
+ var songs=CAL.songs||[], codes=CAL.code||[], moods=CAL.moods||[];
+ var song=songs.length?songs[hashStr(iso+'song')%songs.length]:null;
+ var code=codes.length?codes[hashStr(iso+'code')%codes.length]:null;
+ var pool=enPool(); var en=pool.length?pool[hashStr(iso+'en')%pool.length]:null;
+ var un=speechUnlocked();
+ var h='<div class="v77card" style="margin-top:6px"><h3>📅 '+p.y+'년 '+p.m+'월 '+p.d+'일 ('+(CAL.week||[])[weekOf(p.y,p.m,p.d)]+'요일)'+(iso===todayIso?' <span class="v77tag grn">오늘</span>':'')+'</h3>';
+ if(tm)h+='<div class="v77pillrow"><span class="v77tag gold">'+tm.emoji+' '+esc(tm.name)+'</span><span class="v77note" style="margin:0">'+esc(tm.note||'')+'</span></div>';
+ h+='<div class="v77cal-row"><span class="lb">☯️ 그날의 60갑자 (일진)</span><span class="vv"><b>'+esc(gj)+'일</b> — 60갑자 가운데 하나예요</span>'+
+  '<button type="button" class="v77btn sm gold" data-v77go="fortune" data-v77cat="legend">☯️ 철학관에서 보기</button></div>';
+ h+='<div class="v77cal-row"><span class="lb">🎵 오늘의 왕국 노래</span><span class="vv">'+(song?'<a href="'+esc(song.u)+'" target="_blank" rel="noopener noreferrer" style="color:#1c4f7a;font-weight:900">'+esc(song.t)+' ↗</a>':'—')+'</span>'+
+  '<button type="button" class="v77btn sm soft" data-v77go="v75sound">📻 수노 라디오</button></div>';
+ h+='<div class="v77cal-row"><span class="lb">💻 오늘의 한 줄 코딩</span><span class="vv"><b>'+esc(code?code.t:'')+'</b><br>'+esc(code?code.line:'')+'</span>'+
+  '<button type="button" class="v77btn sm soft" data-v77go="v74books">💻 내 서재</button></div>';
+ h+='<div class="v77cal-row"><span class="lb">📝 오늘의 영어 한 마디</span>';
+ if(un&&en){ h+='<span class="vv"><b>'+esc(en.en)+'</b> · ['+esc(en.kr)+'] '+esc(en.ko)+'</span><button type="button" class="sp" data-v77say="'+esc(en.en)+'" style="min-height:32px;border-radius:10px;border:1.4px solid #bcd9f0;background:#eef7ff;color:#1c4f7a;font-weight:900;cursor:pointer">🔊</button>'; }
+ else { h+='<span class="vv">🔒 Lv.1 왕초보 영어책을 완독하면 매일 열려요. <button type="button" class="v77btn sm soft" data-v77go="v74books">📖 내 서재</button></span>'; }
+ h+='</div>';
+ /* mood & memo */
+ h+='<div class="v77cal-row"><span class="lb">💌 그날의 한 줄 편지 · 기분 스탬프</span><div class="v77moodrow">'+moods.map(function(e){ return '<button type="button" class="'+(s.mood[iso]===e?'on':'')+'" data-v77calmoodset="'+e+'">'+e+'</button>'; }).join('')+'</div>'+
+  '<input class="v77inp" id="v77CalMemo" type="text" maxlength="80" placeholder="그날의 한 줄 (예: 오늘도 반짝였다)" value="'+esc(s.memo[iso]||'')+'">'+
+  '<button type="button" class="v77btn sm" data-v77calmood="1">💾 남기기</button>'+
+  (s.memo[iso]?'<span class="vv">📌 '+esc(s.memo[iso])+'</span>':'')+'</div>';
+ h+='<div class="v77cal-row"><span class="lb">🖋️ 오늘의 도장</span><span class="vv">'+(s.stamp[iso]?'✅ 이 날 도장을 찍었어요!':'아직 도장 전 — 방문한 날을 기록해요')+'</span>'+
+  '<button type="button" class="v77btn sm '+(s.stamp[iso]?'soft':'gold')+'" data-v77calstamp="1">'+(s.stamp[iso]?'도장 다시 찍기':'🖋️ 도장 찍기')+'</button></div>';
+ h+='<p class="v77note">※ 절기 날짜는 해마다 하루쯤 달라질 수 있어요. 기분·메모·도장은 이 기기에만 저장돼요.</p></div>';
+ return h;
+}
+function calSaveMood(emoji){ var s=calSt(); s.mood[s.sel]=emoji; calSave(s); renderCal(); }
+function calSaveMemo(){ var s=calSt(); var i=Q('v77CalMemo'); var v=String(i&&i.value||'').trim(); if(v)s.memo[s.sel]=v; else delete s.memo[s.sel]; calSave(s); renderCal(); toast('💌 '+s.sel+' 한 줄 남김'); }
+function calStamp(){ var s=calSt(); s.stamp[s.sel]=Date.now(); calSave(s); renderCal(); grant(1,0); addSys('🖋️ 365 달력 — '+s.sel+'에 도장을 찍었어요! (총 '+Object.keys(s.stamp).length+'일)'); }
+
+/* ═══════════════ ⑤ 🌷 꿈의 정원 (기억의 정원 2단계) ═══════════════ */
+var BUCKET_DEF=[
+ ['b1','영어책 4단계까지 완독하고 영어회화로 대화해 보기'],
+ ['b2','꿈의 정원에 미래의 나에게 편지 3통 남기기'],
+ ['b3','365 달력에 한 달 연속 도장 찍기'],
+ ['b4','고양이 박물관 14종 냥이 모두 만나기'],
+ ['b5','내 서재 책 12권 완독하기'],
+ ['b6','매일 물 한 잔 더 마시기']
+];
+function gardenSt(){
+ var s=lsGet(K_GARDEN,{});
+ if(!Array.isArray(s.seeds))s.seeds=[];
+ if(!Array.isArray(s.letters))s.letters=[];
+ if(!Array.isArray(s.pond))s.pond=[];
+ if(!Array.isArray(s.bucket))s.bucket=BUCKET_DEF.map(function(b){return {id:b[0],text:b[1],done:false};});
+ return s;
+}
+function gardenSave(s){lsSet(K_GARDEN,s);}
+var SEED_KINDS=[['🌷','튤립'],['🌻','해바라기'],['🌿','초록 새싹'],['🍀','네잎클로버']];
+function ddayOf(dateIso){ var t=parseIso(dayKey()), p=parseIso(dateIso); return Math.round((new Date(p.y,p.m-1,p.d)-new Date(t.y,t.m-1,t.d))/86400000); }
+function renderGarden(){
+ var box=Q('v77gardenBody'); if(!box)return;
+ var s=gardenSt(); var today=dayKey();
+ var h='<div class="v77card"><h3>🌷 꿈의 정원 <small>기억의 정원 2단계 — 내일·소망의 정원</small></h3>'+
+  '<p class="v77sub">어제를 품은 «기억의 정원»과 돌다리로 이어지는, 내일을 심는 소망의 정원이에요. 소망 씨앗에 물을 주고, 미래의 나에게 편지를 묻고, 별빛 소원을 띄워요. (모든 기록은 이 기기에만 저장)</p>'+
+  '<div class="v77pillrow"><span class="v77tag grn">🌱 소망 씨앗 '+s.seeds.length+'</span><span class="v77tag">✉️ 타임캡슐 편지 '+s.letters.length+'</span><span class="v77tag">🌠 소원 '+s.pond.length+'</span><span class="v77tag gold">📖 버킷리스트 '+s.bucket.filter(function(b){return b.done;}).length+'/'+s.bucket.length+'</span></div></div>';
+ /* ① 씨앗 */
+ h+='<div class="v77card"><h3>① 🌱 소망 씨앗 심기 <small>물을 3번 주면 꽃이 활짝!</small></h3>'+
+  '<div class="v77btns" style="align-items:center"><input class="v77inp" id="v77GSeedName" type="text" maxlength="24" placeholder="소망 이름 (예: 매일 책 읽기)"><select class="v77inp" id="v77GSeedKind" style="flex:0 1 110px">'+SEED_KINDS.map(function(k,i){return '<option value="'+i+'">'+k[0]+' '+k[1]+'</option>';}).join('')+'</select>'+
+  '<button type="button" class="v77btn" data-v77gseed="1">🌱 심기</button></div>';
+ if(!s.seeds.length)h+='<p class="v77note">아직 심은 씨앗이 없어요 — 오늘의 작은 소망 하나를 심어 보세요.</p>';
+ s.seeds.slice().reverse().forEach(function(sd){
+  h+='<div class="v77g-item"><span class="nm">'+sd.kind+' '+esc(sd.name)+'<small>'+(sd.bloom?'🌸 활짝 피었어요!':'물 '+sd.water+' / 3')+'</small></span><span class="v77prog"><b style="width:'+Math.min(100,Math.round((sd.water||0)/3*100))+'%"></b></span>'+
+   (sd.bloom?'<span class="v77bloom">🌸 꽃 피움</span>':'<button type="button" class="v77btn sm soft" data-v77gwater="'+esc(sd.id)+'">💧 물 주기</button>')+'</div>';
+ });
+ h+='</div>';
+ /* ② 편지 */
+ h+='<div class="v77card"><h3>② ✉️ 미래의 나에게 쓰는 편지 <small>지정한 날에 열리는 타임캡슐</small></h3>'+
+  '<textarea class="v77inp" id="v77GLetterText" maxlength="600" placeholder="미래의 나에게 전하고 싶은 한마디…"></textarea>'+
+  '<div class="v77btns" style="align-items:center"><input class="v77inp" id="v77GLetterDate" type="date" min="'+today+'" value="'+today+'" style="flex:0 1 140px"><button type="button" class="v77btn" data-v77gletter="1">✉️ 타임캡슐에 넣기</button></div>';
+ if(!s.letters.length)h+='<p class="v77note">아직 편지가 없어요 — 오늘의 나에게도, 1년 뒤의 나에게도 쓸 수 있어요.</p>';
+ s.letters.slice().reverse().forEach(function(lt){
+  var d=ddayOf(lt.date); var open=d<=0;
+  h+='<div class="v77letter"><b>'+(open?'💌 열린 편지':'🔒 '+(d>0?'D-'+d+' · ':'')+esc(lt.date)+'에 열려요')+'</b>'+(open?'<p>'+esc(lt.text)+'</p>':'<p style="filter:blur(0);opacity:.65">'+esc(lt.text.slice(0,12))+'… (아직 봉인 중)</p>')+'</div>';
+ });
+ h+='</div>';
+ /* ③ 소원 연못 */
+ h+='<div class="v77card"><h3>③ 🌠 별빛 소원 연못 <small>오늘의 작은 바람 한 조각</small></h3>'+
+  '<div class="v77btns" style="align-items:center"><input class="v77inp" id="v77GPondText" type="text" maxlength="60" placeholder="오늘의 작은 바람 (예: 기분 좋은 하루)"><button type="button" class="v77btn gold" data-v77gpond="1">🌠 소원 띄우기</button></div>';
+ if(!s.pond.length)h+='<p class="v77note">연못이 잔잔해요 — 첫 별빛 소원을 띄워 보세요.</p>';
+ s.pond.slice(-6).reverse().forEach(function(w){ h+='<div class="v77g-item"><span class="nm">✨ '+esc(w.text)+'<small>'+esc(w.day)+'</small></span></div>'; });
+ h+='</div>';
+ /* ④ 버킷리스트 */
+ h+='<div class="v77card"><h3>④ 📖 꿈 버킷리스트 도감 <small>하나씩 지우다 보면 어느새 꿈이 현실로</small></h3>';
+ s.bucket.forEach(function(b){ h+='<div class="v77bucket"><button type="button" class="'+(b.done?'done':'')+'" data-v77gbucket="'+esc(b.id)+'">'+(b.done?'✅ ':'⬜ ')+esc(b.text)+'</button></div>'; });
+ h+='<div class="v77btns" style="align-items:center"><input class="v77inp" id="v77GBucketNew" type="text" maxlength="50" placeholder="나만의 꿈 추가"><button type="button" class="v77btn soft" data-v77gbucketadd="1">➕ 추가</button></div>';
+ h+='<div class="v77btns"><button type="button" class="v77btn soft" data-v77go="v74books">🗣️ 하루 영어책으로 가기</button><button type="button" class="v77btn soft" data-v77go="v77cal">📅 365 달력</button><button type="button" class="v77btn soft" data-v77go="fortune" data-v77cat="legend">☯️ 철학관</button></div></div>';
+ box.innerHTML=h;
+}
+function gSeed(){
+ var n=Q('v77GSeedName'); var k=Q('v77GSeedKind'); var s=gardenSt();
+ var kind=SEED_KINDS[Number(k&&k.value)||0]; var name=String(n&&n.value||'').trim()||kind[1]+' 씨앗';
+ s.seeds.push({id:'s'+Date.now().toString(36),name:name.slice(0,24),kind:kind[0],water:0,bloom:false,at:Date.now()});
+ gardenSave(s); renderGarden(); addSys('🌱 꿈의 정원에 소망 씨앗 «'+name+'»을 심었어요!');
+}
+function gWater(id){
+ var s=gardenSt(); var sd=s.seeds.filter(function(x){return x.id===id;})[0]; if(!sd||sd.bloom)return;
+ sd.water=(sd.water||0)+1;
+ if(sd.water>=3){ sd.bloom=true; grant(6,20); addSys('🌸 꿈의 정원 — «'+sd.name+'» 꽃이 활짝 피었어요!'); toast('🌸 꽃이 피었어요!'); }
+ else toast('💧 물을 줬어요 ('+sd.water+'/3)');
+ gardenSave(s); renderGarden();
+}
+function gLetter(){
+ var t=Q('v77GLetterText'), d=Q('v77GLetterDate'); var txt=String(t&&t.value||'').trim(); if(!txt){toast('편지 내용을 적어 주세요');return;}
+ var date=String(d&&d.value||dayKey()); if(!/^\d{4}-\d{2}-\d{2}$/.test(date))date=dayKey();
+ var s=gardenSt(); s.letters.push({id:'l'+Date.now().toString(36),text:txt.slice(0,600),date:date,at:Date.now()});
+ gardenSave(s); renderGarden(); addSys('✉️ 꿈의 정원 타임캡슐 편지를 넣었어요 — '+date+'에 열려요');
+}
+function gPond(){
+ var i=Q('v77GPondText'); var v=String(i&&i.value||'').trim(); if(!v){toast('소원을 적어 주세요');return;}
+ var s=gardenSt(); s.pond.push({day:dayKey(),text:v.slice(0,60),at:Date.now()}); if(s.pond.length>60)s.pond=s.pond.slice(-60);
+ gardenSave(s); renderGarden(); addSys('🌠 별빛 소원 연못에 «'+v+'»을 띄웠어요');
+}
+function gBucket(id){
+ var s=gardenSt(); var b=s.bucket.filter(function(x){return x.id===id;})[0]; if(!b)return;
+ b.done=!b.done; gardenSave(s); renderGarden();
+ if(b.done){ grant(4,10); addSys('📖 꿈 버킷리스트 달성! «'+b.text+'»'); }
+}
+function gBucketAdd(){
+ var i=Q('v77GBucketNew'); var v=String(i&&i.value||'').trim(); if(!v){toast('꿈을 적어 주세요');return;}
+ var s=gardenSt(); s.bucket.push({id:'c'+Date.now().toString(36),text:v.slice(0,50),done:false}); gardenSave(s); renderGarden();
+}
+
+/* ═══════════════ ⑥ 🐱 고양이 박물관 ═══════════════ */
+function catSt(){
+ var s=lsGet(K_CATS,{});
+ if(typeof s.companion!=='string')s.companion='';
+ if(!s.seen||typeof s.seen!=='object')s.seen={};
+ if(!s.pat||typeof s.pat!=='object')s.pat={};
+ if(typeof s.best!=='number')s.best=0;
+ if(typeof s.plays!=='number')s.plays=0;
+ if(typeof s.lastWinDay!=='string')s.lastWinDay='';
+ return s;
+}
+function catSave(s){lsSet(K_CATS,s);}
+function catIdx(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return i; return -1;}
+function sprPos(i){ var c=i%4, r=Math.floor(i/4); return (c*100/3).toFixed(2)+'% '+(r*100/3).toFixed(2)+'%'; }
+var catSel='';
+var catGame={deck:[],flip:[],matched:{},tries:0,busy:false,started:false,won:false};
+function catGameStart(){
+ var picks=shuffle(CATS.map(function(c,i){return i;})).slice(0,8);
+ var deck=[]; picks.forEach(function(ci){ deck.push(ci); deck.push(ci); });
+ catGame={deck:shuffle(deck),flip:[],matched:{},tries:0,busy:false,started:true,won:false};
+ renderCats();
+}
+function catGameWin(){
+ catGame.won=true; var s=catSt(); s.plays=(s.plays||0)+1; var d=dayKey(); var first=s.lastWinDay!==d;
+ if(first){ s.lastWinDay=d; grant(8,30); addSys('🐱 고양이 카드 짝 맞추기 성공! '+catGame.tries+'번 만에 8쌍 완성 — 🪙 +30 · ⭐ +8'); }
+ catSave(s); renderCats(); toast('🎉 짝 맞추기 성공! '+catGame.tries+'번 만에 완성!');
+}
+function catCardFlip(i){
+ if(!catGame.started||catGame.busy||catGame.won)return;
+ if(catGame.flip.indexOf(i)>=0||catGame.matched[i])return;
+ catGame.flip.push(i);
+ if(catGame.flip.length===2){
+  catGame.tries++; var a=catGame.flip[0], b=catGame.flip[1];
+  if(catGame.deck[a]===catGame.deck[b]){ catGame.matched[a]=1; catGame.matched[b]=1; catGame.flip=[]; if(Object.keys(catGame.matched).length>=catGame.deck.length){ catGameWin(); return; } }
+  else { catGame.busy=true; setTimeout(function(){ catGame.flip=[]; catGame.busy=false; renderCats(); },650); }
+ }
+ renderCats();
+}
+function renderCats(){
+ var box=Q('v77catsBody'); if(!box)return;
+ var s=catSt(); if(!catSel)catSel=s.companion||(CATS[0]&&CATS[0].id)||'';
+ var h='<div id="v77CatsRoot" style="--catspr:url('+IMG.cats+')">';
+ h+='<div class="v77card"><h3>🐱 고양이 박물관 <small>14종 수채화 냥이 · 이름표 + 시그니처 미니 마크</small></h3>'+
+  '<p class="v77sub">쿠찌·우찌·코코·피비·코니·미미·단비·루비·은비·흰비·금비·랑이·찌니·가온 — 이름과 시그니처 마크로 한눈에 구분해요! 마음에 드는 냥이를 «동행 반려묘»로 골라 함께 걸어요.</p>'+
+  '<div class="v77pillrow"><span class="v77tag gold">🐾 동행 '+esc(s.companion?catName(s.companion):'아직 없음')+'</span><span class="v77tag grn">📇 만난 냥이 '+Object.keys(s.seen).length+' / '+CATS.length+'</span><span class="v77tag">🎴 짝 맞추기 최고 '+s.plays+'판</span></div></div>';
+ /* companion */
+ if(s.companion&&catIdx(s.companion)>=0){
+  var ci=catIdx(s.companion); var c=CATS[ci]; var day=dayKey(); var petted=!!(s.pat[day]&&s.pat[day][s.companion]);
+  h+='<div class="v77cathero"><div class="big" style="background-position:'+sprPos(ci)+'" role="img" aria-label="'+esc(c.name)+' 수채화"></div><div class="tx"><b>'+c.mark+' '+esc(c.name)+' <span class="v77tag grn">동행 반려묘</span></b><small>'+esc(c.coat)+' · '+esc(c.trait)+'</small>'+
+   '<div class="v77pillrow"><span class="v77tag gold">'+esc(c.cheer)+'</span></div>'+
+   '<div class="v77btns"><button type="button" class="v77btn sm '+(petted?'soft':'gold')+'" data-v77catpet="1">'+(petted?'🐾 오늘 쓰다듬기 완료':'🐾 쓰다듬기 (소소한 선물)')+'</button><button type="button" class="v77btn sm soft" data-v77catset="">동행 바꾸기</button></div></div></div>';
+ }
+ /* grid */
+ h+='<div class="v77card"><h3>🐾 14종 냥이 도감 <small>눌러서 카드 보기 · 이름표·시그니처 마크</small></h3><div class="v77catgrid">';
+ CATS.forEach(function(c,i){
+  var sel=catSel===c.id; var comp=s.companion===c.id;
+  h+='<button type="button" class="v77catcard'+(sel?' on':'')+'" data-v77cat="'+c.id+'" aria-label="'+esc(c.name)+' 카드"><span class="v77catspr" style="background-position:'+sprPos(i)+'"></span><span class="cn">'+esc(c.name)+' <i>'+c.mark+'</i></span>'+(comp?'<span class="ck">🐾 동행 중</span>':'<span class="ck">'+(s.seen[c.id]?'📇 만남':'👆 카드 보기')+'</span>')+'</button>';
+ });
+ h+='</div>';
+ /* detail */
+ if(catIdx(catSel)>=0){
+  var di=catIdx(catSel); var dc=CATS[di];
+  h+='<div class="v77story" id="v77CatDetail"><h4>'+dc.mark+' '+esc(dc.name)+' <span class="v77tag">'+esc(dc.coat)+'</span></h4>'+
+   '<p><b>한눈에:</b> '+esc(dc.trait)+'</p>'+
+   '<p><b>🐱 실제 냥이 무늬 도감:</b> '+esc(dc.fact)+'</p>'+
+   '<div class="v77btns"><button type="button" class="v77btn '+(s.companion===dc.id?'soft':'gold')+'" data-v77catset="'+dc.id+'">'+(s.companion===dc.id?'🐾 지금 나의 동행 반려묘':'🐾 '+esc(dc.name)+' 동행으로 선택')+'</button></div></div>';
+ }
+ h+='</div>';
+ /* coat dex */
+ h+='<div class="v77card"><h3>📚 실제 냥이 품종·무늬 도감 <small>고양이 털무늬 상식</small></h3><div class="v74list">'+
+  COATDEX.map(function(x){return '<div class="v74item"><b>🐱 '+esc(x.t)+'</b><p>'+esc(x.d)+'</p></div>';}).join('')+'</div></div>';
+ /* matching game */
+ h+='<div class="v77card"><h3>🎴 14종 냥이 카드 짝 맞추기 <small>1단계 맛보기 내장 미니게임 · 8쌍 16장</small></h3>'+
+  '<p class="v77sub">카드를 뒤집어 같은 냥이 두 장을 찾아요. 하루 첫 성공에 🪙 30 · ⭐ 8 보상!</p>';
+ if(!catGame.started){
+  h+='<div class="v77btns"><button type="button" class="v77btn gold" data-v77catgame="start">🎮 짝 맞추기 시작!</button>'+
+   '<a class="v77btn soft" href="https://tapit.cool/@tatoo/nawfe?v=1&amp;m=n" target="_blank" rel="noopener noreferrer">🐱 Ver.2 큼직판 (2단계 그린스) ↗</a></div>';
+ }else{
+  h+='<div class="v77gamegrid">';
+  catGame.deck.forEach(function(ci,idx){
+   var fl=catGame.flip.indexOf(idx)>=0; var mt=!!catGame.matched[idx];
+   h+='<button type="button" class="v77gcard'+(mt?' matched':(fl?' flip':''))+'" data-v77catcard="'+idx+'" aria-label="카드 '+(idx+1)+'"><span class="back">🐾</span><span class="face" style="background-position:'+sprPos(ci)+'"></span></button>';
+  });
+  h+='</div><div class="v77gamebar"><span>맞힌 짝 '+Math.floor(Object.keys(catGame.matched).length/2)+' / 8</span><span>도전 '+catGame.tries+'번</span>'+
+   (catGame.won?'<span class="v77tag gold">🎉 성공!</span>':'')+
+   '<button type="button" class="v77btn sm soft" data-v77catgame="start">🔄 새로 섞기</button></div>';
+ }
+ h+='<div class="v77btns"><a class="v77btn gold" href="https://tapit.cool/@tatoo/nawfe?v=1&amp;m=n" target="_blank" rel="noopener noreferrer">🐱 고양이 카드 짝 맞추기 Ver.2 (2단계 그린스) ↗</a></div></div>';
+ h+='</div>';
+ box.innerHTML=h;
+}
+function catName(id){ var i=catIdx(id); return i>=0?CATS[i].mark+' '+CATS[i].name:''; }
+function catPick(id){
+ var s=catSt(); var i=catIdx(id); if(i<0)return; catSel=id;
+ if(!s.seen[id]){ s.seen[id]=Date.now(); catSave(s); grant(3,8); addSys('🐱 고양이 박물관 — «'+CATS[i].name+'» 카드를 열었어요! ('+Object.keys(s.seen).length+'/'+CATS.length+')'); }
+ else catSave(s);
+ renderCats();
+}
+function catSetComp(id){
+ var s=catSt(); s.companion=id||''; catSave(s); renderCats();
+ if(id){ var i=catIdx(id); if(i>=0)addSys('🐾 «'+CATS[i].name+'»이 오늘부터 함께 동행해요! ('+CATS[i].cheer+')'); }
+ else addSys('🐾 동행 반려묘를 잠시 쉬게 했어요.');
+}
+function catPet(){
+ var s=catSt(); if(!s.companion)return; var d=dayKey(); if(!s.pat[d])s.pat[d]={};
+ if(s.pat[d][s.companion]){ toast('🐾 오늘은 이미 쓰다듬었어요 — 내일 또!'); return; }
+ s.pat[d][s.companion]=1; catSave(s); grant(3,12);
+ var i=catIdx(s.companion); addSys('🐾 '+(i>=0?CATS[i].cheer:'')+' — 쓰다듬기 보너스 ⭐ +3 · 🪙 +12');
+ renderCats();
+}
+
+/* ═══════════════ ⑦ 탭 등록 ═══════════════ */
+var NEW_TABS77=[
+ ['v77greens','🕹️ 2단계 그린스 (타투)','arcade'],
+ ['v77cal','📅 365 음악·코딩 달력','life'],
+ ['v77garden','🌷 꿈의 정원','life'],
+ ['v77cats','🐱 고양이 박물관','life']
+];
+function registerTabs77(){
+ try{
+  if(W.__v77Tabs)return; W.__v77Tabs=true;
+  var cats=[]; try{cats=(typeof GDF_CATEGORIES!=='undefined'&&GDF_CATEGORIES)?GDF_CATEGORIES:(W.GDF_CATEGORIES||[]);}catch(e){}
+  var all=null; try{all=(typeof GDF_ALL_TABS!=='undefined'&&GDF_ALL_TABS)?GDF_ALL_TABS:null;}catch(e){}
+  NEW_TABS77.forEach(function(t){
+   var c=cats.filter(function(x){return x.id===t[2];})[0]; if(c&&c.tabs.indexOf(t[0])<0)c.tabs.push(t[0]);
+   if(all&&all.indexOf(t[0])<0)all.push(t[0]);
+  });
+  var host=(Q('v72LegacyHost')||D.querySelector('.wrap')||D.body);
+  NEW_TABS77.forEach(function(t){
+   if(Q(t[0]))return;
+   var s=D.createElement('section'); s.id=t[0]; s.className='panel v74panel'; s.hidden=true;
+   s.innerHTML='<h2>'+esc(t[1])+'</h2><div class="v74body" id="'+t[0]+'Body"></div>';
+   host.appendChild(s);
+  });
+  var stb=Q('subTabs');
+  if(stb){ NEW_TABS77.forEach(function(t){
+   if(stb.querySelector('button[data-tab="'+t[0]+'"]'))return;
+   var b=D.createElement('button'); b.type='button'; b.hidden=true; b.dataset.tab=t[0]; b.dataset.cat=t[2]; b.dataset.name=t[1]; b.setAttribute('aria-pressed','false'); b.textContent=t[1];
+   stb.appendChild(b);
+  }); }
+ }catch(e){ W.__v77errs=(W.__v77errs||[]).concat('registerTabs77:'+e); }
+}
+
+/* ═══════════════ ⑧ afterTab + 관찰자 ═══════════════ */
+function afterTab77(tab){
+ if(!tab)return;
+ try{
+  if(tab==='v77greens')renderGreens();
+  else if(tab==='v77cal')renderCal();
+  else if(tab==='v77garden')renderGarden();
+  else if(tab==='v77cats')renderCats();
+  else if(tab==='v74books'){ setTimeout(function(){try{if(V74.renderBooks)V74.renderBooks();}catch(e){}},30); }
+  else if(tab==='v75sound')setTimeout(decorSound,40);
+  else if(tab==='museum')setTimeout(decorMuseum,40);
+  else if(tab==='arcadeHome')setTimeout(decorArcade,40);
+  else if(tab==='v71green')setTimeout(decorGreenHub,40);
+  else if(tab==='v64watch')setTimeout(decorWatch,40);
+ }catch(e){}
+}
+V77.afterTab=afterTab77;
+function observeBodies(){
+ try{
+  var pairs=[['v75soundBody',decorSound],['v71GreenBody',decorGreenHub],['v72KHome',decorArcade]];
+  pairs.forEach(function(pr){
+   var el=Q(pr[0]); if(!el||!W.MutationObserver||el.__v77obs)return; el.__v77obs=1;
+   try{ new W.MutationObserver(function(){ try{pr[1]();}catch(e){} }).observe(el,{childList:true,subtree:false}); }catch(e){}
+  });
+  var mus=Q('museum'); if(mus&&W.MutationObserver&&!mus.__v77obs){ mus.__v77obs=1; try{ new W.MutationObserver(function(){ decorMuseum(); }).observe(mus,{childList:true,subtree:false}); }catch(e){} }
+ }catch(e){}
+}
+
+/* ═══════════════ ⑨ 클릭 바인딩 ═══════════════ */
+var bound77=false;
+function bind77(){
+ if(bound77)return; bound77=true;
+ D.addEventListener('click',function(e){
+  var t=e.target; if(!t||!t.closest)return; var el;
+  if((el=t.closest('[data-v77mclose]'))){ e.preventDefault(); modalClose(); return; }
+  if(t.id==='v77ModalScrim'){ modalClose(); return; }
+  if((el=t.closest('[data-v77go]'))){ e.preventDefault(); var gt=el.dataset.v77go; if(el.dataset.v77close==='1')modalClose(); try{if(V72.closeDrawer)V72.closeDrawer();}catch(x){} openTab(gt,el.dataset.v77cat||undefined); return; }
+  if((el=t.closest('[data-v77art]'))){ e.preventDefault(); openArtModal(); return; }
+  if((el=t.closest('[data-v77dictall]'))){ e.preventDefault(); dictAll(); return; }
+  if((el=t.closest('[data-v77term]'))){ e.preventDefault(); termOpen(el.dataset.v77term); return; }
+  if((el=t.closest('[data-v77say]'))){ e.preventDefault(); speakEn(el.dataset.v77say); return; }
+  if((el=t.closest('[data-v77bookopen]'))){ e.preventDefault(); toggleStory(el.dataset.v77bookopen); return; }
+  if((el=t.closest('[data-v77bookfin]'))){ e.preventDefault(); finStory(el.dataset.v77bookfin); return; }
+  if((el=t.closest('[data-v77enopen]'))){ e.preventDefault(); toggleEn(el.dataset.v77enopen); return; }
+  if((el=t.closest('[data-v77enfin]'))){ e.preventDefault(); finEn(el.dataset.v77enfin); return; }
+  if((el=t.closest('[data-v77c4open]'))){ e.preventDefault(); c4Toggle(true); return; }
+  if((el=t.closest('[data-v77c4close]'))){ e.preventDefault(); c4Toggle(false); return; }
+  if((el=t.closest('[data-v77ecoopen]'))){ e.preventDefault(); ecoToggle(el.dataset.v77ecoopen==='1'); return; }
+  /* 달력 */
+  if((el=t.closest('[data-v77calnav]'))){ e.preventDefault(); shiftMonth(Number(el.dataset.v77calnav)||0); return; }
+  if((el=t.closest('[data-v77calday]'))){ e.preventDefault(); var cs=calSt(); cs.sel=el.dataset.v77calday; calSave(cs); renderCal(); return; }
+  if((el=t.closest('[data-v77calmoodset]'))){ e.preventDefault(); calSaveMood(el.dataset.v77calmoodset); return; }
+  if((el=t.closest('[data-v77calmood]'))){ e.preventDefault(); calSaveMemo(); return; }
+  if((el=t.closest('[data-v77calstamp]'))){ e.preventDefault(); calStamp(); return; }
+  /* 꿈의 정원 */
+  if((el=t.closest('[data-v77gseed]'))){ e.preventDefault(); gSeed(); return; }
+  if((el=t.closest('[data-v77gwater]'))){ e.preventDefault(); gWater(el.dataset.v77gwater); return; }
+  if((el=t.closest('[data-v77gletter]'))){ e.preventDefault(); gLetter(); return; }
+  if((el=t.closest('[data-v77gpond]'))){ e.preventDefault(); gPond(); return; }
+  if((el=t.closest('[data-v77gbucket]'))){ e.preventDefault(); gBucket(el.dataset.v77gbucket); return; }
+  if((el=t.closest('[data-v77gbucketadd]'))){ e.preventDefault(); gBucketAdd(); return; }
+  /* 고양이 박물관 */
+  if((el=t.closest('[data-v77cat]'))){ e.preventDefault(); catPick(el.dataset.v77cat); return; }
+  if((el=t.closest('[data-v77catset]'))){ e.preventDefault(); catSetComp(el.dataset.v77catset||''); return; }
+  if((el=t.closest('[data-v77catpet]'))){ e.preventDefault(); catPet(); return; }
+  if((el=t.closest('[data-v77catgame]'))){ e.preventDefault(); catGameStart(); return; }
+  if((el=t.closest('[data-v77catcard]'))){ e.preventDefault(); catCardFlip(Number(el.dataset.v77catcard)); return; }
+ },true);
+}
+
+/* ═══════════════ ⑩ 대화 훅 ═══════════════ */
+function chat77(raw){
+ var text=String(raw==null?'':raw).trim(); if(!text)return false;
+ var t=text.replace(/\s+/g,''); var inp=Q('v72ChatInput');
+ function reply(tab,msg){ addMsg('me',text); if(inp)inp.value=''; addMsg('her',msg,{card:'<button type="button" class="v75jumpbtn" data-v75jump="'+tab+'">👉 바로 가기</button>'}); return true; }
+ if(/달력/.test(t))return reply('v77cal','📅 365 음악·코딩 달력 — 날짜를 누르면 그날의 노래·코딩·영어·60갑자·절기·기분 스탬프가 한 세트로 열려요!');
+ if(/고양이박물관|냥이|고양이카드|고양이도감/.test(t))return reply('v77cats','🐱 고양이 박물관 — 14종 수채화 냥이 도감과 동행 반려묘, 카드 짝 맞추기가 기다려요!');
+ if(/꿈의정원|소원씨앗|타임캡슐/.test(t))return reply('v77garden','🌷 꿈의 정원 — 소망 씨앗에 물을 주고, 미래의 나에게 편지를 묻고, 별빛 소원을 띄워요!');
+ if(/타투|타핏|2단계그린스|그린스2/.test(t))return reply('v77greens','🕹️ 2단계 그린스 (타투) — 타핏 인기 TOP 3와 오늘의 신작픽, 전체 12종이 모여 있어요!');
+ if(/하루영어|영어책|영어회화|오늘의영어/.test(t))return reply('v74books','🗣️ 초록꿈 하루 영어책 — 내 서재에서 Lv.1 왕초보를 완독하면 «영어회화»와 «오늘의 영어 한마디»가 열려요!');
+ if(/지구살리기|분리배출|지구가웃는날/.test(t))return reply('v74books','🌍 초록꿈 지구 살리기 — 내 서재 «지구가 웃는 날» 동화와 분리배출 도감에서 만나요!');
+ return false;
+}
+
+/* ═══════════════ ⑪ 부팅 ═══════════════ */
+var booted77=false;
+function boot77(){
+ if(booted77)return; booted77=true;
+ try{ registerTabs77(); }catch(e){ W.__v77errs=(W.__v77errs||[]).concat('registerTabs77:'+e); }
+ try{ bind77(); }catch(e){ W.__v77errs=(W.__v77errs||[]).concat('bind77:'+e); }
+ try{ ensureModal(); }catch(e){}
+ observeBodies();
+ try{
+  var _show=W.gdfShowTab;
+  if(_show&&!_show.__v77){
+   var _sh=function(tab,cat){ var r=_show.apply(this,arguments); try{ afterTab77(tab||''); setTimeout(function(){afterTab77(tab||'');},280); }catch(e){} return r; };
+   _sh.__v77=true; W.gdfShowTab=_sh;
+  }
+ }catch(e){}
+ try{
+  if(V72.sendChat&&!V72.sendChat.__v77){
+   var _c=V72.sendChat;
+   var _w=function(raw){ try{ if(chat77(raw))return; }catch(e){ W.__v77errs=(W.__v77errs||[]).concat('chat77:'+e); } return _c.apply(this,arguments); };
+   _w.__v77=true; V72.sendChat=_w;
+  }
+ }catch(e){}
+ setTimeout(function(){ try{ observeBodies(); decorArcade(); decorGreenHub(); decorSound(); decorMuseum(); decorWatch(); }catch(e){} },900);
+ setTimeout(function(){ try{ observeBodies(); var ct=(V72.tab&&V72.tab())||''; afterTab77(ct); }catch(e){} },1800);
+}
+D.addEventListener('DOMContentLoaded',function(){ setTimeout(boot77,700); });
+setTimeout(boot77,1250); setTimeout(boot77,2400);
+try{ registerTabs77(); }catch(e){}
+
+/* 내보내기 */
+V77.renderGreens=renderGreens; V77.renderCal=renderCal; V77.renderGarden=renderGarden; V77.renderCats=renderCats;
+V77.decorSound=decorSound; V77.decorMuseum=decorMuseum; V77.decorArcade=decorArcade; V77.decorGreenHub=decorGreenHub; V77.decorWatch=decorWatch;
+V77.bookSt=bookSt; V77.dictSt=dictSt; V77.enSt=enSt; V77.calSt=calSt; V77.gardenSt=gardenSt; V77.catSt=catSt;
+V77.gapja=gapja; V77.enPool=enPool; V77.enDaily=enDaily; V77.termOpen=termOpen; V77.dictAll=dictAll; V77.speakEn=speakEn;
+V77.openArtModal=openArtModal; V77.chat77=chat77;
+V77.catGame=function(){ return {started:catGame.started,tries:catGame.tries,matched:Object.keys(catGame.matched).length,deck:catGame.deck.slice(),flip:catGame.flip.slice(),won:catGame.won}; };
+V77.openTab=openTab;
 })();
 

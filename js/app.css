@@ -7768,3 +7768,166 @@ body.v76-modal-on #v76Modal{display:block}
  .v76pk-mascot,.v76pk-globe{width:46px;height:46px}
  #v76Gate .v76gate-guide{font-size:11.5px;padding:8px 8px 8px 11px}
 }
+
+/* ═══ v77 ═══ */
+/* ═══ v77 · 🎵 토요일 업그레이드 ═══ */
+/* ① 📌 보관함 — 어두운 배경·겹침 제거, 한 창에 깔끔한 탭 줄 */
+body.v74-vaultmenu #v74VaultScrim, #v74VaultScrim{display:none!important}
+.v72v-tabs{display:flex!important;gap:4px!important;overflow-x:auto!important;padding-bottom:1px;position:static!important;transform:none!important}
+.v72v-head{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px 6px}
+.v72v-head h2{margin:0!important;flex:0 0 auto}
+#v72VTabs{flex:1 1 100%;order:3;min-width:0;gap:4px}
+#v72VTabs button{flex:0 0 auto;min-height:34px;padding:0 10px;border-radius:11px;border:1.4px solid #d5e6cb;background:#f6fbf2;color:#2f5c39;font-size:11px;font-weight:900;font-family:inherit;cursor:pointer;white-space:nowrap}
+#v72VTabs button.on{background:#3f8a52;border-color:#2f6b3c;color:#fff}
+.v74vmenubtn{order:2;margin-left:auto!important}
+
+/* ② 공통 v77 조각 */
+.v77card{background:#fffdf4;border:1.6px solid #dbe8cf;border-radius:16px;padding:9px 10px;margin:7px 0;box-shadow:0 2px 8px #1d4d2a12}
+.v77card h3{margin:0 0 5px;font-size:13px;color:#2f5c39;line-height:1.35}
+.v77card h3 small{font-size:9.5px;font-weight:800;color:#8a9b85;margin-left:4px}
+.v77sub{font-size:11px;line-height:1.55;color:#4f6a56;margin:3px 0}
+.v77note{font-size:10px;line-height:1.5;color:#879a83;font-weight:700;margin:4px 0 0}
+.v77btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.v77btn{min-height:36px;padding:0 11px;border-radius:11px;border:1.5px solid #2f6b3c;background:#2f6b3c;color:#fff;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+.v77btn.soft{background:#f6fbf2;color:#2f5c39;border-color:#cfe0c2}
+.v77btn.gold{background:#fff3bd;color:#6b4a08;border-color:#e0b94e}
+.v77btn.sm{min-height:30px;padding:0 8px;font-size:10.5px;border-radius:9px}
+.v77links{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.v77links a{min-height:32px;padding:4px 9px;border-radius:10px;border:1.4px solid #cfe0c2;background:#f6fbf2;color:#24532d;font-size:10.5px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;line-height:1.25}
+.v77links a.pk{background:#eef7ff;border-color:#bcd9f0;color:#1c4f7a}
+.v77tag{display:inline-block;font-size:9.5px;font-weight:900;color:#6b4a08;background:#fff3bd;border:1px solid #e6cc75;border-radius:99px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+.v77tag.grn{background:#e9f4e4;border-color:#cfe3c6;color:#2f6b3c}
+.v77pillrow{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.v77hero{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.v77hero img{width:74px;height:74px;object-fit:cover;border-radius:18px;border:2px solid #ffe1a6;background:#fdf8ec;flex:0 0 auto}
+.v77hero .tx{flex:1 1 170px;min-width:0}
+.v77hero .tx b{display:block;font-size:15px;color:#23402a;line-height:1.3}
+.v77hero .tx small{display:block;font-size:10.5px;font-weight:800;color:#7d9079;line-height:1.45;margin-top:2px}
+
+/* ③ 2단계 그린스 (타투) */
+.v77top3{display:grid;gap:7px}
+@media(min-width:760px){.v77top3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.v77medal{display:block;background:linear-gradient(160deg,#fffdf4,#fff6dc);border:1.8px solid #e4d3a4;border-radius:16px;padding:9px 10px;text-decoration:none;color:#3a2c12}
+.v77medal b{display:block;font-size:13px;line-height:1.3;color:#3a2c12}
+.v77medal .tw{font-size:10px;font-weight:900;color:#b07a14;margin:2px 0}
+.v77medal small{display:block;font-size:10px;font-weight:800;color:#7c6a44;line-height:1.4}
+.v77medal .go{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:900;color:#2f6b3c}
+.v77gl{display:flex;gap:7px;align-items:flex-start;padding:6px 2px;border-bottom:1px dashed #e4ecdb}
+.v77gl:last-child{border-bottom:0}
+.v77gl .no{flex:0 0 26px;height:26px;border-radius:9px;background:#e9f4e4;color:#2f6b3c;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.v77gl .bd{flex:1 1 auto;min-width:0}
+.v77gl .bd b{font-size:12px;color:#23402a}
+.v77gl .bd small{display:block;font-size:10px;font-weight:800;color:#879a83;line-height:1.4}
+.v77banner{display:flex;align-items:center;gap:7px;width:100%;text-align:left;padding:7px 9px;border-radius:14px;border:1.6px solid #e0b94e;background:linear-gradient(160deg,#fff7d6,#ffeeb8);color:#6b4a08;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer;margin:5px 0;line-height:1.3}
+.v77banner img{width:34px;height:34px;border-radius:10px;border:1.5px solid #ffe1a6;object-fit:cover;flex:0 0 auto}
+
+/* ④ 내 서재 — 동화 · 영어책 · 용어사전 · 지구 살리기 */
+.v77story{border:1.6px solid #dbe8cf;border-radius:15px;padding:8px 9px;background:#fffdf4;margin-top:7px}
+.v77story .cr{display:inline-block;font-size:9.5px;font-weight:900;color:#8a5b12;background:#fff3bd;border:1px solid #e6cc75;border-radius:99px;padding:1px 7px;margin:2px 0 4px}
+.v77story h4{margin:0 0 3px;font-size:13px;color:#2f5c39}
+.v77story .ch{margin:7px 0 0}
+.v77story .ch b{font-size:11.5px;color:#2f6b3c}
+.v77story p{font-size:11.5px;line-height:1.65;color:#22402a;margin:3px 0}
+.v77story .q{font-size:11.5px;font-weight:900;color:#5a3f1c;background:#fff6dc;border-radius:10px;padding:5px 7px;margin-top:5px}
+.v77enrow{display:flex;align-items:center;gap:6px;padding:5px 2px;border-bottom:1px dashed #e4ecdb}
+.v77enrow:last-child{border-bottom:0}
+.v77enrow .en{flex:1 1 auto;min-width:0}
+.v77enrow .en b{font-size:12px;color:#1d3d5c}
+.v77enrow .en small{display:block;font-size:10px;font-weight:800;color:#7d8f99;line-height:1.35}
+.v77enrow .sp{flex:0 0 auto;min-height:32px;min-width:36px;padding:0 8px;border-radius:10px;border:1.4px solid #bcd9f0;background:#eef7ff;color:#1c4f7a;font-size:12px;font-weight:900;cursor:pointer}
+.v77tips{background:#f3f9ee;border-radius:11px;padding:6px 8px;margin-top:5px}
+.v77tips b{font-size:10.5px;color:#2f6b3c}
+.v77tips p{font-size:10.5px;line-height:1.5;color:#3c5b2f;margin:2px 0 0}
+.v77daily{border:1.8px solid #bcd9f0;background:linear-gradient(160deg,#f4fbff,#e8f4ff);border-radius:15px;padding:8px 10px;margin:7px 0}
+.v77daily b{font-size:12.5px;color:#1c4f7a}
+.v77daily .en{font-size:14px;font-weight:900;color:#123a5c;margin:3px 0}
+.v77daily small{font-size:10.5px;font-weight:800;color:#4b6f88;display:block;line-height:1.45}
+.v77lock{opacity:.62}
+.v77term{border:0;border-bottom:1.5px dotted #3f8a52;background:none;color:inherit;font:inherit;font-weight:900;padding:0 1px;margin:0;cursor:pointer;line-height:inherit}
+.v77term.seen{border-bottom-color:#c39a3d;color:#8a5b12}
+.v77dict{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.v77dict{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.v77dict button{text-align:left;min-height:38px;padding:4px 7px;border-radius:10px;border:1.3px solid #d5e6cb;background:#f6fbf2;color:#24532d;font-size:10.5px;font-weight:900;font-family:inherit;cursor:pointer}
+.v77dict button.seen{background:#fff8dc;border-color:#e0c06a;color:#6b4a08}
+
+/* ⑤ 미술관 화보 */
+.v77mus-frame{display:block;width:100%;padding:0;border:3px solid #c39a3d;border-radius:12px;overflow:hidden;background:#e9e2cf;cursor:pointer;box-shadow:0 6px 18px #5b431a33}
+.v77mus-frame img{display:block;width:100%;height:auto}
+.v77mus-plaque{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:10.5px;font-weight:900;color:#5a3f1c;margin-top:5px}
+.v77artbig{width:100%;border-radius:12px;border:3px solid #c39a3d;display:block}
+
+/* ⑥ 365 달력 */
+.v77cal-head{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.v77cal-head b{flex:1 1 auto;text-align:center;font-size:13px;color:#23402a}
+.v77cal-head button{min-height:34px;min-width:38px;border-radius:10px;border:1.4px solid #d5e6cb;background:#f6fbf2;color:#2f5c39;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit}
+.v77cal-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;font-size:9.5px;font-weight:900;color:#879a83;text-align:center;margin-bottom:2px}
+.v77cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.v77cal-cell{position:relative;min-height:46px;padding:2px 1px 3px;border-radius:9px;border:1.3px solid #e2ecda;background:#fffdf4;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px}
+.v77cal-cell .dn{font-size:11px;font-weight:900;color:#2f5c39}
+.v77cal-cell.today{border-color:#2f6b3c;background:#e9f4e4;box-shadow:0 0 0 1.5px #3f8a52 inset}
+.v77cal-cell.sel{border-color:#c39a3d;background:#fff3bd}
+.v77cal-cell .bad{font-size:9px;line-height:1}
+.v77cal-cell .stamp{position:absolute;right:2px;top:2px;font-size:9px}
+.v77cal-cell.empty{border:0;background:transparent;cursor:default;pointer-events:none}
+.v77cal-detail{margin-top:7px}
+.v77cal-row{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px dashed #e4ecdb;flex-wrap:wrap}
+.v77cal-row:last-child{border-bottom:0}
+.v77cal-row .lb{flex:0 0 100%;font-size:10px;font-weight:900;color:#7d9079;letter-spacing:-.2px}
+.v77cal-row .vv{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:800;color:#22402a;line-height:1.45}
+.v77moodrow{display:flex;flex-wrap:wrap;gap:4px}
+.v77moodrow button{min-width:36px;min-height:34px;border-radius:10px;border:1.4px solid #d5e6cb;background:#f6fbf2;font-size:15px;cursor:pointer}
+.v77moodrow button.on{border-color:#e0b94e;background:#fff3bd}
+.v77inp{min-height:36px;border-radius:10px;border:1.5px solid #cfe0c2;padding:0 8px;font-size:11.5px;font-family:inherit;background:#fff;color:#22402a;flex:1 1 100px;min-width:0}
+textarea.v77inp{min-height:64px;padding:6px 8px;line-height:1.5;width:100%;box-sizing:border-box}
+
+/* ⑦ 꿈의 정원 */
+.v77g-item{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px dashed #e4ecdb;flex-wrap:wrap}
+.v77g-item:last-child{border-bottom:0}
+.v77g-item .nm{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:900;color:#22402a}
+.v77g-item small{display:block;font-size:10px;font-weight:800;color:#879a83}
+.v77prog{height:7px;border-radius:99px;background:#e4ecdb;overflow:hidden;flex:1 1 80px;min-width:60px}
+.v77prog b{display:block;height:100%;background:linear-gradient(90deg,#8fd08a,#3f8a52)}
+.v77bloom{font-size:12px;font-weight:900;color:#b0507a}
+.v77letter{background:#fff8dc;border:1.5px solid #e6cc75;border-radius:12px;padding:6px 8px;margin-top:5px}
+.v77letter b{font-size:11px;color:#6b4a08}
+.v77letter p{font-size:11px;line-height:1.55;color:#5a3f1c;margin:3px 0 0;white-space:pre-wrap}
+.v77bucket{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed #e4ecdb}
+.v77bucket:last-child{border-bottom:0}
+.v77bucket button{min-height:30px;padding:0 8px;border-radius:9px;border:1.4px solid #cfe0c2;background:#f6fbf2;color:#2f5c39;font-size:10.5px;font-weight:900;font-family:inherit;cursor:pointer;text-align:left;flex:1 1 auto}
+.v77bucket button.done{background:#e9f4e4;border-color:#8fd08a;color:#2f6b3c;text-decoration:line-through}
+
+/* ⑧ 고양이 박물관 */
+.v77catgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(min-width:760px){.v77catgrid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.v77catcard{padding:0;border:1.6px solid #e2ecda;border-radius:12px;background:#fdf8ec;overflow:hidden;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:stretch}
+.v77catcard.on{border-color:#e0b94e;box-shadow:0 0 0 2px #ffe08a inset}
+.v77catspr{width:100%;aspect-ratio:4/5;background-image:var(--catspr);background-size:400% 400%;background-repeat:no-repeat;display:block}
+.v77catcard .cn{display:flex;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:900;color:#3a2c12;padding:2px 0 3px;background:#fffdf4;line-height:1.2}
+.v77catcard .cn i{font-style:normal;font-size:10px}
+.v77catcard .ck{font-size:8.5px;font-weight:900;color:#b07a14;background:#fff3bd;padding:1px 0;text-align:center;display:block}
+.v77cathero{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fdf8ec;border:1.6px solid #ffe1a6;border-radius:16px;padding:8px 9px;margin:6px 0}
+.v77cathero .big{width:104px;height:130px;flex:0 0 auto;background-image:var(--catspr);background-size:400% 400%;background-repeat:no-repeat;border-radius:12px;background-color:#fdf8ec}
+.v77cathero .tx{flex:1 1 150px;min-width:0}
+.v77cathero .tx b{font-size:15px;color:#3a2c12}
+.v77cathero .tx small{display:block;font-size:10.5px;font-weight:800;color:#7c6a44;line-height:1.45;margin-top:2px}
+.v77gamegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.v77gcard{position:relative;aspect-ratio:4/5;border-radius:11px;border:1.6px solid #d5b46a;background:#e9e2cf;padding:0;font-family:inherit;cursor:pointer;overflow:hidden;display:block}
+.v77gcard .back{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(160deg,#fff3bd,#f2d488);color:#8a5b12}
+.v77gcard .face{position:absolute;inset:0;background-image:var(--catspr);background-size:400% 400%;background-repeat:no-repeat;display:none}
+.v77gcard.flip .back,.v77gcard.matched .back{display:none}
+.v77gcard.flip .face,.v77gcard.matched .face{display:block}
+.v77gcard.matched{border-color:#3f8a52;box-shadow:0 0 0 2px #8fd08a inset}
+.v77gamebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:900;color:#2f5c39;margin-top:5px}
+
+/* ⑨ 모달 */
+#v77ModalScrim{position:fixed;inset:0;z-index:5700;background:#0e201255;display:none}
+#v77Modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5710;width:min(400px,calc(100vw - 18px));max-height:84vh;overflow-y:auto;box-sizing:border-box;padding:11px 12px 13px;border-radius:18px;border:1.8px solid #e4d3a4;background:#fffdf4;box-shadow:0 18px 46px #0b1a0d55;display:none}
+body.v77-modal-on #v77ModalScrim,body.v77-modal-on #v77Modal{display:block}
+.v77m-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.v77m-head b{flex:1 1 auto;font-size:13.5px;color:#23402a;line-height:1.3}
+.v77m-x{min-height:34px;padding:0 10px;border-radius:10px;border:1.5px solid #2f6b3c;background:#2f6b3c;color:#fff;font-size:11px;font-weight:900;font-family:inherit;cursor:pointer}
+.v77m-term{font-size:16px;font-weight:900;color:#1d4d2b;margin:2px 0 4px}
+.v77m-def{font-size:12.5px;line-height:1.65;color:#22402a;margin:0 0 6px}
+.v77m-more{font-size:10.5px;font-weight:900;color:#2f6b3c;background:#e9f4e4;border-radius:9px;padding:4px 7px;display:inline-block}
+
+.v64g-wrap canvas{touch-action:none;-webkit-user-select:none;user-select:none}

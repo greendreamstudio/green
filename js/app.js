@@ -2360,7 +2360,7 @@ function gdfBackupKeys(){
  const keys={};
  for(let i=0;i<localStorage.length;i++){
   const k=localStorage.key(i);
-  if(!k||k.indexOf('gdf_')!==0||GDF_BACKUP_EXCLUDE.indexOf(k)>=0)continue;
+  if(!k||(k.indexOf('gdf_')!==0&&k.indexOf('gdk_')!==0)||GDF_BACKUP_EXCLUDE.indexOf(k)>=0)continue;
   keys[k]=localStorage.getItem(k);
  }
  return keys;
@@ -2394,7 +2394,7 @@ function gdfParseBackup(text){
  const raw=(data.keys&&typeof data.keys==='object')?data.keys:data;
  const keys={};
  Object.keys(raw).forEach(k=>{
-  if(k.indexOf('gdf_')!==0)return;
+  if(k.indexOf('gdf_')!==0&&k.indexOf('gdk_')!==0)return;
   const v=raw[k];
   if(typeof v==='string')keys[k]=v;
   else if(typeof v==='number'||typeof v==='boolean')keys[k]=String(v);
@@ -10539,7 +10539,7 @@ function v49SpawnInvasion(force){
  var e=v49Enemy(tier);
  v49WarLog('🚨 '+(e?e.icon+' '+e.name:'침입자')+' 침입! 전투력 '+fmt(w.enemyPower));
  v49Save();
- try{showToast('🚨 '+(e?e.icon+' '+e.name:'침입자')+'이(가) 왕궁을 노립니다! ⚒️ 대장간 «방어전»에서 격퇴하세요.',6000);}catch(err){}
+ try{var _en=(e?e.icon+' '+e.name:'침입자');var _ec=_en.charCodeAt(_en.length-1);var _ej=((_ec>=0xAC00&&_ec<=0xD7A3&&((_ec-0xAC00)%28!==0))?'이':'가');showToast('🚨 '+_en+_ej+' 왕궁을 노립니다! ⚒️ 대장간 «방어전»에서 격퇴하세요.',6000);}catch(err){}
  if(w.auto&&staffOf('soldier')>0)setTimeout(function(){try{v49Defend(true);}catch(e){}},1200);
  v49Render();
 }

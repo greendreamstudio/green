@@ -37,6 +37,8 @@ V71.wallet=wallet;V71.addCandy=addCandy;V71.addTicket=addTicket;V71.spendTicket=
 
 /* ══════════════ 📢 왕국 소식 게시판 — gdf_v71_news ══════════════ */
 var NK='gdf_v71_news', nbShow='recent';
+function cleanJosa(s){return String(s==null?'':s).split('공중 함대이(가)').join('공중 함대가');}
+try{W.cleanJosa=cleanJosa;}catch(e){}
 function nst(){var s=st71(NK,{});if(!Array.isArray(s.items))s.items=[];if(!Array.isArray(s.saved))s.saved=[];if(typeof s.seen!=='number')s.seen=0;return s;}
 function nsave(s){sv71(NK,s);}
 function pruneNews(s){var t=Date.now();s.items=s.items.filter(function(it){var life=(it.k==='notice'||it.k==='special')?72*3600*1000:24*3600*1000;return (t-it.at)<life;});}
@@ -99,7 +101,7 @@ function newsRowHtml(it,isSaved){
  if(it.k==='urg')tg='<span class="v71tg urg">급</span>';
  else if(it.k==='notice')tg='<span class="v71tg notice">공지</span>';
  else if(it.k==='special')tg='<span class="v71tg special">특</span>';
- var txt=esc(it.m);
+ var txt=esc(cleanJosa(it.m));
  if((it.n||1)>1)txt+=' <span class="v71nb-x">×'+it.n+'</span>';
  var d=new Date(it.at);var tstr=(d.getMonth()+1)+'/'+d.getDate()+' '+((d.getHours()<10?'0':'')+d.getHours())+':'+((d.getMinutes()<10?'0':'')+d.getMinutes());
  return '<div class="v71nb-row'+(it.k!=='gen'?' k-'+it.k:'')+'" data-v71nbrow="'+it.id+'">'+
@@ -2005,8 +2007,8 @@ var DATA={talk:{
  "_meta": {
   "title": "초록꿈 왕국 행운엽전방 — 공식 로또 6/45 당첨번호 데이터",
   "note": "게임 전용 엽전으로만 이용해요. 현금 결제·당첨금 환전·현금 지급 0%. 매주 일요일 새벽 4시에 최신 회차를 추가해요.",
-  "updated": "2026-12-21",
-  "source": "동행복권 공식 발표(언론 보도 확인) — 제1255회(2026-12-19 토요일 추첨)"
+  "updated": "2026-12-27",
+  "source": "동행복권 공식 발표(언론 보도 확인) — 제1256회(2026-12-26 토요일 추첨)"
  },
  "price": 1000,
  "chatLimit": 5,
@@ -2042,6 +2044,32 @@ var DATA={talk:{
     "1": 14,
     "2": 73,
     "3": 3266
+   },
+   "confirmed": true
+  },
+  {
+   "round": 1256,
+   "drawDate": "2026-12-26",
+   "numbers": [
+    9,
+    10,
+    15,
+    21,
+    23,
+    40
+   ],
+   "bonus": 28,
+   "prizes": {
+    "1": 2011547200,
+    "2": 66169316,
+    "3": 1687540,
+    "4": 50000,
+    "5": 5000
+   },
+   "winners": {
+    "1": 15,
+    "2": 76,
+    "3": 2980
    },
    "confirmed": true
   }
@@ -2397,7 +2425,7 @@ function setTab(tab,opt){
  var s=uiSt(); s.tab=tab; uiSave(s);
  D.body.classList.remove('v72-tab-chat','v72-tab-kingdom','v72-tab-vault');
  D.body.classList.add('v72-tab-'+tab);
- $$('#v72Tabbar .v72tb-btn').forEach(function(b){var on=b.dataset.v72tab===tab; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');});
+ $$('#v72Tabbar .v72tb-btn').forEach(function(b){var on=b.dataset.v72tab===tab; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');}); try{if(W.V78&&V78.syncBar)V78.syncBar(tab);}catch(e){}
  var dot=Q('v72DotChat'); if(dot&&tab==='chat'){dot.classList.remove('on');dot.textContent='';}
  try{walletClose(); closeMsgMenu(); closeTrays();}catch(e){}
  if(tab==='vault')renderVault();
@@ -2453,7 +2481,7 @@ function renderMsgs(){
   else{
    var inner='';
    if(m.quote)inner+='<div class="v72quote">↩ '+esc(m.quote)+'</div>';
-   inner+=esc(m.text||'');
+   inner+=esc(cleanJosa(m.text||''));
    var _jmp=''; try{ _jmp=m.jump||((m.who==='her'&&W.V73&&V73.jumpOf&&!m.stk&&!m.stkImg)?V73.jumpOf(m.text||''):''); }catch(e){}
    if(m.jump)_jmp=m.jump;
    if(_jmp)inner+='<div class="v73jumphint">👉 눌러서 바로 가기</div>';
@@ -2768,7 +2796,7 @@ function guessAutoSys(msg){
  return 'autoFarm';
 }
 function updateNewsStrip(msg){
- var tx=Q('v72NewsTx'),tm=Q('v72NewsTime'); if(tx)tx.textContent=String(msg).slice(0,70); if(tm)tm.textContent=hhmm(Date.now());
+ var tx=Q('v72NewsTx'),tm=Q('v72NewsTime'); if(tx)tx.textContent=cleanJosa(String(msg)).slice(0,70); if(tm)tm.textContent=hhmm(Date.now());
 }
 function onToast(msg){
  try{
@@ -2973,7 +3001,7 @@ function vaultSavedHtml(){
  var saved=s.saved.slice().reverse();
  var html='<div class="v72v-card"><h4>💬 저장한 대화</h4><small>말풍선 메뉴 «📌 저장»으로 모은 소중한 한마디</small>';
  if(!saved.length)html+='<div class="v72v-empty">아직 저장한 대화가 없어요.<br>💬 대화에서 말풍선을 톡 누르면 «📌 저장»을 고를 수 있어요.</div>';
- else html+=saved.map(function(m){return '<div class="v72v-card" style="box-shadow:none;margin-bottom:5px"><small>'+esc((m.who==='me'?'🙋 나':'👑 초록공주')+' · '+dkey(m.at)+' '+hhmm(m.at))+'</small><p>'+esc(m.text||'')+'</p><div class="v72v-row"><button type="button" data-v72vedit="'+esc(m.id)+'">📋 복사</button><button type="button" data-v72vdel="'+esc(m.id)+'">🗑️ 삭제</button></div></div>';}).join('');
+ else html+=saved.map(function(m){return '<div class="v72v-card" style="box-shadow:none;margin-bottom:5px"><small>'+esc((m.who==='me'?'🙋 나':'👑 초록공주')+' · '+dkey(m.at)+' '+hhmm(m.at))+'</small><p>'+esc(cleanJosa(m.text||''))+'</p><div class="v72v-row"><button type="button" data-v72vedit="'+esc(m.id)+'">📋 복사</button><button type="button" data-v72vdel="'+esc(m.id)+'">🗑️ 삭제</button></div></div>';}).join('');
  html+='</div>';
  // 주제별 · 시간별 대화 저장함
  var msgs=chatSt().msgs;
@@ -3001,7 +3029,7 @@ function archiveHtml(msgs){
   var list=days[k].filter(function(m){return archTopic==='all'||archTopicOf(m)===archTopic;});
   if(!list.length)return; any=true;
   html+='<div class="v72arch-date">'+esc(dlabel(list[0].at))+' · '+list.length+'줄</div>';
-  html+=list.slice(-12).map(function(m){return '<div class="v72arch-msg"><b>'+(m.who==='me'?'🙋':'👑')+'</b><time>'+esc(hhmm(m.at))+'</time><span>'+esc(String(m.text||m.stk||'').slice(0,90))+'</span></div>';}).join('');
+  html+=list.slice(-12).map(function(m){return '<div class="v72arch-msg"><b>'+(m.who==='me'?'🙋':'👑')+'</b><time>'+esc(hhmm(m.at))+'</time><span>'+esc(cleanJosa(String(m.text||m.stk||'').slice(0,90)))+'</span></div>';}).join('');
  });
  if(!any)html+='<div class="v72v-empty">이 주제의 대화가 아직 없어요</div>';
  return html;
@@ -5947,6 +5975,7 @@ function renderBooks(){
  var h='<div class="v74hero"><h2>💻 내 서재 · 1분 코딩</h2>'+
   '<div class="sub">매일 1편 연재 시작! 초록꿈 왕국에서 실제로 고친 코드 이야기를 1~2분에 읽게 풀어 써요.</div>'+
   '<div class="v74row"><span class="v74badge gold">읽음 '+readN+' / '+CODING_SERIES.length+'</span><span class="v74badge">📚 연재 예정 12편</span></div></div>';
+ h+=((W.V78&&V78.booksHeroHtml)?V78.booksHeroHtml():'');
  h+='<div class="v74card"><h3>📘 #1 《초록꿈 왕국으로 배우는 1분 코딩 — 수채화 우주지도 깜박임 버그, 어떻게 잡았나!》</h3>';
  if(!open){
   h+='<p class="v74note">버그를 찾아낸 순간부터 두 가지 빗장을 걸기까지 — 오늘 실제로 일어난 일을 쉽게 담았어요.</p>'+
@@ -5961,7 +5990,7 @@ function renderBooks(){
   h+='<div class="v74row" style="margin-top:6px"><span class="v74badge gold">✅ 오늘의 1분 코딩 완독</span></div>';
  }
  h+='</div>';
- h+=((W.V75&&W.V75.booksExtraHtml)?V75.booksExtraHtml():''); h+=((W.V76&&W.V76.booksExtraHtml)?V76.booksExtraHtml():''); h+=((W.V77&&V77.booksExtraHtml)?V77.booksExtraHtml():''); h+='<div class="v74card"><h3>📚 내 서재 목차</h3><div class="v74list">';
+ h+=((W.V75&&W.V75.booksExtraHtml)?V75.booksExtraHtml():''); h+=((W.V76&&W.V76.booksExtraHtml)?V76.booksExtraHtml():''); h+=((W.V77&&V77.booksExtraHtml)?V77.booksExtraHtml():''); h+=((W.V78&&V78.booksExtraHtml)?V78.booksExtraHtml():''); h+='<div class="v74card"><h3>📚 내 서재 목차</h3><div class="v74list">';
  CODING_SERIES.forEach(function(b){
   var done=!!s.read[b.id];
   h+='<div class="v74item'+(done?' on':'')+'"><b>'+(done?'✅ ':'📖 ')+'#'+b.no+' '+esc(b.title)+'</b><small>'+esc(b.sub||'')+(b.live?'':' · 🔒 연재 예정')+'</small></div>';
@@ -8155,14 +8184,14 @@ function renderGreens(){
  var g=GRN; var h='';
  h+='<div class="v77card v77hero"><img src="'+IMG.tatu+'" alt="타투 — 2단계 그린스 마스코트"><div class="tx"><b>🕹️ 2단계 그린스 (타투)</b>'+
   '<small>Tapit(타핏) 확장 정식판 · 화려한 그래픽 2단계 액션 · 새 창에서 열려요 · 왕국 게임 용량 0KB</small>'+
-  '<div class="v77pillrow"><span class="v77tag">최신 조회 '+(g.asOf||'2026-12-26 04:09')+'</span><span class="v77tag grn">'+esc(g.stats||'29게임')+'</span><span class="v77tag grn">12종 전체 보기</span></div></div></div>';
+  '<div class="v77pillrow"><span class="v77tag">최신 조회 '+(g.asOf||'2026-12-26 04:09')+'</span><span class="v77tag grn">'+esc(g.stats||'29게임')+'</span><span class="v77tag grn">13종 전체 보기</span></div></div></div>';
  h+='<div class="v77card"><h3>🎯 1단계는 왕국 안에서 — 초록워치 v1 <small>손가락 드래그 조준 · 자동 관전</small></h3>'+
   '<p class="v77sub">1단계 «미니게임»은 왕국 안에 내장되어 가볍고 오프라인에서도 놀 수 있어요. 아래 2단계 «그린스»는 타투가 만든 더 화려한 확장판이에요.</p>'+
   '<div class="v77btns"><button type="button" class="v77btn gold" data-v77go="v64watch" data-v77cat="arcade">🎯 초록워치 v1 플레이</button>'+
   '<button type="button" class="v77btn soft" data-v77go="v71green" data-v77cat="arcade">🎮 그린스 웰컴 허브</button>'+
   '<button type="button" class="v77btn soft" data-v77go="arcadeHome" data-v77cat="arcade">🕹️ 추억의 오락실</button></div></div>';
  /* TOP 3 */
- h+='<div class="v77card"><h3>🏆 그린스 인기 TOP 3 명예의 전당 <small>2026-12-26 04:09 @tatoo 실탭 수 기준 · 누르면 새 창에서 바로 시작!</small></h3><div class="v77top3">';
+ h+='<div class="v77card"><h3>🏆 그린스 인기 TOP 3 명예의 전당 <small>'+(g.asOf||'')+' @tatoo 실탭 수 기준 · 누르면 새 창에서 바로 시작!</small></h3><div class="v77top3">';
  (g.top||[]).forEach(function(t){
   h+='<div class="v77medal"><b>'+t.medal+' '+esc(t.name)+'</b><div class="tw">'+esc(t.tabs)+'</div><small>'+esc(t.desc||'')+'</small>'+
    '<div class="v77links" style="margin-top:5px"><a class="pk" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">▶ 새 창에서 시작하기 ↗</a>'+
@@ -8170,13 +8199,13 @@ function renderGreens(){
  });
  h+='</div><p class="v77note">※ Tapit 링크는 모두 새 창(target="_blank" rel="noopener noreferrer")에서 안전하게 열려요.</p></div>';
  /* 오늘의 신작픽 */
- h+='<div class="v77card"><h3>✨ 오늘의 신작픽 <small>2026-12-26 새로 반짝인 두 게임</small></h3>';
+ h+='<div class="v77card"><h3>✨ 오늘의 신작픽 <small>'+(g.asOf||'')+' 새로 반짝인 게임</small></h3>';
  (g.new||[]).forEach(function(n){
   h+='<div class="v77gl"><span class="no">✨</span><div class="bd"><b>'+esc(n.name)+' <span class="v77tag">'+esc(n.tabs)+'</span></b><small>'+esc(n.desc||'')+'</small><div class="v77links">'+(n.links||[]).map(function(l){return greenLink(l,'pk');}).join('')+'</div></div></div>';
  });
  h+='</div>';
- /* 전체 12종 */
- h+='<div class="v77card"><h3>🎮 그린스 전체 12종 <small>버전 삭제 없이 모두 선택 가능 · 눌러서 새 창에서 열기</small></h3>';
+ /* 전체 13종 */
+ h+='<div class="v77card"><h3>🎮 그린스 전체 13종 <small>버전 삭제 없이 모두 선택 가능 · 눌러서 새 창에서 열기</small></h3>';
  (g.all||[]).forEach(function(it){
   h+='<div class="v77gl"><span class="no">'+it.no+'</span><div class="bd"><b>'+it.ic+' '+esc(it.name)+' <span class="v77tag">'+esc(it.tabs||'')+'</span></b>'+
    (it.note?'<small>'+esc(it.note)+'</small>':'')+
@@ -8190,7 +8219,7 @@ function decorArcade(){
  try{
   var sec=Q('arcadeHome'); if(!sec||sec.querySelector('#v77ArcBanner'))return;
   var d=D.createElement('button'); d.type='button'; d.id='v77ArcBanner'; d.className='v77banner'; d.setAttribute('data-v77go','v77greens'); d.setAttribute('data-v77cat','arcade');
-  d.innerHTML=(IMG.tatu?'<img src="'+IMG.tatu+'" alt="타투">':'<span>🕹️</span>')+'<span>🕹️ 2단계 그린스 (타투) — 타핏 인기 TOP 3 · ✨ 오늘의 신작픽 · 전체 12종 →</span>';
+  d.innerHTML=(IMG.tatu?'<img src="'+IMG.tatu+'" alt="타투">':'<span>🕹️</span>')+'<span>🕹️ 2단계 그린스 (타투) — 타핏 인기 TOP 3 · ✨ 오늘의 신작픽 · 전체 13종 →</span>';
   var h2=sec.querySelector('h2'); var acc=Q('v72ArcAcc');
   if(acc&&acc.parentNode===sec)sec.insertBefore(d,acc); else if(h2&&h2.parentNode===sec)h2.insertAdjacentElement('afterend',d); else sec.insertBefore(d,sec.firstChild);
  }catch(e){}
@@ -8199,7 +8228,7 @@ function decorGreenHub(){
  try{
   var b=Q('v71GreenBody'); if(!b||b.querySelector('#v77GreenBanner'))return;
   var d=D.createElement('button'); d.type='button'; d.id='v77GreenBanner'; d.className='v77banner'; d.setAttribute('data-v77go','v77greens'); d.setAttribute('data-v77cat','arcade');
-  d.innerHTML=(IMG.tatu?'<img src="'+IMG.tatu+'" alt="타투">':'<span>🕹️</span>')+'<span>🕹️ 2단계 그린스 (타투) — 타핏 TOP 3 · 신작픽 · 12종 목록 →</span>';
+  d.innerHTML=(IMG.tatu?'<img src="'+IMG.tatu+'" alt="타투">':'<span>🕹️</span>')+'<span>🕹️ 2단계 그린스 (타투) — 타핏 TOP 3 · 신작픽 · 13종 목록 →</span>';
   b.insertBefore(d,b.firstChild);
  }catch(e){}
 }
@@ -8483,6 +8512,7 @@ function renderCal(){
  var h='<div class="v77card"><h3>📅 365 음악·코딩 달력 <small>하루 한 칸, 살아 있는 포털 달력</small></h3>'+
   '<p class="v77sub">날짜를 누르면 그날의 🎵 왕국 노래 · 💻 한 줄 코딩 · 📝 영어 한 마디 · ☯️ 60갑자 · 🌸 절기 배지 · 💌 기분 스탬프가 한 세트로 열려요.</p>'+
   '<div class="v77pillrow"><span class="v77tag gold">🖋️ 도장 '+(s.stamp?Object.keys(s.stamp).length:0)+'일</span><span class="v77tag grn">💌 마음 기록 '+(s.mood?Object.keys(s.mood).length:0)+'일</span><span class="v77tag">☯️ 60갑자 ↔ 철학관</span><span class="v77tag">📻 노래 ↔ 수노 라디오</span></div>';
+ h+=((W.V78&&V78.calFront)?V78.calFront(y,m):'');
  h+='<div class="v77cal-head"><button type="button" data-v77calnav="-1" aria-label="이전 달">◀</button><b>'+y+'년 '+m+'월</b><button type="button" data-v77calnav="1" aria-label="다음 달">▶</button></div>';
  h+='<div class="v77cal-wk">'+(CAL.week||['일','월','화','수','목','금','토']).map(function(w){return '<span>'+w+'</span>';}).join('')+'</div><div class="v77cal-grid">';
  var first=weekOf(y,m,1); var n=daysInMonth(y,m);
@@ -8493,7 +8523,7 @@ function renderCal(){
   h+='<button type="button" class="'+cls+'" data-v77calday="'+iso+'"><span class="dn">'+d+'</span>'+
    (tm?'<span class="bad" title="'+esc(tm.name)+'">'+tm.emoji+'</span>':'')+
    (s.mood[iso]?'<span class="bad">'+s.mood[iso]+'</span>':'')+
-   (s.stamp[iso]?'<span class="stamp">🖋️</span>':'')+'</button>';
+   (s.stamp[iso]?'<span class="stamp">🖋️</span>':'')+((W.V78&&V78.calCellBadges)?V78.calCellBadges(iso):'')+'</button>';
  }
  h+='</div>';
  h+='<div class="v77cal-detail" id="v77CalDetail">'+calDetailHtml(s.sel,s)+'</div></div>';
@@ -8526,6 +8556,7 @@ function calDetailHtml(iso,s){
   (s.memo[iso]?'<span class="vv">📌 '+esc(s.memo[iso])+'</span>':'')+'</div>';
  h+='<div class="v77cal-row"><span class="lb">🖋️ 오늘의 도장</span><span class="vv">'+(s.stamp[iso]?'✅ 이 날 도장을 찍었어요!':'아직 도장 전 — 방문한 날을 기록해요')+'</span>'+
   '<button type="button" class="v77btn sm '+(s.stamp[iso]?'soft':'gold')+'" data-v77calstamp="1">'+(s.stamp[iso]?'도장 다시 찍기':'🖋️ 도장 찍기')+'</button></div>';
+ h+=((W.V78&&V78.calDetailExtra)?V78.calDetailExtra(iso,s):'');
  h+='<p class="v77note">※ 절기 날짜는 해마다 하루쯤 달라질 수 있어요. 기분·메모·도장은 이 기기에만 저장돼요.</p></div>';
  return h;
 }
@@ -8678,6 +8709,7 @@ function renderCats(){
    '<div class="v77pillrow"><span class="v77tag gold">'+esc(c.cheer)+'</span></div>'+
    '<div class="v77btns"><button type="button" class="v77btn sm '+(petted?'soft':'gold')+'" data-v77catpet="1">'+(petted?'🐾 오늘 쓰다듬기 완료':'🐾 쓰다듬기 (소소한 선물)')+'</button><button type="button" class="v77btn sm soft" data-v77catset="">동행 바꾸기</button></div></div></div>';
  }
+ h+=((W.V78&&V78.catsExtraHtml)?V78.catsExtraHtml():'');
  /* grid */
  h+='<div class="v77card"><h3>🐾 14종 냥이 도감 <small>눌러서 카드 보기 · 이름표·시그니처 마크</small></h3><div class="v77catgrid">';
  CATS.forEach(function(c,i){
@@ -8847,7 +8879,7 @@ function chat77(raw){
  if(/달력/.test(t))return reply('v77cal','📅 365 음악·코딩 달력 — 날짜를 누르면 그날의 노래·코딩·영어·60갑자·절기·기분 스탬프가 한 세트로 열려요!');
  if(/고양이박물관|냥이|고양이카드|고양이도감/.test(t))return reply('v77cats','🐱 고양이 박물관 — 14종 수채화 냥이 도감과 동행 반려묘, 카드 짝 맞추기가 기다려요!');
  if(/꿈의정원|소원씨앗|타임캡슐/.test(t))return reply('v77garden','🌷 꿈의 정원 — 소망 씨앗에 물을 주고, 미래의 나에게 편지를 묻고, 별빛 소원을 띄워요!');
- if(/타투|타핏|2단계그린스|그린스2/.test(t))return reply('v77greens','🕹️ 2단계 그린스 (타투) — 타핏 인기 TOP 3와 오늘의 신작픽, 전체 12종이 모여 있어요!');
+ if(/타투|타핏|2단계그린스|그린스2/.test(t))return reply('v77greens','🕹️ 2단계 그린스 (타투) — 타핏 인기 TOP 3와 오늘의 신작픽, 전체 13종이 모여 있어요!');
  if(/하루영어|영어책|영어회화|오늘의영어/.test(t))return reply('v74books','🗣️ 초록꿈 하루 영어책 — 내 서재에서 Lv.1 왕초보를 완독하면 «영어회화»와 «오늘의 영어 한마디»가 열려요!');
  if(/지구살리기|분리배출|지구가웃는날/.test(t))return reply('v74books','🌍 초록꿈 지구 살리기 — 내 서재 «지구가 웃는 날» 동화와 분리배출 도감에서 만나요!');
  return false;

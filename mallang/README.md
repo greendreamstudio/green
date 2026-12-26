@@ -58,49 +58,66 @@
 
 ## 3. 🎞️ 완성 영상 아카이브 (2026-12-26 · 1~7호 · 7총사 완성!)
 
-| 호 | 제목 | 길이·화면 | 소리 | 장면 한 줄 | 링크 |
-|---|---|---|---|---|---|
-| 1호 | **정원 치즈 고양이 & 파란 나비** | 5초 | 포함 | 파스텔 정원에 앉은 치즈 고양이와 파란 나비 | https://muse.ai/share/m/cmYStvRo5dNm |
-| 2호 | **비밀 그림문 오프닝** | 5초 · 세로 9:16 | 포함 | 장미 아치 비밀 문이 열리며 빛무리·꽃잎·파스텔 성·치즈 냥이 | https://muse.ai/share/m/F9cSCJwCiYzT |
-| 3호 | **별빛 붕어빵 포장마차** | 5초 · 세로 9:16 | 포함 | 눈 내리는 파스텔 마을·따뜻한 전구 노점·민트 목도리 토끼 손님 | https://muse.ai/share/m/DEUTPfJXImHy |
-| 4호 | **고양이 박물관 티저** | 5초 · 세로 9:16 | 포함 | 민트 벽면 액자·아치 창 너머 돌다리·꽃방석 위 치즈냥·삼색냥·손 흔드는 하얀 구름냥 | https://muse.ai/share/m/CUC4J4JjeB8U |
-| 5호 | **지구 살리기 쇼츠** | 5초 · 세로 9:16 | 포함 | 분홍 꽃·초록 새싹 화관 쓴 아기 지구·보라/분홍 나비·햇살 | https://muse.ai/share/m/8Th25nTd8NKi |
-| 6호 | **365 음악·코딩 달력 티저** | 5초 · 세로 9:16 | 포함 | 햇살 창가 책상·민트빛 꽃무늬 탁상달력·음표/별빛/네잎클로버 | https://muse.ai/share/m/Ev9GtAA4g7OC |
-| 7호 | **꿈의 정원 · 별빛 소원 연못** | 5초 · 세로 9:16 | 포함 | 보랏빛 저녁 하늘·종이배와 연등·반딧불이 소원 씨앗 든 연보라 머리 요정 | https://muse.ai/share/m/pOxnCvgwvGRu |
+> 🎞️ **가벼운 압축본 MP4**도 `mallang/videos/`에 함께 올려 두었어요. (모두 5초 · 소리 포함 · 합계 약 9.8MB)
+> 1호만 가로 1280×720, 2~7호는 세로 720×1280(9:16)이에요. 압축본 파일 이름은 받은 그대로예요.
+
+| 호 | 제목 | 길이·화면 | 소리 | 장면 한 줄 | 링크 | 압축본 MP4 |
+|---|---|---|---|---|---|---|
+| 1호 | **정원 치즈 고양이 & 파란 나비** | 5초 | 포함 | 파스텔 정원에 앉은 치즈 고양이와 파란 나비 | https://muse.ai/share/m/cmYStvRo5dNm | [1.48MB](https://github.com/greendreamstudio/green/blob/main/mallang/videos/01-pastel-cheese-cat-butterfly-5s.mp4) |
+| 2호 | **비밀 그림문 오프닝** | 5초 · 세로 9:16 | 포함 | 장미 아치 비밀 문이 열리며 빛무리·꽃잎·파스텔 성·치즈 냥이 | https://muse.ai/share/m/F9cSCJwCiYzT | [1.35MB](https://github.com/greendreamstudio/green/blob/main/mallang/videos/02-green-dream-kingdom-opening-5s.mp4) |
+| 3호 | **별빛 붕어빵 포장마차** | 5초 · 세로 9:16 | 포함 | 눈 내리는 파스텔 마을·따뜻한 전구 노점·민트 목도리 토끼 손님 | https://muse.ai/share/m/DEUTPfJXImHy | [1.29MB](https://github.com/greendreamstudio/green/blob/main/mallang/videos/03-winter-bungeoppang-bunny-5s.mp4) |
+| 4호 | **고양이 박물관 티저** | 5초 · 세로 9:16 | 포함 | 민트 벽면 액자·아치 창 너머 돌다리·꽃방석 위 치즈냥·삼색냥·손 흔드는 하얀 구름냥 | https://muse.ai/share/m/CUC4J4JjeB8U | [1.22MB](https://github.com/greendreamstudio/green/blob/main/mallang/videos/04-green-dream-cat-museum-teaser-5s.mp4) |
+| 5호 | **지구 살리기 쇼츠** | 5초 · 세로 9:16 | 포함 | 분홍 꽃·초록 새싹 화관 쓴 아기 지구·보라/분홍 나비·햇살 | https://muse.ai/share/m/8Th25nTd8NKi | [1.58MB](https://github.com/greendreamstudio/green/blob/main/mallang/videos/05-earth-saving-shorts-5s.mp4) |
+| 6호 | **365 음악·코딩 달력 티저** | 5초 · 세로 9:16 | 포함 | 햇살 창가 책상·민트빛 꽃무늬 탁상달력·음표/별빛/네잎클로버 | https://muse.ai/share/m/Ev9GtAA4g7OC | [1.42MB](https://github.com/greendreamstudio/green/blob/main/mallang/videos/06-magic-desk-calendar-5s.mp4) |
+| 7호 | **꿈의 정원 · 별빛 소원 연못** | 5초 · 세로 9:16 | 포함 | 보랏빛 저녁 하늘·종이배와 연등·반딧불이 소원 씨앗 든 연보라 머리 요정 | https://muse.ai/share/m/pOxnCvgwvGRu | [1.45MB](https://github.com/greendreamstudio/green/blob/main/mallang/videos/07-wish-pond-fairy-5s.mp4) |
 
 ### 1호 · 정원 치즈 고양이 & 파란 나비
 - 5초 · 소리 포함
 - 🔗 https://muse.ai/share/m/cmYStvRo5dNm
+- 🎞️ 압축본 MP4 (1.48MB · 5초 · 1280×720 가로): https://github.com/greendreamstudio/green/blob/main/mallang/videos/01-pastel-cheese-cat-butterfly-5s.mp4
+- ▶️ 바로 내려받기(raw): https://raw.githubusercontent.com/greendreamstudio/green/main/mallang/videos/01-pastel-cheese-cat-butterfly-5s.mp4
 
 ### 2호 · 비밀 그림문 오프닝 (세로 9:16)
 - 5초 · 소리 포함
 - 장미 아치 비밀 문 · 빛무리 · 꽃잎 · 파스텔 성 · 치즈 냥이
 - 🔗 https://muse.ai/share/m/F9cSCJwCiYzT
+- 🎞️ 압축본 MP4 (1.35MB · 5초 · 720×1280 세로 9:16): https://github.com/greendreamstudio/green/blob/main/mallang/videos/02-green-dream-kingdom-opening-5s.mp4
+- ▶️ 바로 내려받기(raw): https://raw.githubusercontent.com/greendreamstudio/green/main/mallang/videos/02-green-dream-kingdom-opening-5s.mp4
 
 ### 3호 · 별빛 붕어빵 포장마차 (세로 9:16)
 - 5초 · 소리 포함
 - 눈 내리는 파스텔 마을 · 따뜻한 전구 노점 · 민트 목도리 토끼 손님
 - 🔗 https://muse.ai/share/m/DEUTPfJXImHy
+- 🎞️ 압축본 MP4 (1.29MB · 5초 · 720×1280 세로 9:16): https://github.com/greendreamstudio/green/blob/main/mallang/videos/03-winter-bungeoppang-bunny-5s.mp4
+- ▶️ 바로 내려받기(raw): https://raw.githubusercontent.com/greendreamstudio/green/main/mallang/videos/03-winter-bungeoppang-bunny-5s.mp4
 
 ### 4호 · 고양이 박물관 티저 (세로 9:16)
 - 5초 · 소리 포함
 - 민트 벽면 액자 · 아치 창 너머 돌다리 · 꽃방석 위 치즈냥·삼색냥 · 손 흔드는 하얀 구름냥
 - 🔗 https://muse.ai/share/m/CUC4J4JjeB8U
+- 🎞️ 압축본 MP4 (1.22MB · 5초 · 720×1280 세로 9:16): https://github.com/greendreamstudio/green/blob/main/mallang/videos/04-green-dream-cat-museum-teaser-5s.mp4
+- ▶️ 바로 내려받기(raw): https://raw.githubusercontent.com/greendreamstudio/green/main/mallang/videos/04-green-dream-cat-museum-teaser-5s.mp4
 
 ### 5호 · 지구 살리기 쇼츠 (세로 9:16)
 - 5초 · 소리 포함
 - 분홍 꽃·초록 새싹 화관 쓴 아기 지구 · 보라·분홍 나비 · 햇살
 - 🔗 https://muse.ai/share/m/8Th25nTd8NKi
+- 🎞️ 압축본 MP4 (1.58MB · 5초 · 720×1280 세로 9:16): https://github.com/greendreamstudio/green/blob/main/mallang/videos/05-earth-saving-shorts-5s.mp4
+- ▶️ 바로 내려받기(raw): https://raw.githubusercontent.com/greendreamstudio/green/main/mallang/videos/05-earth-saving-shorts-5s.mp4
 
 ### 6호 · 365 음악·코딩 달력 티저 (세로 9:16)
 - 5초 · 소리 포함
 - 햇살 드는 창가 책상 · 민트빛 꽃무늬 탁상달력 · 음표·별빛·네잎클로버
 - 🔗 https://muse.ai/share/m/Ev9GtAA4g7OC
+- 🎞️ 압축본 MP4 (1.42MB · 5초 · 720×1280 세로 9:16): https://github.com/greendreamstudio/green/blob/main/mallang/videos/06-magic-desk-calendar-5s.mp4
+- ▶️ 바로 내려받기(raw): https://raw.githubusercontent.com/greendreamstudio/green/main/mallang/videos/06-magic-desk-calendar-5s.mp4
 
 ### 7호 · 꿈의 정원 · 별빛 소원 연못 (세로 9:16)
 - 5초 · 소리 포함
 - 보랏빛 저녁 하늘 · 종이배와 연등 · 반딧불이 소원 씨앗 든 연보라 머리 요정
 - 🔗 https://muse.ai/share/m/pOxnCvgwvGRu
+- 🎞️ 압축본 MP4 (1.45MB · 5초 · 720×1280 세로 9:16): https://github.com/greendreamstudio/green/blob/main/mallang/videos/07-wish-pond-fairy-5s.mp4
+- ▶️ 바로 내려받기(raw): https://raw.githubusercontent.com/greendreamstudio/green/main/mallang/videos/07-wish-pond-fairy-5s.mp4
 
 ---
 
@@ -131,8 +148,8 @@
 
 ## 6. 💡 용량·활용 팁
 
-- **영상은 링크로 보관**해요. 본게임·GitHub 저장소 용량을 절약하려고 MP4 파일은 올리지 않아요.
-- **인스타·쇼츠에 올릴 때만** 폰에 MP4로 저장해서 쓰면 돼요. (평소엔 링크만 보면 충분!)
+- **원본 영상은 muse.ai 링크로 보관**하고, 가벼운 **압축본 MP4(1개 1.2~1.6MB · 합계 약 9.8MB)** 만 `mallang/videos/`에 올려 두었어요. 본게임(미니앱)에는 넣지 않아요.
+- **인스타·쇼츠에 올릴 때만** 위 압축본 MP4를 폰에 저장해서 쓰면 돼요. (평소엔 링크만 보면 충분!)
 - **실제 사람 얼굴 대신 왕국 캐릭터·동물 중심**으로 만들어요. (초상권 걱정 0, 왕국 분위기 그대로)
 - 새 영상이 완성되면 이 아카이브 표에 **8호, 9호…**로 차곡차곡 쌓아요.
 - 🔒 공개 저장소예요! 링크·문구·작품 내용만 담고, 개인정보·가족·건강 이야기는 절대 남기지 않아요.

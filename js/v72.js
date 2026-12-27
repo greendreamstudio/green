@@ -193,29 +193,21 @@ D.addEventListener('click',function(e){
 },false);
 
 var V71_CHANGES=[
- '📢 왕국 소식 게시판 — 화면 위를 가리던 초록 토스트를 치우고, 초리·몽글이 아래에 소식이 차곡차곡 쌓여요 (10분 묶음 · NEW/[급]/[공지]/[특] · 최신 5줄 + 더 보기 · 📌 저장 · 🗑️ 삭제)',
- '🪙 상단 코인 배지 → 왕실 금고·자산 팝업 (코인·별사탕·기부티켓 + 금고/기부 바로가기)',
- '📜 상단 v71 배지 → 오늘 달라진 점 안내 팝업 (왕국 발자취 · 오류 신고·아이디어 메모)',
- '⭐ 자주 가는 곳 즐겨찾기 — 어떤 화면에서든 ☆ 즐겨찾기 → 서랍 맨 위·홈에 큰 버튼으로 고정',
- '📱 휴대폰·태블릿 가로모드 자동 대응 — 상단·하단 슬림 + 2단 나란히 + 서랍·팝업·수채화 방 높이 최적화',
- '📚 왕립 도서관 책장 직결 — 건물 도감 8 · 행성 도감 10 · 가공 재료 도감 8 · 한국 특산품 8 · AI 4파전 «작은 씨앗이 왕국이 되던 밤» + ✍️ 지은이 배지 + 📋 종류별 책 등록 게시판 + 전 분야 💡 지식 해금',
- '🏛️ 초록꿈 AI 창작관 — 초록마녀·지피·톡이·화백·클로드·수노·마누스·노바 8명의 별명·전속 방·대표 작품·추천 투표',
- '🍳 초리의 비밀 주방 — 특제 요리 6종(창고 재료 → 주민 돌봄·RPG 도시락 버프) · 🧚 초리 이모티콘 8종 크롭 + 누를 때마다 24편 순환',
- '🎵 music/ 폴더 & 왕실 테마곡 4종(초록공주·국왕·공주·왕자) · 내 맘대로 왕국 라디오 · 수노 무료 4곡 링크 · ➕ 내 노래 추가',
- '🎨 그림책 지도 파노라마 — ◀▶ 버튼 + 좌우 드래그 + 💝 자선 나눔 마을 5쪽 + 🔒 봉인된 신비의 영토 5단계(Lv.15~Lv.90)',
- '💝 자선 나눔 마을 & 왕국 기부 1단계 — 기부 도서 완독 해금(티켓 100개) · 하루 3번(08~10·11~13·17~20) · 회당 재료 100·코인 100만 · 자선단체 10곳 핀 · 고용인 배치',
- '🏘️ 이웃 왕국 다정 마을 — 수채화 마을 · ➕ 피클·일반 이웃 추가 · 소품 포털(돌우물·꽃 분수·다리·우편함) · 🎁 내 왕국 명함 카드',
- '💌 왕국 안부 우체국 — 안부 카드 · 🔊 음성 읽기 · 📋 카톡/문자 복사용 문구',
- '🔍 수채화 숨은그림찾기 1탄(도서관·오락실·AI 창작관·숲길) · 🥚 비밀 이스터에그 · 📌 오늘의 소소한 목표',
- '🌱 친환경 순환 농장 1단계 — 씨앗 5단계 생장 · 랜덤 씨앗 수확 · 낙엽→청소차·비료차 · 동물똥 수거차 · 화장실 바이오 거름 → 비료공장 · 🧪 마법약 부활',
- '🎮 그린스 웰컴 허브 · 왕실 호칭 안내 · 🔮 철학관 ↔ 📜 타로 바로가기 · ⚔️ 모험 RPG 숲길 수채화 배경',
- '🔧 버그 수정 — 오락실 벽 다트판 클릭 · 레벨업 룰렛 글씨 겹침 · 도서관 동물 책장 잘림 · 인형뽑기 상품 출구 · 초록워치 ☰ 겹침·대기 화면·타격 이펙트 · 몽글이 그림 선명도 · 홈 초리/몽글이 터치 이동'
+ '♨️ 초록꿈 왕실 온천 & 온천 도감 — 내 서재 «온천부터 힐링까지 완전 도감»(원작자: 클로드 · 검수: 지피왕자) 완독 → 유자탕·쑥탕·별빛탕(체력 회복+힐링 XP) · 잼화백 양머리 수건 스티커·3색 온천 스탬프 · 말랑이공주 영상 10호 · 수노 양머리 온천송',
+ '🕹️ 인형뽑기 1단계 개편 — ① 잡기 → ② 쑥 들어 올리기 → ③ 투입구로 천천히 → ④ 툭! 4단계 동선 + 느긋한 속도 · 인형 3개 클리어 → 🔔 합격 종소리 + 2단계 «파스텔 인형뽑기(xtrja · 그린스 14호)» 해금!',
+ '🎮 그린스 최신 — 50게임 · Power 67 · Top 95.4% · 🥇6🥈2🥉2 · TOP 3(보석 정원 매치 1,164탭 · 파스텔 인형뽑기 952탭 · 과일 정원 매치 265탭) · 전체 14종(기존 13종 링크 그대로 보존!)',
+ '🌟 Kstory 공모전 동화책 《별을 기다리는 작은 정원》 — 내 서재 카드에서 «📖 Kstory에서 책 읽기»(새 창)로 스무 장 본문',
+ '📻 수노 앨범 커버 라디오 — 커버를 톡 누르면 곡이 새 창으로! 양머리 온천송·성잠아 성잠아·내일의 왕국·School Bell Cheer·합격 종소리 Ver.1·2 + 효과음 4종 8트랙',
+ '🎬 왕국 영상관 1~12호 완성(8·10·11·12호 추가 · 12호 고화질 원화 + 말랑이 작업실 게시판 mallang/board.md) · 홈 채팅 머리·보관함 위 «🎬 영상관» 입구 버튼',
+ '💬 팝업 → 챗창(대화창) 전환 — 알림·축하·다시 만났어요 보고·기념일 안내가 💬 말풍선으로 도착해요! (삭제·백업 복원 경고만 모달 유지)',
+ '💻 1분 코딩 #6 《Web Speech API(speechSynthesis)로 0MB 원어민 발음 읽기》(제작: 초록공주) · 💎 명언 도감 여왕님 새 명언 2개 + 10개국어 열기·🔊 발음 듣기·💌 복사 공유',
+ '🔧 말랑이 QA 3건·지피 검수 4건 — 영상관 입구 노출 · 버전 연혁 한 줄 잘림 수정 · 구버전 v72 표기 → v79 · 백업 파일명 v79 · 이미지 경로 gipy/img 표기 점검'
 ];
 function openUpdateSheet(){
- var body='<details class="v71det" open><summary>✨ 오늘 뭐가 달라졌나요? — v71 쉬운 말 요약</summary><ul class="v71chg">'+
+ var body='<details class="v71det" open><summary>✨ 오늘 뭐가 달라졌나요? — v79 쉬운 말 요약</summary><ul class="v71chg">'+
   V71_CHANGES.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></details>'+
   '<details class="v71det"><summary>🕰️ 왕국 발자취</summary><div class="v71trail">'+
-   [['v71','🌍 대륙·창작·나눔 대확장 (지금)'],['v70','상단 2줄 HUD·수채화 지도 6장·도서관·오락실·하늘공원·PC 3단·모험 RPG'],['v69','☰ 서랍·검색용 지도·국제 무역·주민 돌봄 7색·초리 오두막'],['v68','아바타 꾸미기·뮤지컬 극장'],['v60','제국의 대장정(태양계·행성)'],['v53','왕립 도서관·큐넷·생활 확장'],['v50','골든 에디션']].map(function(x){return '<div><b>'+x[0]+'</b> '+esc(x[1])+'</div>';}).join('')+
+   [['v79','♨️ 왕실 온천·인형뽑기 2단계·수노 앨범 라디오·Kstory·팝업→챗창 (지금)'],['v78','📚 삼 남매 도서관·왕실 가족관·누에 도감·오늘의 책 카드·5아이콘 하단 바'],['v77','🎵 음악·코딩 달력·2단계 그린스·꿈의 정원·고양이 박물관·하루 영어책'],['v76','🎄 성탄절 에디션·비밀 그림문·레벨업 룰렛·행운엽전방 9×5'],['v75','🎄 크리스마스 이브·행운엽전방·초록 골프장·바닷속 도감'],['v71','🌍 대륙·창작·나눔 대확장'],['v70','상단 2줄 HUD·수채화 지도 6장·도서관·오락실·하늘공원·PC 3단·모험 RPG'],['v69','☰ 서랍·검색용 지도·국제 무역·주민 돌봄 7색·초리 오두막'],['v68','아바타 꾸미기·뮤지컬 극장'],['v60','제국의 대장정(태양계·행성)'],['v53','왕립 도서관·큐넷·생활 확장'],['v50','골든 에디션']].map(function(x){return '<div><b>'+x[0]+'</b> '+esc(x[1])+'</div>';}).join('')+
   '</div></details>'+
   '<details class="v71det"><summary>🛠️ 오류 신고 · 다음 아이디어 메모</summary>'+
    '<div class="v71memo-note">불편한 점이나 다음에 넣고 싶은 아이디어를 적어 두면 게시판에 저장돼요.</div>'+
@@ -223,7 +215,7 @@ function openUpdateSheet(){
    '<button type="button" class="pri" data-v71memosend="1">📝 메모 남기기</button>'+
    '<div id="v71MemoList" class="v71memo-list">'+memoListHtml()+'</div>'+
   '</details>';
- sheetCard('v71UpdateSheet','📜 초록꿈 왕국 v71 안내',body);
+ sheetCard('v71UpdateSheet','📜 초록꿈 왕국 v79 안내',body);
 }
 function memoListHtml(){
  var s=st71('gdf_v71_memo',{});if(!Array.isArray(s.list))s.list=[];
@@ -2339,7 +2331,9 @@ var QUOTES=[
  '시간은 아낄수록 행복하고, 돈은 써야 제맛이다.',
  '좋아하는 일은 돈을 써도 취미라고 말하고, 싫어하는 일은 돈을 받아도 일이라고 말한다.',
  '같은 춤을 추어도 돈 주고 밑에서 추면 즐겁고, 돈 받고 무대에서 추면 힘들다.',
- '낚시도 어부가 하면 일인데, 취미로 하면 밤샘도 하찮다.'
+ '낚시도 어부가 하면 일인데, 취미로 하면 밤샘도 하찮다.',
+ '모든 창작은 실수에서 나온다.',
+ '세계는 하나지, 우리가 얼굴만 다를 뿐.'
 ];
 V72.QUOTES=QUOTES;
 
@@ -2845,7 +2839,7 @@ function renderDrawerBody(){
    '<button type="button" data-v72tool="search">🔍 통합 검색</button>'+
    '<button type="button" data-v72tool="fav">⭐ 즐겨찾기</button>'+
    '<button type="button" data-v72tool="start">🏁 시작 화면 다시 고르기</button>'+
-   '<button type="button" data-v72tool="changes">📜 v72 달라진 점</button>'+
+   '<button type="button" data-v72tool="changes">📜 v79 달라진 점</button>'+
    '<button type="button" data-v72tool="guide">📘 공략집</button>'+
    '<button type="button" data-v72tool="map">🗺️ 왕국 지도</button>'+
    '<button type="button" data-v72tool="sound">🔊 효과음 켜기/끄기</button>'+
@@ -5075,7 +5069,8 @@ V74.uiSt=uiSt;
 /* ═══════════════ 📜 명언 엔진 (클로드 20 + 여왕님 6 + 톡이 15 + 수수께끼 15) ═══════════════ */
 var QA=null;
 function quoteAll(){
- if(QA)return QA;
+ if(QA&&QA.__qn===(V72.QUOTES||[]).length)return QA;
+ QA=null;
  QA=[];
  var cl=V74.DATA.claude||[];
  for(var i=0;i<cl.length;i++){var c=cl[i]; QA.push({id:'cl'+i,kind:'claude',text:c.quote_ko,author:c.author||'고전',src:c.source||'',theme:c.theme||'',use:c.one_line_use||'',badge:'📜 고전 명언'});}
@@ -5085,7 +5080,7 @@ function quoteAll(){
  for(var k=0;k<tk.length;k++){QA.push({id:'tk'+k,kind:'toki',text:tk[k],author:'톡이',src:'톡이 한마디',theme:'지혜',use:'소리 내어 한 번 읽어 보세요.',badge:'🎓 톡이 한마디'});}
  var rd=V74.DATA.riddles||[];
  for(var m=0;m<rd.length;m++){QA.push({id:'rd'+m,kind:'riddle',text:rd[m].q,author:'톡이',answer:rd[m].a,reaction:rd[m].reaction||'',src:'톡이 수수께끼',theme:'놀이',use:'정답은 «답 보기»로 확인해요.',badge:'🧩 톡이 수수께끼'});}
- return QA;
+ QA.__qn=(V72.QUOTES||[]).length; return QA;
 }
 function qById(id){var a=quoteAll();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
 function qSt(){var s=lsGet(K_QUOTES,{}); if(!s.collected||typeof s.collected!=='object')s.collected={}; if(typeof s.rotIdx!=='number')s.rotIdx=0; if(!s.today||typeof s.today!=='object')s.today={}; if(!Array.isArray(s.recent))s.recent=[]; return s;}
@@ -5952,7 +5947,7 @@ var CODING_SERIES=[
  {id:'c3', no:3, live:true, title:'왜 1초 자동사냥을 1분으로 바꾸니 세상이 편안해졌을까? — setInterval과 타이머', sub:'타이머와 카운트다운 · 1~2분'},
  {id:'c4', no:4, live:false, title:'배열에서 «중복 없이» 고르기'},
  {id:'c5', no:5, live:false, title:'날짜 경계는 왜 새벽 4시로 정했을까'},
- {id:'c6', no:6, live:false, title:'반응형 360px, 넘치지 않는 3가지 규칙'},
+ {id:'c6', no:6, live:true, title:'Web Speech API (speechSynthesis)로 0MB 원어민 발음 읽기', sub:'0MB로 읽어 주는 목소리 · 1~2분'},
  {id:'c7', no:7, live:false, title:'CSS와 JavaScript, 누가 무엇을 맡을까'},
  {id:'c8', no:8, live:false, title:'«맞히다»와 «맞추다» — 문자열 비교의 함정'},
  {id:'c9', no:9, live:false, title:'지도 그림 위에 버튼 얹기(좌표 %의 비밀)'},
@@ -5990,7 +5985,7 @@ function renderBooks(){
   h+='<div class="v74row" style="margin-top:6px"><span class="v74badge gold">✅ 오늘의 1분 코딩 완독</span></div>';
  }
  h+='</div>';
- h+=((W.V75&&W.V75.booksExtraHtml)?V75.booksExtraHtml():''); h+=((W.V76&&W.V76.booksExtraHtml)?V76.booksExtraHtml():''); h+=((W.V77&&V77.booksExtraHtml)?V77.booksExtraHtml():''); h+=((W.V78&&V78.booksExtraHtml)?V78.booksExtraHtml():''); h+='<div class="v74card"><h3>📚 내 서재 목차</h3><div class="v74list">';
+ h+=((W.V75&&W.V75.booksExtraHtml)?V75.booksExtraHtml():''); h+=((W.V76&&W.V76.booksExtraHtml)?V76.booksExtraHtml():''); h+=((W.V77&&V77.booksExtraHtml)?V77.booksExtraHtml():''); h+=((W.V78&&V78.booksExtraHtml)?V78.booksExtraHtml():''); h+=((W.V79&&V79.booksExtraHtml)?V79.booksExtraHtml():''); h+='<div class="v74card"><h3>📚 내 서재 목차</h3><div class="v74list">';
  CODING_SERIES.forEach(function(b){
   var done=!!s.read[b.id];
   h+='<div class="v74item'+(done?' on':'')+'"><b>'+(done?'✅ ':'📖 ')+'#'+b.no+' '+esc(b.title)+'</b><small>'+esc(b.sub||'')+(b.live?'':' · 🔒 연재 예정')+'</small></div>';
@@ -8184,7 +8179,7 @@ function renderGreens(){
  var g=GRN; var h='';
  h+='<div class="v77card v77hero"><img src="'+IMG.tatu+'" alt="타투 — 2단계 그린스 마스코트"><div class="tx"><b>🕹️ 2단계 그린스 (타투)</b>'+
   '<small>Tapit(타핏) 확장 정식판 · 화려한 그래픽 2단계 액션 · 새 창에서 열려요 · 왕국 게임 용량 0KB</small>'+
-  '<div class="v77pillrow"><span class="v77tag">최신 조회 '+(g.asOf||'2026-12-26 04:09')+'</span><span class="v77tag grn">'+esc(g.stats||'29게임')+'</span><span class="v77tag grn">13종 전체 보기</span></div></div></div>';
+  '<div class="v77pillrow"><span class="v77tag">최신 조회 '+(g.asOf||'2026-12-26 04:09')+'</span><span class="v77tag grn">'+esc(g.stats||'29게임')+'</span><span class="v77tag grn">14종 전체 보기</span></div></div></div>';
  h+='<div class="v77card"><h3>🎯 1단계는 왕국 안에서 — 초록워치 v1 <small>손가락 드래그 조준 · 자동 관전</small></h3>'+
   '<p class="v77sub">1단계 «미니게임»은 왕국 안에 내장되어 가볍고 오프라인에서도 놀 수 있어요. 아래 2단계 «그린스»는 타투가 만든 더 화려한 확장판이에요.</p>'+
   '<div class="v77btns"><button type="button" class="v77btn gold" data-v77go="v64watch" data-v77cat="arcade">🎯 초록워치 v1 플레이</button>'+
@@ -8204,8 +8199,8 @@ function renderGreens(){
   h+='<div class="v77gl"><span class="no">✨</span><div class="bd"><b>'+esc(n.name)+' <span class="v77tag">'+esc(n.tabs)+'</span></b><small>'+esc(n.desc||'')+'</small><div class="v77links">'+(n.links||[]).map(function(l){return greenLink(l,'pk');}).join('')+'</div></div></div>';
  });
  h+='</div>';
- /* 전체 13종 */
- h+='<div class="v77card"><h3>🎮 그린스 전체 13종 <small>버전 삭제 없이 모두 선택 가능 · 눌러서 새 창에서 열기</small></h3>';
+ /* 전체 14종 */
+ h+='<div class="v77card"><h3>🎮 그린스 전체 14종 <small>버전 삭제 없이 모두 선택 가능 · 눌러서 새 창에서 열기</small></h3>';
  (g.all||[]).forEach(function(it){
   h+='<div class="v77gl"><span class="no">'+it.no+'</span><div class="bd"><b>'+it.ic+' '+esc(it.name)+' <span class="v77tag">'+esc(it.tabs||'')+'</span></b>'+
    (it.note?'<small>'+esc(it.note)+'</small>':'')+
@@ -8219,7 +8214,7 @@ function decorArcade(){
  try{
   var sec=Q('arcadeHome'); if(!sec||sec.querySelector('#v77ArcBanner'))return;
   var d=D.createElement('button'); d.type='button'; d.id='v77ArcBanner'; d.className='v77banner'; d.setAttribute('data-v77go','v77greens'); d.setAttribute('data-v77cat','arcade');
-  d.innerHTML=(IMG.tatu?'<img src="'+IMG.tatu+'" alt="타투">':'<span>🕹️</span>')+'<span>🕹️ 2단계 그린스 (타투) — 타핏 인기 TOP 3 · ✨ 오늘의 신작픽 · 전체 13종 →</span>';
+  d.innerHTML=(IMG.tatu?'<img src="'+IMG.tatu+'" alt="타투">':'<span>🕹️</span>')+'<span>🕹️ 2단계 그린스 (타투) — 타핏 인기 TOP 3 · ✨ 오늘의 신작픽 · 전체 14종 →</span>';
   var h2=sec.querySelector('h2'); var acc=Q('v72ArcAcc');
   if(acc&&acc.parentNode===sec)sec.insertBefore(d,acc); else if(h2&&h2.parentNode===sec)h2.insertAdjacentElement('afterend',d); else sec.insertBefore(d,sec.firstChild);
  }catch(e){}
@@ -8228,7 +8223,7 @@ function decorGreenHub(){
  try{
   var b=Q('v71GreenBody'); if(!b||b.querySelector('#v77GreenBanner'))return;
   var d=D.createElement('button'); d.type='button'; d.id='v77GreenBanner'; d.className='v77banner'; d.setAttribute('data-v77go','v77greens'); d.setAttribute('data-v77cat','arcade');
-  d.innerHTML=(IMG.tatu?'<img src="'+IMG.tatu+'" alt="타투">':'<span>🕹️</span>')+'<span>🕹️ 2단계 그린스 (타투) — 타핏 TOP 3 · 신작픽 · 13종 목록 →</span>';
+  d.innerHTML=(IMG.tatu?'<img src="'+IMG.tatu+'" alt="타투">':'<span>🕹️</span>')+'<span>🕹️ 2단계 그린스 (타투) — 타핏 TOP 3 · 신작픽 · 14종 목록 →</span>';
   b.insertBefore(d,b.firstChild);
  }catch(e){}
 }
@@ -8879,7 +8874,7 @@ function chat77(raw){
  if(/달력/.test(t))return reply('v77cal','📅 365 음악·코딩 달력 — 날짜를 누르면 그날의 노래·코딩·영어·60갑자·절기·기분 스탬프가 한 세트로 열려요!');
  if(/고양이박물관|냥이|고양이카드|고양이도감/.test(t))return reply('v77cats','🐱 고양이 박물관 — 14종 수채화 냥이 도감과 동행 반려묘, 카드 짝 맞추기가 기다려요!');
  if(/꿈의정원|소원씨앗|타임캡슐/.test(t))return reply('v77garden','🌷 꿈의 정원 — 소망 씨앗에 물을 주고, 미래의 나에게 편지를 묻고, 별빛 소원을 띄워요!');
- if(/타투|타핏|2단계그린스|그린스2/.test(t))return reply('v77greens','🕹️ 2단계 그린스 (타투) — 타핏 인기 TOP 3와 오늘의 신작픽, 전체 13종이 모여 있어요!');
+ if(/타투|타핏|2단계그린스|그린스2/.test(t))return reply('v77greens','🕹️ 2단계 그린스 (타투) — 타핏 인기 TOP 3와 오늘의 신작픽, 전체 14종이 모여 있어요!');
  if(/하루영어|영어책|영어회화|오늘의영어/.test(t))return reply('v74books','🗣️ 초록꿈 하루 영어책 — 내 서재에서 Lv.1 왕초보를 완독하면 «영어회화»와 «오늘의 영어 한마디»가 열려요!');
  if(/지구살리기|분리배출|지구가웃는날/.test(t))return reply('v74books','🌍 초록꿈 지구 살리기 — 내 서재 «지구가 웃는 날» 동화와 분리배출 도감에서 만나요!');
  return false;

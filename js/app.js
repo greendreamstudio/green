@@ -2354,7 +2354,7 @@ document.addEventListener('click',function(e){
 // ─────────────────────────────────────────────────────────────
 // v17 안정화 ③ JSON 백업 · 복원 (모든 gdf_* 저장 키 대상)
 // ─────────────────────────────────────────────────────────────
-const GDF_BACKUP_VERSION=69;
+const GDF_BACKUP_VERSION=79;
 const GDF_BACKUP_EXCLUDE=['gdf_v17_prev','gdf_v17_restore_done','gdf_v18_prev','gdf_v18_restore_done','gdf_v18_sync','gdf_v19_prev','gdf_v19_restore_done','gdf_v19_sync','gdf_v20_prev','gdf_v20_restore_done','gdf_v20_sync','gdf_v21_prev','gdf_v21_restore_done','gdf_v21_sync','gdf_v22_prev','gdf_v22_restore_done','gdf_v22_sync','gdf_v23_prev','gdf_v23_restore_done','gdf_v23_sync','gdf_v24_prev','gdf_v24_restore_done','gdf_v24_sync','gdf_v25_prev','gdf_v25_restore_done','gdf_v25_sync','gdf_v26_prev','gdf_v26_restore_done','gdf_v26_sync','gdf_v27_prev','gdf_v27_restore_done','gdf_v27_sync','gdf_v28_prev','gdf_v28_restore_done','gdf_v28_sync','gdf_v29_prev','gdf_v29_restore_done','gdf_v29_sync','gdf_v30_prev','gdf_v30_restore_done','gdf_v30_sync','gdf_v31_prev','gdf_v31_restore_done','gdf_v31_sync','gdf_v32_prev','gdf_v32_restore_done','gdf_v32_sync','gdf_v33_prev','gdf_v33_restore_done','gdf_v33_sync','gdf_v34_prev','gdf_v34_restore_done','gdf_v34_sync','gdf_v35_prev','gdf_v35_restore_done','gdf_v35_sync','gdf_v36_prev','gdf_v36_restore_done','gdf_v36_sync','gdf_v37_prev','gdf_v37_restore_done','gdf_v37_sync','gdf_v38_prev','gdf_v38_restore_done','gdf_v38_sync','gdf_v39_prev','gdf_v39_restore_done','gdf_v39_sync','gdf_v40_prev','gdf_v40_restore_done','gdf_v40_sync','gdf_v41_prev','gdf_v41_restore_done','gdf_v41_sync','gdf_v42_prev','gdf_v42_restore_done','gdf_v42_sync','gdf_v43_prev','gdf_v43_restore_done','gdf_v43_sync','gdf_v44_prev','gdf_v44_restore_done','gdf_v44_sync','gdf_v45_prev','gdf_v45_restore_done','gdf_v45_sync','gdf_v46_prev','gdf_v46_restore_done','gdf_v46_sync','gdf_v47_prev','gdf_v47_restore_done','gdf_v47_sync','gdf_v48_prev','gdf_v48_restore_done','gdf_v48_sync','gdf_v49_prev','gdf_v49_restore_done','gdf_v49_sync','gdf_v50_prev','gdf_v50_restore_done','gdf_v50_sync','gdf_v51_prev','gdf_v51_restore_done','gdf_v51_sync','gdf_v52_prev','gdf_v52_restore_done','gdf_v52_sync','gdf_v52_lvfloor','gdf_v53_sync','gdf_v54_sync','gdf_last_seen','gdf_last_seen_coins','gdf_last_seen_xp'];
 function gdfBackupKeys(){
  const keys={};
@@ -2370,7 +2370,7 @@ function gdfBackupObject(){
 }
 function gdfBackupFileName(){
  const d=new Date(),p=n=>String(n).padStart(2,'0');
- return `green_dream_kingdom_v69_backup_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.json`;
+ return `green_dream_kingdom_v79_backup_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.json`;
 }
 function gdfExportBackup(){
  const data=gdfBackupObject();
@@ -33135,10 +33135,12 @@ function clawRender(){
   +prizes
   +'<div class="v76claw-pop" id="v76ClawPop" hidden></div>'
   +'</div></div></div>'
+  +'<div class="v79clawflow">① 잡기 → ② 쑥 들어 올리기 → ③ 투입구로 천천히 → ④ 툭!</div>'
   +'<div class="v57-g-act"><button type="button" data-v57="clawL"'+(claw.busy?' disabled':'')+'>◀</button><button type="button" class="primary" data-v57="clawDrop"'+(claw.busy?' disabled':'')+'>🕹️ 내리기 (🪙 100)</button><button type="button" data-v57="clawR"'+(claw.busy?' disabled':'')+'>▶</button></div>'
-  +'<div class="v57-g-note" id="v57ClawMsg">'+(claw.msg||'🪙 100코인으로 인형·재료 캡슐을 뽑아요 · 레일을 움직여 상품 위에 맞춰 보세요!')+'</div>'
+  +'<div class="v57-g-note" id="v57ClawMsg">'+(claw.msg||'① 잡기 → ② 쑥 들어 올리기 → ③ 투입구로 천천히 → ④ 툭! · 레일을 움직여 상품 위에 맞춰 보세요!')+'</div>'
+  +((window.V79&&window.V79.clawExtraHtml)?window.V79.clawExtraHtml():'')
   +'<div class="v57-doll-shelf">'+shelf+'</div>'
-  +'<p class="v74note">🧸 인형 + 🌱씨앗·🌿비료·💧물방울·🪵목재·⛏️광석·🎟️게임 티켓·🍳요리 재료·💎보석 캡슐이 섞여 있어요 — 받은 재료는 창고·밭·주방에 바로 들어가요. «모든 것은 버릴 게 없게» · 매 판마다 무대가 새로 섞여요!</p>';
+  +'<p class="v74note">🧸 인형 + 🌱씨앗·🌿비료·💧물방울·🪵목재·⛏️광석·🎟️게임 티켓·🍳요리 재료·💎보석 캡슐이 섞여 있어요 — 받은 재료는 창고·밭·주방에 바로 들어가요. <b>인형 3개를 뽑으면 2단계 «파스텔 인형뽑기»가 열려요!</b></p>';
 }
 function clawMove(d){if(claw.busy)return;claw.x=Math.max(8,Math.min(92,claw.x+Number(d)*8));clawRender();}
 function clawCapsule(mat){
@@ -33172,74 +33174,72 @@ function clawDrop(){
  var got=target&&(Math.random()<chance);
  var dropTo=target?(target.y-7):82;
  claw.anim={x:startX,clawY:7,phase:'drop'};
- claw.msg='🕹️ 집게가 천천히 내려가요…';
+ claw.msg='① 🎣 집게가 천천히 내려가요…';
  clawRender();
  if(claw.anim)claw.anim.skipRender=true;
- /* DOM 참조(애니메이션 동안 재렌더 없이 직접 스타일 조작) */
  var trolley=Q('v76ClawTrolley'), wire=Q('v76ClawWire'), head=Q('v76ClawHead');
- var pe=(target&&got)?Q('v76ClawPop'):null;
  var prizeEl=target?document.querySelector('.v76claw-prize[data-cid="'+best+'"]'):null;
  function setClawX(x){
   if(trolley)trolley.style.left=x+'%'; if(wire)wire.style.left=x+'%'; if(head)head.style.left=x+'%';
   if(prizeEl&&got&&claw.anim&&(claw.anim.phase==='lift'||claw.anim.phase==='slide'||claw.anim.phase==='release'))prizeEl.style.left=x+'%';
  }
- function setClawY(y){ if(head)head.style.top=y+'%'; if(wire)wire.style.height=(y+8)+'%'; if(prizeEl&&got&&claw.anim&&claw.anim.phase==='lift')prizeEl.style.top=y+'%'; }
- /* ① 내리기 1.8초 */
- if(head)head.style.transition='top 1.8s linear';
- if(wire)wire.style.transition='height 1.8s linear';
+ function say(t){claw.msg=t; var m=Q('v57ClawMsg'); if(m)m.textContent=t;}
+ /* ① 잡기 — 내리기 2.6초 (느긋하게) */
+ if(head)head.style.transition='top 2.6s linear';
+ if(wire)wire.style.transition='height 2.6s linear';
  setTimeout(function(){
   if(head)head.style.top=dropTo+'%'; if(wire)wire.style.height=(dropTo+8)+'%';
-  if(prizeEl)prizeEl.style.transition='left 1.8s linear,top 1.8s linear';
  },30);
- /* ② 집게 닫기 0.5초 (1.8초 뒤) */
+ /* ② 집게 닫기 0.6초 (2.65초 뒤) */
  setTimeout(function(){
   claw.anim.phase='close';
   if(head)head.classList.add('close');
-  claw.msg=(target&&got)?'✨ 집게가 꼭 잡았어요!':'🤏 집게를 닫아요…';
-  var m=Q('v57ClawMsg'); if(m)m.textContent=claw.msg;
- },1850);
- /* ③ 들어올리기 1.8초 (2.3초 뒤) */
+  say((target&&got)?'② ✨ 집게가 꼭 잡았어요!':'② 🤏 집게를 닫아요…');
+ },2660);
+ /* ③ 수직 들어 올리기 3.2초 (3.35초 뒤) — 쫄깃하게 */
  setTimeout(function(){
+  if(!claw.anim)return;
   claw.anim.phase='lift';
+  if(head)head.style.transition='top 3.2s cubic-bezier(.35,0,.3,1)'; if(wire)wire.style.transition='height 3.2s cubic-bezier(.35,0,.3,1)';
   if(head)head.style.top='7%'; if(wire)wire.style.height='15%';
-  if(prizeEl&&got)prizeEl.style.top='7%';
+  if(prizeEl&&got){prizeEl.style.transition='top 3.2s cubic-bezier(.35,0,.3,1)'; prizeEl.style.top='7%';}
+  say((target&&got)?'③ 🪝 쑥— 들어 올려요…':'③ 🪝 빈 집게가 천천히 올라와요…');
   if(target&&!got&&prizeEl){
-   /* 빗나감 — 절반쯤 올라가다 미끄러져 떨어져요 */
    setTimeout(function(){
     if(!claw.anim||claw.anim.phase!=='lift')return;
     claw.anim.phase='slip';
-    prizeEl.style.transition='left .32s ease-in,top .32s ease-in';
-    prizeEl.style.top=target.y+'%';
-    prizeEl.style.left=target.x+'%';
+    prizeEl.style.transition='left .45s ease-in,top .45s ease-in';
+    prizeEl.style.top=target.y+'%'; prizeEl.style.left=target.x+'%';
     prizeEl.classList.add('slip');
-    setTimeout(function(){try{prizeEl.classList.remove('slip');}catch(e){}},420);
-    var m2=Q('v57ClawMsg'); if(m2)m2.textContent='😢 아쉽게 놓쳤어요 · 집게를 상품 위에 잘 맞춰 보세요';
-   },900);
+    setTimeout(function(){try{prizeEl.classList.remove('slip');}catch(e){}},480);
+    say('😢 아쉽게 놓쳤어요 · 집게를 상품 위에 잘 맞춰 보세요');
+   },1500);
   }
- },2300);
- /* ④ 레일 슬라이드 → 출구 통 1.0초 (4.1초 뒤) */
+ },3350);
+ /* ④ 투입구로 천천히 이동 2.6초 (6.7초 뒤) */
  setTimeout(function(){
-  if(claw.anim.phase==='slip')claw.anim.phase='slide';
+  if(!claw.anim)return;
   claw.anim.phase='slide';
   claw.anim.x=9;
-  if(trolley)trolley.style.transition='left 1s ease-in-out'; if(wire)wire.style.transition='left 1s ease-in-out, height 1.8s linear'; if(head)head.style.transition='left 1s ease-in-out, top 1.8s linear';
-  if(prizeEl&&got)prizeEl.style.transition='left 1s ease-in-out, top 1.8s linear';
+  if(trolley)trolley.style.transition='left 2.6s ease-in-out';
+  if(wire)wire.style.transition='left 2.6s ease-in-out, height 3.2s cubic-bezier(.35,0,.3,1)';
+  if(head)head.style.transition='left 2.6s ease-in-out, top 3.2s cubic-bezier(.35,0,.3,1)';
+  if(prizeEl&&got)prizeEl.style.transition='left 2.6s ease-in-out, top 3.2s cubic-bezier(.35,0,.3,1)';
   setClawX(9);
-  claw.msg=got?'🚚 출구 통으로 쓱—':'🚚 출구 통으로 돌아가요…';
-  var m3=Q('v57ClawMsg'); if(m3)m3.textContent=claw.msg;
- },4100);
- /* ⑤ 놓기 → 출구 통으로 떨어뜨리기 0.6초 (5.1초 뒤) */
+  say(got?'④ 🚚 투입구로 천천히— 이동해요…':'④ 🚚 투입구로 천천히 돌아가요…');
+ },6700);
+ /* ⑤ 툭 떨어뜨리기 0.9초 (9.3초 뒤) */
  setTimeout(function(){
+  if(!claw.anim)return;
   claw.anim.phase='release';
   if(head)head.classList.remove('close');
   if(prizeEl&&got){
-   prizeEl.style.transition='top .6s cubic-bezier(.5,0,1,.6),left .6s ease-in,opacity .2s .45s';
+   prizeEl.style.transition='top .9s cubic-bezier(.5,0,1,.6),left .9s ease-in,opacity .2s .75s';
    prizeEl.style.left='9.5%'; prizeEl.style.top='86%'; prizeEl.style.opacity='0';
   }
-  claw.msg=got?'🎉 쏙—!':'🕹️ 다음 무대를 준비해요…';
-  var m4=Q('v57ClawMsg'); if(m4)m4.textContent=claw.msg;
- },5100);
- /* ⑥ 마무리 (5.7초 뒤) */
+  say(got?'⑤ 🎉 툭— 쏙!':'⑤ 🕹️ 다음 무대를 준비해요…');
+ },9300);
+ /* ⑥ 마무리 (10.3초 뒤) */
  setTimeout(function(){
   claw.busy=0; claw.anim=null;
   var msg='',gold=false;
@@ -33249,6 +33249,7 @@ function clawDrop(){
     S2.dolls[target.id]=int(S2.dolls[target.id],0)+1; S2.arc.claw=int(S2.arc.claw,0)+1;
     V57.xp(6); V57.coin(60,'arcade'); gold=true;
     msg='🎉 '+target.e+' '+target.n+' 획득! 컬렉션에 담았어요';
+    try{ if(window.V79&&window.V79.clawGetDoll)window.V79.clawGetDoll(); }catch(e){}
    }else{
     S2.arc.claw=int(S2.arc.claw,0)+1;
     var r=clawCapsule(target.mat);
@@ -33262,10 +33263,10 @@ function clawDrop(){
   }
   claw.msg=msg; claw.drop=0;
   V57.save();
-  clawStageBump(); /* 매 판마다 무대(배치) 새로 섞기 */
+  clawStageBump();
   clawRender();
   clawPopShow((gold?'🎉 ':'😢 ')+msg.replace(/^🎉\s*|^😢\s*/,'')+'<small>🎬 무대 '+claw.stage+' · 새로운 배치로 바뀌었어요!</small>',gold);
- },5700);
+ },10300);
 }
 window.__claw76={state:function(){return {x:claw.x,busy:claw.busy,stage:claw.stage,layout:claw.layout?claw.layout.map(function(p){return {id:p.id,x:p.x,y:p.y,k:p.k,e:p.e};}):null,msg:claw.msg};},setX:function(x){if(claw.busy)return false; claw.x=Math.max(8,Math.min(92,Number(x)||50)); clawRender(); return claw.x;}};
 
@@ -58077,7 +58078,7 @@ var V70_NEIGHBOR_READY=false;
 function buildPcPanels(){
  if(Q('v70Side'))return;
  var s=D.createElement('aside');s.id='v70Side';s.setAttribute('aria-label','주요 메뉴');
- var h='<div class="v70side-logo"><span style="font-size:19px">👑</span><span>초록꿈 왕국<small>PC 3단 · v72 고급형</small></span></div>'+
+ var h='<div class="v70side-logo"><span style="font-size:19px">👑</span><span>초록꿈 왕국<small>PC 3단 · v79 고급형</small></span></div>'+
   '<div class="v70side-sec">자주 쓰는 메뉴</div>';
  SIDE.forEach(function(x){
   h+='<button type="button" class="v70side-btn" data-v70side="'+x[2]+'" data-cat="'+x[3]+'"><span class="ic">'+x[0]+'</span><span>'+x[1]+'</span></button>';

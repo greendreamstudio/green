@@ -8094,3 +8094,104 @@ body.v78-zoom-on{overflow:hidden}
 #v78GateHintBox.on{display:block}
 #v78GateHintBox b{display:block;font-size:12.5px;color:#6b4a08;margin-bottom:2px}
 
+
+/* ═══ v79 CSS ═══ */
+/* ═══ v79 CSS — ♨️ 왕실 온천 · 📻 수노 앨범 라디오 · 🎬 영상관 · 🌍 명언 10개국어 · 🕹️ 인형뽑기 · 💬 팝업→챗창 ═══ */
+
+/* ── 고정: 버전 연혁(왕국 발자취) 한 줄 잘림 해소 ── */
+.v71trail{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.v71trail div{display:flex;align-items:flex-start;gap:6px;font-size:10.5px;font-weight:800;color:#4a4a3a;line-height:1.5;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.v71trail b{display:inline-block;flex:0 0 auto;min-width:34px;color:#2f6b3c}
+.v71chg li{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+
+/* ── 📖 온천 도감 · ♨️ 초록꿈 왕실 온천 ── */
+.v79hotbody{display:block;margin-top:6px}
+.v79bookcover{display:block;width:100%;max-width:520px;height:auto;border-radius:14px;border:2px solid #e4d9b8;margin:2px auto 8px;box-shadow:0 4px 14px rgba(60,80,50,.12)}
+.v79places{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.v79place{background:#fbfdf6;border:1.4px solid #dfe9d2;border-radius:12px;padding:7px 9px}
+.v79place b{display:block;font-size:12.5px;color:#274b31;line-height:1.5;margin-bottom:3px}
+.v79place p{margin:2px 0;font-size:12px;line-height:1.6;color:#33422f}
+.v79place .v79ptip{color:#2f6b3c;font-weight:800}
+.v79place .v79pnote{color:#8a8a6a;font-size:10.5px;font-weight:800}
+.v79safe{display:flex;flex-direction:column;gap:4px;margin:4px 0 6px}
+.v79saferow{display:flex;gap:7px;align-items:flex-start;background:#f6fbf2;border:1.3px solid #d3e4c7;border-radius:10px;padding:5px 8px;font-size:12px;line-height:1.55;color:#2e442f}
+.v79saferow b{flex:0 0 68px;color:#2f6b3c}
+.v79reviewnote{margin:8px 0 0;padding:7px 9px;border-radius:11px;background:#fff8dd;border:1.3px dashed #e0c98a;font-size:11px;line-height:1.6;color:#6b5a26}
+.v79hotcover,.v79sticker{display:block;position:relative;width:100%;padding:0;margin:6px 0;border:2px solid #e4d9b8;border-radius:14px;background:#fff;overflow:hidden;cursor:pointer;font-family:inherit;text-align:left}
+.v79hotcover img,.v79sticker img{display:block;width:100%;height:auto}
+.v79hotcover .cap,.v79sticker .cap{display:block;padding:6px 9px;background:#fffdf4;border-top:1.3px solid #efe6cc}
+.v79hotcover .cap b,.v79sticker .cap b{display:block;font-size:12px;color:#274b31}
+.v79hotcover .cap small,.v79sticker .cap small{display:block;font-size:10px;font-weight:800;color:#8a7a4a}
+.v79baths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}
+.v79bath{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.v79bathbtn{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:6px 4px;border-radius:13px;border:1.8px solid var(--bc,#d9c98a);background:linear-gradient(180deg,#fffef8,#fbf6e4);cursor:pointer;font-family:inherit;min-height:44px}
+.v79bathbtn img{width:74px;height:74px;object-fit:contain;display:block}
+.v79bathbtn b{font-size:11.5px;color:#3a3a20}
+.v79bathbtn small{font-size:9px;font-weight:800;color:#7a7a5a;line-height:1.3}
+.v79bathst{display:block;text-align:center;font-size:9px;font-weight:800;color:#7a7a5a;margin-top:2px;line-height:1.3}
+
+/* ── 🌟 Kstory · 💻 1분 코딩 #6 ── */
+.v79kstory{background:linear-gradient(180deg,#fffdf5,#fff7e6);border-color:#e6d6a8}
+
+/* ── 📻 수노 앨범 커버 라디오 ── */
+.v79h4{font-size:12.5px;color:#2f5c39;margin:10px 0 4px;line-height:1.45}
+.v79h4 small{display:block;font-size:10px;font-weight:800;color:#7a8a6a}
+.v79covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.v79cv{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;background:#fffef8;border:1.5px solid #e4dcc0;border-radius:12px;padding:5px;overflow:hidden}
+.v79cv .im{position:relative;display:block;border-radius:9px;overflow:hidden;background:#f3f1e6}
+.v79cv .im img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.v79cv .im img.im2{position:absolute;right:3px;bottom:3px;width:34%;height:auto;aspect-ratio:1/1;border-radius:6px;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.v79cv b{display:block;font-size:10.5px;color:#274b31;margin-top:4px;line-height:1.35;word-break:keep-all}
+.v79cv b i{font-style:normal;font-weight:800;color:#8a6a1a}
+.v79cv small{display:block;font-size:9px;font-weight:800;color:#7a8a6a;line-height:1.35;margin-top:2px}
+.v79cv em{display:block;font-style:normal;font-size:9px;font-weight:900;color:#2f6b3c;margin-top:3px}
+.v79cv:active{transform:scale(.98)}
+
+/* ── 🎬 영상관 — 원화 썸네일 · 입구 버튼 ── */
+.v79vidart{display:block;margin:5px 0;padding:0;border:1.5px solid #e4dcc0;border-radius:11px;overflow:hidden;background:#fff;cursor:pointer;font-family:inherit;max-width:160px}
+.v79vidart img{display:block;width:100%;height:auto}
+.v79vidart span{display:block;font-size:9px;font-weight:800;color:#7a6a3a;padding:3px 5px;background:#fffdf4}
+.v79-vaulttube{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin:0;padding:6px 10px;border:none;border-bottom:1.4px solid #e6d9ad;background:linear-gradient(90deg,#fff8dd,#fffdf4);color:#6b4a08;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;text-align:left}
+.v79-vaulttube b{font-size:12.5px}
+.v79-vaulttube small{font-size:10px;font-weight:800;color:#8a7a4a;margin-left:auto}
+.v79-tubebtn{flex:0 0 auto;border-color:#e0c36a!important;background:linear-gradient(135deg,#fff7d6,#ffecb0)!important;color:#6a4a10!important}
+
+/* ── 🌍 명언 10개국어 ── */
+.v79langwrap{margin-top:6px;border-top:1.2px dashed #e2d8b8;padding-top:5px}
+.v79langbtn{min-height:34px;padding:0 9px;border-radius:10px;border:1.4px solid #b9d3c0;background:#f2fbf4;color:#205a33;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
+.v79langpanel{margin-top:5px;padding:7px 8px;border-radius:11px;background:#f8fcf5;border:1.3px solid #d6e6cc}
+.v79langpanel .t{display:block;font-size:11.5px;color:#2f5c39;margin-bottom:4px;line-height:1.45}
+.v79langrow{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px dotted #dbe6d2}
+.v79langrow:last-of-type{border-bottom:none}
+.v79langrow .lg{flex:0 0 74px;font-size:10px;font-weight:900;color:#5a6a52}
+.v79langrow .tx{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:#2c3b2a;line-height:1.45;word-break:break-word}
+.v79tts{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1.3px solid #cfe0c2;background:#fff;font-size:14px;cursor:pointer;font-family:inherit}
+
+/* ── 🕹️ 인형뽑기 1단계 → 2단계 해금 ── */
+.v79claw{display:flex;flex-direction:column;gap:6px;margin-top:7px;padding:7px 8px;border-radius:12px;background:#fffaf0;border:1.5px solid #ecd9a8}
+.v79clawrow{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.v79clawgo{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:12px;border:1.6px solid #b88a1e;background:linear-gradient(135deg,#f3cf6a,#f8e09a);color:#5a3c08;font-size:12.5px;font-weight:900;text-decoration:none;font-family:inherit}
+.v79claw small{font-size:10px;font-weight:800;color:#7a6a3a;line-height:1.45}
+.v79clawflow{font-size:10px;font-weight:800;color:#7a6a3a;margin-top:3px;line-height:1.4}
+
+/* ── 🔍 이미지 크게 보기 (v79) ── */
+#v79Zoom{display:none;position:fixed;inset:0;z-index:2147482000;background:rgba(18,26,20,.78);padding:14px;align-items:center;justify-content:center}
+#v79Zoom.on{display:flex}
+#v79Zoom .in{max-width:100%;max-height:100%;background:#fffdf4;border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+#v79Zoom .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#v79Zoom .hd b{font-size:12.5px;color:#274b31}
+#v79Zoom .hd button{min-height:34px;padding:0 9px;border-radius:10px;border:1.3px solid #d5c9a6;background:#fff;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
+#v79Zoom img{display:block;max-width:100%;max-height:70vh;height:auto;border-radius:10px;margin:0 auto}
+#v79Zoom .cp{font-size:11px;font-weight:800;color:#5a6a52;text-align:center}
+body.v79-zoom-on{overflow:hidden}
+
+/* PC 넓은 화면 ── 커버는 4~6열 */
+@media (min-width:720px){
+ .v79covers{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .v79baths{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:340px){
+ .v79bathbtn img{width:60px;height:60px}
+ .v79langrow .lg{flex-basis:62px}
+}
+

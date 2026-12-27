@@ -63,14 +63,20 @@ function newsPush(msg){
 V71.news=newsPush;
 
 var lastSnack='';
-function snack(m){
+/* v79 hotfix: 초록색 플로팅 팝업(스낵) 제거 — 내용은 챗창(대화창)에만 기록 */
+function chatNotice(m){
  try{
-  var t=Q('v71Snack');
-  if(!t){t=D.createElement('div');t.id='v71Snack';t.setAttribute('role','status');D.body.appendChild(t);}
-  t.textContent=String(m||'').slice(0,160);t.classList.add('on');
-  clearTimeout(snack._t);snack._t=setTimeout(function(){t.classList.remove('on');},2600);
+  var tx=String(m==null?'':m).replace(/\s+$/,''); if(!tx)return null;
+  if(tx.length>360)tx=tx.slice(0,360)+'…';
+  try{ if(W.V72&&typeof W.V72.chatSt==='function'){var ms=(W.V72.chatSt().msgs||[]); var last=ms[ms.length-1];
+   if(last&&last.who==='her'&&String(last.text||'')===tx&&Date.now()-(last.at||0)<1200)return last; } }catch(e2){}
+  if(W.V79&&typeof W.V79.alertToChat==='function')return W.V79.alertToChat(tx);
+  if(W.V72&&typeof W.V72.addMsg==='function')return W.V72.addMsg('her',tx,{dedupe:false});
+  (W.__v79PendingToasts=W.__v79PendingToasts||[]).push(tx);
  }catch(e){}
+ return null;
 }
+function snack(m){ chatNotice(m); }
 function sheetOpen(){
  try{
   if(D.body.classList.contains('v69-drawer-open'))return true;
@@ -81,16 +87,14 @@ function sheetOpen(){
   return false;
  }catch(e){return false;}
 }
-/* 상단 초록 토스트(v17Toast) 대체 — 모든 알림은 게시판으로, 패널 안에서는 작은 아래쪽 스낵도 함께 */
+/* 상단 초록 토스트(v17Toast) 대체 — 모든 알림은 게시판 + 챗창으로. v79 hotfix: 화면을 가리는 초록 팝업(스낵) 없음 */
 (function(){
- var orig=W.showToast;
  W.showToast=function(msg,ms){
   newsPush(msg);
-  if(sheetOpen())snack(msg);
   return;
  };
  W.showToast.__v71=1;
- try{toast=function(m,ms){newsPush(m);if(sheetOpen())snack(m);};V.toast=toast;}catch(e){}
+ try{toast=function(m,ms){newsPush(m);chatNotice(m);};V.toast=toast;}catch(e){}
 })();
 
 var NEWS_MORE=false;
@@ -7121,18 +7125,18 @@ function renderSound(){
 
 /* ═══════════════ ⑪ 💻 내 서재 책장 수집 + 1분 코딩 #2 (DQo=) ═══════════════ */
 var SHELF_BOOKS=[
- {id:'guide',name:'길잡이',icon:'🧭',col:'#3f8a52',test:function(){return true;}},
- {id:'coding',name:'1분 코딩',icon:'💻',col:'#4a6fa5',test:function(){try{var s=lsGet('gdf_v74_books',{});return !!(s.read&&(s.read.c1||s.read.c2||s.read.c3));}catch(e){return false;}}},
- {id:'whale',name:'고래 도감',icon:'🐋',col:'#2b6f9b',test:function(){return whaleDone();}},
- {id:'fish',name:'어류 도감',icon:'🐟',col:'#3f8a8a',test:function(){return fishDone();}},
- {id:'myth',name:'상상 동물',icon:'✨',col:'#8a5bb5',test:function(){return mythDone();}},
- {id:'golf',name:'골프 도감',icon:'⛳',col:'#3f8a3f',test:function(){try{return golfDexN(golfSt())>=GOLF_DEX.length;}catch(e){return false;}}},
- {id:'tm',name:'유물 도감',icon:'🏺',col:'#8a6a2a',test:function(){try{var s=tmSt(); return s.relics.length>=14;}catch(e){return false;}}},
- {id:'en',name:'영어 톡',icon:'🇺🇸',col:'#b54a4a',test:function(){try{return Object.keys(enSt().correct).length>=ENQ.length;}catch(e){return false;}}},
- {id:'tale',name:'고전 동화',icon:'📖',col:'#a05a8a',test:function(){return taleAllDone();}},
- {id:'lic',name:'자격증 마당',icon:'🎓',col:'#3d6b8a',test:function(){try{var s=licSt(); return Object.keys(s.correct).length>=20;}catch(e){return false;}}},
- {id:'travel',name:'여행·생태',icon:'🌏',col:'#c07a2a',test:function(){try{if(Object.keys(tripSt().seen).length>=3)return true;}catch(e){} try{if(W.V76&&V76.ecoSt){return Object.keys(V76.ecoSt().seen).length>=5;}}catch(e){} return false;}},
- {id:'science',name:'작은 서재',icon:'🔬',col:'#3f8a7a',test:function(){try{return !!(W.V76&&V76.booksDone&&V76.booksDone()>=3);}catch(e){return false;}}}
+ {id:'guide',name:'길잡이',icon:'🧭',col:'#3f8a52',pastel:'#e6dcc9',go:'v74books',test:function(){return true;}},
+ {id:'coding',name:'1분 코딩',icon:'💻',col:'#4a6fa5',pastel:'#d6e1ee',go:'v74books',test:function(){try{var s=lsGet('gdf_v74_books',{});return !!(s.read&&(s.read.c1||s.read.c2||s.read.c3));}catch(e){return false;}}},
+ {id:'whale',name:'고래 도감',icon:'🐋',col:'#2b6f9b',pastel:'#d5e2ee',go:'v75sea',test:function(){return whaleDone();}},
+ {id:'fish',name:'어류 도감',icon:'🐟',col:'#3f8a8a',pastel:'#d3e9e5',go:'v75sea',test:function(){return fishDone();}},
+ {id:'myth',name:'상상 동물',icon:'✨',col:'#8a5bb5',pastel:'#e4daf0',go:'v75sea',test:function(){return mythDone();}},
+ {id:'golf',name:'골프 도감',icon:'⛳',col:'#3f8a3f',pastel:'#dbe8d2',go:'v75golf',test:function(){try{return golfDexN(golfSt())>=GOLF_DEX.length;}catch(e){return false;}}},
+ {id:'tm',name:'유물 도감',icon:'🏺',col:'#8a6a2a',pastel:'#eee1cb',go:'v75tm',test:function(){try{var s=tmSt(); return s.relics.length>=14;}catch(e){return false;}}},
+ {id:'en',name:'영어 톡',icon:'🇺🇸',col:'#b54a4a',pastel:'#f0d8d8',go:'v75en',test:function(){try{return Object.keys(enSt().correct).length>=ENQ.length;}catch(e){return false;}}},
+ {id:'tale',name:'고전 동화',icon:'📖',col:'#a05a8a',pastel:'#edd9e7',go:'v75tales',test:function(){return taleAllDone();}},
+ {id:'lic',name:'자격증 마당',icon:'🎓',col:'#3d6b8a',pastel:'#d7e3ee',go:'v75license',test:function(){try{var s=licSt(); return Object.keys(s.correct).length>=20;}catch(e){return false;}}},
+ {id:'travel',name:'여행·생태',icon:'🌏',col:'#c07a2a',pastel:'#f2dfc7',go:'v75trips',test:function(){try{if(Object.keys(tripSt().seen).length>=3)return true;}catch(e){} try{if(W.V76&&V76.ecoSt){return Object.keys(V76.ecoSt().seen).length>=5;}}catch(e){} return false;}},
+ {id:'science',name:'작은 서재',icon:'🔬',col:'#3f8a7a',pastel:'#d5eae5',go:'v74books',test:function(){try{return !!(W.V76&&V76.booksDone&&V76.booksDone()>=3);}catch(e){return false;}}}
 ];
 var CODE2=[{h:'① 무슨 일이 있었나',t:'화백이 그려 준 예쁜 큰 그림 파일 이름을 «바꿔서» GitHub에 올렸어요. 그런데 2MB짜리 그림이 갑자기 2바이트짜리 글자로 바뀌어 버렸어요! 그 2바이트를 글자로 읽으면 «DQo=» 였지요.'},
  {h:'② DQo=의 정체',t:'컴퓨터가 글자를 저장하는 표(UTF-8)에서 «줄바꿈» 기호는 두 글자(\\r\\n)예요. 이 두 값을 Base64라는 방식으로 바꾸면 정확히 «DQo=» 가 돼요. 즉 그림이 아니라 «빈 줄 두 칸»이 저장된 거예요.'},
@@ -7147,10 +7151,15 @@ V75.booksExtraHtml=function(){
   var h='<div class="v74card"><h3>🪵 내 서재 책장 수집 <small>📚 책장 읽음 '+n+' / '+bs.length+'</small></h3>'+
    '<p class="v74note">책·도감을 완독하면 나무 책장에 컬러 책이 꽂혀요. Lv.1은 기본 «길잡이» 책 1권에서 시작해요!</p>'+
    '<div class="v75shelf"><img src="'+IMG.shelf+'" alt="내 서재 4단 원목 책장 수채화" loading="lazy">';
+  /* v79 hotfix: 12권 미니 양장본 — 책장 안쪽 선반(4칸) 위에 쏙 · 아이콘은 책 속에 · 잠긴 책은 은은한 파스텔 + 작은 🔒 */
+  var SBOT=[71.4,51.1,31.3,12.3];
   for(var r=0;r<4;r++){
-   h+='<div class="row" style="top:'+(9+r*22.3)+'%;height:'+(15.2)+'%">';
-   for(var c=0;c<3;c++){ var bi=r*3+c; var b=bs[bi]; if(!b){h+='<div class="bk" style="background:transparent;border:none;box-shadow:none"></div>';continue;}
-    h+= un[bi] ? '<div class="bk" style="background:'+b.col+'" title="'+esc(b.name)+'">'+b.icon+'</div>' : '<div class="bk lock" title="🔒 미완독">🔒</div>';
+   h+='<div class="row v79row'+(r===0||r===3?' v79r-right':'')+'" style="bottom:'+SBOT[r]+'%;height:11.4%">';
+   for(var c=0;c<3;c++){ var bi=r*3+c; var b=bs[bi]; if(!b)continue;
+    var sgo=esc(b.go||'v74books'); var spc=esc(b.pastel||'#e5ddcf');
+    h+= un[bi]
+     ? '<button type="button" class="bk on" style="--bcol:'+esc(b.col)+'" data-v75goto="'+sgo+'" title="'+esc(b.name)+' — 눌러서 열기" aria-label="'+esc(b.name)+' 책 — 눌러서 열기"><span class="bkspine" aria-hidden="true"></span><span class="bkic" aria-hidden="true">'+b.icon+'</span></button>'
+     : '<button type="button" class="bk lock" style="--pcol:'+spc+'" data-v75goto="'+sgo+'" title="🔒 '+esc(b.name)+' — 미완독 (눌러서 어디서 읽는지 보기)" aria-label="🔒 '+esc(b.name)+' — 미완독 책, 눌러서 열기"><span class="bkic" aria-hidden="true">🔒</span></button>';
    }
    h+='</div>';
   }

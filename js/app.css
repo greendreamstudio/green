@@ -8198,3 +8198,72 @@ body.v79-zoom-on{overflow:hidden}
 /* 홈 «왕국» 머리 — 🎬 왕국 영상관 버튼 */
 #v79KHomeTubeBtn{background:linear-gradient(135deg,#fff3d0,#ffe6a3)!important;border-color:#e0c36a!important;color:#6a4a10!important;font-weight:900}
 
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v79 hotfix — 오락실 숨은그림찾기(그림 위 배지·흰선 0) · 찾은 그림 설명 · 힌트 메뉴
+   · 초록색 플로팅 토스트(스낵) 완전 숨김(내용은 챗창에 기록)
+   ══════════════════════════════════════════════════════════════════════════ */
+.v70arc-img .v70hot,.v70arc-img .v70hot.v70hot-claw{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;outline:none;-webkit-tap-highlight-color:transparent}
+.v70arc-img .v70hot:active,.v70arc-img .v70hot:focus,.v70arc-img .v70hot:focus-visible{background:transparent!important;border:0!important;box-shadow:none!important}
+.v70arc-img .v70hot-lb{display:none!important}
+.v70arc-ttl b{line-height:1.32}
+.v79find-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 3px}
+.v79find-head b{font-size:11.5px;color:#6a3c2a;font-weight:900}
+.v79find-prog{font-size:10px;font-weight:900;color:#8a6046;background:#fff;border:1px solid #e8c8b2;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.v79find-guide{margin:0;font-size:10px;font-weight:800;color:#8a6046;line-height:1.45}
+.v79find-guide.all{color:#2f6b3c;font-weight:900}
+.v79find-list{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.v79finditem{display:flex;flex-direction:column;gap:1px;background:#fffdf6;border:1.3px solid #ecd5c3;border-radius:9px;padding:4px 7px;line-height:1.35;animation:v79findpop .22s ease-out}
+.v79finditem b{font-size:10.5px;font-weight:900;color:#5c3423}
+.v79finditem small{font-size:9.5px;font-weight:800;color:#96705a}
+@keyframes v79findpop{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.v79hm-head{display:flex;align-items:baseline;gap:6px;margin:8px 1px 4px;padding-top:7px;border-top:1.4px dashed #e8c8b2}
+.v79hm-head b{font-size:11.5px;font-weight:900;color:#6a3c2a}
+.v79hm-head small{font-size:9.5px;font-weight:800;color:#96705a}
+#v71Snack{display:none!important}
+
+
+/* ── v79 hotfix: 내 서재 책장 수집 — 12권 미니 양장본이 나무 책장 안쪽 선반 위에 쏙 ── */
+.v75shelf .v79row{left:18.4%;right:18.4%;justify-content:center;align-items:flex-end;gap:3%}
+.v75shelf .v79row.v79r-right{justify-content:flex-end;padding-right:2.5%}
+.v75shelf .bk{box-sizing:border-box;position:relative;flex:0 0 auto;width:12%!important;max-width:none!important;min-height:0;height:100%;margin:0;padding:0;
+ border-radius:2.5px 4px 3px 2.5px;border:1px solid rgba(70,45,22,.42);cursor:pointer;font-family:inherit;overflow:visible;
+ background:linear-gradient(90deg,rgba(0,0,0,.20) 0,rgba(0,0,0,.05) 8%,rgba(255,255,255,.32) 13%,rgba(255,255,255,0) 27%),
+  linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 40%,rgba(0,0,0,.16)),var(--bcol,#5c8a5e);
+ box-shadow:0 2px 2px rgba(50,30,10,.32),inset -2px 0 0 rgba(0,0,0,.10);
+ display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.v75shelf .bk::after{content:'';position:absolute;inset:-5px -4px}
+.v75shelf .bk .bkspine{position:absolute;left:0;right:0;top:19%;height:9%;background:linear-gradient(180deg,rgba(255,242,196,.9),rgba(210,164,84,.78));box-shadow:0 1px 0 rgba(60,35,10,.35);pointer-events:none}
+.v75shelf .bk .bkic{position:relative;z-index:2;font-size:clamp(10px,3vw,17px);line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.32);pointer-events:none}
+.v75shelf .bk.on:active{transform:translateY(1px)}
+.v75shelf .bk.on:focus-visible{outline:2px solid #2f6b3c;outline-offset:1px}
+.v75shelf .bk.lock{background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.20)),var(--pcol,#e5ddcf);border:1px solid rgba(146,122,92,.42);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 1px 1px rgba(50,30,10,.18);opacity:.82}
+.v75shelf .bk.lock .bkspine{display:none}
+.v75shelf .bk.lock .bkic{font-size:clamp(8px,2.3vw,12px);opacity:.85;filter:saturate(.6)}
+.v75shelf .bk.lock:active{transform:translateY(1px)}
+
+
+/* ── v79 hotfix: 레벨업 대왕 룰렛 — 뽑힌 피자 한 조각만 황금빛 · 왕관 정중앙 고정 · 상단 × 닫기 1개만 ── */
+.v79rou-crown{position:absolute;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none;line-height:1;
+ font-size:clamp(28px,11vw,42px);text-shadow:0 1px 2px rgba(90,60,10,.28)}
+.v79rou-crown span{display:block;line-height:1}
+.v79rou-ptr{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:24px;height:20px;z-index:6;pointer-events:none;
+ background:linear-gradient(180deg,#fff0a8 0%,#ffd34d 45%,#e8a51a 100%);clip-path:polygon(0 0,100% 0,50% 100%);
+ filter:drop-shadow(0 1px 2px rgba(80,50,5,.5))}
+.v76-rouwheel.win svg{filter:drop-shadow(0 3px 6px #0002)!important}
+.v76-rouglow,.v76-rouglow.on{display:none!important;opacity:0!important;border-color:transparent!important;box-shadow:none!important;animation:none!important}
+#v58RouModal .v58-card{padding-bottom:12px}
+
+/* ── v79 hotfix(2): 💡 힌트 메뉴 버튼 — 평소엔 그림만 깔끔, 누르면 숨은그림 힌트 박스 토글 ── */
+.v79hm-btn{display:flex;align-items:center;gap:6px;width:100%;min-height:38px;margin:7px 0 4px;padding:6px 10px;border-radius:11px;border:1.5px solid #e6c9b4;
+ background:linear-gradient(180deg,#fffdf7,#fbf0e2);font-family:inherit;cursor:pointer;text-align:left;box-shadow:0 2px 0 #efdccd;-webkit-tap-highlight-color:transparent}
+.v79hm-btn:active{transform:translateY(1px)}
+.v79hm-btn b{font-size:12px;font-weight:900;color:#6a3c2a;white-space:nowrap}
+.v79hm-btn small{flex:1 1 auto;min-width:0;font-size:9.8px;font-weight:800;color:#96705a;text-align:left;line-height:1.3}
+.v79hm-btn .v79hm-arrow{flex:0 0 auto;font-size:11px;color:#b08064;transition:transform .18s}
+.v79hm-btn.on .v79hm-arrow{transform:rotate(180deg)}
+.v79hm-btn.on{background:linear-gradient(180deg,#fff4e6,#fae7d5);border-color:#d9ad8c}
+.v79find[hidden]{display:none!important}
+.v79find:not([hidden]){animation:v79findpop .2s ease-out}

@@ -387,28 +387,73 @@ var CATS=[
 ];
 var cat='action';
 
+/* ── v79 hotfix: 오락실 숨은그림찾기 — 그림 위 배지·흰선 제거(깨끗한 수채화만), 찾은 그림은 아래 설명에 하나씩 ── */
+var FINDKEY='gdk_arcade_found_v1';
+var FIND_ITEMS=[
+ {id:'action',lb:'① 액션·슈팅',sub:'빠르게 쏘고 달리고 피해요'},
+ {id:'race',lb:'② 레이싱·달리기',sub:'더 빠르게, 결승선까지'},
+ {id:'puzzle',lb:'③ 퍼즐·아케이드',sub:'머리 쓰고 짝 맞추고 쌓아요'},
+ {id:'luck',lb:'④ 운·전통놀이',sub:'행운을 빌며 한 판!'},
+ {id:'dart',lb:'🎯 벽 다트판',sub:'누르면 다트 게임이 열려요'},
+ {id:'claw-pink',lb:'🧸 인형뽑기 3대 — 분홍 돌봄 기계',sub:'위 왼쪽 · 누르면 인형뽑기가 열려요'},
+ {id:'claw-mint',lb:'🧸 인형뽑기 3대 — 민트 생명 기계',sub:'위 오른쪽 · 누르면 인형뽑기가 열려요'},
+ {id:'claw-purple',lb:'🧸 인형뽑기 3대 — 보라 행운 기계',sub:'아래 · 누르면 인형뽑기가 열려요'},
+ {id:'ball',lb:'🏀 농구 슛',sub:'농구 슛 게임기 · 누르면 레이싱·달리기 분류가 열려요'}
+];
+function findSt(){var s=getJ(FINDKEY,{}); if(!s||typeof s!=='object')s={}; if(!s.found||typeof s.found!=='object')s.found={}; return s;}
+function findCount(){var s=findSt(),n=0; FIND_ITEMS.forEach(function(it){if(s.found[it.id])n++;}); return n;}
+function findMark(id){
+ try{ var s=findSt(); if(id&&!s.found[id]){ s.found[id]=Date.now(); s.at=Date.now(); setJ(FINDKEY,s); return true; } }catch(e){}
+ return false;
+}
+function findBoxHtml(){
+ var s=findSt(), n=0, list='';
+ FIND_ITEMS.forEach(function(it){ if(s.found[it.id]){ n++; list+='<span class="v79finditem" data-v79found="'+esc(it.id)+'"><b>✅ '+esc(it.lb)+'</b><small>'+esc(it.sub)+'</small></span>'; } });
+ var all=n>=FIND_ITEMS.length;
+ return '<div class="v79find-head"><b>🔍 숨은그림찾기</b><span class="v79find-prog">찾은 그림 <b>'+n+'</b> / '+FIND_ITEMS.length+'</span></div>'+
+  (all?'<p class="v79find-guide all">🎉 숨은 그림을 모두 찾았어요! 이제 💡 힌트 메뉴에서 게임을 골라 들어가요.</p>':'<p class="v79find-guide">🔍 그림 속 숨은 게임기를 눌러 찾아보세요!</p>')+
+  (list?'<div class="v79find-list">'+list+'</div>':'');
+}
+function renderFind(){
+ try{
+  var b=Q('v79ArcFind'); if(b)b.innerHTML=findBoxHtml();
+  var btn=Q('v79HintMenuBtn'); if(btn){
+   var sub=Q('v79HintMenuSub'); var open=!b||!b.hidden;
+   if(sub)sub.textContent=(open?'눌러서 접기':'눌러서 숨은그림 힌트 보기')+' · 찾은 그림 '+findCount()+' / '+FIND_ITEMS.length;
+   btn.setAttribute('aria-expanded',open?'true':'false');
+   btn.classList.toggle('on',!!open);
+  }
+ }catch(e){}
+}
+function toggleFindBox(force){
+ try{
+  var b=Q('v79ArcFind'); if(!b)return;
+  var open=(force==null)?b.hidden:!!force;
+  if(open)b.hidden=false; else b.hidden=true;
+  renderFind();
+ }catch(e){}
+}
+
 function ensureWrap(){
  var sec=Q('arcadeHome');if(!sec)return null;
  var w=Q('v70ArcWrap');
  if(!w){
   w=D.createElement('div');w.id='v70ArcWrap';
-  var hot=function(cat,style,lb){
-   return '<button type="button" class="v70hot" style="'+style+'" data-v70arc="'+cat+'" aria-label="'+esc(lb)+'"><span class="v70hot-lb">'+esc(lb)+'</span></button>';
-  };
   w.innerHTML='<div class="v70arc-hero">'+
-   '<div class="v70arc-ttl"><b>🕹️ 왕국 오락실 · 수채화 홀</b><small>게임기를 누르면 분류별 게임이 열려요 · 다트판·인형뽑기 3대도 여기 있어요</small></div>'+
+   '<div class="v70arc-ttl"><b>🕹️ 왕국 오락실 · 수채화 홀 · 숨은그림찾기</b><small>게임기를 누르면 분류별 게임이 열려요 · 다트판·인형뽑기 3대도 여기 있어요</small></div>'+
    '<div class="v70book-img v70arc-img"><img src="'+IMG_ARC+'" alt="아기자기한 수채화 오락실 홀 — 게임기 4대·인형뽑기 3대·벽 다트판·농구대·간식 코너" draggable="false">'+
-    hot('action','left:0%;top:40%;width:15%;height:20%','①')+
-    hot('race','left:14%;top:39%;width:13%;height:18%','②')+
-    hot('puzzle','left:21%;top:58%;width:20%;height:22%','③')+
-    hot('luck','left:1%;top:60%;width:20%;height:28%','④')+
-    '<button type="button" class="v70hot" style="left:60%;top:25%;width:14%;height:14%" data-v70arc="dart" aria-label="벽 다트판 — 다트 게임 열기"><span class="v70hot-lb">🎯</span></button>'+
-    '<button type="button" class="v70hot v70hot-claw" style="left:26%;top:40%;width:13%;height:18%" data-v70claw="pink" aria-label="인형 뽑기 — 분홍 돌봄 기계"><span class="v70hot-lb">🧸</span></button>'+
-    '<button type="button" class="v70hot v70hot-claw" style="left:38%;top:39%;width:12%;height:18%" data-v70claw="mint" aria-label="인형 뽑기 — 민트 생명 기계"><span class="v70hot-lb">🧸</span></button>'+
-    '<button type="button" class="v70hot v70hot-claw" style="left:37%;top:59%;width:18%;height:27%" data-v70claw="purple" aria-label="인형 뽑기 — 보라 행운 기계"><span class="v70hot-lb">🧸</span></button>'+
-    '<button type="button" class="v70hot" style="left:51%;top:43%;width:17%;height:20%" data-v70arc="race" aria-label="농구 슛 게임기"><span class="v70hot-lb">🏀</span></button>'+
+    '<button type="button" class="v70hot v79hid" style="left:0%;top:40%;width:15%;height:20%" data-v70arc="action" data-v79find="action" aria-label="숨은그림 ① 액션·슈팅 게임기 — 찾기, 분류 열기"></button>'+
+    '<button type="button" class="v70hot v79hid" style="left:14%;top:39%;width:13%;height:18%" data-v70arc="race" data-v79find="race" aria-label="숨은그림 ② 레이싱·달리기 게임기 — 찾기, 분류 열기"></button>'+
+    '<button type="button" class="v70hot v79hid" style="left:21%;top:58%;width:20%;height:22%" data-v70arc="puzzle" data-v79find="puzzle" aria-label="숨은그림 ③ 퍼즐·아케이드 게임기 — 찾기, 분류 열기"></button>'+
+    '<button type="button" class="v70hot v79hid" style="left:1%;top:60%;width:20%;height:28%" data-v70arc="luck" data-v79find="luck" aria-label="숨은그림 ④ 운·전통놀이 게임기 — 찾기, 분류 열기"></button>'+
+    '<button type="button" class="v70hot v79hid" style="left:60%;top:25%;width:14%;height:14%" data-v70arc="dart" data-v79find="dart" aria-label="숨은그림 🎯 벽 다트판 — 찾기, 다트 게임 열기"></button>'+
+    '<button type="button" class="v70hot v70hot-claw v79hid" style="left:26%;top:40%;width:13%;height:18%" data-v70claw="pink" data-v79find="claw-pink" aria-label="숨은그림 🧸 인형뽑기 — 분홍 돌봄 기계 — 찾기, 인형뽑기 열기"></button>'+
+    '<button type="button" class="v70hot v70hot-claw v79hid" style="left:38%;top:39%;width:12%;height:18%" data-v70claw="mint" data-v79find="claw-mint" aria-label="숨은그림 🧸 인형뽑기 — 민트 생명 기계 — 찾기, 인형뽑기 열기"></button>'+
+    '<button type="button" class="v70hot v70hot-claw v79hid" style="left:37%;top:59%;width:18%;height:27%" data-v70claw="purple" data-v79find="claw-purple" aria-label="숨은그림 🧸 인형뽑기 — 보라 행운 기계 — 찾기, 인형뽑기 열기"></button>'+
+    '<button type="button" class="v70hot v79hid" style="left:51%;top:43%;width:17%;height:20%" data-v70arc="race" data-v79find="ball" aria-label="숨은그림 🏀 농구 슛 게임기 — 찾기, 레이싱·달리기 분류 열기"></button>'+
    '</div>'+
-   '<div class="v70arc-legend">① 액션·슈팅 · ② 레이싱·달리기 · ③ 퍼즐·아케이드 · ④ 운·전통놀이 ｜ 🎯 벽 다트판 ｜ 🧸 인형뽑기 3대(위: 분홍·민트 / 아래: 보라) ｜ 🏀 농구 슛</div>'+
+   '<button type="button" class="v79hm-btn" id="v79HintMenuBtn" data-v79hint="1" aria-expanded="false" aria-controls="v79ArcFind"><b>💡 힌트 메뉴</b><small id="v79HintMenuSub">눌러서 숨은그림 힌트 보기 · 찾은 그림 0 / 9</small><span class="v79hm-arrow" aria-hidden="true">▾</span></button>'+
+   '<div class="v70arc-legend v79find" id="v79ArcFind" aria-live="polite" hidden>'+findBoxHtml()+'</div>'+
    '<div class="v70li-chips" id="v70ArcChips"></div>'+
    '<div class="v70li-tabs v70arc-tabs" id="v70ArcTabs" role="tablist"></div>'+
    '<div id="v70ArcPane"></div>'+
@@ -444,7 +489,7 @@ function renderPane(){
  var c=Q('v70ArcChips');if(c)c.innerHTML=chipsHtml();
 }
 function setCat(k){cat=k;renderPane();}
-function refresh(){try{ensureWrap();renderPane();}catch(e){}}
+function refresh(){try{ensureWrap();renderPane();renderFind();}catch(e){}}
 
 /* ── 인형뽑기 보상 → 실제 왕국 적립 ── */
 var SEEDMAP={'상추':'lettuce','토마토':'tomato','무지개':'strawberry'};
@@ -476,13 +521,16 @@ window.__v70ClawReward=onClawReward;
 /* ── 클릭 ── */
 D.addEventListener('click',function(e){
  var t=e.target;if(!t||!t.closest)return;
+ var hb=t.closest('[data-v79hint]');
+ if(hb){e.preventDefault();toggleFindBox();return;}
  var tab=t.closest('[data-v70arctab]');
  if(tab){e.preventDefault();setCat(tab.dataset.v70arctab);return;}
  var a=t.closest('[data-v70arc]');
  if(a){e.preventDefault();
-  var k=a.dataset.v70arc;
+  var k=a.dataset.v70arc; var fid=a.getAttribute('data-v79find')||k;
+  if(fid){findMark(fid);renderFind();}
   if(k==='dart'){try{V.closeSheet('v70ArcSheet');}catch(e2){}try{if(V.openTab)V.openTab('dart','arcade');else gdfShowTab('dart','arcade');}catch(e2){}return;}
-  if(k==='race'&&a.getAttribute('aria-label')==='농구 슛 게임기'){setCat('race');try{var pe=Q('v70ArcPane');if(pe&&pe.scrollIntoView)pe.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e2){}return;}
+  if(fid==='ball'||(k==='race'&&a.getAttribute('aria-label')==='농구 슛 게임기')){setCat('race');try{var pe=Q('v70ArcPane');if(pe&&pe.scrollIntoView)pe.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e2){}return;}
   setCat(k);try{var pe2=Q('v70ArcPane');if(pe2&&pe2.scrollIntoView)pe2.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e2){}
   return;}
  var g=t.closest('[data-v70arcgo]');
@@ -493,6 +541,8 @@ D.addEventListener('click',function(e){
  var c=t.closest('[data-v70claw]');
  if(c){e.preventDefault();
   var ck=c.dataset.v70claw;
+  var cfid=c.getAttribute('data-v79find')||('claw-'+ck);
+  findMark(cfid);renderFind();
   if(!W.GDClawGame||!W.GDClawGame.open){toast('🧸 인형뽑기 기계를 준비하고 있어요…',1800);return;}
   try{
    if(V.closeSheet)V.closeSheet('v70ArcSheet');
@@ -501,7 +551,7 @@ D.addEventListener('click',function(e){
   return;}
 },false);
 
-W.V70Arcade=V.V70Arcade={onTab:refresh,render:refresh,state:st,setCat:setCat,cats:function(){return CATS;},clawReward:onClawReward};
+W.V70Arcade=V.V70Arcade={onTab:refresh,render:refresh,state:st,setCat:setCat,cats:function(){return CATS;},clawReward:onClawReward,findState:findSt,findMark:findMark,findItems:function(){return FIND_ITEMS;},findKey:FINDKEY,toggleFind:toggleFindBox};
 })();
 
 /* ══════════════════════════════════════════════════════════════════════════

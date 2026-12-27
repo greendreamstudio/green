@@ -35357,20 +35357,22 @@ function cellDefs(L){
 }
 function wheelSvg(cells){
  var n=cells.length,s='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="레벨업 대왕 룰렛">';
- s+='<defs><radialGradient id="v76wg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#fff6d8"/></radialGradient></defs>';
+ s+='<defs><radialGradient id="v76wg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#fff6d8"/></radialGradient>'+
+  '<radialGradient id="v79WinGold" cx="50%" cy="50%" r="78%"><stop offset="0" stop-color="#fff7c9"/><stop offset=".5" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffc636"/></radialGradient></defs>';
  s+='<circle cx="100" cy="100" r="97" fill="url(#v76wg)" stroke="#e0c973" stroke-width="3"/>';
  var fs=(n>=9)?8.2:(n>=8)?9.2:10.4;
+ var seg=360/n;
  var cols=['#fbeccb','#eef7e4'];
  for(var i=0;i<n;i++){
-  var a0=-90+i*360/n,a1=a0+360/n;
+  var a0=-90+i*seg,a1=a0+seg;
   s+='<path id="v76Seg'+i+'" data-seg="'+i+'" d="M100 100 L'+xy(100,100,95,a0)+' A95 95 0 0 1 '+xy(100,100,95,a1)+'z" fill="'+cols[i%2]+'" stroke="#e0c973" stroke-width="1"/>';
-  var am=a0+180/n;
-  var tp=pp(100,100,79,am),icp=pp(100,100,54,am);
-  /* 모두 똑바로 — 바깥(위)에 글씨, 안쪽(아래)에 그림 */
-  s+='<text id="v76Lb'+i+'" data-lb="1" x="'+Number(tp[0]).toFixed(1)+'" y="'+(Number(tp[1])+fs*0.36).toFixed(1)+'" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="#7a5a1c">'+esc(cells[i].short)+'</text>';
-  s+='<text id="v76Ic'+i+'" data-ic="1" x="'+Number(icp[0]).toFixed(1)+'" y="'+(Number(icp[1])+5).toFixed(1)+'" text-anchor="middle" font-size="13">'+cells[i].ic+'</text>';
+  /* v79 hotfix: 인쇄된 물리 원판처럼 부채꼴 방사형 — 위(12시) 기준 글씨(바깥)→아이콘(안쪽)을 놓고 칸 각도만큼 회전.
+     뽑힌 칸이 위로 오면 글씨가 반듯(0°) · 좌우 칸은 옆으로 · 아래 칸은 자연스럽게 거꾸로 보여요. */
+  var A=i*seg+seg/2;
+  s+='<text id="v76Lb'+i+'" data-lb="1" x="100" y="'+(100-79+fs*0.36).toFixed(1)+'" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="#7a5a1c" transform="rotate('+A.toFixed(2)+' 100 100)">'+esc(cells[i].short)+'</text>';
+  s+='<text id="v76Ic'+i+'" data-ic="1" x="100" y="'+(100-54+5).toFixed(1)+'" text-anchor="middle" font-size="13" transform="rotate('+A.toFixed(2)+' 100 100)">'+cells[i].ic+'</text>';
  }
- s+='<circle cx="100" cy="100" r="27" fill="#fffdf4" stroke="#c8a24a" stroke-width="2"/><text data-c="1" x="100" y="107" text-anchor="middle" font-size="17">👑</text>';
+ s+='<circle cx="100" cy="100" r="27" fill="#fffdf4" stroke="#c8a24a" stroke-width="2"/>';
  s+='<g id="v76SegSpark" class="v76segspark" aria-hidden="true"></g>';
  s+='</svg>';
  return s;
@@ -35384,11 +35386,10 @@ function openRoulette(L){
   +'<button type="button" class="v58-x" data-v58r="close" aria-label="닫기">✕ 닫기</button>'
   +'<h2>🎡 레벨업 대왕 룰렛</h2>'
   +'<p class="v58-sub">Lv.'+Rou.L+' 달성! 그 레벨에 필요한 선물이 칸마다 담겼어요 · <span class="v76nw">😅 꽝도 있어요</span></p>'
-  +'<div class="v58-rouwrap v76-rouwrap"><div id="v58RouWheel" class="v76-rouwheel">'+wheelSvg(Rou.cells)+'</div><div class="v76-roulight" id="v76RouLight" aria-hidden="true"></div><div class="v76-rouglow" id="v76RouGlow" aria-hidden="true"></div></div>'
+  +'<div class="v58-rouwrap v76-rouwrap"><div id="v58RouWheel" class="v76-rouwheel">'+wheelSvg(Rou.cells)+'</div><div class="v79rou-ptr" id="v79RouPtr" aria-hidden="true"></div><div class="v79rou-crown" id="v79RouCrown" aria-hidden="true"><span>👑</span></div><div class="v76-roulight" id="v76RouLight" aria-hidden="true"></div><div class="v76-rouglow" id="v76RouGlow" aria-hidden="true"></div></div>'
   +'<div class="v58-routxt" id="v58RouTxt">아래 「룰렛 돌리기」를 눌러 주세요</div>'
   +'<div id="v58RouRes"></div>'
   +'<button type="button" class="v58-primary" id="v58RouSpin" data-v58r="spin">🎡 룰렛 돌리기!</button>'
-  +'<button type="button" class="v58-ghost" data-v58r="close">닫기</button>'
   +'</div>';
  m.hidden=false;
  try{document.body.style.overflow='hidden';}catch(e){}
@@ -35424,12 +35425,11 @@ function rouLand(c){
   var _w=Q('v58RouWheel'); if(_w&&_w.parentNode)_w.parentNode.classList.remove('spin');
   var _idx=(Rou.winIdx!=null)?Rou.winIdx:Rou.cells.indexOf(c);
   if(_idx>=0){
+   /* v79 hotfix: 황금빛은 뽑힌 피자 한 조각만! (원 전체 황금 글로우 제거 · 글씨는 원판과 함께 방사형 회전 유지 · 왕관은 HTML로 정중앙 고정) */
    var _seg=Q('v76Seg'+_idx);
-   if(_seg){_seg.style.fill='#ffe08a';_seg.style.stroke='#e6a800';_seg.style.strokeWidth='3.4';_seg.style.filter='drop-shadow(0 0 5px #ffd24a)';}
-   if(_w)_w.classList.add('win');
-   var _gl=Q('v76RouGlow'); if(_gl)_gl.classList.add('on');
-   var _dg=((Number(Rou.deg)||0)%360+360)%360;
-   if(_dg&&_w){ var _ts=_w.querySelectorAll('svg text'); for(var _ti=0;_ti<_ts.length;_ti++){ var _t=_ts[_ti]; if(_t.closest&&_t.closest('.v76segspark'))continue; if(!_t.getAttribute('data-lb')&&! _t.getAttribute('data-ic')&&!_t.getAttribute('data-c'))continue; var _tx=parseFloat(_t.getAttribute('x'))||0,_ty=parseFloat(_t.getAttribute('y'))||0; _t.setAttribute('transform','rotate('+(-_dg).toFixed(2)+' '+_tx.toFixed(1)+' '+_ty.toFixed(1)+')'); } }
+   if(_seg){_seg.style.fill='url(#v79WinGold)';_seg.style.stroke='#e0a100';_seg.style.strokeWidth='3.6';_seg.style.filter='drop-shadow(0 0 5px #ffc93a) drop-shadow(0 0 11px #ffe27a)';}
+   if(_w)_w.classList.remove('win');
+   var _gl=Q('v76RouGlow'); if(_gl){_gl.classList.remove('on');_gl.style.display='none';}
    var _sp=Q('v76SegSpark');
    if(_sp&&Rou.cells.length){ var _a=-90+_idx*(360/Rou.cells.length)+180/Rou.cells.length; var _p1=pp(100,100,91,_a-10), _p2=pp(100,100,91,_a+10);
     _sp.innerHTML='<text x="'+Number(_p1[0]).toFixed(1)+'" y="'+(Number(_p1[1])+3).toFixed(1)+'" text-anchor="middle" font-size="9" class="v76tw">✦</text>'+'<text x="'+Number(_p2[0]).toFixed(1)+'" y="'+(Number(_p2[1])+3).toFixed(1)+'" text-anchor="middle" font-size="8" class="v76tw2">✧</text>'; }

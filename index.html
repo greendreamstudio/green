@@ -1571,6 +1571,20 @@ function clawExtraHtml(){
  }catch(e){return '';}
 }
 
+/* ═══════════════ ⑩-0 🔕 초록 플로팅 토스트 제거 → 챗창 기록 (v79 hotfix) ═══════════════ */
+function alertToChat(msg){
+ try{
+  var tx=String(msg==null?'':msg).replace(/\r/g,'').replace(/\s+$/,'');
+  if(!tx)return null;
+  if(tx.length>360)tx=tx.slice(0,360)+'…';
+  if(W.V72&&typeof W.V72.addMsg==='function')return W.V72.addMsg('her',tx,{dedupe:false});
+ }catch(e){}
+ return null;
+}
+function flushPendingToasts(){
+ try{ var q=W.__v79PendingToasts; if(q&&q.length){ W.__v79PendingToasts=[]; q.forEach(function(t){ alertToChat(t); }); } }catch(e){}
+}
+
 /* ═══════════════ ⑩ 💬 팝업 → 챗창(대화창) 라우터 ═══════════════ */
 function routeAlerts(){
  try{
@@ -1621,6 +1635,7 @@ function routeAlerts(){
    _we.__v79=true; W.V65.openEvent=_we;
   }
  }catch(e){}
+ try{ flushPendingToasts(); }catch(e){}
 }
 function routeEvent(id){
  try{
@@ -1753,7 +1768,7 @@ V79.decorQuotes=decorQuotes; V79.toggleLang=toggleLang; V79.ttsQuote=ttsQuote; V
 V79.sound79Html=sound79Html; V79.decorSound79=decorSound79; V79.videoCardHtml79=videoCardHtml79; V79.decorTube79=decorTube79; V79.ensureTubeEntrances=ensureTubeEntrances;
 V79.applyGreens79=applyGreens79; V79.clawSt=clawSt; V79.clawGetDoll=clawGetDoll; V79.clawClear=clawClear; V79.clawExtraHtml=clawExtraHtml;
 V79.zoomOpen=zoomOpen; V79.zoomClose=zoomClose; V79.chat79=chat79; V79.routeEvent=routeEvent; V79.openEventModal=openEventModal;
-V79.afterTab79=afterTab79;
+V79.afterTab79=afterTab79; V79.alertToChat=alertToChat; V79.flushPendingToasts=flushPendingToasts;
 })();
 
 </script>

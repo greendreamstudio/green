@@ -8195,3 +8195,6 @@ body.v79-zoom-on{overflow:hidden}
  .v79langrow .lg{flex-basis:62px}
 }
 
+/* 홈 «왕국» 머리 — 🎬 왕국 영상관 버튼 */
+#v79KHomeTubeBtn{background:linear-gradient(135deg,#fff3d0,#ffe6a3)!important;border-color:#e0c36a!important;color:#6a4a10!important;font-weight:900}
+

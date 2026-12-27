@@ -1488,6 +1488,11 @@ function ensureTubeEntrances(){
    var b=D.createElement('button'); b.type='button'; b.id='v79TubeChatBtn'; b.className='v72ch-btn sm v79-tubebtn'; b.setAttribute('data-v79tube','1'); b.setAttribute('aria-label','왕국 영상관 열기 — 5초 영상 1~12호'); b.textContent='🎬 영상관';
    head.appendChild(b);
   }
+  var kh=qs('#v72KHome .v72k-head');
+  if(kh&&!Q('v79KHomeTubeBtn')){
+   var b3=D.createElement('button'); b3.type='button'; b3.id='v79KHomeTubeBtn'; b3.setAttribute('data-v79tube','1'); b3.textContent='🎬 왕국 영상관';
+   kh.appendChild(b3);
+  }
   var vh=qs('#v72Vault .v72v-head');
   if(vh&&!Q('v79VaultTubeBtn')){
    var b2=D.createElement('button'); b2.type='button'; b2.id='v79VaultTubeBtn'; b2.className='v79-vaulttube'; b2.setAttribute('data-v79tube','1'); b2.setAttribute('aria-label','왕국 영상관 열기');
@@ -1659,6 +1664,7 @@ function bind79(){
  D.addEventListener('click',function(e){
   var t=e.target; if(!t||!t.closest)return; var el;
   /* 하단 바 💬·📌 로 넘어갈 때 열려 있던 왕국 패널 시트를 닫아 보관함/대화가 가려지지 않게 (v79) */
+  if((el=t.closest('#v72Tabbar [data-v72tab="kingdom"]'))){ setTimeout(function(){try{ensureTubeEntrances();}catch(x){}},220); return; }
   if((el=t.closest('#v72Tabbar [data-v72tab="vault"], #v72Tabbar [data-v72tab="chat"]'))){
    try{ if(typeof W.gdfCloseSheet==='function')W.gdfCloseSheet(); else { var sh=Q('gdfPanelSheet'); if(sh){sh.hidden=true;} D.body.classList.remove('gdf-sheet-open'); } }catch(x){}
    return; /* preventDefault 없이 두어 v72 기본 핸들러가 setTab 을 실행해요 */

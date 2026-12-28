@@ -37,7 +37,7 @@ V71.wallet=wallet;V71.addCandy=addCandy;V71.addTicket=addTicket;V71.spendTicket=
 
 /* ══════════════ 📢 왕국 소식 게시판 — gdf_v71_news ══════════════ */
 var NK='gdf_v71_news', nbShow='recent';
-function cleanJosa(s){return String(s==null?'':s).split('공중 함대이(가)').join('공중 함대가');}
+function cleanJosa(s){ try{ if(W.V80&&W.V80.koJosa)return W.V80.koJosa(String(s==null?'':s)); }catch(e){} var t=String(s==null?'':s); return t.split('공중 함대이(가)').join('공중 함대가'); }
 try{W.cleanJosa=cleanJosa;}catch(e){}
 function nst(){var s=st71(NK,{});if(!Array.isArray(s.items))s.items=[];if(!Array.isArray(s.saved))s.saved=[];if(typeof s.seen!=='number')s.seen=0;return s;}
 function nsave(s){sv71(NK,s);}
@@ -197,21 +197,19 @@ D.addEventListener('click',function(e){
 },false);
 
 var V71_CHANGES=[
- '♨️ 초록꿈 왕실 온천 & 온천 도감 — 내 서재 «온천부터 힐링까지 완전 도감»(원작자: 클로드 · 검수: 지피왕자) 완독 → 유자탕·쑥탕·별빛탕(체력 회복+힐링 XP) · 잼화백 양머리 수건 스티커·3색 온천 스탬프 · 말랑이공주 영상 10호 · 수노 양머리 온천송',
- '🕹️ 인형뽑기 1단계 개편 — ① 잡기 → ② 쑥 들어 올리기 → ③ 투입구로 천천히 → ④ 툭! 4단계 동선 + 느긋한 속도 · 인형 3개 클리어 → 🔔 합격 종소리 + 2단계 «파스텔 인형뽑기(xtrja · 그린스 14호)» 해금!',
- '🎮 그린스 최신 — 50게임 · Power 67 · Top 95.4% · 🥇6🥈2🥉2 · TOP 3(보석 정원 매치 1,164탭 · 파스텔 인형뽑기 952탭 · 과일 정원 매치 265탭) · 전체 14종(기존 13종 링크 그대로 보존!)',
- '🌟 Kstory 공모전 동화책 《별을 기다리는 작은 정원》 — 내 서재 카드에서 «📖 Kstory에서 책 읽기»(새 창)로 스무 장 본문',
- '📻 수노 앨범 커버 라디오 — 커버를 톡 누르면 곡이 새 창으로! 양머리 온천송·성잠아 성잠아·내일의 왕국·School Bell Cheer·합격 종소리 Ver.1·2 + 효과음 4종 8트랙',
- '🎬 왕국 영상관 1~12호 완성(8·10·11·12호 추가 · 12호 고화질 원화 + 말랑이 작업실 게시판 mallang/board.md) · 홈 채팅 머리·보관함 위 «🎬 영상관» 입구 버튼',
- '💬 팝업 → 챗창(대화창) 전환 — 알림·축하·다시 만났어요 보고·기념일 안내가 💬 말풍선으로 도착해요! (삭제·백업 복원 경고만 모달 유지)',
- '💻 1분 코딩 #6 《Web Speech API(speechSynthesis)로 0MB 원어민 발음 읽기》(제작: 초록공주) · 💎 명언 도감 여왕님 새 명언 2개 + 10개국어 열기·🔊 발음 듣기·💌 복사 공유',
- '🔧 말랑이 QA 3건·지피 검수 4건 — 영상관 입구 노출 · 버전 연혁 한 줄 잘림 수정 · 구버전 v72 표기 → v79 · 백업 파일명 v79 · 이미지 경로 gipy/img 표기 점검'
+ '🖼️ 왕국 홈 «숨은그림찾기 메뉴» — 수채화 왕국 그림을 왕국 홈 맨 위로! 💡 힌트를 누르면 그림 속 장소 이름(다트·룰렛·인형뽑기·모험·행운엽전방·도서관·내 밭·지도·초리·몽글이·기타 메뉴)이 쏙 · 초리·몽글이는 눌러서 인사 · 나머지 메뉴는 🏛️ 아치문 한 자리로 묶어 상·하단 중복 0개!',
+ '👑 왕실 삼 남매 공식 가훈 현판 — 내 서재 «왕실 가족관» 맨 위에 3문장 현판 게시: «기존 자료는 소중히 지키고, 새로운 꿈은 하나씩 더하자!» · «우리는 빨리 만드는 것보다 오래 함께 만드는 것을 소중히 여긴다.» · «서로의 다름을 존중하고, 서로의 꿈을 응원하자.»',
+ '📚 새 책 3권 — 지피왕자 《I와 Y의 대결》·《늙지 않는 마음》 + Kstory 이웃 책장 《한국말 잘하는 교토 고양이 모찌》(제작: 달랑이) · 💻 1분 코딩 #7 《defer와 지연 로딩(Lazy Loading)으로 첫 화면을 가볍게!》',
+ '🎬 왕국 영상관 1~13호 — 13호 «별빛 붕어빵 포장마차 · 분홍 목도리 아기 토끼» + 12호 압축본 MP4(1.36MB) + 🎁 달랑이 보너스 «치즈 냥이 & 파란 나비» MP4 · mallang/videos/INDEX.md 정리',
+ '📻 수노 신곡 «Frostlight in the Greenhouse (Remix)» Ver.1·2 추가 (제작: 수노 (czkimsh)) · 🎮 그린스 2026-12-29 04:09 — 50게임 · Power 70 (+3) · Top 95.4% · 🥇6🥈2🥉2 · TOP 3(보석 정원 매치 1,610탭 · 파스텔 인형뽑기 952탭 · 과일 정원 매치 265탭)',
+ '🧹 UI 청소 — 하단 5아이콘 바 완전 불투명·bottom:0(safe-area) · 상단 XP 하얀 반투명 박스 제거+산타 오른쪽 끝 정중앙 · 채팅 상단 잘림 해소 · «정팔복을(를)» → «정팔복을» 조사 자동 정리 · 5칸 작은 메뉴 keep-all 자연 2줄 · 공개 서랍의 «말랑이·달랑이 작업실» 버튼 제거',
+ '⚡ 첫 화면 로딩 다이어트 — app.css preload(렌더 차단 해소) + app.js·v72.js defer + 모듈 DOMContentLoaded 정렬 (기존 기능·저장값 100% 보존) · 🧾 gipy/img/README.md «jipy» 오타 정리'
 ];
 function openUpdateSheet(){
- var body='<details class="v71det" open><summary>✨ 오늘 뭐가 달라졌나요? — v79 쉬운 말 요약</summary><ul class="v71chg">'+
+ var body='<details class="v71det" open><summary>✨ 오늘 뭐가 달라졌나요? — v80 쉬운 말 요약</summary><ul class="v71chg">'+
   V71_CHANGES.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></details>'+
   '<details class="v71det"><summary>🕰️ 왕국 발자취</summary><div class="v71trail">'+
-   [['v79','♨️ 왕실 온천·인형뽑기 2단계·수노 앨범 라디오·Kstory·팝업→챗창 (지금)'],['v78','📚 삼 남매 도서관·왕실 가족관·누에 도감·오늘의 책 카드·5아이콘 하단 바'],['v77','🎵 음악·코딩 달력·2단계 그린스·꿈의 정원·고양이 박물관·하루 영어책'],['v76','🎄 성탄절 에디션·비밀 그림문·레벨업 룰렛·행운엽전방 9×5'],['v75','🎄 크리스마스 이브·행운엽전방·초록 골프장·바닷속 도감'],['v71','🌍 대륙·창작·나눔 대확장'],['v70','상단 2줄 HUD·수채화 지도 6장·도서관·오락실·하늘공원·PC 3단·모험 RPG'],['v69','☰ 서랍·검색용 지도·국제 무역·주민 돌봄 7색·초리 오두막'],['v68','아바타 꾸미기·뮤지컬 극장'],['v60','제국의 대장정(태양계·행성)'],['v53','왕립 도서관·큐넷·생활 확장'],['v50','골든 에디션']].map(function(x){return '<div><b>'+x[0]+'</b> '+esc(x[1])+'</div>';}).join('')+
+   [['v80','🖼️ 왕국 홈 숨은그림찾기 메뉴·가훈 현판·새 책 3권·로딩 다이어트 (지금)'],['v79','♨️ 왕실 온천·인형뽑기 2단계·수노 앨범 라디오·Kstory·팝업→챗창'],['v78','📚 삼 남매 도서관·왕실 가족관·누에 도감·오늘의 책 카드·5아이콘 하단 바'],['v77','🎵 음악·코딩 달력·2단계 그린스·꿈의 정원·고양이 박물관·하루 영어책'],['v76','🎄 성탄절 에디션·비밀 그림문·레벨업 룰렛·행운엽전방 9×5'],['v75','🎄 크리스마스 이브·행운엽전방·초록 골프장·바닷속 도감'],['v71','🌍 대륙·창작·나눔 대확장'],['v70','상단 2줄 HUD·수채화 지도 6장·도서관·오락실·하늘공원·PC 3단·모험 RPG'],['v69','☰ 서랍·검색용 지도·국제 무역·주민 돌봄 7색·초리 오두막'],['v68','아바타 꾸미기·뮤지컬 극장'],['v60','제국의 대장정(태양계·행성)'],['v53','왕립 도서관·큐넷·생활 확장'],['v50','골든 에디션']].map(function(x){return '<div><b>'+x[0]+'</b> '+esc(x[1])+'</div>';}).join('')+
   '</div></details>'+
   '<details class="v71det"><summary>🛠️ 오류 신고 · 다음 아이디어 메모</summary>'+
    '<div class="v71memo-note">불편한 점이나 다음에 넣고 싶은 아이디어를 적어 두면 게시판에 저장돼요.</div>'+
@@ -219,7 +217,7 @@ function openUpdateSheet(){
    '<button type="button" class="pri" data-v71memosend="1">📝 메모 남기기</button>'+
    '<div id="v71MemoList" class="v71memo-list">'+memoListHtml()+'</div>'+
   '</details>';
- sheetCard('v71UpdateSheet','📜 초록꿈 왕국 v79 안내',body);
+ sheetCard('v71UpdateSheet','📜 초록꿈 왕국 v80 안내',body);
 }
 function memoListHtml(){
  var s=st71('gdf_v71_memo',{});if(!Array.isArray(s.list))s.list=[];
@@ -2843,7 +2841,7 @@ function renderDrawerBody(){
    '<button type="button" data-v72tool="search">🔍 통합 검색</button>'+
    '<button type="button" data-v72tool="fav">⭐ 즐겨찾기</button>'+
    '<button type="button" data-v72tool="start">🏁 시작 화면 다시 고르기</button>'+
-   '<button type="button" data-v72tool="changes">📜 v79 달라진 점</button>'+
+   '<button type="button" data-v72tool="changes">📜 v80 달라진 점</button>'+
    '<button type="button" data-v72tool="guide">📘 공략집</button>'+
    '<button type="button" data-v72tool="map">🗺️ 왕국 지도</button>'+
    '<button type="button" data-v72tool="sound">🔊 효과음 켜기/끄기</button>'+
@@ -3086,16 +3084,7 @@ function ensureKHome(){
    ['v72lotto','🍀','행운엽전방','gold'],['library','📚','도서관',''],['farm','🌾','내 밭',''],['worldatlas','🗺️','지도','']
   ];
   var d=D.createElement('div'); d.id='v72KHome';
-  d.innerHTML='<div class="v72k-head"><b>👑 초록꿈 왕국</b><small>자주 찾는 곳을 큼직하게!</small><button type="button" data-v72tab="chat">💬 초록공주와 대화</button></div>'+
-   '<div class="v72k-grid">'+cards.map(function(c){return '<button type="button" class="v72k-card '+c[3]+'" data-v72k="'+c[0]+'"><em>'+c[1]+'</em>'+c[2]+'</button>';}).join('')+'</div>'+
-   '<button type="button" id="v73MenuToggle" aria-expanded="false">📋 메뉴 ▾ <small>전체 메뉴 펼치기</small></button>'+
-   '<div class="v73k-row">'+
-    '<button type="button" data-v73go="v73eye">👁️ 눈 건강 정원</button>'+
-    '<button type="button" data-v73go="v73world">🌍 세계 카드 도감</button>'+
-    '<button type="button" data-v73go="v73sports">🏃 스포츠센터</button>'+
-    '<button type="button" data-v73go="v73lifeuni">🎓 생활지식대 입구</button>'+
-    '<button type="button" data-v73go="v73quiz">📝 도감·초성 퀴즈</button>'+
-   '</div>';
+  if(W.V80&&V80.khomeHtml){ d.innerHTML=V80.khomeHtml(); }else{ d.innerHTML='<div class="v72k-head"><b>👑 초록꿈 왕국</b><small>자주 찾는 곳을 큼직하게!</small><button type="button" data-v72tab="chat">💬 초록공주와 대화</button></div>'; }
   var head=Q('v61Head'); if(head&&head.nextSibling)wrap.insertBefore(d,head.nextSibling); else wrap.insertBefore(d,wrap.firstChild);
  }catch(e){}
 }
@@ -5952,7 +5941,7 @@ var CODING_SERIES=[
  {id:'c4', no:4, live:false, title:'배열에서 «중복 없이» 고르기'},
  {id:'c5', no:5, live:false, title:'날짜 경계는 왜 새벽 4시로 정했을까'},
  {id:'c6', no:6, live:true, title:'Web Speech API (speechSynthesis)로 0MB 원어민 발음 읽기', sub:'0MB로 읽어 주는 목소리 · 1~2분'},
- {id:'c7', no:7, live:false, title:'CSS와 JavaScript, 누가 무엇을 맡을까'},
+ {id:'c7', no:7, live:true, title:'defer와 지연 로딩(Lazy Loading)으로 첫 화면을 가볍게!', sub:'오늘 v80 로딩 다이어트 · 1~2분'},
  {id:'c8', no:8, live:false, title:'«맞히다»와 «맞추다» — 문자열 비교의 함정'},
  {id:'c9', no:9, live:false, title:'지도 그림 위에 버튼 얹기(좌표 %의 비밀)'},
  {id:'c10', no:10, live:false, title:'깜박임 0을 숫자로 확인하는 테스트'},
@@ -5989,7 +5978,7 @@ function renderBooks(){
   h+='<div class="v74row" style="margin-top:6px"><span class="v74badge gold">✅ 오늘의 1분 코딩 완독</span></div>';
  }
  h+='</div>';
- h+=((W.V75&&W.V75.booksExtraHtml)?V75.booksExtraHtml():''); h+=((W.V76&&W.V76.booksExtraHtml)?V76.booksExtraHtml():''); h+=((W.V77&&V77.booksExtraHtml)?V77.booksExtraHtml():''); h+=((W.V78&&V78.booksExtraHtml)?V78.booksExtraHtml():''); h+=((W.V79&&V79.booksExtraHtml)?V79.booksExtraHtml():''); h+='<div class="v74card"><h3>📚 내 서재 목차</h3><div class="v74list">';
+ h+=((W.V75&&W.V75.booksExtraHtml)?V75.booksExtraHtml():''); h+=((W.V76&&W.V76.booksExtraHtml)?V76.booksExtraHtml():''); h+=((W.V77&&V77.booksExtraHtml)?V77.booksExtraHtml():''); h+=((W.V78&&V78.booksExtraHtml)?V78.booksExtraHtml():''); h+=((W.V79&&V79.booksExtraHtml)?V79.booksExtraHtml():''); h+=((W.V80&&V80.booksExtraHtml)?V80.booksExtraHtml():''); h+='<div class="v74card"><h3>📚 내 서재 목차</h3><div class="v74list">';
  CODING_SERIES.forEach(function(b){
   var done=!!s.read[b.id];
   h+='<div class="v74item'+(done?' on':'')+'"><b>'+(done?'✅ ':'📖 ')+'#'+b.no+' '+esc(b.title)+'</b><small>'+esc(b.sub||'')+(b.live?'':' · 🔒 연재 예정')+'</small></div>';

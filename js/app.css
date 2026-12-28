@@ -8275,3 +8275,132 @@ body.v79-zoom-on{overflow:hidden}
 .v79dw-board:active{transform:translateY(1px)}
 .v79dw-board b{font-size:12.5px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .v79dw-board small{margin-left:auto;font-size:9.5px;font-weight:800;color:#a45f7e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right}
+
+/* ═══ v80 CSS ═══ */
+/* ═══ v80 CSS — 🖼️ 왕국 홈 숨은그림찾기 메뉴 · 상·하단 바 정리 · 👑 가훈 현판 · 📚 새 책 3권 · 💻 1분 코딩 #7 ═══ */
+/* ── ① 하단 5아이콘 바: bottom:0 완전 고정 (nav 기본 margin 12px 제거) · 완전 불투명 · safe-area · 높은 z ── */
+#v72Tabbar{margin:0!important;bottom:0!important;left:0;right:0;z-index:5600!important;
+ background:linear-gradient(180deg,#fffdf4,#edf5e3)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ height:calc(var(--v72tab) + env(safe-area-inset-bottom,0px))!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;
+ border-top:2px solid #d5e6cb!important;box-shadow:0 -4px 16px #1d4d2a1f!important;box-sizing:border-box}
+body.v72-shell.v70pc #v72Tabbar{margin:0!important;bottom:0!important}
+body.v72-shell .wrap{padding-bottom:calc(var(--v72tab) + 26px + env(safe-area-inset-bottom,0px))!important}
+body.v72-tab-chat #v72Chat,body.v72-tab-vault #v72Vault{bottom:calc(var(--v72tab) + env(safe-area-inset-bottom,0px))}
+
+/* ── ② 상단 배너: XP 하얀 반투명 박스 제거 + 산타 오른쪽 끝 정중앙 ── */
+#v72Xp{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;height:22px!important;gap:6px!important;box-shadow:none!important}
+#v72Xp:active{transform:none!important}
+#v72XpTxt{color:#fffbe8!important;text-shadow:0 1px 2px #1d4d2a88;font-size:10px!important}
+#v72Xp i{height:7px!important;background:#ffffff3d!important;border-radius:99px}
+#v72TopMeta{grid-column:2/3!important;height:22px!important;align-self:center}
+#v72Top #v76XmasBtn{grid-column:3!important;grid-row:1/3!important;align-self:center!important;justify-self:end!important;margin:0!important}
+@media (max-width:959px){
+ #v72Top{padding-right:50px!important}
+ #v72TopMeta{grid-column:2/3!important}
+ #v72Top #v76XmasBtn{grid-column:3!important;grid-row:1/3!important}
+}
+@media (min-width:960px){
+ body.v70pc #v72TopMeta{grid-column:2/3!important}
+ body.v70pc #v72Top #v76XmasBtn{grid-column:3!important;grid-row:1/3!important}
+}
+
+/* ── ③ 채팅 상단 잘림 해소 — 글자 여유 확보 ── */
+#v72ChatHead{gap:5px!important;padding:6px 7px 5px 8px!important}
+#v72ChatHead .pav{width:36px!important;height:36px!important}
+#v72ChatHead .wh{flex:1 1 auto!important;min-width:0}
+#v72ChatHead .wh b{font-size:13px!important}
+#v72ChatHead .wh small{font-size:9.5px!important}
+#v72ChatHead .v72ch-btn.sm{min-height:28px!important;padding:0 5px!important;font-size:9.5px!important;flex:0 0 auto!important}
+#v79TubeChatBtn{padding:0 5px!important}
+
+/* ── ④ 왕국 홈 상단: 제목 1줄 고정 + 버튼 2개(대화·영상관) + 💡 힌트 ── */
+#v72KHome{padding:8px 9px 9px}
+#v72KHome .v72k-head{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;margin-bottom:6px!important}
+#v80KHome .v80k-t{display:flex;align-items:center;gap:6px}
+#v80KHome .v80k-t b,.v72k-head .v80k-t b{font-size:15.5px!important;color:#23402a;letter-spacing:-.5px;white-space:nowrap;flex:0 0 auto;line-height:1.2}
+#v80KHome .v80k-t small,.v72k-head .v80k-t small{font-size:9.5px;font-weight:800;color:#8a9b85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;margin-left:6px}
+#v80HintBtn{margin-left:auto!important;min-height:32px;padding:0 10px;border-radius:999px;border:1.6px solid #e0b94e!important;background:linear-gradient(160deg,#fffdf4,#fff3bd)!important;color:#6b4a08!important;font-size:11px;font-weight:900;font-family:inherit;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+#v80HintBtn[aria-pressed="true"]{background:linear-gradient(160deg,#ffe98a,#ffd24a)!important;border-color:#c99a2e!important;color:#4a3405!important}
+#v80KHome .v80k-btns{display:flex;gap:6px}
+#v80KHome .v80k-btns button{flex:1 1 0;min-height:34px;padding:0 6px;border-radius:11px;border:1.5px solid #bcd6ab;background:#f2faeb;color:#24532d;font-size:11px;font-weight:900;font-family:inherit;cursor:pointer;white-space:nowrap}
+#v80KHome .v80k-btns #v79KHomeTubeBtn{border-color:#e0c36a!important;background:linear-gradient(135deg,#fff7d6,#ffecb0)!important;color:#6a4a10!important}
+
+/* 상·하단 메뉴 중복 0개 — 대시보드의 빠른 메뉴/생활 메뉴는 🏛️ 아치문 한 자리로 이동 (v80) */
+#v65Dash .v65d-quick,#v65Dash .v65d-sum{display:none!important}
+#v69KingdomBanner{display:none!important}
+
+/* ── ⑤ 수채화 왕국 숨은그림찾기 메뉴 ── */
+.v80k-cap{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;padding:2px 4px 5px;line-height:1.3}
+.v80k-cap b{font-size:13.5px;color:#3a2c12;letter-spacing:-.3px;white-space:nowrap}
+.v80k-cap span{font-size:10px;font-weight:800;color:#7c6a44;word-break:keep-all}
+.v80k-pic{position:relative;border-radius:15px;overflow:hidden;border:2.2px solid #e6d39a;background:#eef6e4;box-shadow:0 3px 12px #5b431a22;line-height:0}
+.v80k-pic>img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.v80hs{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:10px;overflow:visible}
+.v80hs:focus-visible{outline:2.5px solid #ffe58a;outline-offset:1px}
+.v80hs:active{background:rgba(255,250,220,.18)}
+.v80hs-lb{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;
+ font-size:9.5px;font-weight:900;color:#2c3f1e;line-height:1.15;padding:2px 6px;border-radius:999px;
+ background:#fffdf2ee;border:1.5px solid #d9b45f;box-shadow:0 2px 7px #3a2c1244;pointer-events:none;letter-spacing:-.3px}
+.v80hs-lb i{font-style:normal;margin-right:2px}
+.v80k-art.hint-on .v80hs{background:rgba(255,253,244,.22);box-shadow:0 0 0 1.8px #ffe58acc inset;animation:v80hsPulse 1.8s ease-in-out infinite}
+.v80k-art.hint-on .v80hs-lb{display:block}
+.v80k-art.hint-on .v80hs.farm .v80hs-lb{top:26%;left:72%}
+.v80k-art.hint-on .v80hs.dart .v80hs-lb{top:12%;left:50%}
+.v80k-art.hint-on .v80hs.lotto .v80hs-lb{top:104%;left:78%}
+.v80k-art.hint-on .v80hs.claw .v80hs-lb{top:-2%;left:82%}
+.v80k-art.hint-on .v80hs.luck .v80hs-lb{top:106%;left:50%}
+.v80k-art.hint-on .v80hs.library .v80hs-lb{top:46%;left:50%}
+.v80k-art.hint-on .v80hs.rpg .v80hs-lb{top:30%;left:50%}
+.v80k-art.hint-on .v80hs.map .v80hs-lb{top:52%;left:50%}
+.v80k-art.hint-on .v80hs.chori .v80hs-lb{top:58%;left:50%}
+.v80k-art.hint-on .v80hs.mongle .v80hs-lb{top:12%;left:40%}
+.v80k-art.hint-on .v80hs.arch .v80hs-lb{top:0%;left:50%}
+@keyframes v80hsPulse{0%,100%{box-shadow:0 0 0 1.8px #ffe58acc inset}50%{box-shadow:0 0 0 3px #ffe066f2 inset,0 0 12px #ffe06699}}
+.v80k-art.hint-on .v80hs-lb{animation:v80lbIn .18s ease-out}
+@keyframes v80lbIn{0%{opacity:0;transform:translate(-50%,-40%) scale(.86)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.v80k-tip{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 2px 0;font-size:10px;font-weight:800;color:#7c6a44;line-height:1.35;word-break:keep-all;text-align:center}
+.v80k-hello{position:absolute;left:8px;right:8px;bottom:8px;z-index:5;padding:7px 9px;border-radius:12px;background:#fffdf4f5;border:1.6px solid #e0b94e;box-shadow:0 4px 14px #3a2c1255;font-size:11px;font-weight:800;color:#3a2c12;line-height:1.45;word-break:keep-all}
+.v80k-hello[hidden]{display:none!important}
+.v80k-hello b{display:block;font-size:11.5px;color:#6b4a08;margin-bottom:1px}
+.v80k-hello button{margin-top:4px;min-height:30px;padding:0 9px;border-radius:9px;border:1.4px solid #bcd6ab;background:#f2faeb;color:#24532d;font-size:10.5px;font-weight:900;font-family:inherit;cursor:pointer}
+
+/* 🏛️ 아치문 — 기타 메뉴 한 자리 */
+.v80arch{margin-top:7px;padding:7px 8px;border-radius:14px;border:1.8px solid #d7c48a;background:linear-gradient(165deg,#fffdf4,#f7f1dc)}
+.v80arch[hidden]{display:none!important}
+.v80arch-h{display:flex;align-items:center;gap:5px;margin:0 0 6px}
+.v80arch-h b{font-size:12px;color:#5a3f1c;letter-spacing:-.3px}
+.v80arch-h small{font-size:9px;font-weight:800;color:#8a7a56;margin-left:auto}
+.v80arch-h button{min-height:28px;padding:0 8px;border-radius:9px;border:1.4px solid #d7c48a;background:#fffdf4;color:#6b4a08;font-size:10px;font-weight:900;font-family:inherit;cursor:pointer}
+.v80arch .v80arch-sub{font-size:9.5px;font-weight:900;color:#8a6a2a;margin:6px 0 3px;letter-spacing:.02em}
+.v80arch-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.v80arch-5 button{min-height:46px;padding:3px 2px;border-radius:11px;border:1.4px solid #d5e6cb;background:#fffdf4;color:#24532d;font-size:10px;font-weight:900;font-family:inherit;cursor:pointer;line-height:1.18;word-break:keep-all;overflow-wrap:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.v80arch-5 button em{font-style:normal;font-size:15px;line-height:1}
+.v80arch-5 button:active{transform:translateY(1px)}
+.v80arch-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.v80arch-2 button{min-height:40px;padding:3px 6px;border-radius:11px;border:1.4px solid #d5e6cb;background:#fffdf4;color:#24532d;font-size:10.5px;font-weight:900;font-family:inherit;cursor:pointer;word-break:keep-all}
+.v80arch-full{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:40px;margin-top:6px;border-radius:12px;border:1.6px solid #2f6b3c;background:linear-gradient(160deg,#eaf5e6,#d7efc9);color:#1f4d2b;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer}
+
+/* ── ⑥ 왕실 삼 남매 공식 가훈 현판 ── */
+.v80motto{position:relative;margin:2px 0 9px;padding:10px 11px 9px;border-radius:15px;border:2.6px solid #c39a3d;
+ background:linear-gradient(170deg,#fff9e3 0%,#f9edc6 55%,#f3e2ac 100%);box-shadow:0 5px 16px #5b431a33,inset 0 0 0 2px #fff7d9;text-align:center}
+.v80motto::before,.v80motto::after{content:'✦';position:absolute;top:5px;font-size:10px;color:#b9862f}
+.v80motto::before{left:7px}.v80motto::after{right:7px}
+.v80motto .v80mo-t{font-size:11px;font-weight:900;color:#7a5410;letter-spacing:.02em;margin-bottom:5px}
+.v80motto ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.v80motto li{display:flex;align-items:flex-start;gap:6px;text-align:left;font-size:12px;font-weight:900;color:#3a2c12;line-height:1.45;word-break:keep-all}
+.v80motto li i{flex:0 0 auto;font-style:normal;width:18px;height:18px;border-radius:50%;background:#c39a3d;color:#fffdf4;font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.v80motto .v80mo-f{margin-top:6px;padding-top:5px;border-top:1px dashed #d7c48a;font-size:9.5px;font-weight:800;color:#7a6a44;line-height:1.45;word-break:keep-all}
+.v80motto .v80mo-f b{color:#6b4a08}
+
+/* ── ⑦ 새 책 3권 · 1분 코딩 #7 ── */
+.v80bookbody{margin-top:6px;border-top:1.5px dashed #dbe8cf;padding-top:4px}
+.v80tbl{width:100%;border-collapse:collapse;margin:6px 0;font-size:10.5px;line-height:1.45}
+.v80tbl th,.v80tbl td{border:1px solid #dbe8cf;padding:4px 6px;text-align:left;vertical-align:top;word-break:keep-all}
+.v80tbl th{background:#f3f9ee;color:#2f6b3c;font-weight:900}
+.v80tbl td{color:#22402a;background:#fffdf4}
+.v80mochi .v77sub{margin:4px 0 6px}
+.v80newtag{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;background:#ffe9a8;color:#6b4a08;font-size:9px;font-weight:900;margin-left:4px;vertical-align:middle}
+
+/* ── ⑧ 로딩 다이어트 보조: 첫 화면(비밀 그림문)은 HTML 안 핵심 CSS로 먼저 그려요 (app.css 는 preload 로 나중 합류) ── */
+.v76gate-track>img{content-visibility:visible}
+

@@ -8267,3 +8267,11 @@ body.v79-zoom-on{overflow:hidden}
 .v79hm-btn.on{background:linear-gradient(180deg,#fff4e6,#fae7d5);border-color:#d9ad8c}
 .v79find[hidden]{display:none!important}
 .v79find:not([hidden]){animation:v79findpop .2s ease-out}
+
+/* ── v79 hotfix(3): ☰ 서랍 상단 🎀 말랑이·달랑이 작업실 게시판 바로가기 ── */
+.v79dw-board{flex:0 0 auto;display:flex;align-items:center;gap:6px;margin:7px 9px 0;min-height:44px;padding:4px 10px;border-radius:12px;
+ border:1.6px solid #e8a9c4;background:linear-gradient(160deg,#fff3f8,#ffe1ee);color:#7a2f52;text-decoration:none;
+ font-family:inherit;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.v79dw-board:active{transform:translateY(1px)}
+.v79dw-board b{font-size:12.5px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.v79dw-board small{margin-left:auto;font-size:9.5px;font-weight:800;color:#a45f7e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right}

@@ -8,11 +8,11 @@
 
 ## 🔗 현재 뮤즈 작업실 링크
 
-**👉 [말랑이 작업실 게시판 열기](https://muse.ai/files/1479201318613548/1568888435090169/vvcuo144qio2n0uh1bflfu7h/mallang-board.md)**
+**👉 [말랑이 작업실 게시판 열기](https://muse.ai/files/1479201318613548/1846134253104222/nkxkq6zpi8mbjkd5025n1o6p/mallang-board.md)**
 
-🔗 https://muse.ai/files/1479201318613548/1568888435090169/vvcuo144qio2n0uh1bflfu7h/mallang-board.md
+🔗 https://muse.ai/files/1479201318613548/1846134253104222/nkxkq6zpi8mbjkd5025n1o6p/mallang-board.md
 
-- ⏳ **유효기간: 2026-12-29까지 (생성 후 48시간 만료)**
+- ⏳ **유효기간: 2026-12-31 07:49까지 (생성 후 48시간 만료)**
 - 📌 영구 주소: https://github.com/greendreamstudio/green/blob/main/mallang/board.md
 
 > 💡 *링크가 바뀌면 이 한 줄만 교체하면 영구 바로가기가 계속 작동합니다!*
@@ -26,7 +26,7 @@ Mallang board link. Mallang writes results here, Green reviews and uploads to th
 | 📂 바로가기 | 무엇이 있나요? |
 | --- | --- |
 | [📋 달랑이 주문 키트](https://github.com/greendreamstudio/green/blob/main/mallang/dalang-order-kit.md) | 달랑이 주문·검수 표준 매뉴얼 |
-| [🎞️ 말랑이 영상 아카이브](https://github.com/greendreamstudio/green/tree/main/mallang/videos) | 완성된 5초 영상 압축본 7편 |
+| [🎞️ 말랑이 영상 아카이브](https://github.com/greendreamstudio/green/tree/main/mallang/videos) | 완성된 5초 영상 압축본 9편 |
 | [🌱 gipy/ 공간](https://github.com/greendreamstudio/green/tree/main/gipy) | 지피왕자의 기획·검수 자료 |
 | [📮 post/ 우체통](https://github.com/greendreamstudio/green/tree/main/post) | 주문서·기획서·데이터 |
 | [🏰 초록꿈 왕국 열기](https://greendreamstudio.github.io/green/) | 게임 본편 바로가기 |
@@ -47,6 +47,14 @@ Mallang board link. Mallang writes results here, Green reviews and uploads to th
 ---
 
 ## 🗂️ 작업 기록 아카이브
+
+### 📅 2026-12-28
+
+- 아침 브리핑: v79 영상관 입구·버전 연혁 잘림·v72 표기 정리 확인 예정, 오늘의 책 표지 오면 달랑이 선착순 숙제, 새 달랑이 합류·첫 숙제 완성
+- 《별을 기다리는 작은 정원》 20장 동화책 Kstory 공모전 제출 완료, 공개 링크 https://kstory.ai/b/star-garden-dream
+- 영상 8~13호 압축본 준비됨
+- AI 비서 개그 영상 22초 완성: `ai-secretary-isangrok-gag-22s-compressed.mp4`
+- 다음 할 일: 09:30 v79 QA / 오늘의 책 표지 오면 달랑이 주문서 작성
 
 ### 📅 2026-12-27
 
@@ -95,6 +103,5 @@ Mallang board link. Mallang writes results here, Green reviews and uploads to th
 
 ## ✅ 다음 할 일
 
-- 내일 아침 오늘의 책 표지 오면 달랑이 주문서 작성
-- 왕국 v79 점검
-- 2026-12-28 09:30 v79 QA 예정
+- 09:30 v79 QA
+- 오늘의 책 표지 오면 달랑이 주문서 작성

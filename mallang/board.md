@@ -8,11 +8,11 @@
 
 ## 🔗 현재 뮤즈 작업실 링크
 
-**👉 [말랑이 작업실 게시판 열기](https://muse.ai/files/1479201318613548/1846134253104222/nkxkq6zpi8mbjkd5025n1o6p/mallang-board.md)**
+**👉 [말랑이 작업실 게시판 열기](https://muse.ai/files/1479201318613548/1651509716298473/ojrrh15z1izbzhc3rz59o4iz/mallang-board.md)**
 
-🔗 https://muse.ai/files/1479201318613548/1846134253104222/nkxkq6zpi8mbjkd5025n1o6p/mallang-board.md
+🔗 https://muse.ai/files/1479201318613548/1651509716298473/ojrrh15z1izbzhc3rz59o4iz/mallang-board.md
 
-- ⏳ **유효기간: 2026-12-31 07:49까지 (생성 후 48시간 만료)**
+- ⏳ **유효기간: 생성 후 48시간 만료 · 2026-12-31 만료 예정**
 - 📌 영구 주소: https://github.com/greendreamstudio/green/blob/main/mallang/board.md
 
 > 💡 *링크가 바뀌면 이 한 줄만 교체하면 영구 바로가기가 계속 작동합니다!*
@@ -26,7 +26,7 @@ Mallang board link. Mallang writes results here, Green reviews and uploads to th
 | 📂 바로가기 | 무엇이 있나요? |
 | --- | --- |
 | [📋 달랑이 주문 키트](https://github.com/greendreamstudio/green/blob/main/mallang/dalang-order-kit.md) | 달랑이 주문·검수 표준 매뉴얼 |
-| [🎞️ 말랑이 영상 아카이브](https://github.com/greendreamstudio/green/tree/main/mallang/videos) | 완성된 5초 영상 압축본 9편 |
+| [🎞️ 말랑이 영상 아카이브](https://github.com/greendreamstudio/green/tree/main/mallang/videos) | 완성된 5초 영상 압축본 1~27호 + 보너스 (INDEX.md) |
 | [🌱 gipy/ 공간](https://github.com/greendreamstudio/green/tree/main/gipy) | 지피왕자의 기획·검수 자료 |
 | [📮 post/ 우체통](https://github.com/greendreamstudio/green/tree/main/post) | 주문서·기획서·데이터 |
 | [🏰 초록꿈 왕국 열기](https://greendreamstudio.github.io/green/) | 게임 본편 바로가기 |

@@ -1,0 +1,256 @@
+/* ═══ v82 CSS ═══ */
+/* ⑦ 동화·카드 본문 전체 keep-all (단어 중간 줄바꿈 방지) */
+.v77story, .v77story p, .v77story .ch b, .v77story .q, .v77story .v77tips p,
+.v74card h3, .v74card h3 small, .v74card p, .v74note, .v77card h3, .v77card h3 small,
+.v77sub, .v77note, .v80k-tip, .v81awcard p, .v81awcr, .v81hintrow, .v82hintrow small,
+.v82md p, .v82md li, .v82md h3, .v82md h4, .v82md h5, .v82tip p, .v82tip b, .v82sb-desc { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 공용 버튼 · 서랍(시트) · 확대 */
+.v82btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:6px 12px;border-radius:12px;border:1.5px solid #bcd6ab;background:#f2faeb;color:#24532d;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;text-decoration:none;line-height:1.25}
+.v82btn.gold{border-color:#e0c36a;background:linear-gradient(135deg,#fff7d6,#ffecb0);color:#6a4a10}
+.v82btn.soft{background:#fffdf5}
+.v82btn:active{transform:translateY(1px)}
+.v82urlbtn{display:inline-flex;align-items:center;min-height:30px;padding:3px 8px;border-radius:99px;border:1.3px solid #cfe0c4;background:#fffdf4;color:#4a6a4e;font-family:inherit;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap}
+a.v82ext{color:#2f6b3c;font-weight:900;text-decoration:underline;text-underline-offset:2px}
+
+#v82Sheet{position:fixed;inset:0;z-index:9700;display:none;align-items:flex-end;justify-content:center}
+#v82Sheet.on{display:flex}
+.v82sh-scrim{position:absolute;inset:0;background:rgba(28,36,26,.42)}
+.v82sh-card{position:relative;z-index:2;width:100%;max-width:640px;max-height:82vh;display:flex;flex-direction:column;background:#fffdf5;border-radius:20px 20px 0 0;border:1.6px solid #d5e6cb;border-bottom:0;box-shadow:0 -8px 24px #1e2a1e44;padding-bottom:env(safe-area-inset-bottom)}
+.v82sh-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px 8px;border-bottom:1.2px solid #e6efdd}
+.v82sh-hd b{font-size:13.5px;color:#23402a;line-height:1.3;word-break:keep-all}
+.v82sh-hd b small{font-size:9.5px;color:#8a9b85;font-weight:800;margin-left:4px}
+.v82sh-x{flex:0 0 auto;min-width:36px;min-height:36px;border-radius:50%;border:1.4px solid #cfe0c4;background:#f2faeb;color:#2f6b3c;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit}
+.v82sh-body{overflow:auto;padding:10px 12px 12px;font-size:12px;line-height:1.55;color:#2a3a2a}
+.v82sh-body p{margin:4px 0}
+.v82sh-body h4{font-size:12.5px;color:#2f6b3c;margin:8px 0 2px}
+.v82sh-foot{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+
+#v82Zoom{position:fixed;inset:0;z-index:9800;display:none;align-items:center;justify-content:center;background:rgba(20,26,20,.72);padding:12px}
+#v82Zoom.on{display:flex}
+.v82z-card{width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;background:#fffdf5;border-radius:18px;border:1.6px solid #e0c06a;overflow:hidden}
+.v82z-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-bottom:1.2px solid #efe6c8}
+.v82z-hd b{font-size:13px;color:#23402a;line-height:1.3;word-break:keep-all}
+.v82z-x{min-width:34px;min-height:34px;border-radius:50%;border:1.4px solid #e0c06a;background:#fff7d6;color:#6a4a10;font-weight:900;cursor:pointer;font-family:inherit}
+.v82z-img{overflow:auto;text-align:center;background:#f4f8ef}
+.v82z-img img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;margin:0 auto}
+.v82z-cap{padding:7px 10px 2px;font-size:11px;font-weight:800;color:#5e7a60;word-break:keep-all}
+.v82z-btn{display:flex;gap:6px;justify-content:center;padding:8px 10px 10px;flex-wrap:wrap}
+
+/* 링크 주소 폴백 */
+.v82url-note{font-size:11.5px;color:#4a5a48}
+.v82url-box{user-select:text;-webkit-user-select:text;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:#f4f8ef;border:1.4px solid #cfe0c4;border-radius:10px;padding:8px 9px;margin:6px 0;color:#1f3a24}
+.v82url-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.v82url-lb{font-size:10px;color:#8a9b85;margin-top:6px}
+
+/* 🎟️ 피클 초대 팝업 */
+#v82InvitePop{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;padding:16px}
+#v82InvitePop.on{display:flex}
+.v82ip-scrim{position:absolute;inset:0;background:rgba(24,32,22,.45)}
+.v82ip-card{position:relative;z-index:2;width:100%;max-width:330px;background:#fffdf5;border-radius:22px;border:1.8px solid #cfe3c0;box-shadow:0 12px 34px #1e2a1e55;padding:16px 14px 12px;text-align:center}
+.v82ip-x{position:absolute;right:8px;top:8px;min-width:32px;min-height:32px;border-radius:50%;border:1.3px solid #cfe0c4;background:#f2faeb;color:#2f6b3c;font-weight:900;cursor:pointer;font-family:inherit}
+.v82ip-ic{font-size:38px;line-height:1.1}
+.v82ip-card h3{margin:2px 0 4px;font-size:16px;color:#23402a}
+.v82ip-msg{margin:0 0 6px;font-size:12px;line-height:1.5;color:#3a4a34;font-weight:800;word-break:keep-all}
+.v82ip-code{user-select:text;-webkit-user-select:text;display:inline-block;margin:2px auto 8px;padding:5px 12px;border-radius:10px;border:1.4px dashed #e0c06a;background:#fff8dc;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:900;letter-spacing:.5px;color:#6a4a10}
+.v82ip-btns{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+a.v82ip-go{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border-radius:14px;background:#7ac74f;color:#fff;font-weight:900;font-size:13px;text-decoration:none;box-shadow:0 3px 0 #4f9a35}
+a.v82ip-go:active{transform:translateY(1px)}
+.v82ip-page{margin-top:7px}
+a.v82ip-pg{font-size:11px;font-weight:900;color:#2f6b3c}
+.v82ip-foot{display:flex;justify-content:center;gap:8px;margin-top:9px}
+.v82ip-foot button{min-height:34px;padding:4px 12px;border-radius:99px;border:1.3px solid #d5e6cb;background:#fffdf5;color:#5e7a60;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
+
+/* 🎬 영상관 아코디언 */
+.v82tube .v82vlist{display:flex;flex-direction:column;gap:5px}
+.v82vitem{display:block;border:1.4px solid #e4e0c8;border-radius:13px;background:#fffdf4;overflow:hidden}
+.v82vitem.v80bonus{border-color:#ecd08a;background:#fffbe8}
+.v82vhead{width:100%;display:flex;align-items:center;gap:6px;min-height:46px;padding:7px 9px;border:0;background:transparent;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v82vhead .no{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#6a4a10;background:#fff3c4;border:1.1px solid #e0c06a;border-radius:999px;padding:1px 6px}
+.v82vhead .tt{flex:1 1 auto;min-width:0;font-size:12px;font-weight:900;line-height:1.3;color:#23402a;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.v82vhead .ar{flex:0 0 auto;font-size:12px;color:#8a7a4a}
+.v82vitem.open .v82vhead{background:#f4f9ee}
+.v82vbody{padding:0 9px 9px;border-top:1px dashed #e4e0c8}
+.v82vbody[hidden]{display:none!important}
+.v82vnote{display:block;font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.5;margin:6px 0 4px;word-break:keep-all}
+.v82vtags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+.v82vthumb{display:block;margin:5px 0}
+.v82vthumb img{width:112px!important;max-width:112px;border-radius:10px;display:block}
+.v82vlinks{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.v82vlinks a{display:inline-flex;align-items:center;min-height:34px;padding:4px 9px;border-radius:99px;border:1.3px solid #cfe0c4;background:#f2faeb;color:#24532d;font-size:10.5px;font-weight:900;text-decoration:none}
+.v82vlinks a.pk{border-color:#e0c06a;background:#fff7d6;color:#6a4a10}
+.v82tubefoot{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+
+/* 💻 1분 코딩 목록 + 결과 */
+.v82codecard{display:none!important}
+.v82codelistcard .v82codelist-rows{display:flex;flex-direction:column;gap:5px;margin-top:5px}
+.v82coderow{width:100%;display:flex;align-items:center;gap:7px;min-height:48px;padding:7px 8px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v82coderow .ck{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid #cfe0c4;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#8a9b85;background:#f4f8ef}
+.v82coderow.read .ck{background:#e6f7dc;border-color:#7ac74f;color:#2f7a43}
+.v82coderow .tt{flex:1 1 auto;min-width:0}
+.v82coderow .tt b{display:block;font-size:11.5px;line-height:1.35;word-break:keep-all}
+.v82coderow .tt small{display:block;font-size:9.5px;font-weight:800;color:#8a9b85;margin-top:1px;word-break:keep-all}
+.v82coderow .ar{flex:0 0 auto;color:#8a7a4a}
+.v82coderesult h3{font-size:13px;color:#23402a;line-height:1.4;margin:0 0 4px}
+.v82coderesult .v77tag{display:inline-block;margin:2px 3px 2px 0}
+.v82note{font-size:10.5px;font-weight:800;color:#8a9b85;line-height:1.5;margin-top:6px;word-break:keep-all}
+
+/* ✍️ AI 4파전 목록 + 서랍 */
+.v82origlist{display:none!important}
+.v82storyhead{margin-top:6px}
+.v82story-list{display:flex;flex-direction:column;gap:5px;margin:4px 0 6px}
+.v82story-row{width:100%;display:flex;align-items:center;gap:7px;min-height:48px;padding:7px 8px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v82story-row .e{flex:0 0 auto;font-size:18px}
+.v82story-row .t{flex:1 1 auto;min-width:0}
+.v82story-row .t b{display:block;font-size:11.5px;line-height:1.35;word-break:keep-all}
+.v82story-row .t small{display:block;font-size:9.5px;font-weight:800;color:#8a9b85;margin-top:1px;word-break:keep-all}
+.v82story-row .ar{color:#8a7a4a}
+.v82storynote{display:none}
+.v82sb-h{display:flex;align-items:center;gap:8px}
+.v82sb-h .e{font-size:26px}
+.v82sb-h b{display:block;font-size:13px;color:#23402a}
+.v82sb-h small{display:block;font-size:10px;font-weight:800;color:#5e7a60}
+.v82sb-desc{margin:8px 0 4px;font-size:12px;line-height:1.6;color:#33422f}
+.v82sb-tags{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 6px}
+.v82sb-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+
+/* 🌾 나의 밭 */
+.v82farmcard{border-radius:14px}
+.v82farmcard h3 small{letter-spacing:.1px}
+.v82autotoggle{min-height:38px;font-weight:900}
+.v82autotoggle.on{border-color:#2f7a43!important;background:linear-gradient(135deg,#5fbf6a,#3f9a52)!important;color:#fff!important;box-shadow:0 2px 0 #2b6e3a}
+.v82autotoggle.off{border-color:#c9cfc6!important;background:#eef0ed!important;color:#6b7568!important}
+.v82autostat{margin:6px 4px 0;font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.5;word-break:keep-all;padding:0 2px}
+.v82autostat b{color:#2f6b3c}
+#farm #v57FarmBody{padding-bottom:14px}
+#farm .v57btn,#v57FarmToggle{margin:2px 2px 8px}
+#farm #v57FarmBody .farm-extra,#farm .fields,#farm .actions,#farm .muted{padding-left:2px;padding-right:2px;box-sizing:border-box}
+#v75FarmCard p{padding:0 4px;box-sizing:border-box}
+#v75FarmCard p.v74note{margin:6px 0 2px;line-height:1.55;padding-bottom:2px}
+
+/* 🪵 책장 수집: 해금 CSS · 숨은 소품 */
+.v75shelf .bk.v82lock{opacity:.32;filter:saturate(.25) brightness(1.08);border-style:solid;border-color:rgba(70,45,22,.28)}
+.v75shelf .bk.v82lock .bkspine{display:block;opacity:.5}
+.v75shelf .bk.v82lock .bkic{font-size:clamp(10px,3vw,17px);opacity:1;filter:none}
+.v75shelf .bk.v82lock:active{transform:translateY(1px)}
+.v75shelf .bk.v82unlock{animation:v82unlock .9s ease both}
+@keyframes v82unlock{0%{opacity:.32;filter:saturate(.25) brightness(1.08)}100%{opacity:1;filter:none}}
+.v75shelf .v82egg{position:absolute;z-index:6;padding:0;margin:0;border:0;background:transparent;opacity:0;-webkit-tap-highlight-color:transparent;cursor:pointer;appearance:none;border-radius:12px}
+.v75shelf .v82egg:focus-visible{outline:2px dashed #2f6b3c;outline-offset:1px;opacity:1}
+.v75shelf.v82lampon::after{content:"";position:absolute;left:8%;top:22%;width:56%;height:46%;pointer-events:none;background:radial-gradient(circle at 26% 44%,rgba(255,226,140,.42),rgba(255,226,140,0) 62%);mix-blend-mode:screen;z-index:5;transition:opacity .5s}
+.v82shelfcard p.v74note{padding:0 4px;box-sizing:border-box}
+.v82hintbtn{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:5px 12px;border-radius:99px;border:1.4px solid #d5c08a;background:#fff8e3;color:#6b4a08;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;margin:4px 0 6px}
+.v82hintlist{display:flex;flex-direction:column;gap:5px}
+.v82hintrow{padding:5px 7px;border-radius:10px;border:1.3px solid #e6efdd;background:#fffdf4}
+.v82hintrow b{display:block;font-size:11.5px;color:#23402a}
+.v82hintrow small{display:block;font-size:10px;font-weight:800;color:#5e7a60;line-height:1.45}
+
+/* 🐣 몽글이 프사 12종 */
+#v66AvMongle[data-v82="1"]{padding:0 2px}
+#v66AvMongle h4{font-size:12px;margin:2px 2px 6px;color:#24532d}
+#v66AvMongle h4 small{font-size:9.5px;color:#8a9b85;font-weight:800}
+.v82avbase-row{margin:0 0 6px}
+.v82avbase{width:100%;min-height:42px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;border:1.6px solid #cfe4c2;background:#fffdf5;color:#24532d;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.v82avbase .ic{font-size:20px}
+.v82avbase.on{border-color:#2f7a43;background:#e9f8e1;box-shadow:0 0 0 2px #b7e0a3 inset}
+.v82avg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+.v82avcell{border:1.6px solid #cfe4c2!important;background:#fffdf5;border-radius:13px;padding:4px 1px 3px!important;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;min-width:0;font-family:inherit}
+.v82avcell img{width:58px!important;height:58px!important;object-fit:contain;display:block;opacity:1!important;filter:contrast(1.32) saturate(1.6) brightness(.96) drop-shadow(0 1px 1px #0002)!important}
+#v66AvMongle .v82avg .v82avcell img{opacity:1!important;filter:contrast(1.32) saturate(1.65) brightness(.95) drop-shadow(0 1px 1px #0002)!important}
+#v66AvMongle .v82avg .v82avcell.on img{filter:contrast(1.32) saturate(1.65) brightness(.95) drop-shadow(0 1px 1px #0002)!important}
+.v82avcell small{font-size:8px;font-weight:900;color:#3f623f;line-height:1.15;text-align:center;white-space:nowrap;letter-spacing:-.4px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.v82avcell.on{border-color:#2f7a43!important;background:#e9f8e1;box-shadow:0 0 0 2px #b7e0a3 inset}
+
+/* 🕰️ 타임머신: 히트박스 기본 숨김(힌트 때만 은은하게 · 그림 안쪽) */
+.v75tm-map, .v75tm-shot{overflow:hidden!important;border-radius:14px}
+.v75tm-hot, .v75tm-shot .hot{box-sizing:border-box;border-color:transparent!important;background:transparent!important;animation:none!important}
+.v75tm-hot.found, .v75tm-shot .hot.found{border-color:transparent!important;background:transparent!important}
+.v75tm-hot.hint, .v75tm-shot .hot.hint{border:2px dashed rgba(255,208,70,.85)!important;background:rgba(255,216,74,.16)!important;opacity:.85;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.v75tm-map .v75tm-hintbtn{z-index:4}
+#v75tmBody h3 small{display:block;margin-top:2px;line-height:1.45}
+
+/* 🏠 홈: 💡 힌트 문구 여백 · 피클 초대장 입구 */
+#v80KArt .v80k-tip{padding:8px 62px 12px 12px!important;text-align:left!important;display:block!important;line-height:1.55;min-height:34px}
+#v72KHome .v82kinvite{display:flex;gap:5px;flex-wrap:wrap;margin:3px 0 2px}
+.v82kinv-btn,.v82kinv-a{display:inline-flex;align-items:center;min-height:32px;padding:3px 10px;border-radius:99px;border:1.3px solid #cfe0c4;background:#f4f9ee;color:#2f6b3c;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;text-decoration:none}
+.v82kinv-a{border-color:#bcd6ab;background:#eaf7e2}
+
+/* 🏆 명예 상장: 상단 리본 작은 글씨 자간 + 대표 삽화 */
+.v81awhero h3 small{display:inline-block;letter-spacing:-.25px;line-height:1.4;font-size:9.5px;word-break:keep-all}
+.v81medals b{letter-spacing:-.3px}
+.v81medals small{font-size:9px;letter-spacing:-.35px;line-height:1.35;word-break:keep-all}
+.v81awhero .v80newtag{letter-spacing:-.2px}
+.v82awart{display:block;width:100%;margin:7px 0 2px;padding:0;border:1.6px solid #e4d3a4;border-radius:14px;overflow:hidden;background:#fffdf4;cursor:pointer;position:relative;font-family:inherit}
+.v82awart img{display:block;width:100%;height:auto}
+.v82awart span{display:block;padding:5px 8px;font-size:10px;font-weight:900;color:#6a4a10;text-align:center;background:#fff8e3;word-break:keep-all}
+
+/* 🎨 미술관 공식 일러스트 3장 */
+.v82museum .v82trip{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.v82gallery{padding:0;border:1.6px solid #e4d3a4;border-radius:13px;overflow:hidden;background:#fffdf4;cursor:pointer;font-family:inherit;text-align:center}
+.v82gallery.vert{grid-column:1 / -1}
+.v82gallery img{display:block;width:100%;height:auto}
+.v82gallery.vert img{max-height:340px;object-fit:contain;background:#fff8ea}
+.v82gallery span{display:block;padding:4px 5px;font-size:10px;font-weight:900;color:#5a3f1c;word-break:keep-all}
+
+/* 📻 수노 신곡 · 📅 365 달력 12-30 · 내 서재 새 카드들 */
+.v82sunoo .v82sunog{display:flex;gap:6px;flex-wrap:wrap}
+.v82sunoi{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.v82calsong{margin:6px 0 4px;padding:8px 9px;border-radius:12px;border:1.4px solid #e0c06a;background:#fff8dc}
+.v82calsong b{display:block;font-size:12px;color:#6a4a10;word-break:keep-all}
+.v82calsong-l{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 2px}
+.v82calsong small{font-size:10px;font-weight:800;color:#8a7a4a}
+
+.v82booksextra{display:flex;flex-direction:column;gap:8px}
+.v82ai3-rows,.v82row2{display:flex;flex-direction:column;gap:5px;margin-top:5px}
+.v82ai3-row{width:100%;display:flex;align-items:center;gap:7px;min-height:50px;padding:7px 8px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v82ai3-row .ic{font-size:19px;flex:0 0 auto}
+.v82ai3-row .tt{flex:1 1 auto;min-width:0}
+.v82ai3-row .tt b{display:block;font-size:11.5px;word-break:keep-all}
+.v82ai3-row .tt small{display:block;font-size:9.5px;font-weight:800;color:#8a9b85;word-break:keep-all}
+.v82ai3-row .ar{color:#8a7a4a}
+.v82room-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.v82roombtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:66px;padding:8px 9px;border-radius:13px;border:1.5px solid #d5e6cb;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v82roombtn.room{border-color:#e6c9d8;background:#fff8fb}
+.v82roombtn.lib{border-color:#cfe0c4;background:#f6fbf2}
+.v82roombtn .ic{font-size:17px}
+.v82roombtn b{font-size:11.5px;word-break:keep-all}
+.v82roombtn small{font-size:9px;font-weight:800;color:#7a8a78;line-height:1.35;word-break:keep-all}
+.v82sum{margin-top:7px;padding:8px 9px;border-radius:12px;border:1.3px dashed #d5c08a;background:#fffdf2}
+.v82sum b{display:block;font-size:11px;color:#6b4a08;margin-bottom:3px}
+.v82sum ul{margin:0;padding-left:16px}
+.v82sum li{font-size:10.5px;font-weight:700;color:#3a4a34;line-height:1.55;margin:2px 0;word-break:keep-all}
+.v82royal-links{margin-top:8px;padding:8px 9px;border-radius:12px;border:1.3px dashed #e6c9d8;background:#fff8fb}
+.v82sub-t{font-size:11px;font-weight:900;color:#8a4a6a;margin-bottom:4px;word-break:keep-all}
+.v82row2{flex-direction:row;flex-wrap:wrap}
+.v82row2 .v82btn{flex:1 1 auto}
+
+/* 말랑이 방·서재 · 피클 꿀팁북 (마크다운) */
+.v82md{padding:0 2px}
+.v82md-h3{font-size:14px;color:#23402a;margin:2px 0 4px}
+.v82md-h4{font-size:12.5px;color:#2f6b3c;margin:10px 0 3px;padding-bottom:2px;border-bottom:1.2px solid #e6efdd}
+.v82md-h5{font-size:11.5px;color:#3a5a3a;margin:7px 0 2px}
+.v82md-p{font-size:12px;line-height:1.6;margin:3px 0;color:#2f3d2c}
+.v82md-num{font-size:11.5px;line-height:1.55;margin:2px 0 2px 4px}
+.v82md-q{font-size:11.5px;color:#5e7a60;border-left:3px solid #cfe0c4;padding-left:7px;margin:3px 0}
+.v82md-ul{margin:2px 0 4px;padding-left:17px}
+.v82md-ul li{font-size:11.5px;line-height:1.55;margin:2px 0}
+.v82md-hr{border:0;border-top:1.2px dashed #d5e6cb;margin:8px 0}
+.v82tips .v82tip{padding:7px 8px;border-radius:12px;border:1.3px solid #e6efdd;background:#fffdf4;margin-bottom:6px}
+.v82tips .v82tip b{display:block;font-size:12px;color:#2f6b3c;margin-bottom:2px}
+.v82tips .v82tip p{font-size:11.5px;line-height:1.6;color:#33422f}
+
+/* ☰ 서랍 초대 버튼 */
+.v82dwinvite{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;width:100%}
+.v82dwinv-btn,.v82dwinv-a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:10px;border:1.3px solid #cfe0c4;background:#f4f9ee;color:#2f6b3c;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;text-decoration:none}
+
+/* 넓은 화면 */
+@media (min-width:760px){
+ .v82sh-card{border-radius:20px;margin-bottom:22px;max-height:78vh}
+ #v82Sheet{align-items:center}
+ .v82avg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+/* 동화 리뉴얼 대표 그림 (1화면 = 대표 그림 1장 맨 위) */
+.v82storyfig{margin:6px 0 8px;border:1.6px solid #e4d3a4;border-radius:14px;overflow:hidden;background:#fffdf4}
+.v82storyfig img{display:block;width:100%;height:auto}
+.v82storyfig figcaption{padding:5px 8px;font-size:10px;font-weight:900;color:#6a4a10;text-align:center;background:#fff8e3;word-break:keep-all}

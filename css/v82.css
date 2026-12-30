@@ -254,3 +254,124 @@ a.v82ip-pg{font-size:11px;font-weight:900;color:#2f6b3c}
 .v82storyfig{margin:6px 0 8px;border:1.6px solid #e4d3a4;border-radius:14px;overflow:hidden;background:#fffdf4}
 .v82storyfig img{display:block;width:100%;height:auto}
 .v82storyfig figcaption{padding:5px 8px;font-size:10px;font-weight:900;color:#6a4a10;text-align:center;background:#fff8e3;word-break:keep-all}
+
+
+/* ═══ v83 CSS ═══ */
+/* ① 대문(v76Gate) v83 핫스팟 + 💡 힌트 상단 이동 + 시트 z-index */
+#v76Gate .v83gh{position:absolute;border:none;background:transparent;padding:0;margin:0;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent;z-index:3}
+#v76Gate .v83gh:focus-visible{outline:2.5px solid #ffe58a;outline-offset:2px}
+#v76Gate .v83gh:active{background:rgba(255,250,220,.14)}
+#v76Gate .v83gh .lb{display:none;position:absolute;left:50%;bottom:2px;transform:translateX(-50%);white-space:nowrap;font-size:9.5px;font-weight:900;color:#22402a;background:#ffffffe6;border:1px solid #fff;border-radius:999px;padding:1px 6px;pointer-events:none;box-shadow:0 1px 3px #0002;line-height:1.3}
+#v76Gate.v83-hint .v83gh{background:rgba(255,247,196,.18);box-shadow:0 0 0 1.5px rgba(255,224,102,.92) inset}
+#v76Gate.v83-hint .v83gh .lb{display:block}
+#v78GateHint{top:calc(10px + env(safe-area-inset-top,0px))!important;bottom:auto!important}
+#v78GateHintBox{top:calc(52px + env(safe-area-inset-top,0px))!important;bottom:auto!important;max-height:56vh;overflow:auto}
+body.v76-gate-on #v82Sheet{z-index:100090}
+body.v76-gate-on #v83Vid{z-index:100095}
+
+/* ② 메뉴 시트 · 알약 버튼 */
+.v83menu{display:flex;flex-direction:column;gap:6px}
+.v83menu-row{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:8px 10px;border-radius:13px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v83menu-row .ic{font-size:20px;flex:0 0 auto}
+.v83menu-row .tt{flex:1 1 auto;min-width:0}
+.v83menu-row .tt b{display:block;font-size:12.5px;line-height:1.3;word-break:keep-all}
+.v83menu-row .tt small{display:block;font-size:10px;font-weight:800;color:#6a7f68;margin-top:2px;line-height:1.35;word-break:keep-all}
+.v83menu-row .ar{color:#8a7a4a}
+.v83pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:5px 11px;border-radius:99px;border:1.4px solid #cfe0c4;background:#f2faeb;color:#24532d;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;line-height:1.25;word-break:keep-all;text-decoration:none}
+.v83pill.gold{border-color:#e0c06a;background:#fff7d6;color:#6a4a10}
+.v83pill.play{border-color:#7ac74f;background:#eaf7df;color:#24532d}
+.v83pill:active{transform:translateY(1px)}
+.v83p{font-size:12.5px;line-height:1.65;color:#33422f;font-weight:800;word-break:keep-all}
+.v83gift{text-align:center}
+.v83gift-ic{font-size:34px;line-height:1.1;margin-bottom:4px}
+.v83gift-rw{font-size:15px;font-weight:900;color:#2f6b3c;margin:6px 0 2px}
+.v83wish{text-align:center;padding:8px 4px 2px}
+.v83wish-ic{font-size:30px}
+.v83wish-t{font-size:14px;font-weight:900;color:#2f4a33;line-height:1.6;word-break:keep-all;margin:6px 0}
+.v83dex{display:flex;flex-direction:column;gap:5px}
+.v83dex-row{display:flex;gap:7px;align-items:flex-start;padding:6px 8px;border-radius:11px;border:1.3px solid #dbe8d2;background:#fffdf4}
+.v83dex-row .ic{font-size:18px}
+.v83dex-row b{font-size:11.5px;color:#23402a}
+.v83dex-row small{display:block;font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.45;word-break:keep-all}
+.v83relic-sheet{text-align:center}
+.v83rs-ic{font-size:32px;line-height:1.1}
+.v83relic-sheet b{font-size:14px;color:#23402a}
+.v83relic-sheet .v83p{text-align:left;margin:8px 2px 6px}
+
+/* ③ 영상관 2열 카드 + 인라인 <video> 플레이어 */
+.v83tube .v83vbody{padding:8px 9px 9px!important}
+.v83vtwo{display:flex;gap:9px;align-items:flex-start}
+.v83vthumb{flex:0 0 112px;width:112px;margin:0!important;position:relative;border:0;padding:0;background:transparent;cursor:pointer;border-radius:10px;overflow:hidden;display:block}
+.v83vthumb img{display:block;width:112px!important;max-width:112px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;margin:0!important}
+.v83vthumb span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:10.5px;font-weight:900;color:#fff;background:#1c2a20b0;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.v83vinfo{flex:1 1 auto;min-width:0}
+.v83vinfo .v82vnote{margin-top:0}
+.v83vinfo .v82vlinks{margin-top:2px}
+.v83vlink{display:inline-flex;align-items:center;min-height:34px;padding:4px 9px;border-radius:99px;border:1.3px solid #cfe0c4;background:#f2faeb;color:#24532d;font-size:10.5px;font-weight:900;text-decoration:none;word-break:keep-all}
+#v83Vid{position:fixed;inset:0;z-index:9900;display:none;align-items:center;justify-content:center;padding:10px}
+#v83Vid.on{display:flex}
+.v83v-scrim{position:absolute;inset:0;background:rgba(12,20,14,.78)}
+.v83v-card{position:relative;z-index:2;width:min(94vw,430px);max-height:92vh;overflow:auto;background:#fffdf4;border:1.5px solid #d5e6cb;border-radius:18px;padding:10px;box-shadow:0 12px 40px #0008}
+.v83v-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.v83v-hd b{font-size:12px;color:#23402a;line-height:1.35;word-break:keep-all}
+.v83v-x{border:0;background:#f1f6ec;border-radius:99px;min-width:32px;min-height:32px;font-size:13px;font-weight:900;cursor:pointer;color:#3c5740}
+#v83VidVideo{display:block;width:100%;max-height:62vh;object-fit:contain;background:#0b120d;border-radius:12px}
+.v83v-note{font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.5;margin:6px 2px 4px;word-break:keep-all}
+.v83v-msg{font-size:11px;font-weight:900;color:#8a4a12;background:#fff3d6;border:1.3px solid #e6c67a;border-radius:10px;padding:6px 8px;line-height:1.5;margin:4px 0;word-break:keep-all}
+.v83v-links{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+
+/* ④ 책장 수집 — 잠긴 책 선명도 0.32 → 0.55 + 채도 살짝 */
+.v75shelf .bk.v82lock{opacity:.55!important;filter:saturate(.48) brightness(1.03)!important}
+.v75shelf .bk.v82lock .bkspine{opacity:.62!important}
+
+/* ⑤ 왕립 도서관 — 무텍스트 숨은그림찾기 + 상단 💡 힌트 + 대비/keep-all */
+.v83lib .v70li-img .v70hot-lb{display:none!important}
+.v83lib .v70li-img.v83libhint .v70hot-lb{display:inline-block!important;font-size:9px;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.v83libtop{display:flex;justify-content:flex-end;margin:0 2px 4px}
+.v83libhintbtn{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid #e0b94e;background:#fffdf4;color:#6b4a08;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px #0001}
+.v83libhintbtn[aria-pressed="true"]{background:#fff3bd}
+.v70li-ttl small,.v70li-ttl b,.v70li-chip,.v70li-tabs button,.v70li-note{word-break:keep-all;overflow-wrap:anywhere}
+.v70li-tabs button.on{background:linear-gradient(135deg,#fff6d8,#ffe9a8)!important;color:#4a2f0c!important;border-color:#c9a24e!important;box-shadow:0 0 0 2px #f4d87a inset}
+.v70li-tabs button.on[data-v70litab="plants"]{color:#24531c!important}
+
+/* ⑥ 365 달력 수노 신곡 버튼 — 철학관에서 보기와 같은 글씨체·굵기 + 따뜻한 갈색 */
+.v82calsong-l a,.v77cal-row .vv a{color:#4a3728!important;font-family:inherit;font-weight:900;text-decoration:none!important;word-break:keep-all;overflow-wrap:anywhere;display:inline-flex;align-items:center;gap:3px;min-height:30px;padding:4px 9px;border-radius:9px;border:1.4px solid #e0c06a;background:#fff8dc;font-size:10.5px}
+.v82calsong b{word-break:keep-all}
+
+/* ⑦ 타임머신 유물 도감 — 접이식 9점 · 유물 알약 */
+.v83relic{border:1.4px solid #e0c06a;background:#fff8dc;color:#6a4a10;font-family:inherit;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px;cursor:pointer;line-height:1.3}
+.v83relic:active{transform:translateY(1px)}
+.v83det{margin-top:4px}
+.v83det>summary{cursor:pointer;font-size:11.5px;font-weight:900;color:#6a4a10;padding:6px 9px;border-radius:10px;background:#fff7d6;border:1.3px solid #e6cf8b;list-style:none}
+.v83det>summary::-webkit-details-marker{display:none}
+.v83det[open]>summary{margin-bottom:5px}
+.v75a{word-break:keep-all}
+
+/* ⑧ 성잠이 변신 설정 */
+.v83silk{margin:7px 0 4px;padding:8px 10px;border-radius:13px;border:1.4px solid #d9e7c8;background:#f7fbf0}
+.v83silk-h b{font-size:12px;color:#2f5c39}
+.v83silk-p{margin:3px 0 5px;font-size:11.5px;font-weight:800;color:#33422f;line-height:1.55;word-break:keep-all}
+.v83silk-l{display:flex;flex-wrap:wrap;gap:5px}
+.v83libsilk{margin:4px 0 6px}
+
+/* ⑨ 신간 책 표지·6총사 특별전 + 1분 코딩 #9 */
+.v83book .v78bp,.v83book .v78bh2,.v83book .v74note,.v83book h3,.v83book h3 small{word-break:keep-all;overflow-wrap:anywhere}
+.v83coverbar{display:flex;gap:6px;margin:6px 0 5px}
+.v83coverimg{flex:1 1 0;min-width:0;position:relative;border:0;padding:0;margin:0;background:#f2f6ec;border-radius:10px;overflow:hidden;cursor:pointer;display:block}
+.v83coverimg img{display:block;width:100%;height:92px;object-fit:cover}
+.v83coverimg span{position:absolute;left:5px;bottom:4px;font-size:9px;font-weight:900;color:#fff;background:#1c2a20a8;border-radius:99px;padding:1px 6px;white-space:nowrap}
+.v83coverfig{display:flex;gap:6px;margin:4px 0 8px}
+.v83coverfig .v83coverimg img{height:150px}
+.v83mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+.v83mbtn{position:relative;border:1.3px solid #dfe9d3;border-radius:12px;background:#fffdf4;padding:0;margin:0;overflow:hidden;cursor:pointer;display:block}
+.v83mbtn img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.v83mbtn.wide{grid-column:span 3}
+.v83mbtn.wide img{aspect-ratio:16/10;object-fit:cover}
+.v83mbtn span{position:absolute;left:4px;bottom:3px;font-size:8.5px;font-weight:900;color:#fff;background:#1c2a20a8;border-radius:99px;padding:1px 5px;white-space:nowrap}
+.v83imgbig{display:block;width:100%;height:auto;border-radius:12px;border:1.2px solid #dbe8d2}
+.v83bigcap{font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.5;margin:6px 2px 0;word-break:keep-all}
+.v83c9 h3{font-size:13.5px;line-height:1.4;color:#23402a;margin:0 0 4px}
+.v83c9 h5{font-size:12px;font-weight:900;color:#2f6b3c;margin:9px 0 3px}
+.v83c9 p{font-size:12px;line-height:1.65;color:#33422f;margin:3px 0;word-break:keep-all;overflow-wrap:anywhere}
+.v83c9 .v74code{white-space:pre-wrap;word-break:break-word;font-size:10.5px;line-height:1.5}
+.v83storysix{display:flex;justify-content:flex-start;margin:4px 0 6px}

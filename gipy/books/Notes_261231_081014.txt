@@ -1,0 +1,279 @@
+깃허브 첫걸음 도감
+초보자도 이해하는 나만의 온라인 작업실
+초록꿈 왕국 작은서재
+책이 길을 열고, 경험이 나를 키우고, 꿈이 세상을 만든다!
+제1부. 한국어판
+들어가는 글 — 처음이라도 괜찮아
+처음 GitHub라는 이름을 들으면 조금 어렵게 느껴질 수 있어요.
+코드, 저장소, 커밋, 브랜치, 배포….
+낯선 단어가 줄지어 나오면 개발자만 사용하는 특별한 도구처럼 보이기도 하지요.
+하지만 걱정하지 마세요.
+GitHub는 혼자서도, 친구와 함께해도 작업물을 안전하게 정리하고 발전시킬 수 있는 온라인 작업 공간입니다.
+이 책에서는 어려운 기술 용어를 작은 서랍과 책갈피, 갈림길에 비유해 설명합니다.
+초록꿈 왕국의 친구들과 함께 첫걸음을 시작해 볼까요?
+1장. GitHub는 어떤 곳일까?
+GitHub는 인터넷에서 프로젝트를 보관하고 관리하며 다른 사람과 협업할 수 있는 서비스입니다.
+글, 그림, 웹사이트 코드, 게임 파일처럼 다양한 프로젝트를 관리할 수 있어요.
+예를 들어 초록꿈 왕국에서 동화책을 만들었다고 생각해 봅시다.
+• 글을 작성합니다.
+• 그림을 준비합니다.
+• 파일을 정리합니다.
+• 수정한 내용을 기록합니다.
+• 완성한 웹사이트를 공개합니다.
+이 과정을 도와주는 도구 중 하나가 GitHub입니다.
+기억하기
+Git은 변경 이력을 관리하는 버전 관리 시스템이고, GitHub는 Git 저장소를 온라인에서 호스팅하고 협업 기능을 제공하는 서비스입니다.
+둘은 관련이 있지만 같은 말은 아닙니다.
+2장. 저장소(Repository)는 무엇일까?
+삽화 2 — 도리의 나무 작업실
+도리가 나무 속 작업실을 정리하고 있어요.
+작업실에는 책, 그림, 도구, 작은 유리병들이 가지런히 놓여 있네요.
+이 작업실이 바로 저장소(Repository)를 이해하기 위한 비유입니다.
+저장소는 프로젝트에 필요한 파일과 변경 이력을 함께 관리하는 공간이에요.
+예를 들어 하나의 저장소에 다음과 같은 자료를 둘 수 있습니다.
+• index.html — 웹페이지의 기본 구조
+• style.css — 화면의 디자인
+• app.js — 웹페이지의 동작
+• books/ — 동화책 원고
+• images/ — 그림 자료
+• README.md — 프로젝트 안내문
+폴더와 파일을 목적에 따라 정리하면 나중에 필요한 자료를 쉽게 찾을 수 있습니다.
+기억하기
+저장소는 단순한 파일 보관함이 아닙니다. Git의 변경 기록도 함께 관리하는 프로젝트 공간입니다.
+3장. 커밋(Commit)은 무엇일까?
+삽화 3 — 포포의 별 도장
+포포가 책에 반짝이는 별 도장을 찍고 있어요.
+커밋은 바로 이런 기록 도장과 비슷합니다.
+프로젝트 파일을 수정한 뒤, 그 변경 내용을 하나의 기록으로 남기는 것이 커밋이에요.
+예를 들어 다음과 같은 작업을 했다고 해 봅시다.
+• 첫 번째 커밋: 책 표지 추가
+• 두 번째 커밋: 오타 수정
+• 세 번째 커밋: 영어 번역 추가
+이렇게 기록을 남기면 언제 어떤 내용을 바꾸었는지 확인하기 쉬워집니다.
+커밋 메시지는 변경 내용을 알아보기 쉽게 작성하는 것이 좋아요.
+예시:
+• Add first book cover
+• Fix spelling errors
+• Add English translation
+기억하기
+커밋은 변경 이력을 기록하는 일입니다. 커밋했다고 해서 자동으로 GitHub에 올라가거나 웹사이트에 공개되는 것은 아닙니다.
+4장. Push와 Pull은 무엇일까?
+이제 작업실에서 만든 기록을 온라인 저장소와 주고받아 볼까요?
+Push(푸시)
+내 컴퓨터에서 만든 커밋을 GitHub의 원격 저장소로 보내는 것입니다.
+Pull(풀)
+GitHub 원격 저장소의 변경 내용을 가져와 내 작업에 반영하는 것입니다.
+쉽게 기억해 보세요.
+• Push: 내 작업을 온라인 저장소로 보내기
+• Pull: 온라인 저장소의 최신 변경 내용을 가져오기
+여기서 중요한 점이 있어요.
+파일을 저장하는 것, 커밋하는 것, Push하는 것은 서로 다른 단계입니다.
+5장. 브랜치와 병합
+삽화 4 — 숲길의 갈림길과 돌다리
+숲길이 두 갈래로 나뉘었다가 다시 하나의 다리에서 만납니다.
+이 모습은 브랜치(Branch)와 병합(Merge)을 설명하기에 좋아요.
+브랜치란?
+기존 작업에 영향을 최소화하면서 별도의 작업을 진행할 수 있도록 만든 독립적인 작업 흐름입니다.
+예를 들어 초록꿈 왕국의 웹사이트를 운영하면서 새로운 도서관 화면을 만들고 싶다면, 별도의 브랜치에서 작업할 수 있어요.
+병합이란?
+별도로 진행한 브랜치의 변경 내용을 다른 브랜치에 합치는 것입니다.
+작업을 합칠 때 같은 부분을 서로 다르게 수정했다면 충돌(Conflict)이 발생할 수 있습니다.
+충돌이 생기면 어떤 변경 내용을 남길지 확인하고 해결한 뒤 병합해야 합니다.
+기억하기
+브랜치는 안전하게 새로운 작업을 시도하는 길이고, 병합은 그 작업을 기존 프로젝트에 합치는 과정입니다.
+6장. 배포(Deploy)는 무엇일까?
+멋진 웹사이트를 만들었다면 이제 다른 사람도 볼 수 있도록 공개하고 싶겠지요?
+배포는 웹사이트나 프로그램을 사용자가 이용할 수 있는 환경에 올리는 과정입니다.
+GitHub Pages는 GitHub 저장소의 웹사이트 파일을 이용해 정적 웹사이트를 공개할 수 있는 서비스입니다.
+초록꿈 왕국처럼 HTML, CSS, JavaScript로 만든 웹사이트도 활용할 수 있어요.
+다만 기억해야 할 점이 있습니다.
+• Commit: 변경 기록을 남깁니다.
+• Push: 원격 저장소에 변경 내용을 보냅니다.
+• Deploy: 웹사이트를 공개 환경에 반영합니다.
+이 세 가지는 서로 다른 작업입니다.
+Push했다고 배포가 반드시 완료되는 것은 아닙니다. 배포 설정과 빌드 과정이 필요할 수 있어요.
+7장. 백업과 복원 — 소중한 자료 지키기
+프로젝트에서 가장 중요한 것 중 하나는 자료를 안전하게 지키는 일입니다.
+새로운 기능을 추가하기 전에 기존 자료가 안전한지 확인하세요.
+안전한 작업 습관
+• 수정하기 전에 현재 상태를 확인합니다.
+• 중요한 파일과 데이터를 별도로 백업합니다.
+• 작은 단위로 수정합니다.
+• 수정한 기능을 테스트합니다.
+• 문제가 생기면 원인을 확인하고 복원 방법을 검토합니다.
+Git의 커밋 기록은 코드와 파일의 변경 이력을 되돌아보는 데 도움이 됩니다.
+하지만 모든 데이터를 자동으로 보호해 주는 완전한 백업은 아닙니다.
+사용자 저장 데이터, 외부 서비스의 데이터, 별도로 보관해야 하는 파일은 각각 백업 방법을 마련해야 합니다.
+초록꿈 왕국의 약속
+기존 자료는 소중히 지키고, 새로운 꿈은 하나씩 더하자.
+8장. 자주 만나는 문제와 해결 방법
+문제먼저 확인할 것파일이 올라가지 않아요Push 여부와 권한 확인웹사이트가 바뀌지 않아요배포 상태와 설정 확인파일이 사라진 것 같아요저장소의 변경 이력과 휴지통·백업 확인병합 충돌이 발생했어요충돌이 난 파일과 변경 부분 확인웹페이지가 열리지 않아요파일 경로, 대소문자, 브라우저 오류 확인 
+문제가 생겼다고 무조건 처음부터 다시 만들 필요는 없습니다.
+먼저 무엇이 바뀌었는지 확인하고, 최근 변경 사항부터 차근차근 살펴보세요.
+급하게 여러 파일을 한꺼번에 수정하기보다 작은 단위로 확인하는 편이 안전합니다.
+마지막 장. 초록꿈 왕국의 실제 작업 흐름
+우리는 GitHub를 책과 그림, 웹사이트가 함께 자라는 작은 왕국의 작업실로 사용합니다.
+각자의 역할을 나누면 더 안전하고 즐겁게 협업할 수 있어요.
+• 왕비님: 아이디어를 정하고 최종 승인합니다.
+• 지피왕자(GiPy): 기획과 글쓰기, 전체 흐름을 정리합니다.
+• 초록공주(Pickle): 코드 확인, GitHub 반영, 테스트와 배포를 담당합니다.
+• 잼 화백: 책과 왕국을 아름답게 그립니다.
+• 말랑이: 영상과 실제 사용 환경을 점검합니다.
+우리의 작업 순서는 다음과 같습니다.
+• 새로운 아이디어를 정합니다.
+• 기존 자료와 구조를 확인합니다.
+• 작은 단위로 작업합니다.
+• 변경 내용을 검수합니다.
+• 백업과 테스트를 확인합니다.
+• 승인된 내용을 GitHub에 반영합니다.
+• 배포 후 실제 화면을 확인합니다.
+무엇보다 중요한 원칙은 서두르지 않는 것입니다.
+잘못된 부분은 고치면 되고, 모르는 것은 배우면 됩니다.
+실수는 실패가 아니라 경험치입니다.
+초보자를 위한 작은 용어 사전
+용어쉬운 뜻Git변경 이력을 관리하는 도구GitHubGit 프로젝트를 온라인에서 관리하는 서비스Repository프로젝트 저장소Commit변경 내용을 기록하기Push원격 저장소로 보내기Pull원격 저장소의 변경 내용 가져오기Branch별도의 작업 흐름Merge브랜치의 변경 내용 합치기Conflict변경 내용이 충돌한 상태Deploy사용자가 이용할 수 있도록 공개하기Backup자료를 별도로 안전하게 보관하기Restore백업이나 기록을 이용해 복원하기 
+맺는 글 — 첫걸음은 이미 시작되었다
+처음에는 낯설었던 단어들이 이제 조금 친숙해졌나요?
+GitHub를 잘 사용한다는 것은 모든 기능을 외우는 일이 아닙니다.
+내 자료를 안전하게 관리하고, 바뀐 내용을 기록하고, 필요한 사람과 함께 더 나은 결과물을 만들어 가는 것입니다.
+오늘 배운 작은 지식이 내일의 멋진 프로젝트로 이어지기를 바랍니다.
+책이 길을 열고, 경험이 나를 키우고, 꿈이 세상을 만든다!
+Part II. English Edition
+The Beginner's Guide to GitHub
+A Friendly First Step into Your Online Workshop
+Green Dream Kingdom — GiPy's Little Library
+Books open paths, experience helps me grow, and dreams shape the world!
+Introduction — It's Okay to Be New
+The first time you hear the word GitHub, it might sound complicated.
+Repository, commit, push, branch, merge, deploy…
+A lot of unfamiliar words can make it seem like a tool only professional developers can use.
+But don't worry.
+GitHub is an online space where you can organize projects, keep track of changes, and work with others.
+In this book, we'll explain the basic ideas using familiar images: a little workshop, a stamp in a diary, and paths through a forest.
+Let's take our first steps with the friends of Green Dream Kingdom!
+Chapter 1. What Is GitHub?
+GitHub is a service for hosting projects online, managing changes, and collaborating with other people.
+You can use it to manage many kinds of projects, including writing, illustrations, website code, and game files.
+Imagine that we're making a storybook for Green Dream Kingdom.
+• We write the story.
+• We prepare the illustrations.
+• We organize the files.
+• We record our changes.
+• We publish the finished website.
+GitHub can help us manage this process.
+Remember
+Git is a version control system. GitHub is a platform that hosts Git repositories and provides tools for collaboration.
+They're closely related, but they're not the same thing.
+Chapter 2. What Is a Repository?
+Illustration 2 — Dori's Tree Workshop
+Dori is organizing a cozy workshop inside a tree.
+There are books, tools, and little jars neatly arranged on the shelves.
+Think of this workshop as a repository.
+A repository is a place where a project's files and change history are managed together.
+For example, a website repository might contain:
+• index.html — the basic structure of a webpage
+• style.css — the visual design
+• app.js — the website's behavior
+• books/ — storybook manuscripts
+• images/ — illustrations
+• README.md — information about the project
+Organizing files into folders makes it easier to find what you need later.
+Remember
+A repository isn't just a folder for storing files. It also keeps track of their change history through Git.
+Chapter 3. What Is a Commit?
+Illustration 3 — Popo's Star Stamp
+Popo is pressing a sparkling star stamp onto a book.
+A commit is a little like that stamp.
+After making changes to your project, you can save a record of those changes as a commit.
+Imagine making these updates:
+• First commit: Add a book cover.
+• Second commit: Fix spelling mistakes.
+• Third commit: Add an English translation.
+These records make it easier to see what changed and when.
+It's a good idea to write clear commit messages.
+Examples:
+• Add first book cover
+• Fix spelling errors
+• Add English translation
+Remember
+A commit records changes. It does not automatically upload them to GitHub or publish your website.
+Chapter 4. What Are Push and Pull?
+Now let's exchange our work with the online repository.
+Push
+Push sends commits from your local repository to a remote repository, such as GitHub.
+Pull
+Pull brings changes from a remote repository into your local work and integrates them.
+A simple way to remember:
+• Push: Send my work online.
+• Pull: Bring the latest remote changes into my work.
+One important detail:
+Saving a file, committing it, and pushing it are three different steps.
+Chapter 5. Branches and Merging
+Illustration 4 — The Forest Fork and Stone Bridge
+A path through the forest splits into two and then meets again at a bridge.
+It's a lovely way to picture branches and merging.
+What is a branch?
+A branch is a separate line of work that lets you make changes without directly affecting the main line of development.
+For example, if Green Dream Kingdom already has a working website, we can create a separate branch to build a new library page.
+What is merging?
+Merging combines changes from one branch into another.
+Sometimes two branches change the same part of a file in different ways. This can cause a merge conflict.
+When that happens, you need to review the conflicting changes, decide how to resolve them, and then complete the merge.
+Remember
+A branch gives you a separate path for trying new ideas. A merge brings those changes together.
+Chapter 6. What Does Deploy Mean?
+You've built a lovely website. Now you'd like other people to see it, too.
+Deploying means making an application or website available in an environment where people can use it.
+GitHub Pages is a service that can publish static websites from a GitHub repository.
+It can be used for websites built with HTML, CSS, and JavaScript, just like Green Dream Kingdom.
+Keep these three ideas separate:
+• Commit: Record the changes.
+• Push: Send the changes to the remote repository.
+• Deploy: Publish the website.
+Pushing does not always mean deployment is complete. Deployment settings and build steps may also be required.
+Chapter 7. Backups and Restoring Your Work
+One of the most important parts of any project is keeping your work safe.
+Before adding a new feature, make sure the existing project is protected.
+Good habits for safer work
+• Check the current state before editing.
+• Make separate backups of important files and data.
+• Make small changes.
+• Test each change.
+• If something goes wrong, investigate before restoring.
+Git commit history helps you review changes to your code and files.
+However, it is not a complete backup solution for every kind of data.
+User-generated data, external service data, and files stored separately may each need their own backup plan.
+The Green Dream Kingdom Promise
+Let's protect what we've already built and add new dreams one step at a time.
+Chapter 8. Common Problems and What to Check
+ProblemWhat to check firstMy file won't upload.Check whether you've pushed and whether you have permission.My website hasn't changed.Check the deployment status and settings.A file seems to be missing.Check the repository history and available backups.I have a merge conflict.Review the conflicting files and changes.My webpage won't open.Check file paths, letter case, and browser errors. 
+You don't always need to start over when something goes wrong.
+First, find out what changed. Then review the most recent updates one step at a time.
+It's usually safer to make and test small changes than to edit many files at once.
+Final Chapter. How Green Dream Kingdom Works
+We use GitHub as a little workshop where books, illustrations, and websites can grow together.
+Sharing responsibilities helps us work more safely and enjoy the process.
+• The Queen: Chooses the ideas and gives final approval.
+• Prince GiPy: Plans the project, writes the books, and organizes the overall direction.
+• Princess Pickle: Checks the code, updates GitHub, tests the project, and handles deployment.
+• Artist Jam: Creates beautiful illustrations for our books and kingdom.
+• Mallang: Reviews videos and checks the project in real-world use.
+Our workflow looks like this:
+• Choose a new idea.
+• Review the existing files and structure.
+• Work in small steps.
+• Review the changes.
+• Check backups and tests.
+• Add the approved work to GitHub.
+• Check the published result.
+The most important thing is not to rush.
+We can fix mistakes. We can learn what we don't know.
+A mistake isn't a failure. It's experience points.
+A Little GitHub Glossary
+TermSimple meaningGitA tool for tracking changesGitHubAn online platform for managing Git projectsRepositoryA project spaceCommitA recorded set of changesPushSend commits to a remote repositoryPullBring remote changes into your local workBranchA separate line of workMergeCombine changes from branchesConflictA situation where changes need to be resolvedDeployPublish a website or applicationBackupKeep a separate safe copyRestoreRecover work from a backup or history 
+Closing — You've Already Taken the First Step
+Do those unfamiliar words feel a little friendlier now?
+Using GitHub well isn't about memorizing every feature.
+It's about protecting your work, recording changes, and creating something better with the people around you.
+May the small things you learned today become the beginning of a wonderful project tomorrow.
+Books open paths, experience helps me grow, and dreams shape the world!

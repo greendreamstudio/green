@@ -14642,7 +14642,7 @@ function v50RenderSaved(hostId,kind){
  var lbl=isMatch?'상대 사주 저장':'내 사주 저장';
  v50Set(hostId,
   '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:0 0 5px">'
-  +'<input type="text" id="'+nameId+'" value="'+v50Esc(cur)+'" placeholder="이름 (예: 나, 엄마, 안상우 님)" maxlength="12" aria-label="저장할 이름">'
+  +'<input type="text" id="'+nameId+'" value="'+v50Esc(cur)+'" placeholder="이름 (예: 나, 엄마, 홍길동 님)" maxlength="12" aria-label="저장할 이름">'
   +'<button type="button" class="primary" data-v50-savedsave="'+(isMatch?'match':'saju')+'" style="min-height:30px;font-size:11.5px;padding:4px 10px;border-radius:9px">💾 '+lbl+'</button></div>'
   +(chips?('<div style="display:flex;gap:5px;flex-wrap:wrap">'+chips+'</div>')
    :('<div style="font-size:10.5px;font-weight:800;color:#8a7d5c;line-height:1.5">저장된 사주가 없어요 · 이름을 넣고 «💾 '+lbl+'»을 누르면 칩으로 쌓여요 (최대 '+V50_SAVED_MAX+'명)</div>')));
@@ -55333,13 +55333,13 @@ var BLD=[
  {id:'space',ic:'🚀',nm:'우주센터',z:'space',x:360,y:730,cat:'bld',tab:'v67space',catg:'industry',al:'우주센터 로켓'},
  {id:'moon',ic:'🌕',nm:'달 기지',z:'space',x:470,y:740,cat:'spec',tab:'moon',catg:'kingdom',al:'달 월석'},
  {id:'galaxy',ic:'🌌',nm:'은하 열차',z:'space',x:580,y:780,cat:'spec',tab:'worldatlas',catg:'kingdom',al:'은하 우주 행성'},
- {id:'park',ic:'🌳',nm:'하늘공원',z:'space',x:660,y:700,cat:'spec',tab:'v69history',catg:'legend',al:'하늘공원 소원나무 나현'},
+ {id:'park',ic:'🌳',nm:'하늘공원',z:'space',x:660,y:700,cat:'spec',tab:'v69history',catg:'legend',al:'하늘공원 소원나무 별빛'},
  {id:'palace',ic:'🏰',nm:'왕궁',z:'',x:560,y:290,cat:'spec',tab:'palace',catg:'kingdom',al:'왕궁 성 어전 여왕'},
  {id:'fortune',ic:'🔮',nm:'철학관',z:'shop',x:1040,y:150,cat:'bld',tab:'fortune',catg:'legend',al:'사주 타로 운세 철학관'},
  {id:'history',ic:'📜',nm:'역사 기록관',z:'home',x:450,y:110,cat:'spec',tab:'v69history',catg:'legend',al:'기록관 역사 신화 배지 소원'},
  {id:'welfare',ic:'🌳',nm:'복지 센터',z:'home',x:690,y:250,cat:'res',tab:'v69care',catg:'farm',al:'복지 돌봄 주민'}
 ];
-var ALIAS={'내밭':'farm','밭':'farm','농장':'farm','금고':'bank','돈':'bank','은행':'bank','오락실':'arcade','게임':'arcade','초리':'chori','요정':'chori','항구':'trade','배':'trade','무역':'trade','공항':'airport','비행기':'airport','사주':'fortune','타로':'fortune','운세':'fortune','창고':'warehouse','약':'pharm','병원':'pharm','학교':'school','유치원':'school','도서관':'library','책':'library','소원':'park','나현':'park','하늘공원':'park','기록관':'history','역사':'history','왕궁':'palace','성':'palace','광산':'mine','공장':'factory','냉장고':'room','내방':'room','룸':'room','우주':'space','달':'moon','화성':'space','복지':'welfare','돌봄':'welfare','주민':'town','극장':'theater','뮤지컬':'theater','노래':'theater','수노':'theater'};
+var ALIAS={'내밭':'farm','밭':'farm','농장':'farm','금고':'bank','돈':'bank','은행':'bank','오락실':'arcade','게임':'arcade','초리':'chori','요정':'chori','항구':'trade','배':'trade','무역':'trade','공항':'airport','비행기':'airport','사주':'fortune','타로':'fortune','운세':'fortune','창고':'warehouse','약':'pharm','병원':'pharm','학교':'school','유치원':'school','도서관':'library','책':'library','소원':'park','별빛':'park','하늘공원':'park','기록관':'history','역사':'history','왕궁':'palace','성':'palace','광산':'mine','공장':'factory','냉장고':'room','내방':'room','룸':'room','우주':'space','달':'moon','화성':'space','복지':'welfare','돌봄':'welfare','주민':'town','극장':'theater','뮤지컬':'theater','노래':'theater','수노':'theater'};
 
 function zById(id){return ZONES.filter(function(z){return z.id===id;})[0];}
 function bById(id){return BLD.filter(function(b){return b.id===id;})[0];}
@@ -57548,11 +57548,11 @@ var REALMS=[
   title:'🌸 낙원성 (樂園星)',
   lead:'해왕성 너머, 영원한 봄이 멈춰 있는 별빛 천국이에요.',
   rows:[
-   ['🌷 나현이의 정원','나현이가 좋아할 꽃이 피는 자리예요. 꽃 한 송이와 짧은 글을 남기고, 보고 싶은 날엔 이 자리에서 잠시 쉬어 가요.'],
+   ['🌷 별빛의 정원','별빛이 좋아할 꽃이 피는 자리예요. 꽃 한 송이와 짧은 글을 남기고, 보고 싶은 날엔 이 자리에서 잠시 쉬어 가요.'],
    ['♨️ 별빛 온천','따뜻한 별빛 물에 몸을 담그면 굳어 있던 마음이 스르르 풀려요.'],
    ['🌼 추억의 꽃밭','지나온 날들이 꽃으로 피어 있는 산책길이에요. 천천히 걸으며 오늘을 돌아봐요.']
   ],
-  note:'정복도 전투도 페널티도 없는 순수 치유의 별이에요. v70에서 「🌷 나현이의 정원 · 별빛 온천 · 추억의 꽃밭」을 본격 개방할게요.',
+  note:'정복도 전투도 페널티도 없는 순수 치유의 별이에요. v70에서 「🌷 별빛의 정원 · 별빛 온천 · 추억의 꽃밭」을 본격 개방할게요.',
   badge:'v70 본격 개방 예고'},
  {id:'light',ic:'✨',nm:'광명성',han:'光明星',x:171,y:472,r:17,
   tag:'신들의 빛의 세계',

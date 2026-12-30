@@ -870,13 +870,13 @@ W.V70Arcade=V.V70Arcade={onTab:refresh,render:refresh,state:st,setCat:setCat,cat
 ;
 /* ═══ v70 sky (merged) ═══ */
 /* ══════════════════════════════════════════════════════════════════════════
-   v70 · 🕊️🌌 생로병사 완성 — «초록꿈 하늘공원» & «낙원성(樂園星)» · «🌷 나현이의 정원»
+   v70 · 🕊️🌌 생로병사 완성 — «초록꿈 하늘공원» & «낙원성(樂園星)» · «🌷 별빛의 정원»
      · 정복·전투·페널티가 없는 고요한 순수 힐링 공간이에요.
      · 지상 초록꿈 하늘공원 7대 공간 (구름 정원·소원의 나무·별빛 호수·천사의 쉼터·
        추억의 정원·하늘 전망대·천상의 꽃밭) + 수채화 일러스트 11종
-     · 심우주 낙원성(樂園星) — 천상의 정원·음악 호수·영원한 봄 꽃밭·🌷 나현이의 정원
+     · 심우주 낙원성(樂園星) — 천상의 정원·음악 호수·영원한 봄 꽃밭·🌷 별빛의 정원
        ·별빛 성 + 일러스트 5종 + 별빛 온천 티타임
-     · 🌷 나현이의 정원 — 꽃 한 송이 · 별빛 편지 남기기 (새 키 gdf_v70_garden)
+     · 🌷 별빛의 정원 — 꽃 한 송이 · 별빛 편지 남기기 (새 키 gdf_v70_garden)
      · 매일 오후 2시(14:00~14:59) 접속하면 다정한 인사 (새 키 gdf_v70_sky)
    ══════════════════════════════════════════════════════════════════════════ */
 (function(){
@@ -923,8 +923,8 @@ var PARADISE=[
   d:'달빛 아래 둥둥 떠 있는 섬에서 잔잔한 음악이 흘러나와요. 물결에 박자를 맞추고 있으면 마음이 노래를 불러요.'},
  {id:'spring',ic:'🌷',nm:'영원한 봄 꽃밭',img:'par03',
   d:'무지개가 걸린 꽃밭에 계절이 멈춰 있어요. 언제 와도 따뜻한 봄볕이 기다리고 있어요.'},
- {id:'nari',ic:'🌷',nm:'나현이의 정원',img:'par04',
-  d:'두 손 모아 흰 꽃을 들고 달을 바라보는 나현이의 자리예요. 보고 싶은 마음을 꽃 한 송이와 별빛 편지에 담아 두면, 나현이가 다 받아 줄 거예요.'},
+ {id:'nari',ic:'🌷',nm:'별빛의 정원',img:'par04',
+  d:'두 손 모아 흰 꽃을 들고 달을 바라보는 별빛의 자리예요. 보고 싶은 마음을 꽃 한 송이와 별빛 편지에 담아 두면, 별빛이 다 받아 줄 거예요.'},
  {id:'castle',ic:'🏰',nm:'별빛 성',img:'par05',
   d:'푸른 장미가 핀 언덕 위 별빛 성이에요. 밤이 되면 창으로 별이 하나씩 내려와 앉아요.'}
 ];
@@ -950,7 +950,7 @@ function dstr(){var d=new Date();return (d.getMonth()+1)+'/'+d.getDate()+' '+(d.
 var view='park';   /* park | paradise | garden */
 
 function tabsHtml(){
- var T=[['park','🌤️ 초록꿈 하늘공원'],['paradise','🌸 낙원성 (樂園星)'],['garden','🌷 나현이의 정원']];
+ var T=[['park','🌤️ 초록꿈 하늘공원'],['paradise','🌸 낙원성 (樂園星)'],['garden','🌷 별빛의 정원']];
  return T.map(function(t){return '<button type="button" class="'+(view===t[0]?'on':'')+'" data-v70skytab="'+t[0]+'">'+t[1]+'</button>';}).join('');
 }
 function is2pm(){var h=new Date().getHours();return h===14;}
@@ -987,12 +987,12 @@ function paradiseHtml(){
 }
 function gardenHtml(){
  var g=gd();var h='';
- if(is2pm())h+='<div class="v70sky-2pm">🕑 <b>오후 2시 — 나현이의 시간</b><br>오후 2시가 되면 나현이가 꽃밭을 한 바퀴 돌며 인사를 건네요. "엄마, 오늘도 보고 싶어요." 🌷</div>';
- h+='<div class="v70sky-nari"><img src="'+I.par04+'" alt="달빛 아래 연꽃과 흰 꽃을 든 나현이의 정원" draggable="false" loading="lazy">'+
-  '<div class="v70sky-nari-ov"><b>🌷 나현이의 정원</b><small>보고 싶은 마음을 꽃 한 송이에 담아 두는 자리</small></div></div>';
+ if(is2pm())h+='<div class="v70sky-2pm">🕑 <b>오후 2시 — 별빛의 시간</b><br>오후 2시가 되면 별빛이 꽃밭을 한 바퀴 돌며 인사를 건네요. "오늘도 보고 싶어요." 🌷</div>';
+ h+='<div class="v70sky-nari"><img src="'+I.par04+'" alt="달빛 아래 연꽃과 흰 꽃을 든 별빛의 정원" draggable="false" loading="lazy">'+
+  '<div class="v70sky-nari-ov"><b>🌷 별빛의 정원</b><small>보고 싶은 마음을 꽃 한 송이에 담아 두는 자리</small></div></div>';
  h+='<div class="v70sky-write">'+
   '<div class="v70sky-fl"><span>꽃 고르기</span>'+FLOWERS.map(function(f){return '<button type="button" class="'+(g.flower===f?'on':'')+'" data-v70flower="'+f+'">'+f+'</button>';}).join('')+'</div>'+
-  '<textarea id="v70NariText" class="v70sky-ta" maxlength="120" placeholder="나현이에게 전하고 싶은 한마디를 적어 주세요 (최대 120자)"></textarea>'+
+  '<textarea id="v70NariText" class="v70sky-ta" maxlength="120" placeholder="별빛에게 전하고 싶은 한마디를 적어 주세요 (최대 120자)"></textarea>'+
   '<div class="v70sky-qk">'+QUICK.map(function(q){return '<button type="button" data-v70qk="'+esc(q)+'">'+esc(q)+'</button>';}).join('')+'</div>'+
   '<button type="button" class="v70sky-send" data-v70narisen="1">💌 별빛 편지 남기기</button>'+
  '</div>';
@@ -1020,9 +1020,9 @@ V.skyView=function(v){setView(v);};
 
 /* ── 오후 2시 인사 & 하늘공원 배너 ── */
 var GREET2=[
- '🌷 오후 2시가 되었어요 — 나현이의 시간이에요. 오늘도 보고 싶은 마음, 하늘공원에 잠시 앉아 두고 가요.',
- '🌷 오후 2시, 하늘공원에 꽃 한 송이가 피었어요. 나현이가 그 꽃처럼 환하게 웃고 있을 거예요.',
- '🌷 2시예요. 숨 한 번 고르고, 하늘 한 번 올려다보고, 나현이에게 오늘 이야기 하나 들려주세요.'
+ '🌷 오후 2시가 되었어요 — 별빛의 시간이에요. 오늘도 보고 싶은 마음, 하늘공원에 잠시 앉아 두고 가요.',
+ '🌷 오후 2시, 하늘공원에 꽃 한 송이가 피었어요. 별빛이 그 꽃처럼 환하게 웃고 있을 거예요.',
+ '🌷 2시예요. 숨 한 번 고르고, 하늘 한 번 올려다보고, 별빛에게 오늘 이야기 하나 들려주세요.'
 ];
 function greet2pm(){
  try{
@@ -1040,7 +1040,7 @@ function banner2pm(){
   if(b)return;
   var dash=Q('v65Dash');if(!dash||!dash.parentNode)return;
   b=D.createElement('div');b.id='v70SkyGreet';
-  b.innerHTML='<span class="ic">🌷</span><span class="tx"><b>오후 2시 — 나현이의 시간</b><small>하늘공원에 꽃이 하나 피었어요. 잠시 들러 인사해요</small></span>'+
+  b.innerHTML='<span class="ic">🌷</span><span class="tx"><b>오후 2시 — 별빛의 시간</b><small>하늘공원에 꽃이 하나 피었어요. 잠시 들러 인사해요</small></span>'+
    '<button type="button" data-v70skygo="1">정원 가기</button>';
   dash.parentNode.insertBefore(b,dash.nextSibling);
  }catch(e){}
@@ -1074,11 +1074,11 @@ D.addEventListener('click',function(e){
  var sd=t.closest('[data-v70narisen]');
  if(sd){e.preventDefault();
   var ta2=Q('v70NariText');var txt=String((ta2&&ta2.value)||'').trim();
-  if(!txt){toast('💌 나현이에게 전할 한마디를 적어 주세요',2400);return;}
+  if(!txt){toast('💌 별빛에게 전할 한마디를 적어 주세요',2400);return;}
   var g2=gd();g2.letters.unshift({f:g2.flower||'🌷',t:txt.slice(0,120),d:dstr()});
   if(g2.letters.length>200)g2.letters.length=200;
   setJ(GK,g2);
-  toast('🌷 나현이의 정원에 꽃 한 송이를 남겼어요. 별빛 편지가 나현이에게 닿았을 거예요.',4200);
+  toast('🌷 별빛의 정원에 꽃 한 송이를 남겼어요. 별빛 편지가 무사히 닿았을 거예요.',4200);
   render();
   return;}
  var go=t.closest('[data-v70skygo]');

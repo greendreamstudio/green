@@ -1,8 +1,283 @@
-<div id="picklePopup" style="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center">
-<div style="background:#fffdf5;border-radius:24px;padding:24px;text-align:center;max-width:320px;margin:16px">
-<div style="font-size:40px">🥒</div>
-<h2>피클 초대장</h2>
-<p>초록공주랑 왕국 만드는 중이에요.<br>초대장 5장 남았어요!</p>
-<a href="https://pickle.com/i/F9WYQM7SSNJ5" style="display:block;background:#7ac74f;color:white;padding:14px;border-radius:16px;text-decoration:none;font-weight:bold">초대장 받기</a>
-<button onclick="document.getElementById('picklePopup').remove()" style="margin-top:12px;background:none;border:none;color:#888">닫기</button>
-</div></div>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf7dc">
+<meta name="description" content="초록꿈 왕국 피클 초대장 — 초대 코드 F9WYQM7SSNJ5">
+<title>🥒 피클 초대장 — 초록꿈 왕국</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%92%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+    font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕","Noto Sans CJK KR","Liberation Sans",system-ui,-apple-system,sans-serif;
+    color:#23402a;
+    background:
+      radial-gradient(circle at 12% 6%, #f8ffee 0%, rgba(248,255,238,0) 46%),
+      radial-gradient(circle at 92% 0%, #d9f1c3 0%, rgba(217,241,195,0) 52%),
+      radial-gradient(circle at 50% 108%, #cdeab8 0%, rgba(205,234,184,0) 55%),
+      linear-gradient(165deg, #f3fbe8 0%, #fffdf5 48%, #e7f5d8 100%);
+    background-attachment:fixed;
+  }
+  .card{
+    position:relative;
+    width:100%;
+    max-width:400px;
+    background:#fffdf5;
+    border:2px solid #cfe3c0;
+    border-radius:28px;
+    box-shadow:0 16px 40px rgba(30,42,30,.16), 0 3px 0 #e3f0d6;
+    padding:28px 20px 20px;
+    text-align:center;
+  }
+  .close{
+    position:absolute;
+    right:10px;
+    top:10px;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:1.5px solid #cfe0c4;
+    background:#f2faeb;
+    color:#2f6b3c;
+    font-size:17px;
+    font-weight:900;
+    line-height:1;
+    font-family:inherit;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .close:active{transform:translateY(1px)}
+  .cuc{
+    font-size:64px;
+    line-height:1.05;
+    filter:drop-shadow(0 6px 10px rgba(79,154,53,.22));
+  }
+  h1{
+    margin:6px 0 8px;
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:-.5px;
+    color:#23402a;
+  }
+  .msg{
+    margin:0 0 16px;
+    font-size:17px;
+    line-height:1.55;
+    font-weight:700;
+    color:#3a4a34;
+    word-break:keep-all;
+  }
+  .msg b{color:#3f8a2c;font-weight:900}
+  .code-label{
+    display:block;
+    font-size:12.5px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    color:#8a7b4a;
+    margin-bottom:6px;
+  }
+  .code{
+    display:block;
+    width:100%;
+    padding:12px 8px;
+    border-radius:16px;
+    border:2px dashed #e0c06a;
+    background:#fff8dc;
+    font-family:inherit;
+    font-variant-numeric:tabular-nums;
+    font-size:clamp(26px,8.2vw,36px);
+    font-weight:900;
+    letter-spacing:.07em;
+    color:#6a4a10;
+    line-height:1.15;
+    user-select:all;
+    -webkit-user-select:all;
+    overflow-wrap:anywhere;
+  }
+  .copy{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    min-height:52px;
+    margin-top:10px;
+    border-radius:16px;
+    border:2px solid #b9d9a2;
+    background:#f2faeb;
+    color:#24532d;
+    font-family:inherit;
+    font-size:16.5px;
+    font-weight:900;
+    cursor:pointer;
+  }
+  .copy:active{transform:translateY(1px);background:#e6f5da}
+  .status{
+    min-height:22px;
+    margin:8px 0 2px;
+    font-size:14px;
+    font-weight:800;
+    line-height:1.45;
+    color:#2f6b3c;
+    word-break:keep-all;
+  }
+  .status.warn{color:#a3641a}
+  .go{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    min-height:62px;
+    margin-top:6px;
+    border-radius:18px;
+    background:#7ac74f;
+    color:#fff;
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:-.2px;
+    text-decoration:none;
+    box-shadow:0 5px 0 #4f9a35;
+  }
+  .go:active{transform:translateY(2px);box-shadow:0 3px 0 #4f9a35}
+  .kingdom{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    width:100%;
+    min-height:52px;
+    margin-top:12px;
+    border-radius:16px;
+    border:2px solid #cfe3c0;
+    background:#fffdf5;
+    color:#2f6b3c;
+    font-size:16px;
+    font-weight:900;
+    text-decoration:none;
+  }
+  .kingdom:active{transform:translateY(1px);background:#f4f9ee}
+  .hint{
+    margin:10px 0 0;
+    font-size:12.5px;
+    line-height:1.5;
+    font-weight:700;
+    color:#87967f;
+    word-break:keep-all;
+  }
+  .close-text{
+    display:inline-block;
+    margin:6px auto 0;
+    padding:10px 18px;
+    min-height:44px;
+    background:none;
+    border:none;
+    color:#7a8b74;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:800;
+    text-decoration:underline;
+    text-underline-offset:3px;
+    cursor:pointer;
+  }
+  @media (max-width:340px){
+    .card{padding:24px 14px 16px}
+    h1{font-size:24px}
+    .msg{font-size:16px}
+    .go{font-size:19px;min-height:56px}
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <button class="close" id="btnClose" type="button" aria-label="닫기 · 초록꿈 왕국으로 이동">✕</button>
+  <div class="cuc" aria-hidden="true">🥒</div>
+  <h1>피클 초대장</h1>
+  <p class="msg">초록공주랑 왕국 만드는 중이에요.<br>초대장 <b>5장</b> 남았어요!</p>
+
+  <span class="code-label">초대 코드</span>
+  <div class="code" id="code" aria-label="초대 코드 F9WYQM7SSNJ5">F9WYQM7SSNJ5</div>
+  <button class="copy" id="btnCopy" type="button">📋 코드 복사</button>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <a class="go" href="https://pickle.com/i/F9WYQM7SSNJ5" target="_blank" rel="noopener">🥒 초대장 받기</a>
+  <a class="kingdom" href="https://greendreamstudio.github.io/green/">🏰 초록꿈 왕국 보러 가기 →</a>
+  <p class="hint">복사가 안 되면 위 초대 코드를 길게 눌러<br>직접 선택해 복사해 주세요.</p>
+  <button class="close-text" id="btnClose2" type="button">닫기 (초록꿈 왕국으로 이동)</button>
+</main>
+<script>
+(function(){
+  var CODE = 'F9WYQM7SSNJ5';
+  var KINGDOM = 'https://greendreamstudio.github.io/green/';
+  var statusEl = document.getElementById('status');
+  var btnCopy = document.getElementById('btnCopy');
+  var codeEl = document.getElementById('code');
+  var timer = null;
+
+  function say(text, isWarn){
+    statusEl.textContent = text;
+    statusEl.className = 'status' + (isWarn ? ' warn' : '');
+  }
+  function selectCode(){
+    try{
+      var range = document.createRange();
+      range.selectNodeContents(codeEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }catch(e){}
+  }
+  function legacyCopy(){
+    var ok = false;
+    var ta = document.createElement('textarea');
+    ta.value = CODE;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, CODE.length);
+      ok = document.execCommand('copy');
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function done(){
+    btnCopy.textContent = '✅ 복사됐어요!';
+    say('초대 코드가 복사됐어요. 아래 «초대장 받기»를 눌러 주세요.');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ btnCopy.textContent = '📋 코드 복사'; }, 2200);
+  }
+  function fail(){
+    selectCode();
+    say('자동 복사가 안 됐어요. 선택된 초대 코드를 길게 눌러 «복사»해 주세요.', true);
+  }
+  btnCopy.addEventListener('click', function(){
+    if(navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(done, function(){
+        if(legacyCopy()){ done(); } else { fail(); }
+      });
+    }else{
+      if(legacyCopy()){ done(); } else { fail(); }
+    }
+  });
+  codeEl.addEventListener('click', selectCode);
+
+  function goKingdom(){ location.href = KINGDOM; }
+  document.getElementById('btnClose').addEventListener('click', goKingdom);
+  document.getElementById('btnClose2').addEventListener('click', goKingdom);
+})();
+</script>
+</body>
+</html>

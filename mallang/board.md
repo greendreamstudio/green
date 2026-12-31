@@ -8,11 +8,11 @@
 
 ## 🔗 현재 뮤즈 작업실 링크
 
-**👉 [말랑이 작업실 게시판 열기](https://muse.ai/files/1479201318613548/1651509716298473/ojrrh15z1izbzhc3rz59o4iz/mallang-board.md)**
+**👉 [말랑이 작업실 게시판 열기](https://muse.ai/files/1479201318613548/1888859912116075/2vzo9h892y7otqqz9nqjzvu4/mallang-board.md)**
 
-🔗 https://muse.ai/files/1479201318613548/1651509716298473/ojrrh15z1izbzhc3rz59o4iz/mallang-board.md
+🔗 https://muse.ai/files/1479201318613548/1888859912116075/2vzo9h892y7otqqz9nqjzvu4/mallang-board.md
 
-- ⏳ **유효기간: 생성 후 48시간 만료 · 2026-12-31 만료 예정**
+- ⏳ **유효기간: 생성 후 48시간 만료 · 2027년 1월 2일 낮 12시 49분 만료 예정**
 - 📌 영구 주소: https://github.com/greendreamstudio/green/blob/main/mallang/board.md
 
 > 💡 *링크가 바뀌면 이 한 줄만 교체하면 영구 바로가기가 계속 작동합니다!*

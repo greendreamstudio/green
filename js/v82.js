@@ -97,7 +97,7 @@ function buildInvite(){
    '<p class="v82ip-msg">'+esc(I.msg)+'<br>'+esc(I.msg2)+'</p>'+
    '<div class="v82ip-code" id="v82IpCode">'+esc(I.code)+'</div>'+
    '<div class="v82ip-btns">'+extA(I.url,'🎟️ 초대장 받기','v82ip-go')+urlBtn(I.url,'초대 주소')+'</div>'+
-   '<div class="v82ip-page">'+extA(I.page,'📄 초대 페이지(invite.html) 열기','v82ip-pg')+'</div>'+
+   '<div class="v82ip-page">'+extA(I.page,'🎟️ 초대 페이지 열기','v82ip-pg')+'</div>'+
    '<div class="v82ip-foot"><button type="button" data-v82ipday="1">오늘 그만 보기</button><button type="button" data-v82ipclose="1">닫기</button></div>'+
   '</div>';
  D.body.appendChild(p);
@@ -141,7 +141,7 @@ function vthumb82(v){
 function tubeHtml82(){
  var vids=vids82();
  var h='<div class="v77card v82tube" id="v78TubeCard" data-v79="1" data-v81="1" data-v82="1">'+
-  '<h3>🎬 왕국 영상관 — 말랑이공주·달랑이 5초 영상 1~28호 + 🎊 새해 보너스 + 🎁 <small>제목을 누르면 썸네일·설명·버튼이 펼쳐져요 (미니앱 용량 0KB)</small></h3>'+
+  '<h3>🎬 왕국 영상관 — 말랑이공주·달랑이 5초 영상 1~28호 + 보너스 2개 (총 30개 · 🎊 새해 보너스 + 🎁) <small>제목을 누르면 썸네일·설명·버튼이 펼쳐져요 (미니앱 용량 0KB)</small></h3>'+
   '<p class="v77sub">평소에는 제목 한 줄만! 회차를 톡 누르면 아래로 <b>썸네일 + 설명 + 가로 1줄 버튼</b>이 열려요.</p>'+
   '<div class="v78vidlist v82vlist">';
  vids.forEach(function(v){
@@ -168,7 +168,7 @@ function tubeHtml82(){
  });
  h+='</div><div class="v77links v82tubefoot">'+extA('https://github.com/greendreamstudio/green/blob/main/mallang/README.md','📖 mallang/README.md (말랑이 영상 아카이브) ↗','pk')+
   extA('https://github.com/greendreamstudio/green/tree/main/mallang/videos','📁 mallang/videos 폴더 ↗','pk')+
-  extA('https://github.com/greendreamstudio/green/blob/main/mallang/videos/INDEX.md','📋 mallang/videos/INDEX.md (1~28호 목록) ↗','pk')+'</div>'+
+  extA('https://github.com/greendreamstudio/green/blob/main/mallang/videos/INDEX.md','📋 mallang/videos/INDEX.md (1~28호 + 보너스 2개 목록) ↗','pk')+'</div>'+
   '<p class="v77note">※ 모든 링크는 외부로 열려요. 미니앱에서 버튼이 안 열리면 «🔗 주소»를 눌러 주소를 길게 눌러 복사할 수 있어요. 15~27호는 달랑이 3D 클레이 5초 티저 · 미니앱에는 썸네일만 담고 영상은 GitHub에서 열어요.</p></div>';
  return h;
 }
@@ -248,9 +248,13 @@ function applyBooks82(){
  if(applyingBooks)return; applyingBooks=true;
  try{
   var box=Q('v74booksBody'); if(!box)return;
-  /* 1) 1분 코딩 카드 숨기고 목록 카드 삽입 */
+  /* v85: 이미 손본 화면이면 그대로 둬요 — DOM을 매번 다시 그려 MutationObserver가 무한 반복하던 문제 수정
+     (이 무한 반복이 메인스레드를 막아 «타임머신 고려 출발» 전환 화면이 멈추고 ✕도 먹통이 되었어요) */
   var cards={}; var firstCard=null;
   CODING_CARD_KEYS.forEach(function(k){ var c=findCodeCard(k); if(c){cards[k]=c; if(!firstCard)firstCard=c;} });
+  var _x0=Q('v82BooksExtra'), _c0=Q('v82CodeList');
+  if(_x0 && _x0.parentNode===box && _x0.__v82src===booksExtraHtml82() && (!firstCard || _c0)){ return; }
+  /* 1) 1분 코딩 카드 숨기고 목록 카드 삽입 */
   if(firstCard){
    Object.keys(cards).forEach(function(k){ cards[k].classList.add('v82codecard'); });
    var old=Q('v82CodeList'); if(old&&old.parentNode)old.parentNode.removeChild(old);
@@ -276,7 +280,7 @@ function applyBooks82(){
   /* 5) 새 카드들: 초보자 AI 입문 3종 세트 + 말랑이 방·서재 */
   var oldx=Q('v82BooksExtra'); if(oldx&&oldx.parentNode)oldx.parentNode.removeChild(oldx);
   var x=D.createElement('div'); x.id='v82BooksExtra'; x.className='v82booksextra';
-  x.innerHTML=booksExtraHtml82();
+  var _hx=booksExtraHtml82(); x.innerHTML=_hx; x.__v82src=_hx;
   var toc=null;
   qsa(':scope > .v74card', box).forEach(function(c){ var h=c.querySelector('h3'); if(h&&h.textContent.indexOf('내 서재 목차')>=0)toc=c; });
   if(toc&&toc.parentNode)toc.parentNode.insertBefore(x,toc); else box.appendChild(x);
@@ -319,7 +323,7 @@ function booksExtraHtml82(){
     '<li><b>재료 선반</b> — 주문서·그림·캡처·아이디어는 버리지 않고 모아요 («주문서는 역사니까»)</li>'+
     '<li><b>글쓰기 책상 Kstory 5권</b> — 《별을 기다리는 작은 정원》 · 《성잠이 비단 한복》 · 《붕어빵 토끼 새해 소원》 · 《치즈 고양이 봄 편지》 · 《영원한 봄이 머무는 곳》</li>'+
     '<li><b>완성작 도서관</b> — 완성한 책은 내 서재에, 완성한 영상은 왕국 영상관에 번호를 붙여 올려요</li>'+
-    '<li><b>영상관 기록</b> — 영상 1~28호 + 보너스 · 14호 《AI 비서의 황당한 전화》 22초 개그 · 영화 《별을 기다리는 작은 정원》 30초 예고편</li>'+
+    '<li><b>영상관 기록</b> — 영상 1~28호 + 보너스 2개 (총 30개) · 14호 《AI 비서의 황당한 전화》 22초 개그 · 영화 《별을 기다리는 작은 정원》 30초 예고편</li>'+
     '<li><b>말랑이 약속 4가지</b> — 모르는 건 모른다고 먼저 말해요 · 확인 안 한 건 확인했다고 하지 않아요 · 엄마 잘못이 아닌 일은 엄마 잘못이라고 하지 않아요 · 완성작은 도서관에, 재료는 방에 모아 둬요</li>'+
    '</ul></div>'+
   '<p class="v77note">원본 뮤즈 파일 링크(보조): '+extA(R.link||'#','🌸 mallang-room.md ↗','pk')+' · '+extA(L.link||'#','📚 mallang-library.md ↗','pk')+' — 두 링크는 <b>2027-01-01 12:54 / 12:57</b>에 만료되지만, 위 버튼으로 여는 내용은 왕국에 통째로 내장되어 있어 만료와 상관없이 영구히 볼 수 있어요.</p></div>';
@@ -665,7 +669,7 @@ function ensureKHome82(){
    var I=DATA.invite||{};
    var d=D.createElement('div'); d.id='v82KInvite'; d.className='v82kinvite';
    d.innerHTML='<button type="button" class="v82kinv-btn" data-v82inviteopen="1">🎟️ 피클 초대장</button>'+
-    extA(I.page||'https://greendreamstudio.github.io/green/invite.html','📄 invite.html ↗','v82kinv-a');
+    extA(I.page||'https://greendreamstudio.github.io/green/invite.html','🎟️ 초대 페이지 ↗','v82kinv-a');
    head.appendChild(d);
   }
  }catch(e){}
@@ -682,7 +686,7 @@ function drawerEnsure82(){
    var I=DATA.invite||{};
    var wrap=D.createElement('div'); wrap.id='v82DwInvite'; wrap.className='v82dwinvite';
    wrap.innerHTML='<button type="button" class="v82dwinv-btn" data-v82inviteopen="1">🎟️ 피클 초대장 다시 보기</button>'+
-    extA(I.page||'https://greendreamstudio.github.io/green/invite.html','📄 초대 페이지(invite.html) ↗','v82dwinv-a');
+    extA(I.page||'https://greendreamstudio.github.io/green/invite.html','🎟️ 초대 페이지 ↗','v82dwinv-a');
    setBlock.appendChild(wrap);
   }
  }catch(e){}
@@ -696,7 +700,7 @@ function drawerV69_82(){
   var I=DATA.invite||{};
   var wrap=D.createElement('div'); wrap.id='v82V69Invite'; wrap.className='v82dwinvite';
   wrap.innerHTML='<button type="button" class="v82dwinv-btn" data-v82inviteopen="1">🎟️ 피클 초대장 다시 보기</button>'+
-   extA(I.page||'https://greendreamstudio.github.io/green/invite.html','📄 초대 페이지(invite.html) ↗','v82dwinv-a')+
+   extA(I.page||'https://greendreamstudio.github.io/green/invite.html','🎟️ 초대 페이지 ↗','v82dwinv-a')+
    '<button type="button" class="v82dwinv-btn" data-v82veropen="1">📜 v83 달라진 점</button>';
   b.appendChild(wrap);
  }catch(e){}
@@ -704,9 +708,9 @@ function drawerV69_82(){
 /* ───────────── 🔊 외부 링크 안내 (미니앱: 새 창 타깃 제거) ───────────── */
 function patchNames82(){
  try{
-  var vb=Q('v79VaultTubeBtn'); if(vb&&vb.innerHTML.indexOf('1~28호')<0) vb.innerHTML='🎬 <b>왕국 영상관</b> <small>말랑이공주·달랑이 5초 영상 1~28호 보기 →</small>';
+  var vb=Q('v79VaultTubeBtn'); if(vb&&vb.innerHTML.indexOf('1~28호')<0) vb.innerHTML='🎬 <b>왕국 영상관</b> <small>말랑이공주·달랑이 5초 영상 1~28호 + 보너스 2개 (총 30개) 보기 →</small>';
   var b=qs('#subTabs button[data-tab="royaltube"]'); if(b){ b.setAttribute('data-name','🎬 왕국 영상관'); if(b.textContent.indexOf('영상관')<0)b.textContent='🎬 왕국 영상관'; b.setAttribute('data-v81kw','왕실튜브 영상관 말랑이공주 달랑이 5초 영상 티저 영화관 27호 초대장 invite'); }
-  var kt=Q('v79TubeChatBtn'); if(kt)kt.setAttribute('aria-label','왕국 영상관 열기 — 5초 영상 1~28호');
+  var kt=Q('v79TubeChatBtn'); if(kt)kt.setAttribute('aria-label','왕국 영상관 열기 — 1~28호 + 보너스 2개 (총 30개)');
  }catch(e){}
 }
 
@@ -1026,7 +1030,7 @@ function openCastleDoor(){
 }
 function openCastleWing(){
  openMenu('🏰 왕궁 — 옆 날개',[
-  {ic:'🎬',t:'왕국 영상관',s:'1~28호 + 🎁 보너스 · 팝업에서 바로 재생',act:function(){gateEnter('royaltube','legend',null,'🎬 왕국 영상관으로!');}},
+  {ic:'🎬',t:'왕국 영상관',s:'1~28호 + 보너스 2개 (총 30개) · 팝업에서 바로 재생',act:function(){gateEnter('royaltube','legend',null,'🎬 왕국 영상관으로!');}},
   {ic:'📻',t:'수노 라디오',s:'수요일 신곡 《별을 심어요》 · 앨범 커버 라디오',act:function(){gateEnter('v75sound','life',null,'📻 수노 라디오로!');}}
  ]);
 }
@@ -1164,7 +1168,7 @@ function urlPill(url,label){ return '<button type="button" class="v82urlbtn" dat
 function tubeHtml83(){
  var vids=videos83();
  var h='<div class="v77card v82tube v83tube" id="v78TubeCard" data-v79="1" data-v81="1" data-v82="1" data-v83="1">'+
-  '<h3>🎬 왕국 영상관 — 말랑이공주·달랑이 5초 영상 1~28호 + 🎊 새해 보너스 + 🎁 <small>제목을 누르면 썸네일·설명이 펼쳐지고, ▶ 썸네일을 누르면 팝업에서 바로 재생돼요</small></h3>'+
+  '<h3>🎬 왕국 영상관 — 말랑이공주·달랑이 5초 영상 1~28호 + 보너스 2개 (총 30개 · 🎊 새해 보너스 + 🎁) <small>제목을 누르면 썸네일·설명이 펼쳐지고, ▶ 썸네일을 누르면 팝업에서 바로 재생돼요</small></h3>'+
   '<p class="v77sub">평소에는 제목 한 줄만! 회차를 톡 누르면 <b>썸네일 + 설명 + 버튼</b>이 펼쳐지고, <b>▶ 썸네일을 누르면 진짜 영상 플레이어</b>가 팝업으로 떠요.</p>'+
   '<div class="v78vidlist v82vlist">';
  vids.forEach(function(v){
@@ -1196,7 +1200,7 @@ function tubeHtml83(){
  h+='</div><div class="v77links v82tubefoot">'+
   extPill('https://github.com/greendreamstudio/green/blob/main/mallang/README.md','📖 mallang/README.md (말랑이 영상 아카이브) ↗','pk')+
   extPill('https://github.com/greendreamstudio/green/tree/main/mallang/videos','📁 mallang/videos 폴더 ↗','pk')+
-  extPill('https://github.com/greendreamstudio/green/blob/main/mallang/videos/INDEX.md','📋 mallang/videos/INDEX.md (1~28호 목록) ↗','pk')+'</div>'+
+  extPill('https://github.com/greendreamstudio/green/blob/main/mallang/videos/INDEX.md','📋 mallang/videos/INDEX.md (1~28호 + 보너스 2개 목록) ↗','pk')+'</div>'+
   '<p class="v77note">※ ▶ 썸네일을 누르면 팝업 안에서 <b>진짜 인라인 플레이어</b>로 바로 재생돼요. 재생이 안 되는 곳에서는 «MP4 열기»·«🔗 MP4 주소»로 열어 주세요. 미니앱에는 썸네일만 담고 영상은 GitHub에서 불러와요.</p></div>';
  return h;
 }
@@ -1423,7 +1427,7 @@ function code9Html(){
  '<h5>⑤ playsinline을 꼭 넣어 주세요</h5><p>아이폰에서는 이 글자가 없으면 영상이 화면 밖으로 튀어나가요. <b>controls</b>(재생 버튼) · <b>playsinline</b>(화면 안에서 재생) · <b>poster</b>(썸네일 사진) 세 가지가 한 세트예요.</p>'+
  '<h5>⑥ 재생이 안 되는 곳도 있어요 — 폴백을 함께 둬요</h5><p>영상이 로드되다 실패하면 <b>error</b> 이벤트가 와요. 그때는 «MP4 열기»·«주소 복사» 버튼을 안내해요. 어떤 환경에서도 막히지 않게요!</p>'+
  '<div class="v74code">video.addEventListener("error", function(){\n  msg.hidden = false;\n  msg.textContent = "여기서는 바로 재생되지 않아요 — MP4 열기·주소 복사를 눌러 주세요.";\n});</div>'+
- '<h5>⑦ 오늘의 결과</h5><p>영상관 1~28호 + 보너스 모든 회차가 팝업 안에서 <b>진짜 영화관</b>처럼 재생돼요. 오늘 새로 도착한 《누에의 꿈》 10초 단편도 28호로 함께 들어왔어요!</p>'+
+ '<h5>⑦ 오늘의 결과</h5><p>영상관 1~28호 + 보너스 2개(총 30개) 모든 회차가 팝업 안에서 <b>진짜 영화관</b>처럼 재생돼요. 오늘 새로 도착한 《누에의 꿈》 10초 단편도 28호로 함께 들어왔어요!</p>'+
  '<p class="v82note">※ 코드는 어렵지 않게 «원리»만 설명해요. 진짜 코드가 궁금하면 언제든 초록공주에게 물어보세요!</p>';
 }
 function isCode9Read(){ try{ var s=lsGet('gdf_v74_books',{}); return !!(s.read&&s.read.c9); }catch(e){ return false; } }

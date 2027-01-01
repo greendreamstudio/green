@@ -197,21 +197,26 @@ D.addEventListener('click',function(e){
 },false);
 
 var V71_CHANGES=[
- '🎊 2027 새해 첫날! «새해 복 많이 받으세요 2027» — 열 마리 고양이 3D 클레이 5초 영상이 영상관 🎊 새해 보너스로 들어왔어요 (무음 · 깔끔한 클립)',
- '📚 그림책 PDF 책상 — 왕립 도서관 옆 «내 서재»에 그림책 16권을 모았어요. 책을 톡 누르면 주소창·GitHub 막대 없이 «화면만» 깔끔하게 보여 주는 뷰어가 열려요 (✕ 닫기 · 📄 새 탭에서 열기)',
- '📖 지피왕자 신간 3권 — 《새해 첫 페이지에 피어난 별》(한/영 2편 · 동물 6총사) · 《깃허브 첫걸음 도감》(한/영) · 《생활 공구 도감》(한/영 · 현관 디지털 도어락 건전지 교체) · 완독하면 ⭐ XP +14',
- '🎨 새해 수채화 특별전 11장 — 은하수 마법 서재 · 나무집 책방 · 무지개 성 · 6총사 수채화 초상 6장 · 이야기 모임 (미술관에서 누르면 크게)',
- '🌠 새해 앨범 커버 라디오 3곡 — 《올해의 마지막 별빛을 접으며》 · 《별을 심어요》 Ver.1 · Ver.2 앨범 커버와 함께 듣기 · 📅 365 달력 12월 31일 «오늘의 노래» 연결',
- '🐞 첫 화면 깜박임 정리 — 대문 첫 배경색을 그림과 같은 톤(세이지·크림)으로 맞추고, 대문에서 여는 메뉴 시트(왕궁 3구역 · 구름 · 나무 · 별채)가 «한 번에» 보이게 고쳤어요 · «움직임 줄이기» 설정을 켜면 반짝임이 멈춰요',
- '🛡️ 저장 안전장치 — 재시작(restartNow)이 도중에 실패하면 «성공 안내·새로고침»을 하지 않고 원래 저장값으로 되돌려요 · 복구권은 «100% 복원에 성공했을 때만» 차감해요',
- '🧹 버전 이력 아래 «Unable to play media» 상자 제거 · 🎬 영상관 1~13호 중복 버튼 정리(▶ 재생 하나 + 주소 하나) · 📌 «1~26호» → «1~28호» 통일 · 🎟️ invite.html «한 주기 5장 · 다 쓰면 다음 주기에 다시 5장» 안내',
- '💻 1분 코딩 #10 《prefers-reduced-motion으로 «깜박임»을 배려하는 법》 · 🎮 그린스 79 Games · Power 72 · Top 95.3% · 🥇8 🥈7 🥉5'
+ '🎊 2027 신년 오후 에디션! 새해 첫날 오후, 왕국이 한 번 더 새 단장을 했어요',
+ '📰 《왕궁신문》 코너가 생겼어요 — 왕실 신문사 «편집국장 말랑이공주» 현판 · 0호·1호 아카이브 · 🌅 해돋이·🎆 송구영신 화보 · 취재: 초록 기자 · 배달새: 동새',
+ '🎨 3D 클레이 왕국 홈 — 그림을 맨 위로 시원하게 올리고, 그림 바로 밑에 [💡 힌트] [💬 대화] [🎬 영상관] [🎟️ 초대장] 한 줄 버튼 바를 놓았어요',
+ '💡 힌트가 동글동글한 반짝 원형 하이라이트 + 이름 핀으로 바뀌었어요 — 비밀 그림문과 3D 클레이 왕국 모두! 박스 겹침이 사라졌어요',
+ '🐞 3D 대문 메뉴가 «닫고 다시 열면 무반응», «구름 메뉴가 짠하고 사라짐» 하던 버그를 고쳤어요 (대문이 켜져 있으면 메뉴가 항상 대문 위에!)',
+ '🐞 타임머신 «고려로 출발! 슈우웅~» 전환 화면에서 멈추고 ✕가 먹통이던 문제를 고쳤어요 — 원인은 서재 화면의 무한 반복 새로 그리기였어요 · 이제 ✕를 누르면 언제든 즉시 닫혀요',
+ '📋 메뉴 버튼에 «지금 몇 개 보기 · 전체 몇 개»를 함께 보여 줘요 (입문 메뉴와 전체 메뉴가 헷갈리지 않게)',
+ '🎬 영상관 개수 표기를 «1~28호 + 보너스 2개 (총 30개)»로 통일했어요',
+ '🎵 수노 금요일 신곡 《새해 첫 페이지》 Ver.1·Ver.2가 수노 라디오 맨 위에 도착! 365 달력 1월 1일 «오늘의 노래»와 해돋이 화보도 함께 열려요',
+ '📚 그림책 PDF 책상이 16권 → 19권 (새 그림책 3권 추가) · 🌟 Kstory 공개 책장 8권 · 🐦💜 오타 삼총사 «성잠이·동새·보라» 소개 카드',
+ '✨ 별빛의 정원 — 별빛 이름을 직접 짓고, 내 기기에만 사진·영상을 간직해요 (IndexedDB · 외부 전송 0건)',
+ '🕹️ 오락실 수채화 홀 — 오른쪽 소파 «🛋️ 잠깐 쉬기»(소소한 행복 뽑기: 오늘의 명언 한·영 · 선물 · 꽝!) · 카페 바 «☕ 간식·차 한 잔»(말차·딸기 라떼 · 유자차 3분 레시피 «띠링!») · 줄바꿈 정리',
+ '🌱 내 밭 아래 «종자개량실» — 하루 한 번 하이브리드 씨앗 받기 · 🎟️ 초대 페이지 문구를 «남은 초대장 3/5장 · 5장을 모두 쓰면 다음 날 다시 5장으로 충전»으로 정확하게!'
 ];;
 function openUpdateSheet(){
- var body='<details class="v71det" open><summary>✨ 오늘 뭐가 달라졌나요? — v84 쉬운 말 요약</summary><ul class="v71chg">'+
+ var body='<details class="v71det" open><summary>✨ 오늘 뭐가 달라졌나요? — v85 쉬운 말 요약</summary><ul class="v71chg">'+
   V71_CHANGES.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></details>'+
   '<details class="v71det"><summary>🕰️ 왕국 발자취</summary><div class="v71trail">'+
-   [['v84','🎊 새해 첫날·📖 신간 3권·📚 그림책 PDF 책상·🎬 새해 인사 영상·🐞 첫 화면 깜박임 정리 (지금)'],
+   [['v85','📰 왕궁신문·🎨 3D 클레이 홈 새 단장·💡 원형 힌트·🐞 메뉴 무반응/타임머신 멈춤 수정·🎵 새해 첫 페이지·✨ 별빛의 정원·🕹️ 소소한 행복·🌱 종자개량실 (지금)'],
+   ['v84','🎊 새해 첫날·📖 신간 3권·📚 그림책 PDF 책상·🎬 새해 인사 영상·🐞 첫 화면 깜박임 정리'],
    ['v83','🏰 대문 핫스팟 대개편·🎬 인라인 영상관·📚 숨은그림찾기 도서관·🪵 잠긴 책 선명도·🏺 유물 도감 정리'],
    ['v82','🎟️ 피클 초대 팝업·invite.html·영상관 아코디언·1분 코딩 서랍·책장 해금·index 분할'],
    ['v81','🎨 3D 클레이 대문·쌍둥이 갤러리·재시작 스냅샷 안전·철학과·명예 상장'],['v80','🖼️ 왕국 홈 숨은그림찾기 메뉴·가훈 현판·새 책 3권·로딩 다이어트'],['v79','♨️ 왕실 온천·인형뽑기 2단계·수노 앨범 라디오·Kstory·팝업→챗창'],['v78','📚 삼 남매 도서관·왕실 가족관·누에 도감·오늘의 책 카드·5아이콘 하단 바'],['v77','🎵 음악·코딩 달력·2단계 그린스·꿈의 정원·고양이 박물관·하루 영어책'],['v76','🎄 성탄절 에디션·비밀 그림문·레벨업 룰렛·행운엽전방 9×5'],['v75','🎄 크리스마스 이브·행운엽전방·초록 골프장·바닷속 도감'],['v74','✨ 마음의 선물·우주지도 깜박임 수정·명언·행운쿠키·씨앗 도감·타임머신'],['v73','🎂 생신 에디션·눈 건강 정원·세계 카드 도감·생활지식대·스포츠센터'],['v72','💬 초록공주와 대화·행운엽전방·보관함·초간단 3탭·3대 명언'],['v71','🌍 대륙·창작·나눔 대확장'],['v70','상단 2줄 HUD·수채화 지도 6장·도서관·오락실·하늘공원·PC 3단·모험 RPG'],['v69','☰ 서랍·검색용 지도·국제 무역·주민 돌봄 7색·초리 오두막'],['v68','아바타 꾸미기·뮤지컬 극장'],['v60','제국의 대장정(태양계·행성)'],['v53','왕립 도서관·큐넷·생활 확장'],['v50','골든 에디션']].map(function(x){return '<div><b>'+x[0]+'</b> '+esc(x[1])+'</div>';}).join('')+
@@ -222,7 +227,7 @@ function openUpdateSheet(){
    '<button type="button" class="pri" data-v71memosend="1">📝 메모 남기기</button>'+
    '<div id="v71MemoList" class="v71memo-list">'+memoListHtml()+'</div>'+
   '</details>';
- sheetCard('v71UpdateSheet','📜 초록꿈 왕국 v84 안내',body);
+ sheetCard('v71UpdateSheet','📜 초록꿈 왕국 v85 안내',body);
 }
 function memoListHtml(){
  var s=st71('gdf_v71_memo',{});if(!Array.isArray(s.list))s.list=[];
@@ -2846,7 +2851,7 @@ function renderDrawerBody(){
    '<button type="button" data-v72tool="search">🔍 통합 검색</button>'+
    '<button type="button" data-v72tool="fav">⭐ 즐겨찾기</button>'+
    '<button type="button" data-v72tool="start">🏁 시작 화면 다시 고르기</button>'+
-   '<button type="button" data-v72tool="changes">📜 v84 달라진 점</button>'+
+   '<button type="button" data-v72tool="changes">📜 v85 달라진 점</button>'+
    '<button type="button" data-v72tool="guide">📘 공략집</button>'+
    '<button type="button" data-v72tool="map">🗺️ 왕국 지도</button>'+
    '<button type="button" data-v72tool="sound">🔊 효과음 켜기/끄기</button>'+
@@ -6816,8 +6821,10 @@ function tmTravel(era,done){
  var box=$('v75Travel'); if(!box){box=D.createElement('div'); box.id='v75Travel'; box.innerHTML='<div class="stars"></div><div class="ship">⏳</div><div class="tx"></div>'; D.body.appendChild(box);}
  var label=(ERAS.filter(function(e){return e[0]===era;})[0]||['','',''])[1];
  box.querySelector('.tx').textContent=label+'로 출발! 슈우웅~';
- D.body.classList.add('v75-travel-on');
- setTimeout(function(){ D.body.classList.remove('v75-travel-on'); if(done)done(); }, 900);
+  try{ if(W.__v75tmTravelTimer){ clearTimeout(W.__v75tmTravelTimer); W.__v75tmTravelTimer=null; } }catch(e){}
+  D.body.classList.add('v75-travel-on');
+  /* v85: 타이머 id를 밖에 두어 ✕를 누르면 언제든 즉시 취소 · done()이 오류를 내도 오버레이가 남지 않게 */
+  W.__v75tmTravelTimer=setTimeout(function(){ W.__v75tmTravelTimer=null; try{ D.body.classList.remove('v75-travel-on'); }catch(e){} try{ if(done)done(); }catch(e){ (W.__v85errs=W.__v85errs||[]).push('tm:'+e); } try{ D.body.classList.remove('v75-travel-on'); }catch(e){} }, 900);
 }
 function renderTM(){
  var box=bodyBox('v75tm'); if(!box)return;

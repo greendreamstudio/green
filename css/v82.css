@@ -455,3 +455,195 @@ body.v76-gate-on #v82Sheet.on *,body.v76-gate-on #v82Zoom.on *,body.v76-gate-on 
 .v84libhot{border-radius:12px}
 .v83lib .v70li-img.v83libhint .v84libhot .v70hot-lb{background:#fff7c4;color:#5a3e08}
 
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v85 CSS · 🎊 2027 신년 오후 에디션 (2027-01-01)
+   ══════════════════════════════════════════════════════════════════════════ */
+/* ① 비밀 그림문 힌트 정리 — 큰 글자 상자 삭제 · 얇은 ✕ 닫기 · 동글동글 반짝 하이라이트 */
+#v78GateHintBox{display:none!important}
+#v85HintClose{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:100099;display:none;align-items:center;gap:4px;min-height:32px;padding:0 14px;border-radius:999px;border:1.5px solid #e0c06a;background:rgba(255,253,244,.97);color:#6a4a10;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.2px;box-shadow:0 3px 10px rgba(60,45,10,.22);cursor:pointer;white-space:nowrap}
+#v85HintClose.show{display:inline-flex}
+#v85HintClose:active{transform:translateX(-50%) scale(.96)}
+#v76Gate.v83-hint .v83gh{background:radial-gradient(ellipse at 50% 50%,rgba(255,250,210,.46) 0%,rgba(255,243,176,.22) 56%,rgba(255,243,176,0) 100%)!important;box-shadow:0 0 0 2px rgba(255,214,84,.95) inset,0 0 12px rgba(255,224,102,.55)!important;border-radius:999px!important;animation:v85bub 1.9s ease-in-out infinite!important}
+@keyframes v85bub{0%,100%{box-shadow:0 0 0 2px rgba(255,214,84,.82) inset,0 0 8px rgba(255,224,102,.38)}50%{box-shadow:0 0 0 2.6px rgba(255,214,84,1) inset,0 0 18px rgba(255,224,102,.75)}}
+#v76Gate.v83-hint .v83gh .lb{background:#fffdf4f2;border:1.5px solid #e0bd63;color:#5a3f0c;box-shadow:0 2px 6px rgba(70,50,10,.26);font-size:9.5px;line-height:1.25;padding:2px 7px}
+@media (prefers-reduced-motion: reduce){#v76Gate.v83-hint .v83gh,.v80k-art.v81gate.hint-on .v80hs{animation:none!important}}
+
+
+/* ③ 나무 4그루 라벨 핀이 서로 겹치지 않게 자리 나누기 (지구 살리기·생태 ↕ 오늘의 열매 / 나무·숲 도감 ↔ 왕국 철학과) */
+#v76Gate .v83gh-tree1 .lb{top:24%!important;bottom:auto!important;left:50%!important}
+#v76Gate .v83gh-tree3 .lb{top:88%!important;bottom:auto!important;left:50%!important}
+#v76Gate .v83gh-tree2 .lb{top:25%!important;bottom:auto!important;left:50%!important}
+#v76Gate .v83gh-tree4 .lb{top:80%!important;bottom:auto!important;left:72%!important}
+
+/* ② 3D 클레이 왕국 홈 레이아웃 — 그림 먼저 · 그림 아래 1줄 버튼 바 */
+#v72KHome.v85khome .v72k-head{display:none!important}
+#v72KHome.v85khome .v80k-cap{display:none!important}
+#v72KHome.v85khome .v80k-tip{padding:5px 2px 0;font-size:9.6px}
+#v72KHome.v85khome #v80KArt{margin-top:0}
+.v85k-bar{display:flex;gap:6px;margin:7px 2px 2px;padding:0}
+.v85k-bar .v85kb{flex:1 1 0;min-width:0;min-height:43px;padding:0 3px;border-radius:12px;border:1.6px solid #bcd6ab;background:#f4fbee;color:#24532d;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.35px;white-space:nowrap;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v85k-bar .v85kb.hint{border-color:#e0c06a;background:#fff7d6;color:#6a4a10}
+.v85k-bar .v85kb.hint.on{background:#ffe89a;border-color:#d9a93c}
+.v85k-bar .v85kb:active{transform:translateY(1px)}
+/* 3D 클레이 힌트도 동글동글 반짝 원형 + 라벨 핀 (가운데 정렬) */
+.v80k-art.v81gate.hint-on .v80hs{background:radial-gradient(ellipse at 50% 50%,rgba(255,250,214,.5) 0%,rgba(255,244,190,.24) 55%,rgba(255,244,190,0) 100%)!important;box-shadow:0 0 0 2px rgba(255,214,84,.95) inset,0 0 12px rgba(255,224,102,.55)!important;border-radius:999px!important;animation:v85bub 1.9s ease-in-out infinite!important}
+.v80k-art.v81gate.hint-on .v80hs>.v80hs-lb{top:50%!important;left:50%!important;background:#fffdf4f2;border:1.5px solid #e0bd63;color:#5a3f0c;box-shadow:0 2px 6px rgba(70,50,10,.26)}
+.v80k-pic.v81pic{border-radius:16px}
+/* ④ 메뉴 개수 라벨 */
+.v85mcnt{font-size:9.5px;color:#8a9b85;font-weight:800;margin-left:4px;letter-spacing:-.2px}
+/* ⑥ 공용 */
+.v85lnk{display:inline-flex;align-items:center;gap:3px;min-height:34px;padding:5px 10px;border-radius:999px;border:1.4px solid #cfe0c4;background:#f4f9ee;color:#2f6b3c;font-size:10.5px;font-weight:900;text-decoration:none;word-break:keep-all;line-height:1.25}
+.v85lnk:active{transform:translateY(1px)}
+.v85imgbig{margin:0;text-align:center}
+.v85imgbig img{max-width:100%;height:auto;border-radius:14px;border:1.6px solid #e4d3a4;display:block;margin:0 auto}
+.v85cb{display:inline-block;font-size:8.5px;line-height:1;margin-left:1px;vertical-align:middle}
+.v85cb.gold{filter:drop-shadow(0 0 2px #ffe066)}
+.v85cb.grn{filter:drop-shadow(0 0 2px #b7e4a0)}
+
+/* ⑦ 《왕궁신문》 카드 + 편집국장 현판 */
+.v85news .v85plaque{display:flex;align-items:center;gap:9px;margin:6px 0 6px;padding:8px 10px;border-radius:13px;border:1.8px solid #d9b45f;background:linear-gradient(160deg,#fffdf2,#f9efd2);box-shadow:0 2px 8px rgba(90,65,15,.14)}
+.v85plaque .v85pl-ic{font-size:24px;line-height:1;flex:0 0 auto}
+.v85plaque .v85pl-t{display:flex;flex-direction:column;min-width:0}
+.v85plaque .v85pl-t small{font-size:9.5px;font-weight:800;color:#8a7b4a;letter-spacing:.4px}
+.v85plaque .v85pl-t b{font-size:13.5px;font-weight:900;color:#6a4a10;letter-spacing:-.2px}
+.v85np-issues{display:flex;flex-direction:column;gap:6px;margin:7px 0 7px}
+.v85np-issue{display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:7px 9px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v85np-issue b{font-size:12px;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px}
+.v85np-issue b em{font-style:normal;font-size:9px;font-weight:900;color:#6b4a08;background:#ffe9a8;border-radius:999px;padding:1px 6px;white-space:nowrap}
+.v85np-issue small{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.35;word-break:keep-all;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.v85np-issue .ar{color:#8a7a4a;flex:0 0 auto}
+.v85np-issue:active{transform:translateY(1px)}
+.v85np-links{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 2px}
+.v85np-tabs{display:flex;gap:5px;margin-bottom:8px}
+.v85np-tab{flex:1 1 0;min-height:36px;border-radius:999px;border:1.4px solid #cfe0c4;background:#f4f9ee;color:#2f6b3c;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
+.v85np-tab.on{background:#fff7d6;border-color:#e0c06a;color:#6a4a10}
+.v85np-sheet{padding:0 2px}
+.v85np-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.v85np-no{font-size:12px;font-weight:900;color:#6a4a10;background:#fff7d6;border:1.3px solid #e0c06a;border-radius:999px;padding:2px 9px}
+.v85np-date{font-size:10px;font-weight:900;color:#5e7a60}
+.v85np-badge{font-size:9.5px;font-weight:900;color:#2f6b3c;background:#eaf7df;border:1.2px solid #bcd6ab;border-radius:999px;padding:2px 8px}
+.v85np-title{margin:5px 0 3px;font-size:15px;font-weight:900;color:#23402a;line-height:1.4;word-break:keep-all}
+.v85np-meta{margin:0 0 6px;font-size:10px;font-weight:800;color:#8a9b85}
+.v85np-h{margin:10px 0 4px;font-size:12.5px;font-weight:900;color:#2f5c39}
+.v85np-p{margin:0 0 7px;font-size:12.5px;line-height:1.7;font-weight:700;color:#33422f;word-break:keep-all}
+.v85np-li{margin:0 0 4px;padding-left:2px;font-size:12px;line-height:1.6;font-weight:800;color:#33422f;word-break:keep-all}
+.v85np-credit{margin:8px 0 2px;font-size:10px;font-weight:900;color:#8a7b4a;text-align:right}
+.v85np-photos{display:grid;grid-template-columns:1fr;gap:7px;margin:8px 0}
+.v85np-photos.two{grid-template-columns:1fr 1fr}
+.v85np-ph{margin:0;border-radius:12px;overflow:hidden;border:1.5px solid #e4d3a4;background:#fffdf4}
+.v85np-ph img{display:block;width:100%;height:auto}
+.v85np-ph figcaption{padding:4px 6px;font-size:9.5px;font-weight:900;color:#6a4a10;text-align:center;background:#fff8e3;word-break:keep-all}
+/* ⑧ 365 달력 카드 */
+.v85cal-card{margin:6px 0 2px;padding:8px 9px;border-radius:13px;border:1.5px solid #e4d3a4;background:#fffdf4}
+.v85cal-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.v85cal-badge{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:999px;background:#fff7d6;border:1.3px solid #e0c06a;color:#6a4a10;white-space:nowrap}
+.v85cal-badge.grn{background:#eaf7df;border-color:#bcd6ab;color:#2f6b3c}
+.v85cal-badge.gold{background:#fff3c4;border-color:#e0b94e}
+.v85cal-fig{margin:0 0 7px;border-radius:12px;overflow:hidden;border:1.4px solid #e4d3a4}
+.v85cal-fig img{display:block;width:100%;height:auto}
+.v85cal-fig figcaption{padding:4px 6px;font-size:9.5px;font-weight:900;color:#6a4a10;text-align:center;background:#fff8e3;word-break:keep-all}
+.v85cal-song b{display:block;font-size:11.5px;color:#23402a;margin-bottom:4px}
+.v85cal-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+/* ⑨ 수노 신곡 라디오 */
+.v85radio .v85rad-row{display:flex}
+/* ⑩ Kstory 공개 책장 */
+.v85ks-list{display:flex;flex-direction:column;gap:5px;margin:6px 0 4px}
+.v85ks-row{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 9px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;color:#23402a;text-decoration:none}
+.v85ks-row .ic{font-size:18px;flex:0 0 auto}
+.v85ks-row .tt{flex:1 1 auto;min-width:0}
+.v85ks-row .tt b{display:block;font-size:12px;line-height:1.3;word-break:keep-all}
+.v85ks-row .tt small{display:block;font-size:10px;font-weight:800;color:#6a7f68;margin-top:1px}
+.v85ks-row .ar{color:#8a7a4a;font-weight:900}
+.v85ks-row:active{transform:translateY(1px)}
+/* ⑭ 오타 삼총사 마스코트 카드 */
+.v85ms-grid{display:flex;flex-direction:column;gap:6px;margin-top:5px}
+.v85ms{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:start;padding:7px 9px;border-radius:12px;border:1.4px solid #dbe8d2}
+.v85ms.c1{background:#f2fbe9;border-color:#cfe6bf}
+.v85ms.c2{background:#eef9f3;border-color:#bfe3d2}
+.v85ms.c3{background:#f4f0fb;border-color:#d9cdf0}
+.v85ms .v85ms-ic{font-size:24px;line-height:1.3;grid-row:span 2;text-align:center}
+.v85ms b{font-size:12.5px;color:#23402a}
+.v85ms small{display:block;grid-column:2;font-size:10.5px;font-weight:800;color:#4d6550;line-height:1.5;word-break:keep-all}
+.v85ms small em{font-style:normal;font-weight:900;color:#2f6b3c}
+
+/* ⑪ 별빛의 정원 */
+.v85star-namer{margin:7px 0 8px;padding:8px 9px;border-radius:13px;border:1.5px solid #d9cdf0;background:linear-gradient(160deg,#faf7ff,#f3effb)}
+.v85star-namer label{display:block;font-size:11px;font-weight:900;color:#5b4a86;margin-bottom:4px}
+.v85star-inrow{display:flex;gap:6px;align-items:center}
+.v85star-inrow input{flex:1 1 auto;min-width:0;min-height:38px;padding:0 10px;border-radius:11px;border:1.5px solid #cfc2ea;background:#fff;color:#2e2a44;font-family:inherit;font-size:13px;font-weight:800}
+.v85star-cur{margin:5px 0 0;font-size:10.5px;font-weight:800;color:#5b4a86}
+.v85star-cur b{font-size:12px;color:#3f2f7a}
+.v85star-media{margin-top:6px;padding:8px 9px;border-radius:13px;border:1.5px dashed #c9bfe3;background:#fbfaff}
+.v85star-mh{display:block;font-size:12px;font-weight:900;color:#3f2f7a;margin-bottom:3px}
+.v85star-btns{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:5px 0 6px}
+.v85star-add{cursor:pointer}
+.v85star-cap{font-size:10px;font-weight:900;color:#6a5f8a}
+.v85star-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.v85star-empty{grid-column:1/-1;margin:4px 0;font-size:11px;font-weight:800;color:#7a7196;line-height:1.5;word-break:keep-all}
+.v85star-item{border-radius:12px;overflow:hidden;border:1.4px solid #d9cdf0;background:#fff}
+.v85star-th{position:relative;background:#efeaf8;aspect-ratio:1/1;overflow:hidden}
+.v85star-th img,.v85star-th video{display:block;width:100%;height:100%;object-fit:cover}
+.v85star-vtag{position:absolute;right:5px;top:5px;font-size:11px;background:#00000066;color:#fff;border-radius:999px;padding:1px 5px}
+.v85star-info{padding:5px 6px 6px}
+.v85star-info b{display:block;font-size:10.5px;color:#2e2a44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v85star-info small{display:block;font-size:9px;font-weight:800;color:#7a7196;margin-top:1px}
+.v85star-acts{display:flex;gap:5px;margin-top:5px}
+.v85star-mini{flex:1 1 0;min-height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;border:1.3px solid #cfc2ea;background:#f6f2ff;color:#4a3a80;font-family:inherit;font-size:10px;font-weight:900;cursor:pointer}
+.v85star-mini.del{border-color:#efc9c9;background:#fff3f3;color:#9a3b3b}
+
+/* ⑫⑭ 오락실 소파·카페 핫스팟 + 소소한 행복 뽑기 + 카페 레시피 */
+.v85fun-hot{position:absolute;border:0;background:transparent;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:14px;z-index:3}
+.v85fun-hot span{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;background:#fffdf2f5;border:1.5px solid #e0bd63;color:#5a3f0c;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 2px 6px rgba(70,50,10,.25);pointer-events:none}
+.v85fun-hot:active span{background:#fff3c4}
+.v85fun-hot.sofa{left:60%;top:73%;width:40%;height:26%}
+.v85fun-hot.cafe{left:74%;top:43%;width:26%;height:28%}
+.v63pay{flex-wrap:wrap!important}
+.v63pay .seg{flex:1 1 auto!important;min-width:0}
+.v63pay button{white-space:nowrap!important;word-break:keep-all}
+.v63pay .note{flex:1 1 100%!important;margin-top:2px}
+.v79hm-btn small{word-break:keep-all!important}
+.v79find-head b,.v79find-prog{white-space:nowrap!important;word-break:keep-all!important}
+.v85fun-wrap{text-align:center;padding:10px 6px 4px}
+.v85fun-ic{font-size:38px;line-height:1.1;margin-bottom:4px}
+.v85fun-q{font-size:14px;font-weight:900;color:#3a2f5e;line-height:1.6;word-break:keep-all}
+.v85fun-q.en{font-size:11px;font-weight:800;color:#6a5f8a;margin-top:2px}
+.v85fun-rw{font-size:15px;font-weight:900;color:#2f6b3c;margin:4px 0}
+.v85fun-bonus{display:block;margin-top:4px;font-size:10px;font-weight:900;color:#6a4a10}
+.v85fun-n{display:block;margin-top:6px;font-size:10px;font-weight:800;color:#8a9b85}
+.v85fun-again{display:flex;gap:6px;justify-content:center;margin-top:8px;padding-bottom:4px}
+.v85cafe-note,.v85lab-note{margin:0 0 7px;font-size:11px;font-weight:900;color:#2f5c39;word-break:keep-all}
+.v85rec-card{margin:0 0 8px;padding:8px 9px;border-radius:13px;border:1.5px solid #e4d3a4;background:#fffdf4}
+.v85rec-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.v85rec-ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;border:1.3px solid #e4d3a4}
+.v85rec-tt{flex:1 1 auto;min-width:0}
+.v85rec-tt b{display:block;font-size:13px;font-weight:900;color:#23402a}
+.v85rec-tt small{display:block;font-size:10px;font-weight:800;color:#6a7f68;margin-top:1px;word-break:keep-all}
+.v85rec-steps{margin:0 0 7px;padding-left:18px}
+.v85rec-steps li{font-size:11.5px;line-height:1.6;font-weight:800;color:#33422f;word-break:keep-all;margin-bottom:2px}
+.v85rec-btns{display:flex;gap:5px}
+.v85vend{flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:42px;padding:0 5px 0 11px;border-radius:999px;border:1.6px solid #d9b45f;background:linear-gradient(160deg,#fffdf2,#ffeec4);color:#6a4a10;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.v85vend .v85vend-r{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:999px;background:#ffd76e;color:#5a3f0c;font-weight:900;box-shadow:0 2px 0 #d9a93c inset}
+.v85vend:active{transform:translateY(1px)}
+.v85cafe-foot{margin:2px 0 2px;font-size:10px;font-weight:800;color:#7c8b76;line-height:1.5;word-break:keep-all}
+.v85cafe3{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.v85cafe-chip{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;border:1.3px solid #e4d3a4;font-size:10.5px;font-weight:900;color:#4a3a14;white-space:nowrap}
+/* ⑬ 종자개량실 */
+.v85seedlab{margin-top:8px}
+.v85lab-list{display:flex;flex-direction:column;gap:6px}
+.v85lab-card{padding:7px 9px;border-radius:12px;border:1.4px solid #dbe8d2}
+/* ⑮ 타임머신 오버레이 — 모래시계 가운데 유지 + ✕ 닫기 버튼 */
+#v75Travel .ship{animation:v85fly 1.5s ease-in-out infinite!important}
+@keyframes v85fly{0%,100%{transform:translateX(-16px) rotate(-5deg)}50%{transform:translateX(16px) rotate(5deg)}}
+#v75Travel .tx{padding:0 18px;line-height:1.4}
+.v85travel-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:5;min-height:38px;padding:0 14px;border-radius:999px;border:1.6px solid #cfdcae;background:#fffef6f2;color:#2f5c39;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px rgba(30,50,40,.18);white-space:nowrap}
+.v85travel-x:active{transform:translateY(1px)}
+
+/* ☰ 서랍 «안내·설명글» 버튼 + 안내 시트 */
+.v85guide-btn{margin-top:5px}
+.v85guide h4{margin:10px 0 4px;font-size:12.5px;font-weight:900;color:#2f5c39}
+.v85guide h4:first-child{margin-top:0}
+.v85guide p{margin:0 0 7px;font-size:12px;line-height:1.68;font-weight:700;color:#33422f;word-break:keep-all}
+.v85guide b{color:#23402a;font-weight:900}
+.v85guide-foot{margin-top:8px!important;padding-top:6px;border-top:1.2px dashed #dbe8d2;font-size:10.5px!important;color:#6a7f68!important}

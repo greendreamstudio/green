@@ -56,6 +56,8 @@
     align-items:center;
     justify-content:center;
   }
+  .close{z-index:5}
+  .cuc{pointer-events:none}
   .close:active{transform:translateY(1px)}
   .cuc{
     font-size:64px;
@@ -78,6 +80,15 @@
     word-break:keep-all;
   }
   .msg b{color:#3f8a2c;font-weight:900}
+  .stock{
+    display:inline-flex;align-items:center;gap:8px;
+    margin:0 auto 12px;padding:8px 16px;border-radius:999px;
+    border:2px solid #b9d9a2;background:#f2faeb;
+  }
+  .stock-lb{font-size:12.5px;font-weight:900;color:#5f7a58;letter-spacing:-.2px}
+  .stock b{font-size:17px;font-weight:900;color:#24532d}
+  .msg.small{font-size:14.5px;margin:0 0 14px;color:#4a5a44}
+  .msg.small b{color:#3f8a2c}
   .code-label{
     display:block;
     font-size:12.5px;
@@ -200,10 +211,12 @@
 </head>
 <body>
 <main class="card">
-  <button class="close" id="btnClose" type="button" aria-label="닫기 · 초록꿈 왕국으로 이동">✕</button>
+  <button class="close" id="btnClose" type="button" aria-label="닫기 · 초록꿈 왕국으로 돌아가기">✕</button>
   <div class="cuc" aria-hidden="true">🥒</div>
   <h1>피클 초대장</h1>
-  <p class="msg">초록공주랑 왕국 만드는 중이에요.<br>초대 링크는 <b>한 주기에 5개</b> — 다 쓰면 <b>다음 주기에 다시 5개</b>로 채워져요!</p>
+  <p class="msg">초록공주랑 왕국 만드는 중이에요.</p>
+  <div class="stock" role="status"><span class="stock-lb">남은 초대장</span><b>3 / 5장</b></div>
+  <p class="msg small">매일 자동으로 채워지지 않아요.<br><b>5장을 모두 쓰면 다음 날 다시 5장</b>으로 충전돼요!</p>
 
   <span class="code-label">초대 코드</span>
   <div class="code" id="code" aria-label="초대 코드 F9WYQM7SSNJ5">F9WYQM7SSNJ5</div>
@@ -213,7 +226,7 @@
   <a class="go" href="https://pickle.com/i/F9WYQM7SSNJ5" target="_blank" rel="noopener">🥒 초대장 받기</a>
   <a class="kingdom" href="https://greendreamstudio.github.io/green/">🏰 초록꿈 왕국 보러 가기 →</a>
   <p class="hint">복사가 안 되면 위 초대 코드를 길게 눌러<br>직접 선택해 복사해 주세요.</p>
-  <button class="close-text" id="btnClose2" type="button">닫기 (초록꿈 왕국으로 이동)</button>
+  <button class="close-text" id="btnClose2" type="button">✕ 닫기 (초록꿈 왕국으로 돌아가기)</button>
 </main>
 <script>
 (function(){
@@ -274,9 +287,17 @@
   });
   codeEl.addEventListener('click', selectCode);
 
-  function goKingdom(){ location.href = KINGDOM; }
-  document.getElementById('btnClose').addEventListener('click', goKingdom);
-  document.getElementById('btnClose2').addEventListener('click', goKingdom);
+  /* v85: 위 «✕» 닫기 — 창 닫기를 먼저 시도하고, 앱 안 브라우저처럼 닫기가 막히면 index.html로 돌아가요 */
+  function closeInvite(){
+    try{ window.close(); }catch(e){}
+    setTimeout(function(){
+      try{ if(document.hidden||window.closed) return; }catch(e){}
+      try{ if(window.opener && !window.opener.closed){ window.opener.focus(); } }catch(e){}
+      try{ location.href = 'index.html'; }catch(e){ location.href = KINGDOM; }
+    }, 240);
+  }
+  document.getElementById('btnClose').addEventListener('click', closeInvite);
+  document.getElementById('btnClose2').addEventListener('click', closeInvite);
 })();
 </script>
 </body>

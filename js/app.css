@@ -4385,7 +4385,7 @@ button.v56-full:active{transform:none}
 
 /* ── 상단 [← 뒤로][✕] ↔ 프로필(Lv.87) 겹침 제거 ── */
 body.v65-king #v50HeadProfile .hp-av svg{display:none!important}
-body.v65-king #v50HeadProfile .hp-av{background:url(../assets/king_1.webp) center/contain no-repeat #eef7e8!important}
+body.v65-king #v50HeadProfile .hp-av{background:url(data:image/webp;base64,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) center/contain no-repeat #eef7e8!important}
 body.v65-xbar-on header#v61Head .v50-head-top{padding-right:104px}
 body.v65-xbar-on header#v61Head h1{font-size:16.5px}
 #v65Dash{padding:2px 2px 10px}
@@ -8520,3 +8520,823 @@ body.v72-tab-chat #v72Chat,body.v72-tab-vault #v72Vault{bottom:calc(var(--v72tab
 .v81museuni{margin-bottom:8px}
 .v81tab{padding-bottom:10px}
 @media (max-width:400px){ .v81awgrid{grid-template-columns:1fr} }
+
+/* ════════ css/v82.css (v82~v86 스타일) — v86에서 app.css로 합쳤어요 ════════ */
+/* ═══ v82 CSS ═══ */
+/* ⑦ 동화·카드 본문 전체 keep-all (단어 중간 줄바꿈 방지) */
+.v77story, .v77story p, .v77story .ch b, .v77story .q, .v77story .v77tips p,
+.v74card h3, .v74card h3 small, .v74card p, .v74note, .v77card h3, .v77card h3 small,
+.v77sub, .v77note, .v80k-tip, .v81awcard p, .v81awcr, .v81hintrow, .v82hintrow small,
+.v82md p, .v82md li, .v82md h3, .v82md h4, .v82md h5, .v82tip p, .v82tip b, .v82sb-desc { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 공용 버튼 · 서랍(시트) · 확대 */
+.v82btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:6px 12px;border-radius:12px;border:1.5px solid #bcd6ab;background:#f2faeb;color:#24532d;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;text-decoration:none;line-height:1.25}
+.v82btn.gold{border-color:#e0c36a;background:linear-gradient(135deg,#fff7d6,#ffecb0);color:#6a4a10}
+.v82btn.soft{background:#fffdf5}
+.v82btn:active{transform:translateY(1px)}
+.v82urlbtn{display:inline-flex;align-items:center;min-height:30px;padding:3px 8px;border-radius:99px;border:1.3px solid #cfe0c4;background:#fffdf4;color:#4a6a4e;font-family:inherit;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap}
+a.v82ext{color:#2f6b3c;font-weight:900;text-decoration:underline;text-underline-offset:2px}
+
+#v82Sheet{position:fixed;inset:0;z-index:9700;display:none;align-items:flex-end;justify-content:center}
+#v82Sheet.on{display:flex}
+.v82sh-scrim{position:absolute;inset:0;background:rgba(28,36,26,.42)}
+.v82sh-card{position:relative;z-index:2;width:100%;max-width:640px;max-height:82vh;display:flex;flex-direction:column;background:#fffdf5;border-radius:20px 20px 0 0;border:1.6px solid #d5e6cb;border-bottom:0;box-shadow:0 -8px 24px #1e2a1e44;padding-bottom:env(safe-area-inset-bottom)}
+.v82sh-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px 8px;border-bottom:1.2px solid #e6efdd}
+.v82sh-hd b{font-size:13.5px;color:#23402a;line-height:1.3;word-break:keep-all}
+.v82sh-hd b small{font-size:9.5px;color:#8a9b85;font-weight:800;margin-left:4px}
+.v82sh-x{flex:0 0 auto;min-width:36px;min-height:36px;border-radius:50%;border:1.4px solid #cfe0c4;background:#f2faeb;color:#2f6b3c;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit}
+.v82sh-body{overflow:auto;padding:10px 12px 12px;font-size:12px;line-height:1.55;color:#2a3a2a}
+.v82sh-body p{margin:4px 0}
+.v82sh-body h4{font-size:12.5px;color:#2f6b3c;margin:8px 0 2px}
+.v82sh-foot{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+
+#v82Zoom{position:fixed;inset:0;z-index:9800;display:none;align-items:center;justify-content:center;background:rgba(20,26,20,.72);padding:12px}
+#v82Zoom.on{display:flex}
+.v82z-card{width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;background:#fffdf5;border-radius:18px;border:1.6px solid #e0c06a;overflow:hidden}
+.v82z-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-bottom:1.2px solid #efe6c8}
+.v82z-hd b{font-size:13px;color:#23402a;line-height:1.3;word-break:keep-all}
+.v82z-x{min-width:34px;min-height:34px;border-radius:50%;border:1.4px solid #e0c06a;background:#fff7d6;color:#6a4a10;font-weight:900;cursor:pointer;font-family:inherit}
+.v82z-img{overflow:auto;text-align:center;background:#f4f8ef}
+.v82z-img img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;margin:0 auto}
+.v82z-cap{padding:7px 10px 2px;font-size:11px;font-weight:800;color:#5e7a60;word-break:keep-all}
+.v82z-btn{display:flex;gap:6px;justify-content:center;padding:8px 10px 10px;flex-wrap:wrap}
+
+/* 링크 주소 폴백 */
+.v82url-note{font-size:11.5px;color:#4a5a48}
+.v82url-box{user-select:text;-webkit-user-select:text;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:#f4f8ef;border:1.4px solid #cfe0c4;border-radius:10px;padding:8px 9px;margin:6px 0;color:#1f3a24}
+.v82url-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.v82url-lb{font-size:10px;color:#8a9b85;margin-top:6px}
+
+/* 🎟️ 피클 초대 팝업 */
+#v82InvitePop{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;padding:16px}
+#v82InvitePop.on{display:flex}
+.v82ip-scrim{position:absolute;inset:0;background:rgba(24,32,22,.45)}
+.v82ip-card{position:relative;z-index:2;width:100%;max-width:330px;background:#fffdf5;border-radius:22px;border:1.8px solid #cfe3c0;box-shadow:0 12px 34px #1e2a1e55;padding:16px 14px 12px;text-align:center}
+.v82ip-x{position:absolute;right:8px;top:8px;min-width:32px;min-height:32px;border-radius:50%;border:1.3px solid #cfe0c4;background:#f2faeb;color:#2f6b3c;font-weight:900;cursor:pointer;font-family:inherit}
+.v82ip-ic{font-size:38px;line-height:1.1}
+.v82ip-card h3{margin:2px 0 4px;font-size:16px;color:#23402a}
+.v82ip-msg{margin:0 0 6px;font-size:12px;line-height:1.5;color:#3a4a34;font-weight:800;word-break:keep-all}
+.v82ip-code{user-select:text;-webkit-user-select:text;display:inline-block;margin:2px auto 8px;padding:5px 12px;border-radius:10px;border:1.4px dashed #e0c06a;background:#fff8dc;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:900;letter-spacing:.5px;color:#6a4a10}
+.v82ip-btns{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+a.v82ip-go{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border-radius:14px;background:#7ac74f;color:#fff;font-weight:900;font-size:13px;text-decoration:none;box-shadow:0 3px 0 #4f9a35}
+a.v82ip-go:active{transform:translateY(1px)}
+.v82ip-page{margin-top:7px}
+a.v82ip-pg{font-size:11px;font-weight:900;color:#2f6b3c}
+.v82ip-foot{display:flex;justify-content:center;gap:8px;margin-top:9px}
+.v82ip-foot button{min-height:34px;padding:4px 12px;border-radius:99px;border:1.3px solid #d5e6cb;background:#fffdf5;color:#5e7a60;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
+
+/* 🎬 영상관 아코디언 */
+.v82tube .v82vlist{display:flex;flex-direction:column;gap:5px}
+.v82vitem{display:block;border:1.4px solid #e4e0c8;border-radius:13px;background:#fffdf4;overflow:hidden}
+.v82vitem.v80bonus{border-color:#ecd08a;background:#fffbe8}
+.v82vhead{width:100%;display:flex;align-items:center;gap:6px;min-height:46px;padding:7px 9px;border:0;background:transparent;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v82vhead .no{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#6a4a10;background:#fff3c4;border:1.1px solid #e0c06a;border-radius:999px;padding:1px 6px}
+.v82vhead .tt{flex:1 1 auto;min-width:0;font-size:12px;font-weight:900;line-height:1.3;color:#23402a;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.v82vhead .ar{flex:0 0 auto;font-size:12px;color:#8a7a4a}
+.v82vitem.open .v82vhead{background:#f4f9ee}
+.v82vbody{padding:0 9px 9px;border-top:1px dashed #e4e0c8}
+.v82vbody[hidden]{display:none!important}
+.v82vnote{display:block;font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.5;margin:6px 0 4px;word-break:keep-all}
+.v82vtags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+.v82vthumb{display:block;margin:5px 0}
+.v82vthumb img{width:112px!important;max-width:112px;border-radius:10px;display:block}
+.v82vlinks{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.v82vlinks a{display:inline-flex;align-items:center;min-height:34px;padding:4px 9px;border-radius:99px;border:1.3px solid #cfe0c4;background:#f2faeb;color:#24532d;font-size:10.5px;font-weight:900;text-decoration:none}
+.v82vlinks a.pk{border-color:#e0c06a;background:#fff7d6;color:#6a4a10}
+.v82tubefoot{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+
+/* 💻 1분 코딩 목록 + 결과 */
+.v82codecard{display:none!important}
+.v82codelistcard .v82codelist-rows{display:flex;flex-direction:column;gap:5px;margin-top:5px}
+.v82coderow{width:100%;display:flex;align-items:center;gap:7px;min-height:48px;padding:7px 8px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v82coderow .ck{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid #cfe0c4;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#8a9b85;background:#f4f8ef}
+.v82coderow.read .ck{background:#e6f7dc;border-color:#7ac74f;color:#2f7a43}
+.v82coderow .tt{flex:1 1 auto;min-width:0}
+.v82coderow .tt b{display:block;font-size:11.5px;line-height:1.35;word-break:keep-all}
+.v82coderow .tt small{display:block;font-size:9.5px;font-weight:800;color:#8a9b85;margin-top:1px;word-break:keep-all}
+.v82coderow .ar{flex:0 0 auto;color:#8a7a4a}
+.v82coderesult h3{font-size:13px;color:#23402a;line-height:1.4;margin:0 0 4px}
+.v82coderesult .v77tag{display:inline-block;margin:2px 3px 2px 0}
+.v82note{font-size:10.5px;font-weight:800;color:#8a9b85;line-height:1.5;margin-top:6px;word-break:keep-all}
+
+/* ✍️ AI 4파전 목록 + 서랍 */
+.v82origlist{display:none!important}
+.v82storyhead{margin-top:6px}
+.v82story-list{display:flex;flex-direction:column;gap:5px;margin:4px 0 6px}
+.v82story-row{width:100%;display:flex;align-items:center;gap:7px;min-height:48px;padding:7px 8px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v82story-row .e{flex:0 0 auto;font-size:18px}
+.v82story-row .t{flex:1 1 auto;min-width:0}
+.v82story-row .t b{display:block;font-size:11.5px;line-height:1.35;word-break:keep-all}
+.v82story-row .t small{display:block;font-size:9.5px;font-weight:800;color:#8a9b85;margin-top:1px;word-break:keep-all}
+.v82story-row .ar{color:#8a7a4a}
+.v82storynote{display:none}
+.v82sb-h{display:flex;align-items:center;gap:8px}
+.v82sb-h .e{font-size:26px}
+.v82sb-h b{display:block;font-size:13px;color:#23402a}
+.v82sb-h small{display:block;font-size:10px;font-weight:800;color:#5e7a60}
+.v82sb-desc{margin:8px 0 4px;font-size:12px;line-height:1.6;color:#33422f}
+.v82sb-tags{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 6px}
+.v82sb-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+
+/* 🌾 나의 밭 */
+.v82farmcard{border-radius:14px}
+.v82farmcard h3 small{letter-spacing:.1px}
+.v82autotoggle{min-height:38px;font-weight:900}
+.v82autotoggle.on{border-color:#2f7a43!important;background:linear-gradient(135deg,#5fbf6a,#3f9a52)!important;color:#fff!important;box-shadow:0 2px 0 #2b6e3a}
+.v82autotoggle.off{border-color:#c9cfc6!important;background:#eef0ed!important;color:#6b7568!important}
+.v82autostat{margin:6px 4px 0;font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.5;word-break:keep-all;padding:0 2px}
+.v82autostat b{color:#2f6b3c}
+#farm #v57FarmBody{padding-bottom:14px}
+#farm .v57btn,#v57FarmToggle{margin:2px 2px 8px}
+#farm #v57FarmBody .farm-extra,#farm .fields,#farm .actions,#farm .muted{padding-left:2px;padding-right:2px;box-sizing:border-box}
+#v75FarmCard p{padding:0 4px;box-sizing:border-box}
+#v75FarmCard p.v74note{margin:6px 0 2px;line-height:1.55;padding-bottom:2px}
+
+/* 🪵 책장 수집: 해금 CSS · 숨은 소품 */
+.v75shelf .bk.v82lock{opacity:.32;filter:saturate(.25) brightness(1.08);border-style:solid;border-color:rgba(70,45,22,.28)}
+.v75shelf .bk.v82lock .bkspine{display:block;opacity:.5}
+.v75shelf .bk.v82lock .bkic{font-size:clamp(10px,3vw,17px);opacity:1;filter:none}
+.v75shelf .bk.v82lock:active{transform:translateY(1px)}
+.v75shelf .bk.v82unlock{animation:v82unlock .9s ease both}
+@keyframes v82unlock{0%{opacity:.32;filter:saturate(.25) brightness(1.08)}100%{opacity:1;filter:none}}
+.v75shelf .v82egg{position:absolute;z-index:6;padding:0;margin:0;border:0;background:transparent;opacity:0;-webkit-tap-highlight-color:transparent;cursor:pointer;appearance:none;border-radius:12px}
+.v75shelf .v82egg:focus-visible{outline:2px dashed #2f6b3c;outline-offset:1px;opacity:1}
+.v75shelf.v82lampon::after{content:"";position:absolute;left:8%;top:22%;width:56%;height:46%;pointer-events:none;background:radial-gradient(circle at 26% 44%,rgba(255,226,140,.42),rgba(255,226,140,0) 62%);mix-blend-mode:screen;z-index:5;transition:opacity .5s}
+.v82shelfcard p.v74note{padding:0 4px;box-sizing:border-box}
+.v82hintbtn{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:5px 12px;border-radius:99px;border:1.4px solid #d5c08a;background:#fff8e3;color:#6b4a08;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;margin:4px 0 6px}
+.v82hintlist{display:flex;flex-direction:column;gap:5px}
+.v82hintrow{padding:5px 7px;border-radius:10px;border:1.3px solid #e6efdd;background:#fffdf4}
+.v82hintrow b{display:block;font-size:11.5px;color:#23402a}
+.v82hintrow small{display:block;font-size:10px;font-weight:800;color:#5e7a60;line-height:1.45}
+
+/* 🐣 몽글이 프사 12종 */
+#v66AvMongle[data-v82="1"]{padding:0 2px}
+#v66AvMongle h4{font-size:12px;margin:2px 2px 6px;color:#24532d}
+#v66AvMongle h4 small{font-size:9.5px;color:#8a9b85;font-weight:800}
+.v82avbase-row{margin:0 0 6px}
+.v82avbase{width:100%;min-height:42px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;border:1.6px solid #cfe4c2;background:#fffdf5;color:#24532d;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.v82avbase .ic{font-size:20px}
+.v82avbase.on{border-color:#2f7a43;background:#e9f8e1;box-shadow:0 0 0 2px #b7e0a3 inset}
+.v82avg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+.v82avcell{border:1.6px solid #cfe4c2!important;background:#fffdf5;border-radius:13px;padding:4px 1px 3px!important;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;min-width:0;font-family:inherit}
+.v82avcell img{width:58px!important;height:58px!important;object-fit:contain;display:block;opacity:1!important;filter:contrast(1.32) saturate(1.6) brightness(.96) drop-shadow(0 1px 1px #0002)!important}
+#v66AvMongle .v82avg .v82avcell img{opacity:1!important;filter:contrast(1.32) saturate(1.65) brightness(.95) drop-shadow(0 1px 1px #0002)!important}
+#v66AvMongle .v82avg .v82avcell.on img{filter:contrast(1.32) saturate(1.65) brightness(.95) drop-shadow(0 1px 1px #0002)!important}
+.v82avcell small{font-size:8px;font-weight:900;color:#3f623f;line-height:1.15;text-align:center;white-space:nowrap;letter-spacing:-.4px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.v82avcell.on{border-color:#2f7a43!important;background:#e9f8e1;box-shadow:0 0 0 2px #b7e0a3 inset}
+
+/* 🕰️ 타임머신: 히트박스 기본 숨김(힌트 때만 은은하게 · 그림 안쪽) */
+.v75tm-map, .v75tm-shot{overflow:hidden!important;border-radius:14px}
+.v75tm-hot, .v75tm-shot .hot{box-sizing:border-box;border-color:transparent!important;background:transparent!important;animation:none!important}
+.v75tm-hot.found, .v75tm-shot .hot.found{border-color:transparent!important;background:transparent!important}
+.v75tm-hot.hint, .v75tm-shot .hot.hint{border:2px dashed rgba(255,208,70,.85)!important;background:rgba(255,216,74,.16)!important;opacity:.85;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.v75tm-map .v75tm-hintbtn{z-index:4}
+#v75tmBody h3 small{display:block;margin-top:2px;line-height:1.45}
+
+/* 🏠 홈: 💡 힌트 문구 여백 · 피클 초대장 입구 */
+#v80KArt .v80k-tip{padding:8px 62px 12px 12px!important;text-align:left!important;display:block!important;line-height:1.55;min-height:34px}
+#v72KHome .v82kinvite{display:flex;gap:5px;flex-wrap:wrap;margin:3px 0 2px}
+.v82kinv-btn,.v82kinv-a{display:inline-flex;align-items:center;min-height:32px;padding:3px 10px;border-radius:99px;border:1.3px solid #cfe0c4;background:#f4f9ee;color:#2f6b3c;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;text-decoration:none}
+.v82kinv-a{border-color:#bcd6ab;background:#eaf7e2}
+
+/* 🏆 명예 상장: 상단 리본 작은 글씨 자간 + 대표 삽화 */
+.v81awhero h3 small{display:inline-block;letter-spacing:-.25px;line-height:1.4;font-size:9.5px;word-break:keep-all}
+.v81medals b{letter-spacing:-.3px}
+.v81medals small{font-size:9px;letter-spacing:-.35px;line-height:1.35;word-break:keep-all}
+.v81awhero .v80newtag{letter-spacing:-.2px}
+.v82awart{display:block;width:100%;margin:7px 0 2px;padding:0;border:1.6px solid #e4d3a4;border-radius:14px;overflow:hidden;background:#fffdf4;cursor:pointer;position:relative;font-family:inherit}
+.v82awart img{display:block;width:100%;height:auto}
+.v82awart span{display:block;padding:5px 8px;font-size:10px;font-weight:900;color:#6a4a10;text-align:center;background:#fff8e3;word-break:keep-all}
+
+/* 🎨 미술관 공식 일러스트 3장 */
+.v82museum .v82trip{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.v82gallery{padding:0;border:1.6px solid #e4d3a4;border-radius:13px;overflow:hidden;background:#fffdf4;cursor:pointer;font-family:inherit;text-align:center}
+.v82gallery.vert{grid-column:1 / -1}
+.v82gallery img{display:block;width:100%;height:auto}
+.v82gallery.vert img{max-height:340px;object-fit:contain;background:#fff8ea}
+.v82gallery span{display:block;padding:4px 5px;font-size:10px;font-weight:900;color:#5a3f1c;word-break:keep-all}
+
+/* 📻 수노 신곡 · 📅 365 달력 12-30 · 내 서재 새 카드들 */
+.v82sunoo .v82sunog{display:flex;gap:6px;flex-wrap:wrap}
+.v82sunoi{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.v82calsong{margin:6px 0 4px;padding:8px 9px;border-radius:12px;border:1.4px solid #e0c06a;background:#fff8dc}
+.v82calsong b{display:block;font-size:12px;color:#6a4a10;word-break:keep-all}
+.v82calsong-l{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 2px}
+.v82calsong small{font-size:10px;font-weight:800;color:#8a7a4a}
+
+.v82booksextra{display:flex;flex-direction:column;gap:8px}
+.v82ai3-rows,.v82row2{display:flex;flex-direction:column;gap:5px;margin-top:5px}
+.v82ai3-row{width:100%;display:flex;align-items:center;gap:7px;min-height:50px;padding:7px 8px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v82ai3-row .ic{font-size:19px;flex:0 0 auto}
+.v82ai3-row .tt{flex:1 1 auto;min-width:0}
+.v82ai3-row .tt b{display:block;font-size:11.5px;word-break:keep-all}
+.v82ai3-row .tt small{display:block;font-size:9.5px;font-weight:800;color:#8a9b85;word-break:keep-all}
+.v82ai3-row .ar{color:#8a7a4a}
+.v82room-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.v82roombtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:66px;padding:8px 9px;border-radius:13px;border:1.5px solid #d5e6cb;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v82roombtn.room{border-color:#e6c9d8;background:#fff8fb}
+.v82roombtn.lib{border-color:#cfe0c4;background:#f6fbf2}
+.v82roombtn .ic{font-size:17px}
+.v82roombtn b{font-size:11.5px;word-break:keep-all}
+.v82roombtn small{font-size:9px;font-weight:800;color:#7a8a78;line-height:1.35;word-break:keep-all}
+.v82sum{margin-top:7px;padding:8px 9px;border-radius:12px;border:1.3px dashed #d5c08a;background:#fffdf2}
+.v82sum b{display:block;font-size:11px;color:#6b4a08;margin-bottom:3px}
+.v82sum ul{margin:0;padding-left:16px}
+.v82sum li{font-size:10.5px;font-weight:700;color:#3a4a34;line-height:1.55;margin:2px 0;word-break:keep-all}
+.v82royal-links{margin-top:8px;padding:8px 9px;border-radius:12px;border:1.3px dashed #e6c9d8;background:#fff8fb}
+.v82sub-t{font-size:11px;font-weight:900;color:#8a4a6a;margin-bottom:4px;word-break:keep-all}
+.v82row2{flex-direction:row;flex-wrap:wrap}
+.v82row2 .v82btn{flex:1 1 auto}
+
+/* 말랑이 방·서재 · 피클 꿀팁북 (마크다운) */
+.v82md{padding:0 2px}
+.v82md-h3{font-size:14px;color:#23402a;margin:2px 0 4px}
+.v82md-h4{font-size:12.5px;color:#2f6b3c;margin:10px 0 3px;padding-bottom:2px;border-bottom:1.2px solid #e6efdd}
+.v82md-h5{font-size:11.5px;color:#3a5a3a;margin:7px 0 2px}
+.v82md-p{font-size:12px;line-height:1.6;margin:3px 0;color:#2f3d2c}
+.v82md-num{font-size:11.5px;line-height:1.55;margin:2px 0 2px 4px}
+.v82md-q{font-size:11.5px;color:#5e7a60;border-left:3px solid #cfe0c4;padding-left:7px;margin:3px 0}
+.v82md-ul{margin:2px 0 4px;padding-left:17px}
+.v82md-ul li{font-size:11.5px;line-height:1.55;margin:2px 0}
+.v82md-hr{border:0;border-top:1.2px dashed #d5e6cb;margin:8px 0}
+.v82tips .v82tip{padding:7px 8px;border-radius:12px;border:1.3px solid #e6efdd;background:#fffdf4;margin-bottom:6px}
+.v82tips .v82tip b{display:block;font-size:12px;color:#2f6b3c;margin-bottom:2px}
+.v82tips .v82tip p{font-size:11.5px;line-height:1.6;color:#33422f}
+
+/* ☰ 서랍 초대 버튼 */
+.v82dwinvite{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;width:100%}
+.v82dwinv-btn,.v82dwinv-a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:10px;border:1.3px solid #cfe0c4;background:#f4f9ee;color:#2f6b3c;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;text-decoration:none}
+
+/* 넓은 화면 */
+@media (min-width:760px){
+ .v82sh-card{border-radius:20px;margin-bottom:22px;max-height:78vh}
+ #v82Sheet{align-items:center}
+ .v82avg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+/* 동화 리뉴얼 대표 그림 (1화면 = 대표 그림 1장 맨 위) */
+.v82storyfig{margin:6px 0 8px;border:1.6px solid #e4d3a4;border-radius:14px;overflow:hidden;background:#fffdf4}
+.v82storyfig img{display:block;width:100%;height:auto}
+.v82storyfig figcaption{padding:5px 8px;font-size:10px;font-weight:900;color:#6a4a10;text-align:center;background:#fff8e3;word-break:keep-all}
+
+
+/* ═══ v83 CSS ═══ */
+/* ① 대문(v76Gate) v83 핫스팟 + 💡 힌트 상단 이동 + 시트 z-index */
+#v76Gate .v83gh{position:absolute;border:none;background:transparent;padding:0;margin:0;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent;z-index:3}
+#v76Gate .v83gh:focus-visible{outline:2.5px solid #ffe58a;outline-offset:2px}
+#v76Gate .v83gh:active{background:rgba(255,250,220,.14)}
+#v76Gate .v83gh .lb{display:none;position:absolute;left:50%;bottom:2px;transform:translateX(-50%);white-space:nowrap;font-size:9.5px;font-weight:900;color:#22402a;background:#ffffffe6;border:1px solid #fff;border-radius:999px;padding:1px 6px;pointer-events:none;box-shadow:0 1px 3px #0002;line-height:1.3}
+#v76Gate.v83-hint .v83gh{background:rgba(255,247,196,.18);box-shadow:0 0 0 1.5px rgba(255,224,102,.92) inset}
+#v76Gate.v83-hint .v83gh .lb{display:block}
+#v78GateHint{top:calc(10px + env(safe-area-inset-top,0px))!important;bottom:auto!important}
+#v78GateHintBox{top:calc(52px + env(safe-area-inset-top,0px))!important;bottom:auto!important;max-height:56vh;overflow:auto}
+body.v76-gate-on #v82Sheet{z-index:100090}
+body.v76-gate-on #v83Vid{z-index:100095}
+
+/* ② 메뉴 시트 · 알약 버튼 */
+.v83menu{display:flex;flex-direction:column;gap:6px}
+.v83menu-row{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:8px 10px;border-radius:13px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v83menu-row .ic{font-size:20px;flex:0 0 auto}
+.v83menu-row .tt{flex:1 1 auto;min-width:0}
+.v83menu-row .tt b{display:block;font-size:12.5px;line-height:1.3;word-break:keep-all}
+.v83menu-row .tt small{display:block;font-size:10px;font-weight:800;color:#6a7f68;margin-top:2px;line-height:1.35;word-break:keep-all}
+.v83menu-row .ar{color:#8a7a4a}
+.v83pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:5px 11px;border-radius:99px;border:1.4px solid #cfe0c4;background:#f2faeb;color:#24532d;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;line-height:1.25;word-break:keep-all;text-decoration:none}
+.v83pill.gold{border-color:#e0c06a;background:#fff7d6;color:#6a4a10}
+.v83pill.play{border-color:#7ac74f;background:#eaf7df;color:#24532d}
+.v83pill:active{transform:translateY(1px)}
+.v83p{font-size:12.5px;line-height:1.65;color:#33422f;font-weight:800;word-break:keep-all}
+.v83gift{text-align:center}
+.v83gift-ic{font-size:34px;line-height:1.1;margin-bottom:4px}
+.v83gift-rw{font-size:15px;font-weight:900;color:#2f6b3c;margin:6px 0 2px}
+.v83wish{text-align:center;padding:8px 4px 2px}
+.v83wish-ic{font-size:30px}
+.v83wish-t{font-size:14px;font-weight:900;color:#2f4a33;line-height:1.6;word-break:keep-all;margin:6px 0}
+.v83dex{display:flex;flex-direction:column;gap:5px}
+.v83dex-row{display:flex;gap:7px;align-items:flex-start;padding:6px 8px;border-radius:11px;border:1.3px solid #dbe8d2;background:#fffdf4}
+.v83dex-row .ic{font-size:18px}
+.v83dex-row b{font-size:11.5px;color:#23402a}
+.v83dex-row small{display:block;font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.45;word-break:keep-all}
+.v83relic-sheet{text-align:center}
+.v83rs-ic{font-size:32px;line-height:1.1}
+.v83relic-sheet b{font-size:14px;color:#23402a}
+.v83relic-sheet .v83p{text-align:left;margin:8px 2px 6px}
+
+/* ③ 영상관 2열 카드 + 인라인 <video> 플레이어 */
+.v83tube .v83vbody{padding:8px 9px 9px!important}
+.v83vtwo{display:flex;gap:9px;align-items:flex-start}
+.v83vthumb{flex:0 0 112px;width:112px;margin:0!important;position:relative;border:0;padding:0;background:transparent;cursor:pointer;border-radius:10px;overflow:hidden;display:block}
+.v83vthumb img{display:block;width:112px!important;max-width:112px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;margin:0!important}
+.v83vthumb span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:10.5px;font-weight:900;color:#fff;background:#1c2a20b0;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.v83vinfo{flex:1 1 auto;min-width:0}
+.v83vinfo .v82vnote{margin-top:0}
+.v83vinfo .v82vlinks{margin-top:2px}
+.v83vlink{display:inline-flex;align-items:center;min-height:34px;padding:4px 9px;border-radius:99px;border:1.3px solid #cfe0c4;background:#f2faeb;color:#24532d;font-size:10.5px;font-weight:900;text-decoration:none;word-break:keep-all}
+#v83Vid{position:fixed;inset:0;z-index:9900;display:none;align-items:center;justify-content:center;padding:10px}
+#v83Vid.on{display:flex}
+.v83v-scrim{position:absolute;inset:0;background:rgba(12,20,14,.78)}
+.v83v-card{position:relative;z-index:2;width:min(94vw,430px);max-height:92vh;overflow:auto;background:#fffdf4;border:1.5px solid #d5e6cb;border-radius:18px;padding:10px;box-shadow:0 12px 40px #0008}
+.v83v-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.v83v-hd b{font-size:12px;color:#23402a;line-height:1.35;word-break:keep-all}
+.v83v-x{border:0;background:#f1f6ec;border-radius:99px;min-width:32px;min-height:32px;font-size:13px;font-weight:900;cursor:pointer;color:#3c5740}
+#v83VidVideo{display:block;width:100%;max-height:62vh;object-fit:contain;background:#0b120d;border-radius:12px}
+.v83v-note{font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.5;margin:6px 2px 4px;word-break:keep-all}
+.v83v-msg{font-size:11px;font-weight:900;color:#8a4a12;background:#fff3d6;border:1.3px solid #e6c67a;border-radius:10px;padding:6px 8px;line-height:1.5;margin:4px 0;word-break:keep-all}
+.v83v-links{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+
+/* ④ 책장 수집 — 잠긴 책 선명도 0.32 → 0.55 + 채도 살짝 */
+.v75shelf .bk.v82lock{opacity:.55!important;filter:saturate(.48) brightness(1.03)!important}
+.v75shelf .bk.v82lock .bkspine{opacity:.62!important}
+
+/* ⑤ 왕립 도서관 — 무텍스트 숨은그림찾기 + 상단 💡 힌트 + 대비/keep-all */
+.v83lib .v70li-img .v70hot-lb{display:none!important}
+.v83lib .v70li-img.v83libhint .v70hot-lb{display:inline-block!important;font-size:9px;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.v83libtop{display:flex;justify-content:flex-end;margin:0 2px 4px}
+.v83libhintbtn{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid #e0b94e;background:#fffdf4;color:#6b4a08;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px #0001}
+.v83libhintbtn[aria-pressed="true"]{background:#fff3bd}
+.v70li-ttl small,.v70li-ttl b,.v70li-chip,.v70li-tabs button,.v70li-note{word-break:keep-all;overflow-wrap:anywhere}
+.v70li-tabs button.on{background:linear-gradient(135deg,#fff6d8,#ffe9a8)!important;color:#4a2f0c!important;border-color:#c9a24e!important;box-shadow:0 0 0 2px #f4d87a inset}
+.v70li-tabs button.on[data-v70litab="plants"]{color:#24531c!important}
+
+/* ⑥ 365 달력 수노 신곡 버튼 — 철학관에서 보기와 같은 글씨체·굵기 + 따뜻한 갈색 */
+.v82calsong-l a,.v77cal-row .vv a{color:#4a3728!important;font-family:inherit;font-weight:900;text-decoration:none!important;word-break:keep-all;overflow-wrap:anywhere;display:inline-flex;align-items:center;gap:3px;min-height:30px;padding:4px 9px;border-radius:9px;border:1.4px solid #e0c06a;background:#fff8dc;font-size:10.5px}
+.v82calsong b{word-break:keep-all}
+
+/* ⑦ 타임머신 유물 도감 — 접이식 9점 · 유물 알약 */
+.v83relic{border:1.4px solid #e0c06a;background:#fff8dc;color:#6a4a10;font-family:inherit;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px;cursor:pointer;line-height:1.3}
+.v83relic:active{transform:translateY(1px)}
+.v83det{margin-top:4px}
+.v83det>summary{cursor:pointer;font-size:11.5px;font-weight:900;color:#6a4a10;padding:6px 9px;border-radius:10px;background:#fff7d6;border:1.3px solid #e6cf8b;list-style:none}
+.v83det>summary::-webkit-details-marker{display:none}
+.v83det[open]>summary{margin-bottom:5px}
+.v75a{word-break:keep-all}
+
+/* ⑧ 성잠이 변신 설정 */
+.v83silk{margin:7px 0 4px;padding:8px 10px;border-radius:13px;border:1.4px solid #d9e7c8;background:#f7fbf0}
+.v83silk-h b{font-size:12px;color:#2f5c39}
+.v83silk-p{margin:3px 0 5px;font-size:11.5px;font-weight:800;color:#33422f;line-height:1.55;word-break:keep-all}
+.v83silk-l{display:flex;flex-wrap:wrap;gap:5px}
+.v83libsilk{margin:4px 0 6px}
+
+/* ⑨ 신간 책 표지·6총사 특별전 + 1분 코딩 #9 */
+.v83book .v78bp,.v83book .v78bh2,.v83book .v74note,.v83book h3,.v83book h3 small{word-break:keep-all;overflow-wrap:anywhere}
+.v83coverbar{display:flex;gap:6px;margin:6px 0 5px}
+.v83coverimg{flex:1 1 0;min-width:0;position:relative;border:0;padding:0;margin:0;background:#f2f6ec;border-radius:10px;overflow:hidden;cursor:pointer;display:block}
+.v83coverimg img{display:block;width:100%;height:92px;object-fit:cover}
+.v83coverimg span{position:absolute;left:5px;bottom:4px;font-size:9px;font-weight:900;color:#fff;background:#1c2a20a8;border-radius:99px;padding:1px 6px;white-space:nowrap}
+.v83coverfig{display:flex;gap:6px;margin:4px 0 8px}
+.v83coverfig .v83coverimg img{height:150px}
+.v83mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+.v83mbtn{position:relative;border:1.3px solid #dfe9d3;border-radius:12px;background:#fffdf4;padding:0;margin:0;overflow:hidden;cursor:pointer;display:block}
+.v83mbtn img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.v83mbtn.wide{grid-column:span 3}
+.v83mbtn.wide img{aspect-ratio:16/10;object-fit:cover}
+.v83mbtn span{position:absolute;left:4px;bottom:3px;font-size:8.5px;font-weight:900;color:#fff;background:#1c2a20a8;border-radius:99px;padding:1px 5px;white-space:nowrap}
+.v83imgbig{display:block;width:100%;height:auto;border-radius:12px;border:1.2px solid #dbe8d2}
+.v83bigcap{font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.5;margin:6px 2px 0;word-break:keep-all}
+.v83c9 h3{font-size:13.5px;line-height:1.4;color:#23402a;margin:0 0 4px}
+.v83c9 h5{font-size:12px;font-weight:900;color:#2f6b3c;margin:9px 0 3px}
+.v83c9 p{font-size:12px;line-height:1.65;color:#33422f;margin:3px 0;word-break:keep-all;overflow-wrap:anywhere}
+.v83c9 .v74code{white-space:pre-wrap;word-break:break-word;font-size:10.5px;line-height:1.5}
+.v83storysix{display:flex;justify-content:flex-start;margin:4px 0 6px}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v84 · 🎊 2027 새해 첫날 에디션 — 첫 화면 깜박임 정리 · 📖 신간 3권 ·
+   📚 그림책 PDF 책상/뷰어 · 🎨 수채화 특별전 · 🌠 앨범 커버 라디오 · 🎬 새해 영상
+   ══════════════════════════════════════════════════════════════════════════ */
+/* ① 첫 화면 — 대문 배경 톤 맞춤 + 대문에서 여는 시트 보이기 */
+body.v76-gate-on{background:#0d2114!important}
+#v76Gate .v76gate-bg{background:radial-gradient(120% 78% at 50% 20%,#d9e7e4 0%,#cdd8c6 42%,#c3c7a4 74%,#b8b789 100%)}
+body.v76-gate-on #v82Sheet.on,body.v76-gate-on #v82Zoom.on,body.v76-gate-on #v83Vid.on,body.v76-gate-on #v84Pdf.on{display:flex!important;visibility:visible!important}
+body.v76-gate-on #v82Sheet.on *,body.v76-gate-on #v82Zoom.on *,body.v76-gate-on #v83Vid.on *,body.v76-gate-on #v84Pdf.on *{visibility:visible!important}
+@media (prefers-reduced-motion: reduce){
+ #v76Gate .v76gate-spark,#v76Gate .v76gate-ripple{animation:none!important;opacity:.8!important}
+ .v82sh-card,.v83v-card,.v84p-card{transition:none!important}
+}
+
+/* ② 📖 v84 책 카드 (신간 3권 · 한/영 · 완독) */
+.v84bookwrap{display:flex;flex-direction:column;gap:8px}
+.v84book .v83coverbar .v83coverimg img{height:118px}
+.v84bh1{font-size:13px;font-weight:900;color:#23402a;margin:12px 0 4px;padding:6px 9px;border-radius:10px;background:#eef6e6;word-break:keep-all}
+.v84book h5.v84bh3{font-size:12px;font-weight:900;color:#3a5a3e;margin:9px 0 2px}
+.v84bli{margin:2px 0 2px 4px!important}
+.v84bnote{font-size:11px;color:#6a7a63;font-style:italic;margin:4px 0 6px!important}
+.v84btip{display:inline-block;font-size:10.5px;font-weight:900;color:#2f6b3c;background:#e9f6df;border:1px solid #cfe6bd;border-radius:99px;padding:2px 9px;margin:8px 0 2px!important}
+.v84bfig{margin:8px 0 10px;padding:0}
+.v84bfig img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:12px;border:1.2px solid #dbe8d2}
+.v84bfig figcaption{font-size:10px;font-weight:800;color:#5e7a60;text-align:center;margin-top:4px;word-break:keep-all}
+.v84lang{display:flex;gap:6px;margin:6px 0 4px}
+.v84lang-b{flex:1 1 0;min-height:38px;border-radius:11px;border:1.4px solid #cfe0c4;background:#fffdf4;font-family:inherit;font-size:11.5px;font-weight:900;color:#3e5a42;cursor:pointer}
+.v84lang-b.on{background:#2f6b3c;color:#fff;border-color:#2f6b3c}
+.v84bbody{max-height:none}
+
+/* ③ 📚 그림책 PDF 책상 + 깔끔한 뷰어 */
+.v84pdf-grp{margin:8px 0 2px}
+.v84pdf-gt{display:block;font-size:11px;font-weight:900;color:#2f6b3c;margin:0 2px 4px}
+.v84pdf-row{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:7px 9px;margin:0 0 5px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer}
+.v84pdf-row:active{transform:translateY(1px);background:#f2faeb}
+.v84pdf-row .ic{font-size:18px;flex:0 0 auto}
+.v84pdf-row .tt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.v84pdf-row .tt b{font-size:12px;font-weight:900;color:#23402a;word-break:keep-all}
+.v84pdf-row .tt small{font-size:10px;font-weight:700;color:#6a7a63}
+.v84pdf-row .ar{color:#8a7a4a;font-size:12px}
+#v84Pdf{position:fixed;inset:0;z-index:100096;display:none;align-items:stretch;justify-content:center;background:#0d160f}
+#v84Pdf.on{display:flex}
+.v84p-scrim{position:absolute;inset:0;background:rgba(8,14,10,.86)}
+.v84p-card{position:relative;z-index:2;display:flex;flex-direction:column;width:100%;height:100%;max-width:1100px;margin:0 auto;background:#f6f3e8}
+.v84p-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:#fffdf4;border-bottom:1px solid #dbe8d2}
+.v84p-hd b{font-size:12.5px;font-weight:900;color:#23402a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v84p-x{min-height:40px;padding:0 12px;border-radius:11px;border:1.4px solid #cfe0c4;background:#f2faeb;color:#24532d;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;flex:0 0 auto}
+.v84p-body{position:relative;flex:1 1 auto;min-height:0;background:#3a3a36}
+#v84PdfFrame{display:block;width:100%;height:100%;border:0;background:#fff}
+.v84p-wait{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;font-size:12.5px;font-weight:800;line-height:1.6;background:#3a3a36;word-break:keep-all}
+.v84p-tip{margin:0;padding:6px 12px;font-size:10.5px;font-weight:800;line-height:1.5;color:#5a6a58;background:#fffdf4;word-break:keep-all}
+.v84p-ft{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#fffdf4;border-top:1px solid #dbe8d2}
+.v84p-btn{min-height:46px;padding:0 14px;border-radius:13px;border:1.4px solid #cfe0c4;background:#f2faeb;color:#24532d;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+.v84p-btn.gold{background:#ffe9a8;border-color:#e0c06a;color:#5a3e08}
+
+/* ④ 🎨 v84 수채화 특별전 */
+.v84museum .v84mbtn img{aspect-ratio:4/3;object-fit:cover}
+
+/* ⑤ 🌠 새해 앨범 커버 라디오 · 📅 365 달력 */
+.v84radio .v84rad-row{display:flex;gap:9px;align-items:center;padding:7px 0;border-bottom:1px dashed #e3ecd8}
+.v84rad-cov{flex:0 0 auto;width:70px;height:70px;padding:0;border:1.4px solid #dbe8d2;border-radius:11px;overflow:hidden;background:#f2f6ec;cursor:pointer}
+.v84rad-cov.sm{width:52px;height:52px}
+.v84rad-cov img{display:block;width:100%;height:100%;object-fit:cover}
+.v84rad-info{flex:1 1 auto;min-width:0}
+.v84rad-info b{display:block;font-size:12px;font-weight:900;color:#23402a}
+.v84rad-info small{display:block;font-size:10px;font-weight:700;color:#6a7a63}
+.v84rad-btns{margin-top:4px}
+.v84calscov{display:flex;gap:7px;align-items:center;margin:4px 0 6px;flex-wrap:wrap}
+.v84calsinfo{min-width:0}
+.v84calsinfo small{display:block;font-size:10px;font-weight:700;color:#6a5a3a;margin-bottom:4px}
+.v84cals-c{font-size:9.5px;font-weight:800;color:#6a5a3a}
+
+/* ⑥ 💻 1분 코딩 #10 */
+.v84c10 p,.v84c10 h5{word-break:keep-all}
+
+/* ⑦ 🏛️ 도서관 «새해 책장» 핫스팟 */
+.v84libhot{border-radius:12px}
+.v83lib .v70li-img.v83libhint .v84libhot .v70hot-lb{background:#fff7c4;color:#5a3e08}
+
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v85 CSS · 🎊 2027 신년 오후 에디션 (2027-01-01)
+   ══════════════════════════════════════════════════════════════════════════ */
+/* ① 비밀 그림문 힌트 정리 — 큰 글자 상자 삭제 · 얇은 ✕ 닫기 · 동글동글 반짝 하이라이트 */
+#v78GateHintBox{display:none!important}
+#v85HintClose{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:100099;display:none;align-items:center;gap:4px;min-height:32px;padding:0 14px;border-radius:999px;border:1.5px solid #e0c06a;background:rgba(255,253,244,.97);color:#6a4a10;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.2px;box-shadow:0 3px 10px rgba(60,45,10,.22);cursor:pointer;white-space:nowrap}
+#v85HintClose.show{display:inline-flex}
+#v85HintClose:active{transform:translateX(-50%) scale(.96)}
+#v76Gate.v83-hint .v83gh{background:radial-gradient(ellipse at 50% 50%,rgba(255,250,210,.46) 0%,rgba(255,243,176,.22) 56%,rgba(255,243,176,0) 100%)!important;box-shadow:0 0 0 2px rgba(255,214,84,.95) inset,0 0 12px rgba(255,224,102,.55)!important;border-radius:999px!important;animation:v85bub 1.9s ease-in-out infinite!important}
+@keyframes v85bub{0%,100%{box-shadow:0 0 0 2px rgba(255,214,84,.82) inset,0 0 8px rgba(255,224,102,.38)}50%{box-shadow:0 0 0 2.6px rgba(255,214,84,1) inset,0 0 18px rgba(255,224,102,.75)}}
+#v76Gate.v83-hint .v83gh .lb{background:#fffdf4f2;border:1.5px solid #e0bd63;color:#5a3f0c;box-shadow:0 2px 6px rgba(70,50,10,.26);font-size:9.5px;line-height:1.25;padding:2px 7px}
+@media (prefers-reduced-motion: reduce){#v76Gate.v83-hint .v83gh,.v80k-art.v81gate.hint-on .v80hs{animation:none!important}}
+
+
+/* ③ 나무 4그루 라벨 핀이 서로 겹치지 않게 자리 나누기 (지구 살리기·생태 ↕ 오늘의 열매 / 나무·숲 도감 ↔ 왕국 철학과) */
+#v76Gate .v83gh-tree1 .lb{top:24%!important;bottom:auto!important;left:50%!important}
+#v76Gate .v83gh-tree3 .lb{top:88%!important;bottom:auto!important;left:50%!important}
+#v76Gate .v83gh-tree2 .lb{top:25%!important;bottom:auto!important;left:50%!important}
+#v76Gate .v83gh-tree4 .lb{top:80%!important;bottom:auto!important;left:72%!important}
+
+/* ② 3D 클레이 왕국 홈 레이아웃 — 그림 먼저 · 그림 아래 1줄 버튼 바 */
+#v72KHome.v85khome .v72k-head{display:none!important}
+#v72KHome.v85khome .v80k-cap{display:none!important}
+#v72KHome.v85khome .v80k-tip{padding:5px 2px 0;font-size:9.6px}
+#v72KHome.v85khome #v80KArt{margin-top:0}
+.v85k-bar{display:flex;gap:6px;margin:7px 2px 2px;padding:0}
+.v85k-bar .v85kb{flex:1 1 0;min-width:0;min-height:43px;padding:0 3px;border-radius:12px;border:1.6px solid #bcd6ab;background:#f4fbee;color:#24532d;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.35px;white-space:nowrap;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v85k-bar .v85kb.hint{border-color:#e0c06a;background:#fff7d6;color:#6a4a10}
+.v85k-bar .v85kb.hint.on{background:#ffe89a;border-color:#d9a93c}
+.v85k-bar .v85kb:active{transform:translateY(1px)}
+/* 3D 클레이 힌트도 동글동글 반짝 원형 + 라벨 핀 (가운데 정렬) */
+.v80k-art.v81gate.hint-on .v80hs{background:radial-gradient(ellipse at 50% 50%,rgba(255,250,214,.5) 0%,rgba(255,244,190,.24) 55%,rgba(255,244,190,0) 100%)!important;box-shadow:0 0 0 2px rgba(255,214,84,.95) inset,0 0 12px rgba(255,224,102,.55)!important;border-radius:999px!important;animation:v85bub 1.9s ease-in-out infinite!important}
+.v80k-art.v81gate.hint-on .v80hs>.v80hs-lb{top:50%!important;left:50%!important;background:#fffdf4f2;border:1.5px solid #e0bd63;color:#5a3f0c;box-shadow:0 2px 6px rgba(70,50,10,.26)}
+.v80k-pic.v81pic{border-radius:16px}
+/* ④ 메뉴 개수 라벨 */
+.v85mcnt{font-size:9.5px;color:#8a9b85;font-weight:800;margin-left:4px;letter-spacing:-.2px}
+/* ⑥ 공용 */
+.v85lnk{display:inline-flex;align-items:center;gap:3px;min-height:34px;padding:5px 10px;border-radius:999px;border:1.4px solid #cfe0c4;background:#f4f9ee;color:#2f6b3c;font-size:10.5px;font-weight:900;text-decoration:none;word-break:keep-all;line-height:1.25}
+.v85lnk:active{transform:translateY(1px)}
+.v85imgbig{margin:0;text-align:center}
+.v85imgbig img{max-width:100%;height:auto;border-radius:14px;border:1.6px solid #e4d3a4;display:block;margin:0 auto}
+.v85cb{display:inline-block;font-size:8.5px;line-height:1;margin-left:1px;vertical-align:middle}
+.v85cb.gold{filter:drop-shadow(0 0 2px #ffe066)}
+.v85cb.grn{filter:drop-shadow(0 0 2px #b7e4a0)}
+
+/* ⑦ 《왕궁신문》 카드 + 편집국장 현판 */
+.v85news .v85plaque{display:flex;align-items:center;gap:9px;margin:6px 0 6px;padding:8px 10px;border-radius:13px;border:1.8px solid #d9b45f;background:linear-gradient(160deg,#fffdf2,#f9efd2);box-shadow:0 2px 8px rgba(90,65,15,.14)}
+.v85plaque .v85pl-ic{font-size:24px;line-height:1;flex:0 0 auto}
+.v85plaque .v85pl-t{display:flex;flex-direction:column;min-width:0}
+.v85plaque .v85pl-t small{font-size:9.5px;font-weight:800;color:#8a7b4a;letter-spacing:.4px}
+.v85plaque .v85pl-t b{font-size:13.5px;font-weight:900;color:#6a4a10;letter-spacing:-.2px}
+.v85np-issues{display:flex;flex-direction:column;gap:6px;margin:7px 0 7px}
+.v85np-issue{display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:7px 9px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;font-family:inherit;text-align:left;cursor:pointer;color:#23402a}
+.v85np-issue b{font-size:12px;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px}
+.v85np-issue b em{font-style:normal;font-size:9px;font-weight:900;color:#6b4a08;background:#ffe9a8;border-radius:999px;padding:1px 6px;white-space:nowrap}
+.v85np-issue small{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:800;color:#5e7a60;line-height:1.35;word-break:keep-all;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.v85np-issue .ar{color:#8a7a4a;flex:0 0 auto}
+.v85np-issue:active{transform:translateY(1px)}
+.v85np-links{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 2px}
+.v85np-tabs{display:flex;gap:5px;margin-bottom:8px}
+.v85np-tab{flex:1 1 0;min-height:36px;border-radius:999px;border:1.4px solid #cfe0c4;background:#f4f9ee;color:#2f6b3c;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
+.v85np-tab.on{background:#fff7d6;border-color:#e0c06a;color:#6a4a10}
+.v85np-sheet{padding:0 2px}
+.v85np-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.v85np-no{font-size:12px;font-weight:900;color:#6a4a10;background:#fff7d6;border:1.3px solid #e0c06a;border-radius:999px;padding:2px 9px}
+.v85np-date{font-size:10px;font-weight:900;color:#5e7a60}
+.v85np-badge{font-size:9.5px;font-weight:900;color:#2f6b3c;background:#eaf7df;border:1.2px solid #bcd6ab;border-radius:999px;padding:2px 8px}
+.v85np-title{margin:5px 0 3px;font-size:15px;font-weight:900;color:#23402a;line-height:1.4;word-break:keep-all}
+.v85np-meta{margin:0 0 6px;font-size:10px;font-weight:800;color:#8a9b85}
+.v85np-h{margin:10px 0 4px;font-size:12.5px;font-weight:900;color:#2f5c39}
+.v85np-p{margin:0 0 7px;font-size:12.5px;line-height:1.7;font-weight:700;color:#33422f;word-break:keep-all}
+.v85np-li{margin:0 0 4px;padding-left:2px;font-size:12px;line-height:1.6;font-weight:800;color:#33422f;word-break:keep-all}
+.v85np-credit{margin:8px 0 2px;font-size:10px;font-weight:900;color:#8a7b4a;text-align:right}
+.v85np-photos{display:grid;grid-template-columns:1fr;gap:7px;margin:8px 0}
+.v85np-photos.two{grid-template-columns:1fr 1fr}
+.v85np-ph{margin:0;border-radius:12px;overflow:hidden;border:1.5px solid #e4d3a4;background:#fffdf4}
+.v85np-ph img{display:block;width:100%;height:auto}
+.v85np-ph figcaption{padding:4px 6px;font-size:9.5px;font-weight:900;color:#6a4a10;text-align:center;background:#fff8e3;word-break:keep-all}
+/* ⑧ 365 달력 카드 */
+.v85cal-card{margin:6px 0 2px;padding:8px 9px;border-radius:13px;border:1.5px solid #e4d3a4;background:#fffdf4}
+.v85cal-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.v85cal-badge{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:999px;background:#fff7d6;border:1.3px solid #e0c06a;color:#6a4a10;white-space:nowrap}
+.v85cal-badge.grn{background:#eaf7df;border-color:#bcd6ab;color:#2f6b3c}
+.v85cal-badge.gold{background:#fff3c4;border-color:#e0b94e}
+.v85cal-fig{margin:0 0 7px;border-radius:12px;overflow:hidden;border:1.4px solid #e4d3a4}
+.v85cal-fig img{display:block;width:100%;height:auto}
+.v85cal-fig figcaption{padding:4px 6px;font-size:9.5px;font-weight:900;color:#6a4a10;text-align:center;background:#fff8e3;word-break:keep-all}
+.v85cal-song b{display:block;font-size:11.5px;color:#23402a;margin-bottom:4px}
+.v85cal-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+/* ⑨ 수노 신곡 라디오 */
+.v85radio .v85rad-row{display:flex}
+/* ⑩ Kstory 공개 책장 */
+.v85ks-list{display:flex;flex-direction:column;gap:5px;margin:6px 0 4px}
+.v85ks-row{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 9px;border-radius:12px;border:1.4px solid #dbe8d2;background:#fffdf4;color:#23402a;text-decoration:none}
+.v85ks-row .ic{font-size:18px;flex:0 0 auto}
+.v85ks-row .tt{flex:1 1 auto;min-width:0}
+.v85ks-row .tt b{display:block;font-size:12px;line-height:1.3;word-break:keep-all}
+.v85ks-row .tt small{display:block;font-size:10px;font-weight:800;color:#6a7f68;margin-top:1px}
+.v85ks-row .ar{color:#8a7a4a;font-weight:900}
+.v85ks-row:active{transform:translateY(1px)}
+/* ⑭ 오타 삼총사 마스코트 카드 */
+.v85ms-grid{display:flex;flex-direction:column;gap:6px;margin-top:5px}
+.v85ms{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:start;padding:7px 9px;border-radius:12px;border:1.4px solid #dbe8d2}
+.v85ms.c1{background:#f2fbe9;border-color:#cfe6bf}
+.v85ms.c2{background:#eef9f3;border-color:#bfe3d2}
+.v85ms.c3{background:#f4f0fb;border-color:#d9cdf0}
+.v85ms .v85ms-ic{font-size:24px;line-height:1.3;grid-row:span 2;text-align:center}
+.v85ms b{font-size:12.5px;color:#23402a}
+.v85ms small{display:block;grid-column:2;font-size:10.5px;font-weight:800;color:#4d6550;line-height:1.5;word-break:keep-all}
+.v85ms small em{font-style:normal;font-weight:900;color:#2f6b3c}
+
+/* ⑪ 별빛의 정원 */
+.v85star-namer{margin:7px 0 8px;padding:8px 9px;border-radius:13px;border:1.5px solid #d9cdf0;background:linear-gradient(160deg,#faf7ff,#f3effb)}
+.v85star-namer label{display:block;font-size:11px;font-weight:900;color:#5b4a86;margin-bottom:4px}
+.v85star-inrow{display:flex;gap:6px;align-items:center}
+.v85star-inrow input{flex:1 1 auto;min-width:0;min-height:38px;padding:0 10px;border-radius:11px;border:1.5px solid #cfc2ea;background:#fff;color:#2e2a44;font-family:inherit;font-size:13px;font-weight:800}
+.v85star-cur{margin:5px 0 0;font-size:10.5px;font-weight:800;color:#5b4a86}
+.v85star-cur b{font-size:12px;color:#3f2f7a}
+.v85star-media{margin-top:6px;padding:8px 9px;border-radius:13px;border:1.5px dashed #c9bfe3;background:#fbfaff}
+.v85star-mh{display:block;font-size:12px;font-weight:900;color:#3f2f7a;margin-bottom:3px}
+.v85star-btns{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:5px 0 6px}
+.v85star-add{cursor:pointer}
+.v85star-cap{font-size:10px;font-weight:900;color:#6a5f8a}
+.v85star-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.v85star-empty{grid-column:1/-1;margin:4px 0;font-size:11px;font-weight:800;color:#7a7196;line-height:1.5;word-break:keep-all}
+.v85star-item{border-radius:12px;overflow:hidden;border:1.4px solid #d9cdf0;background:#fff}
+.v85star-th{position:relative;background:#efeaf8;aspect-ratio:1/1;overflow:hidden}
+.v85star-th img,.v85star-th video{display:block;width:100%;height:100%;object-fit:cover}
+.v85star-vtag{position:absolute;right:5px;top:5px;font-size:11px;background:#00000066;color:#fff;border-radius:999px;padding:1px 5px}
+.v85star-info{padding:5px 6px 6px}
+.v85star-info b{display:block;font-size:10.5px;color:#2e2a44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v85star-info small{display:block;font-size:9px;font-weight:800;color:#7a7196;margin-top:1px}
+.v85star-acts{display:flex;gap:5px;margin-top:5px}
+.v85star-mini{flex:1 1 0;min-height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;border:1.3px solid #cfc2ea;background:#f6f2ff;color:#4a3a80;font-family:inherit;font-size:10px;font-weight:900;cursor:pointer}
+.v85star-mini.del{border-color:#efc9c9;background:#fff3f3;color:#9a3b3b}
+
+/* ⑫⑭ 오락실 소파·카페 핫스팟 + 소소한 행복 뽑기 + 카페 레시피 */
+.v85fun-hot{position:absolute;border:0;background:transparent;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:14px;z-index:3}
+.v85fun-hot span{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;background:#fffdf2f5;border:1.5px solid #e0bd63;color:#5a3f0c;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 2px 6px rgba(70,50,10,.25);pointer-events:none}
+.v85fun-hot:active span{background:#fff3c4}
+.v85fun-hot.sofa{left:60%;top:73%;width:40%;height:26%}
+.v85fun-hot.cafe{left:74%;top:43%;width:26%;height:28%}
+.v63pay{flex-wrap:wrap!important}
+.v63pay .seg{flex:1 1 auto!important;min-width:0}
+.v63pay button{white-space:nowrap!important;word-break:keep-all}
+.v63pay .note{flex:1 1 100%!important;margin-top:2px}
+.v79hm-btn small{word-break:keep-all!important}
+.v79find-head b,.v79find-prog{white-space:nowrap!important;word-break:keep-all!important}
+.v85fun-wrap{text-align:center;padding:10px 6px 4px}
+.v85fun-ic{font-size:38px;line-height:1.1;margin-bottom:4px}
+.v85fun-q{font-size:14px;font-weight:900;color:#3a2f5e;line-height:1.6;word-break:keep-all}
+.v85fun-q.en{font-size:11px;font-weight:800;color:#6a5f8a;margin-top:2px}
+.v85fun-rw{font-size:15px;font-weight:900;color:#2f6b3c;margin:4px 0}
+.v85fun-bonus{display:block;margin-top:4px;font-size:10px;font-weight:900;color:#6a4a10}
+.v85fun-n{display:block;margin-top:6px;font-size:10px;font-weight:800;color:#8a9b85}
+.v85fun-again{display:flex;gap:6px;justify-content:center;margin-top:8px;padding-bottom:4px}
+.v85cafe-note,.v85lab-note{margin:0 0 7px;font-size:11px;font-weight:900;color:#2f5c39;word-break:keep-all}
+.v85rec-card{margin:0 0 8px;padding:8px 9px;border-radius:13px;border:1.5px solid #e4d3a4;background:#fffdf4}
+.v85rec-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.v85rec-ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;border:1.3px solid #e4d3a4}
+.v85rec-tt{flex:1 1 auto;min-width:0}
+.v85rec-tt b{display:block;font-size:13px;font-weight:900;color:#23402a}
+.v85rec-tt small{display:block;font-size:10px;font-weight:800;color:#6a7f68;margin-top:1px;word-break:keep-all}
+.v85rec-steps{margin:0 0 7px;padding-left:18px}
+.v85rec-steps li{font-size:11.5px;line-height:1.6;font-weight:800;color:#33422f;word-break:keep-all;margin-bottom:2px}
+.v85rec-btns{display:flex;gap:5px}
+.v85vend{flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:42px;padding:0 5px 0 11px;border-radius:999px;border:1.6px solid #d9b45f;background:linear-gradient(160deg,#fffdf2,#ffeec4);color:#6a4a10;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.v85vend .v85vend-r{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:999px;background:#ffd76e;color:#5a3f0c;font-weight:900;box-shadow:0 2px 0 #d9a93c inset}
+.v85vend:active{transform:translateY(1px)}
+.v85cafe-foot{margin:2px 0 2px;font-size:10px;font-weight:800;color:#7c8b76;line-height:1.5;word-break:keep-all}
+.v85cafe3{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.v85cafe-chip{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;border:1.3px solid #e4d3a4;font-size:10.5px;font-weight:900;color:#4a3a14;white-space:nowrap}
+/* ⑬ 종자개량실 */
+.v85seedlab{margin-top:8px}
+.v85lab-list{display:flex;flex-direction:column;gap:6px}
+.v85lab-card{padding:7px 9px;border-radius:12px;border:1.4px solid #dbe8d2}
+/* ⑮ 타임머신 오버레이 — 모래시계 가운데 유지 + ✕ 닫기 버튼 */
+#v75Travel .ship{animation:v85fly 1.5s ease-in-out infinite!important}
+@keyframes v85fly{0%,100%{transform:translateX(-16px) rotate(-5deg)}50%{transform:translateX(16px) rotate(5deg)}}
+#v75Travel .tx{padding:0 18px;line-height:1.4}
+.v85travel-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:5;min-height:38px;padding:0 14px;border-radius:999px;border:1.6px solid #cfdcae;background:#fffef6f2;color:#2f5c39;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px rgba(30,50,40,.18);white-space:nowrap}
+.v85travel-x:active{transform:translateY(1px)}
+
+/* ☰ 서랍 «안내·설명글» 버튼 + 안내 시트 */
+.v85guide-btn{margin-top:5px}
+.v85guide h4{margin:10px 0 4px;font-size:12.5px;font-weight:900;color:#2f5c39}
+.v85guide h4:first-child{margin-top:0}
+.v85guide p{margin:0 0 7px;font-size:12px;line-height:1.68;font-weight:700;color:#33422f;word-break:keep-all}
+.v85guide b{color:#23402a;font-weight:900}
+.v85guide-foot{margin-top:8px!important;padding-top:6px;border-top:1.2px dashed #dbe8d2;font-size:10.5px!important;color:#6a7f68!important}
+/* ══════════════════════════════════════════════════════════════════════════
+   v86 CSS · 🏛️ 《왕실 신문사 창립 원년 에디션》 (2027-01-02)
+   ══════════════════════════════════════════════════════════════════════════ */
+/* ① 상단 초록 바 «📚 왕...» 잘림 수정 — 버튼을 아이콘으로 슬림하게 */
+.gdf-sheet-bar-in{padding-right:6px!important;gap:3px!important}
+.gdf-sheet-bar-in .gdf-sheet-btn{padding:5px 7px!important;font-size:11.5px!important;min-height:34px!important;border-radius:10px!important;letter-spacing:-.2px}
+.gdf-sheet-bar-in .gdf-sheet-mid{flex:1 1 auto;min-width:88px}
+#gdfSheetTitle{white-space:nowrap}
+
+/* ② 잼화백 공식 수채화 6종 — 오타 오남매 */
+.v86oota .v86wc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:7px 0 5px}
+.v86wc-card{display:flex;flex-direction:column;gap:4px;padding:0;border:1.6px solid #d9e6c8;border-radius:14px;background:#fffdf4;overflow:hidden;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v86wc-card:active{transform:translateY(1px)}
+.v86wc-img{display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:#eef5e6}
+.v86wc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.v86wc-tt{display:block;padding:2px 7px 7px}
+.v86wc-tt b{display:block;font-size:11.8px;font-weight:900;color:#23402a;letter-spacing:-.3px}
+.v86wc-tt small{display:block;margin-top:2px;font-size:9.6px;line-height:1.35;font-weight:700;color:#5a6f5c;word-break:keep-all}
+.v86wcbig{margin:0 0 8px;border-radius:14px;overflow:hidden;border:1.5px solid #dbe8cf;background:#f6faf0}
+.v86wcbig img{display:block;width:100%;height:auto}
+.v86wcbig figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between;padding:6px 8px;font-size:12px;color:#23402a;word-break:keep-all}
+.v86wcby{font-size:10px;font-weight:800;color:#6b7f6d}
+.v86wclong{margin:0 0 6px;font-size:12px;line-height:1.65;font-weight:700;color:#3c5642;word-break:keep-all}
+.v86note{margin:5px 0 0;font-size:10.5px;line-height:1.5;font-weight:700;color:#6b7f6d;word-break:keep-all}
+.v86cre{display:inline-block;margin-top:3px;font-size:9.8px;font-weight:900;color:#7a6a2f;background:#fff7d6;border:1px solid #e6d28a;border-radius:999px;padding:1px 7px}
+
+/* ③ 《왕궁신문》 창립 원년 기념관 · 인라인 영상 */
+.v86press-top{display:flex;gap:8px;align-items:stretch;margin:5px 0 7px}
+.v86press-pic{flex:0 0 42%;padding:0;border:1.5px solid #cfe4c2;border-radius:12px;overflow:hidden;background:#eef5e6;cursor:pointer;align-self:flex-start}
+.v86press-pic img{display:block;width:100%;height:auto}
+.v86press-tx{flex:1 1 auto;min-width:0}
+.v86press-tx b{display:block;font-size:12px;font-weight:900;color:#23402a}
+.v86press-tx small{display:block;margin-top:2px;font-size:10.4px;line-height:1.5;font-weight:700;color:#4b6350;word-break:keep-all}
+.v86vids{display:grid;gap:7px;margin:6px 0}
+.v86vids.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v86vidfig{margin:0;padding:5px;border:1.4px solid #dbe8cf;border-radius:12px;background:#f6faf0}
+.v86vidfig figcaption{font-size:10px;font-weight:900;color:#3d5a45;margin-bottom:3px;word-break:keep-all}
+.v86vid{display:block;width:100%;max-height:320px;border-radius:10px;background:#0b120d;object-fit:contain}
+.v86vidfig.wide .v86vid{max-height:300px}
+.v86newsvid{margin:6px 0;padding:6px;border:1.4px solid #dbe8cf;border-radius:12px;background:#f6faf0}
+.v86newsvid b{display:block;font-size:11px;font-weight:900;color:#2f5d3a;margin-bottom:3px}
+.v86newsvid small{display:block;margin-top:3px;font-size:9.8px;font-weight:700;color:#6b7f6d;word-break:keep-all}
+.v86btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.v86cal2-row{display:flex;gap:8px;align-items:center;margin-top:5px}
+.v86cal2-row img{width:84px;height:auto;border-radius:10px;border:1.4px solid #cfe4c2;flex:0 0 auto}
+.v86cal2-row b{display:block;font-size:11.5px;color:#23402a}
+.v86cal2-row small{display:block;font-size:10px;color:#5a6f5c;font-weight:700;word-break:keep-all}
+
+/* ④ 왕국 카페 수채화 — 3잔 핫스팟 */
+.v86cafeart{margin:4px 0 7px}
+.v86cafe-pic{position:relative;border-radius:14px;overflow:hidden;border:1.5px solid #dbe8cf;background:#f6faf0}
+.v86cafe-pic img{display:block;width:100%;height:auto}
+.v86cafe-hot{position:absolute;border:none;border-radius:999px;background:radial-gradient(ellipse at 50% 50%,rgba(255,250,214,.52) 0%,rgba(255,244,190,.2) 58%,rgba(255,244,190,0) 100%);box-shadow:0 0 0 2px rgba(255,214,84,.92) inset,0 0 10px rgba(255,224,102,.5);padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:v86bub 1.9s ease-in-out infinite}
+.v86cafe-hot span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#fffdf4f2;border:1.3px solid #e0bd63;border-radius:999px;padding:1px 6px;font-size:9px;font-weight:900;color:#5a3f0c;box-shadow:0 2px 5px rgba(70,50,10,.22)}
+.v86cafecap{margin:4px 0 6px;font-size:10.4px;font-weight:700;color:#5a6f5c;word-break:keep-all}
+.v86rec{margin-top:4px}
+
+/* ⑤ 별빛의 정원 — «보라» 공식 수호 요정 */
+.v86bora{display:flex;gap:8px;align-items:center;margin:7px 0 4px;padding:6px;border:1.5px solid #d8c9ee;border-radius:14px;background:linear-gradient(135deg,#f6f1ff,#fffdf4)}
+.v86bora-pic{flex:0 0 92px;padding:0;border:none;background:transparent;cursor:pointer}
+.v86bora-pic img{display:block;width:100%;height:auto;border-radius:11px;border:1.4px solid #cbb9e8}
+.v86bora-tx b{display:block;font-size:11.6px;font-weight:900;color:#4b3b75;word-break:keep-all}
+.v86bora-tx small{display:block;margin-top:2px;font-size:10px;line-height:1.45;font-weight:700;color:#5d5478;word-break:keep-all}
+
+/* ⑥ 도감·안내서 읽기 */
+.v86doc{padding:2px 1px 4px;font-size:12px;line-height:1.68;color:#33493a;word-break:keep-all}
+.v86doc .v86h4{margin:10px 0 4px;font-size:13px;font-weight:900;color:#1f4a2c}
+.v86doc .v86h5{margin:9px 0 3px;font-size:12.2px;font-weight:900;color:#2b5a37;padding-bottom:2px;border-bottom:1.5px dashed #d7e6c9}
+.v86doc p{margin:4px 0;font-size:12px;line-height:1.68;font-weight:600}
+.v86doc b{color:#1f4a2c;font-weight:900}
+.v86doc code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:#eef5e6;border:1px solid #d5e5c6;border-radius:5px;padding:0 4px;color:#24532d;word-break:break-all}
+.v86doc .v86ul{margin:4px 0 4px 2px;padding-left:15px}
+.v86doc .v86ul li{margin:2px 0;font-size:12px;line-height:1.6;font-weight:600}
+.v86doc .v86num{margin:2px 0 2px 4px;font-size:11.6px;font-weight:600}
+.v86doc .v86q{margin:5px 0;padding:5px 8px;border-left:3px solid #b9d9a2;background:#f6faf0;border-radius:0 8px 8px 0;font-weight:800}
+.v86doc .v86hr{border:none;border-top:1.5px dashed #d7e6c9;margin:9px 0}
+.v86doc .v86tbl{width:100%;border-collapse:collapse;margin:5px 0 7px;font-size:10.8px;line-height:1.45}
+.v86doc .v86tbl th{background:#e9f4df;color:#1f4a2c;font-weight:900;padding:4px 5px;border:1px solid #cfe0bf;text-align:left}
+.v86doc .v86tbl td{padding:4px 5px;border:1px solid #dbe8cf;vertical-align:top;font-weight:600}
+.v86doc .v86tbl td code{font-size:10.2px}
+.v86guide-rows,.v86docs,.v86libdoc-rows{display:flex;flex-direction:column;gap:5px}
+.v86libdoc{margin:5px 0 7px}
+.v86libdoc h3{margin:2px 0 5px}
+.v86libdoc-rows{flex-direction:row;flex-wrap:wrap}
+.v86secret-hd{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.v86secret-hd .ic{font-size:26px}
+.v86secret-hd b{display:block;font-size:13px;color:#23402a}
+.v86secret-hd small{display:block;font-size:10px;color:#6b7f6d;font-weight:700}
+.v86pick{margin:5px 0 7px;padding:6px 9px;border-radius:11px;background:#fff7d6;border:1.4px solid #e6d28a;font-size:11.6px;font-weight:900;color:#6a4a10;word-break:keep-all}
+
+/* ⑦ 내 방 TV 팝업(🎬 왕국 영상관) */
+#v86TvPop{position:fixed;inset:0;z-index:100094;display:none;align-items:flex-end;justify-content:center}
+#v86TvPop.on{display:flex}
+.v86tv-scrim{position:absolute;inset:0;background:rgba(18,34,22,.55)}
+.v86tv-card{position:relative;width:100%;max-width:520px;max-height:86vh;display:flex;flex-direction:column;background:#fffdf4;border-radius:18px 18px 0 0;border:1.6px solid #bfdcb0;box-shadow:0 -8px 30px rgba(20,40,25,.28);padding:9px 10px calc(12px + env(safe-area-inset-bottom,0px))}
+.v86tv-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v86tv-hd b{font-size:13px;font-weight:900;color:#23402a}
+.v86tv-x{border:1.5px solid #e0b94e;background:#fff7d6;color:#6b4a08;border-radius:999px;min-height:34px;padding:0 12px;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.v86tv-sub{font-size:10.4px;font-weight:700;color:#6b7f6d;margin:3px 0 6px;word-break:keep-all}
+.v86tv-list{overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:4px;padding-bottom:4px}
+.v86tv-row{display:flex;align-items:center;gap:7px;width:100%;padding:4px 6px;border:1.4px solid #dbe8cf;border-radius:11px;background:#fff;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v86tv-row:active{transform:translateY(1px)}
+.v86tv-row .no{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#2f6b3c;background:#eaf5e1;border-radius:8px;padding:2px 5px;min-width:38px;text-align:center}
+.v86tv-row img{flex:0 0 42px;width:42px;height:42px;object-fit:cover;border-radius:8px;border:1px solid #dbe8cf}
+.v86tv-row .ph{flex:0 0 42px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#eef5e6}
+.v86tv-row .tt{flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;color:#2b4533;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v86tv-row .pl{flex:0 0 auto;font-size:11px;font-weight:900;color:#2f7a43}
+.v86tv-empty{font-size:11px;color:#6b7f6d;padding:8px}
+
+/* ⑧ 내 방 — 그림 최상단 · 1줄 콤팩트 칩 · 창문/책장 핫스팟 */
+#room.v86room > .v75roombook{display:none!important}
+#room.v86room #v67RoomHero{display:flex;flex-direction:column;margin:2px 0 10px}
+#room.v86room #v67RoomHero > svg.v67-roomart{order:1;margin-bottom:2px}
+#room.v86room #v67RoomHero > .v67-chips{order:2;padding:0 3px 2px;margin-top:2px}
+#room.v86room #v67RoomHero > .v67-roomkeys{order:3;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:0 2px 3px;flex-wrap:nowrap;overflow:visible}
+#room.v86room #v67RoomHero > .v67-rh-title{order:4;padding:4px 3px 2px;flex-wrap:wrap;word-break:keep-all;line-height:1.35}
+#room.v86room #v67RoomHero > .v67-rh-title small{word-break:keep-all}
+#room.v86room .v67-roomkeys .v67-btn{min-width:0;min-height:34px!important;padding:0 2px!important;font-size:10.3px!important;letter-spacing:-.5px;white-space:nowrap;border-radius:10px;gap:1px;overflow:hidden}
+#room.v86room .v67-roomkeys .v86r-shelf{border-color:#e0bd63;background:#fff7d6;color:#6a4a10}
+.v86-shelf{filter:drop-shadow(0 1px 1px rgba(90,60,20,.25))}
+.v86-shelf:active{opacity:.75}
+.v86-win{cursor:pointer}
+.v86-win:active{opacity:.85}
+/* 창문 밖 하늘 창 */
+.v86win-sky{position:relative;height:150px;border-radius:14px;overflow:hidden;border:2px solid #e2cdb0;box-shadow:inset 0 0 0 4px #fffdf6}
+.v86win-sun{position:absolute;right:18%;top:14%;font-size:38px;line-height:1}
+.v86win-cl1{position:absolute;left:12%;top:22%;font-size:24px;opacity:.92}
+.v86win-cl2{position:absolute;left:44%;top:40%;font-size:17px;opacity:.8}
+.v86win-hill{position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(180deg,#b9dca4,#8fc47c);border-radius:50% 50% 0 0/40% 40% 0 0}
+.v86win-cur{position:absolute;top:0;bottom:0;width:16%;background:repeating-linear-gradient(90deg,#f6c9d3,#f6c9d3 6px,#fbdde4 6px,#fbdde4 12px);opacity:.92}
+.v86win-cur.left{left:0;border-radius:0 0 40% 0/0 0 30% 0}
+.v86win-cur.right{right:0;border-radius:0 0 0 40%/0 0 0 30%}
+.v86win-t{margin:8px 0 2px;font-size:12.5px;font-weight:900;color:#23402a}
+.v86win-msg{margin:0 0 6px;font-size:12px;line-height:1.6;font-weight:700;color:#3c5642;word-break:keep-all}
+.v86win-line{margin:5px 0 6px;padding:7px 9px;border-radius:12px;background:#f6faf0;border:1.4px solid #cfe4c2}
+.v86win-line b{display:block;font-size:10.5px;color:#2f6b3c;margin-bottom:2px}
+.v86win-line span{font-size:12px;font-weight:800;color:#2b4533;word-break:keep-all}
+
+/* ⑨ 왕립 도서관 — 그림 먼저 · 1줄 메뉴 · 원형 힌트 핀 */
+#v70LibWrap.v86lib .v70li-hero{display:flex;flex-direction:column}
+#v70LibWrap.v86lib .v70li-hero > .v70li-img{order:1;margin-top:0}
+#v70LibWrap.v86lib .v70li-hero > #v70LiTabs{order:2}
+#v70LibWrap.v86lib .v70li-hero > .v70li-ttl{order:3;margin-top:6px}
+#v70LibWrap.v86lib .v70li-hero > #v83LibHintBar{order:4}
+#v70LibWrap.v86lib .v70li-hero > #v83LibSilk{order:5}
+#v70LibWrap.v86lib .v70li-hero > #v70LiChips{order:6}
+#v70LibWrap.v86lib .v70li-hero > #v86LibDoc{order:7}
+#v70LibWrap.v86lib .v70li-hero > #v70LibPane{order:8}
+#v70LibWrap.v86lib .v70li-tabs{display:flex!important;flex-wrap:nowrap!important;gap:4px;overflow-x:auto;grid-template-columns:none!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px}
+#v70LibWrap.v86lib .v70li-tabs::-webkit-scrollbar{display:none}
+#v70LibWrap.v86lib .v70li-tabs button{flex:1 1 0;min-width:0;min-height:34px;padding:0 2px;white-space:nowrap;font-size:9.7px;letter-spacing:-.35px;border-radius:999px}
+#v70LibWrap.v86lib .v70li-img{position:relative}
+#v70LibWrap.v86lib .v70li-img.v83libhint .v70hot{background:radial-gradient(ellipse at 50% 50%,rgba(255,250,210,.44) 0%,rgba(255,243,176,.2) 56%,rgba(255,243,176,0) 100%)!important;box-shadow:0 0 0 2px rgba(255,214,84,.95) inset,0 0 12px rgba(255,224,102,.55)!important;border-radius:999px!important;animation:v86bub 1.9s ease-in-out infinite!important}
+#v70LibWrap.v86lib .v70li-img.v83libhint .v70hot .v70hot-lb{display:block!important;position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;max-width:98%;background:#fffdf4f2!important;border:1.4px solid #e0bd63!important;color:#5a3f0c!important;border-radius:999px!important;font-size:8.6px!important;line-height:1.25!important;padding:2px 6px!important;box-shadow:0 2px 6px rgba(70,50,10,.24)!important;white-space:nowrap}
+@keyframes v86bub{0%,100%{box-shadow:0 0 0 2px rgba(255,214,84,.8) inset,0 0 8px rgba(255,224,102,.36)}50%{box-shadow:0 0 0 2.6px rgba(255,214,84,1) inset,0 0 18px rgba(255,224,102,.72)}}
+@media (prefers-reduced-motion: reduce){.v86cafe-hot,#v70LibWrap.v86lib .v70li-img.v83libhint .v70hot{animation:none!important}}
+#v83LibHint.on,#v83LibHint[aria-pressed="true"]{background:#ffe89a;border-color:#d9a93c}
+.v86secrethot{z-index:4}
+
+/* ⑩ 타핏 신작 강조 */
+.v86greens-new .v77gl{background:#f6faf0;border-radius:10px;padding:2px 4px;margin-bottom:4px}
+.v86doc .v86tbl{display:table}
+/* v86 수채화 큰 그림 — 이름·한 줄·(완섯) 명언을 그림 위에 먼저 */
+.v86wc-top{padding:2px 2px 8px;display:flex;flex-direction:column;gap:4px}
+.v86wc-nm{font-size:15px;color:#2f5d3a}
+.v86wc-by{font-size:11.5px;color:#8a7a55}
+.v86wc-q{margin-top:4px;padding:8px 10px;border-radius:12px;background:#fbf6e6;border:1px solid #e7d6a0;font-size:13.5px;font-weight:800;color:#5a4a1f;line-height:1.45;word-break:keep-all}
+.v86wc-q small{display:block;margin-top:3px;font-weight:600;font-size:11.5px;color:#7a6a3f}
+.v86wcbig figcaption{font-size:12px;color:#6b6b5a;padding:6px 4px 0}

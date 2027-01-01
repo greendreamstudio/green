@@ -951,7 +951,7 @@ function sound79Html(){
   '<h4 class="v79h4">🎧 효과음 4종 8트랙 <small>가사 없는 효과음 — 왕국 배경음·알림·축하음으로 활용해요 · 제작: 수노 (czkimsh)</small></h4>'+
   '<div class="v79covers sfx">'+sfx.map(cvCard).join('')+'</div>'+
   '<div class="v77links"><button type="button" class="v77btn sm soft" data-v79goto="v74books" data-v79cat="life">📖 이 책 바로가기 — ♨️ 온천 도감 · 🐛 누에 도감</button>'+
-  '<button type="button" class="v77btn sm soft" data-v79goto="royaltube" data-v79cat="legend">🎬 왕국 영상관 1~28호 + 보너스 2개 (총 30개)</button></div>'+
+  '<button type="button" class="v77btn sm soft" data-v79goto="royaltube" data-v79cat="legend">🎬 왕국 영상관 1~33호 + 보너스 2개 (총 35개)</button></div>'+
   '<p class="v77note">※ «초록꿈 왕궁» 커버 2장 · «초록꿈 왕국» 커버 1장은 노래 링크가 도착하면 여기에 연결할게요. 모든 링크는 새 창(target="_blank" rel="noopener noreferrer")에서 열려요.</p></div>';
  return h;
 }
@@ -996,7 +996,7 @@ function ensureTubeEntrances(){
  try{
   var head=Q('v72ChatHead');
   if(head&&!Q('v79TubeChatBtn')){
-   var b=D.createElement('button'); b.type='button'; b.id='v79TubeChatBtn'; b.className='v72ch-btn sm v79-tubebtn'; b.setAttribute('data-v79tube','1'); b.setAttribute('aria-label','왕국 영상관 열기 — 1~28호 + 보너스 2개 (총 30개)'); b.textContent='🎬 영상관';
+   var b=D.createElement('button'); b.type='button'; b.id='v79TubeChatBtn'; b.className='v72ch-btn sm v79-tubebtn'; b.setAttribute('data-v79tube','1'); b.setAttribute('aria-label','왕국 영상관 열기 — 1~33호 + 보너스 2개 (총 35개)'); b.textContent='🎬 영상관';
    head.appendChild(b);
   }
   var kh=qs('#v72KHome .v72k-head');
@@ -1007,7 +1007,7 @@ function ensureTubeEntrances(){
   var vh=qs('#v72Vault .v72v-head');
   if(vh&&!Q('v79VaultTubeBtn')){
    var b2=D.createElement('button'); b2.type='button'; b2.id='v79VaultTubeBtn'; b2.className='v79-vaulttube'; b2.setAttribute('data-v79tube','1'); b2.setAttribute('aria-label','왕국 영상관 열기');
-   b2.innerHTML='🎬 <b>왕국 영상관</b> <small>말랑이공주·달랑이 5초 영상 1~28호 + 보너스 2개 (총 30개) 보기 →</small>';
+   b2.innerHTML='🎬 <b>왕국 영상관</b> <small>말랑이공주·달랑이 5초 영상 1~33호 + 보너스 2개 (총 35개) 보기 →</small>';
    vh.parentNode.insertBefore(b2,vh.nextSibling);
   }
  }catch(e){}
@@ -1950,7 +1950,7 @@ function linksHtml(){
   '<div class="v77btns"><button type="button" class="v77btn gold" data-v81goto="v81phil">🦉 왕국 철학과 열기</button>'+
   '<button type="button" class="v77btn soft" data-v81goto="v81awards">🏆 왕국 명예 상장 열기</button>'+
   '<button type="button" class="v77btn soft" data-v81goto="museum">🎨 왕국 미술관 (3D 대문·쌍둥이)</button>'+
-  '<button type="button" class="v77btn soft" data-v81goto="royaltube">🎬 왕국 영상관 1~28호 + 보너스 2개 (총 30개)</button></div></div>';
+  '<button type="button" class="v77btn soft" data-v81goto="royaltube">🎬 왕국 영상관 1~33호 + 보너스 2개 (총 35개)</button></div></div>';
 }
 function booksExtraHtml(){
  try{
@@ -2055,7 +2055,7 @@ function ensureMuseum81(){
  }catch(e){}
 }
 
-/* ═══════════════ ④ 🎬 영상관 — 1~28호 + 14호 HD + 틀린그림찾기 ═══════════════ */
+/* ═══════════════ ④ 🎬 영상관 — 1~33호 + 14호 HD + 틀린그림찾기 ═══════════════ */
 function imgOf(k){ return IMG[k]||((V79.IMG||{})[k])||((V78.IMG||{})[k])||''; }
 function vids81(){
  var base=[]; try{ base=(V79.DATA&&V79.DATA.videos)||[]; }catch(e){}
@@ -2091,7 +2091,7 @@ function quiz14Html(){
 }
 function tubeHtml81(){
  var vids=vids81();
- var h='<div class="v77card" id="v78TubeCard" data-v79="1" data-v81="1"><h3>🎬 왕국 영상관 — 말랑이공주·달랑이 5초 영상 1~28호 + 보너스 2개 (총 30개 · 🎁 보너스) <small>모두 새 창 링크 (미니앱 용량 0KB)</small></h3>'+
+ var h='<div class="v77card" id="v78TubeCard" data-v79="1" data-v81="1"><h3>🎬 왕국 영상관 — 말랑이공주·달랑이 5초 영상 1~33호 + 보너스 2개 (총 35개 · 🎁 보너스) <small>모두 새 창 링크 (미니앱 용량 0KB)</small></h3>'+
   '<p class="v77sub">이야기·게임·도서·온천·3D 클레이를 5초 파스텔 영상으로 만나요. ▶ «muse.ai 보기» 또는 🎞 «압축본 MP4»를 누르면 새 창에서 열려요. 압축본은 GitHub <b>mallang/videos/</b>에 있어요(미니앱에는 영상 파일을 넣지 않아요).</p><div class="v78vidlist">';
  vids.forEach(function(v){
   var thumb=(v.thumb&&IMG[v.thumb])?'<button type="button" class="v81vthumb" data-v81zoom="'+esc(v.thumb)+'" aria-label="'+esc(v.title)+' 크게 보기"><img src="'+IMG[v.thumb]+'" alt="'+esc(v.title)+' 빅 썸네일 — 제작: 달랑이" loading="lazy"><span>▶ 3D 클레이 5초</span></button>':'';
@@ -2106,7 +2106,7 @@ function tubeHtml81(){
  });
  h+='</div><div class="v77links"><a href="https://github.com/greendreamstudio/green/blob/main/mallang/README.md" target="_blank" rel="noopener noreferrer">📖 mallang/README.md (말랑이 영상 아카이브) ↗</a>'+
   '<a href="https://github.com/greendreamstudio/green/tree/main/mallang/videos" target="_blank" rel="noopener noreferrer">📁 mallang/videos 폴더 ↗</a>'+
-  '<a href="https://github.com/greendreamstudio/green/blob/main/mallang/videos/INDEX.md" target="_blank" rel="noopener noreferrer">📋 mallang/videos/INDEX.md (1~28호 + 보너스 2개 목록) ↗</a></div>'+
+  '<a href="https://github.com/greendreamstudio/green/blob/main/mallang/videos/INDEX.md" target="_blank" rel="noopener noreferrer">📋 mallang/videos/INDEX.md (1~33호 + 보너스 2개 목록) ↗</a></div>'+
   '<p class="v77note">※ 모든 링크는 target="_blank" rel="noopener noreferrer" 새 창으로 열려요. 15~26호는 달랑이 3D 클레이 5초 티저 · 미니앱에는 썸네일만 담고 영상은 GitHub에서 열어요.</p></div>';
  h+=quiz14Html();
  return h;
@@ -2267,8 +2267,8 @@ function patchNames81(){
   var b=qs('#subTabs button[data-tab="royaltube"]');
   if(b&&b.getAttribute('data-name')!=='🎬 왕국 영상관'){ b.setAttribute('data-name','🎬 왕국 영상관'); b.textContent='🎬 왕국 영상관'; }
   if(b) b.setAttribute('data-v81kw','왕실튜브 영상관 말랑이공주 달랑이 5초 영상 티저 영화관 26호');
-  var vb=Q('v79VaultTubeBtn'); if(vb&&vb.innerHTML.indexOf('1~28호')<0) vb.innerHTML='🎬 <b>왕국 영상관</b> <small>말랑이공주·달랑이 5초 영상 1~28호 + 보너스 2개 (총 30개) 보기 →</small>';
-  var kt=Q('v79TubeChatBtn'); if(kt) kt.setAttribute('aria-label','왕국 영상관 열기 — 1~28호 + 보너스 2개 (총 30개)');
+  var vb=Q('v79VaultTubeBtn'); if(vb&&vb.innerHTML.indexOf('1~33호')<0) vb.innerHTML='🎬 <b>왕국 영상관</b> <small>말랑이공주·달랑이 5초 영상 1~33호 + 보너스 2개 (총 35개) 보기 →</small>';
+  var kt=Q('v79TubeChatBtn'); if(kt) kt.setAttribute('aria-label','왕국 영상관 열기 — 1~33호 + 보너스 2개 (총 35개)');
  }catch(e){}
 }
 function registerTabs81(){

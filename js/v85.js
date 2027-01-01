@@ -10,7 +10,7 @@ window.__V85DATA={"id":"v85","updated":"2027-01-01","news":{"credit":"취재: �
         · ④ 3D 클레이 왕국 홈 레이아웃 (#12) — 그림을 맨 위로 · 그림 아래 1줄 버튼 바
         · ⑤ 힌트 핫스팟 슬림 좌표 + 동글동글 원형 하이라이트 (겹침 0) (#3·#12 + QA)
         · ⑥ 메뉴 라벨 «메뉴 (입문 32 / 전체 110)» (#4)
-        · 07 영상관 개수 표기 통일 «1~28호 + 보너스 2개 (총 30개)» (#1)
+        · 07 영상관 개수 표기 통일 «1~33호 + 보너스 2개 (총 35개)» (#1)
         · 08 《왕궁신문》 코너 + 편집국장 말랑이공주 현판 (#2) + 365 달력 01-01/01-02 배지
         · 09 수노 신곡 «새해 첫 페이지» Ver.1·2 — 수노 라디오 최상단 + 달력 01-01 «오늘의 노래»
         · 10 그림책 PDF 책상 16→19권 + Kstory 공개 책 8권 카드
@@ -253,31 +253,31 @@ function menuCounts85(){
 }
 
 /* ───────────── ⑦ 영상관 개수 표기 통일 (#1) ───────────── */
-var TUBE_LABEL='1~28호 + 보너스 2개 (총 30개)';
+var TUBE_LABEL='1~33호 + 보너스 2개 (총 35개)';
 function textFix85(){
   try{
     var vb=Q('v79VaultTubeBtn');
-    if(vb){ var vh='🎬 <b>왕국 영상관</b> <small>'+TUBE_LABEL+' 보기 →</small>'; if(vb.innerHTML.indexOf('총 30개')<0) vb.innerHTML=vh; }
-    ['v79TubeChatBtn','v79KHomeTubeBtn'].forEach(function(id){ var b=Q(id); if(b){ var al=b.getAttribute('aria-label')||''; if(al.indexOf('총 30개')<0 && al.indexOf('영상관')>=0) b.setAttribute('aria-label','왕국 영상관 열기 — '+TUBE_LABEL); } });
+    if(vb){ var vh='🎬 <b>왕국 영상관</b> <small>'+TUBE_LABEL+' 보기 →</small>'; if(vb.innerHTML.indexOf('총 35개')<0) vb.innerHTML=vh; }
+    ['v79TubeChatBtn','v79KHomeTubeBtn'].forEach(function(id){ var b=Q(id); if(b){ var al=b.getAttribute('aria-label')||''; if(al.indexOf('총 35개')<0 && al.indexOf('영상관')>=0) b.setAttribute('aria-label','왕국 영상관 열기 — '+TUBE_LABEL); } });
     var swap=function(el){
       if(!el) return;
       qsa('h3,h4,small,b,button,a,span',el).forEach(function(n){
         for(var i=0;i<n.childNodes.length;i++){
           var t=n.childNodes[i]; if(t.nodeType!==3) continue;
-          if(t.nodeValue.indexOf('1~28호')>=0 && t.nodeValue.indexOf('총 30개')<0 && t.nodeValue.indexOf('1~13호')<0){
-            t.nodeValue=t.nodeValue.split('1~28호').join(TUBE_LABEL);
+          if(t.nodeValue.indexOf('1~33호')>=0 && t.nodeValue.indexOf('총 35개')<0 && t.nodeValue.indexOf('1~13호')<0){
+            t.nodeValue=t.nodeValue.split('1~33호').join(TUBE_LABEL);
           }
         }
       });
     };
     swap(Q('v78TubeCard')); swap(Q('v78TubeWrap')); swap(Q('royaltube'));
     qsa('#v74booksBody [data-v79goto="royaltube"],#v74booksBody [data-v81goto="royaltube"]').forEach(function(b){
-      if(b.textContent.indexOf('1~28호')>=0 && b.textContent.indexOf('총 30개')<0) b.textContent=b.textContent.split('1~28호').join(TUBE_LABEL);
+      if(b.textContent.indexOf('1~33호')>=0 && b.textContent.indexOf('총 35개')<0) b.textContent=b.textContent.split('1~33호').join(TUBE_LABEL);
     });
     /* 영상관 헤더 문구 (v82·v83 아코디언) */
     qsa('#v74booksBody h3, #royaltube h3').forEach(function(h){
-      if(h.textContent.indexOf('왕국 영상관')>=0 && h.textContent.indexOf('1~28호')>=0 && h.textContent.indexOf('총 30개')<0){
-        for(var i=0;i<h.childNodes.length;i++){ var t=h.childNodes[i]; if(t.nodeType===3 && t.nodeValue.indexOf('1~28호')>=0) t.nodeValue=t.nodeValue.split('1~28호').join(TUBE_LABEL); }
+      if(h.textContent.indexOf('왕국 영상관')>=0 && h.textContent.indexOf('1~33호')>=0 && h.textContent.indexOf('총 35개')<0){
+        for(var i=0;i<h.childNodes.length;i++){ var t=h.childNodes[i]; if(t.nodeType===3 && t.nodeValue.indexOf('1~33호')>=0) t.nodeValue=t.nodeValue.split('1~33호').join(TUBE_LABEL); }
       }
     });
   }catch(e){}
@@ -571,6 +571,7 @@ function starAddFiles(files, replId){
 
 /* ───────────── ⑫⑭ 오락실 수채화 홀 — 소소한 행복 뽑기 · 카페 음료 레시피 ───────────── */
 var QUOTES85=[
+  {ko:'인생은 미완성이지만, 완벽하게 서 있는 것이다.', en:'Life is unfinished, yet it stands complete.', by:'완섯'},
   {ko:'때로 게으름은 나를 지치지 않게 만든다.', en:'Sometimes laziness keeps me from burning out.'},
   {ko:'천천히 가도 괜찮아, 별은 같은 자리에서 빛나니까.', en:'Even if you go slowly, it is fine — stars shine from the same place.'},
   {ko:'오늘 나를 안아 주는 한 잔의 차가 내일의 나를 살린다.', en:'One warm cup that hugs me today saves tomorrow’s me.'},
